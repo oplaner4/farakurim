@@ -1,5 +1,46 @@
 [
   {
+    "id": "vystava-svetlo-pred-tebou-2026",
+    "title": "Výstava Světlo před Tebou",
+    "start": "2026-12-01",
+    "end": "2027-01-09",
+    "place": "Brno, kostel sv. Michala, Angelikum",
+    "venue": "brno-kostel-sv-michala",
+    "text": "Výstava kolektivu autorů v Angeliku kostela sv. Michala v Brně, otevřeno čtvrtek až sobota od 18 do 20 hodin.",
+    "body": "<p>Výstava kolektivu autorů v Angeliku kostela sv. Michala na Dominikánském náměstí v Brně. Vernisáž bude 1. prosince 2026 v 17 hodin.</p><p>Otevřeno je čtvrtek až sobota od 18 do 20 hodin, případně i v jiné dny. Vstup je zdarma.</p>",
+    "program": [
+      {
+        "time": "1. 12. 17:00",
+        "title": "Vernisáž"
+      },
+      {
+        "time": "čt–so 18:00–20:00",
+        "title": "Otevřeno",
+        "note": "případně i v jiné dny"
+      }
+    ],
+    "price": "zdarma",
+    "longTerm": true,
+    "published": "2026-11-29",
+    "poster": {
+      "src": "/uploads/aktuality/vystava-svetlo-pred-tebou-2026-plakat-poster.webp",
+      "alt": "Plakát: Výstava Světlo před Tebou"
+    },
+    "attachments": [
+      {
+        "label": "Plakát",
+        "file": "/uploads/aktuality/vystava-svetlo-pred-tebou-2026-plakat.png",
+        "size": 6345271
+      }
+    ],
+    "links": [
+      {
+        "label": "svatymichalbrno.cz",
+        "href": "https://www.svatymichalbrno.cz"
+      }
+    ]
+  },
+  {
     "id": "farni-kalendar-ve-vasem-telefonu-2026",
     "title": "Farní kalendář ve vašem telefonu",
     "start": "2026-12-13",
@@ -30,6 +71,35 @@
     ]
   },
   {
+    "id": "adventni-duchovni-obnova-pro-manzele-2026",
+    "title": "Adventní duchovní obnova pro manžele",
+    "start": "2026-12-15",
+    "startTime": "18:00",
+    "endTime": "19:00",
+    "place": "Tišnov, fara",
+    "venue": "tisnov-fara",
+    "text": "Adventní duchovní obnova pro manžele na faře v Tišnově na téma Rituály a objevování Božích stop v našem životě.",
+    "body": "<p>Adventní duchovní obnova pro manžele na téma <strong>Rituály a objevování Božích stop v našem životě</strong>.</p><p>Kontakt: Mgr. Božetěch Hurt, Th.D., tel. +420 603 463 443.</p>",
+    "published": "2026-11-29",
+    "poster": {
+      "src": "/uploads/aktuality/adventni-duchovni-obnova-pro-manzele-2026-plakat-poster.webp",
+      "alt": "Plakát: Adventní duchovní obnova pro manžele"
+    },
+    "attachments": [
+      {
+        "label": "Plakát",
+        "file": "/uploads/aktuality/adventni-duchovni-obnova-pro-manzele-2026-plakat.png",
+        "size": 1708697
+      }
+    ],
+    "links": [
+      {
+        "label": "hurt@biskupstvi.cz",
+        "href": "mailto:hurt@biskupstvi.cz"
+      }
+    ]
+  },
+  {
     "id": "pout-lukov-trebic-2026",
     "title": "Farní pouť do Lukova a adventní Třebíče",
     "start": "2026-12-19",
@@ -37,6 +107,7 @@
     "text": "Pouť do Lukova u Moravských Budějovic, rodiště blahoslaveného Jana Buly, a na adventní trhy do Třebíče.",
     "price": "300 Kč",
     "registrationDeadline": "2026-10-10",
+    "pinned": true,
     "poster": {
       "src": "/uploads/aktuality/pout-lukov-trebic-plakat.webp",
       "alt": "Plakát: Farní pouť do Lukova a adventní Třebíče 19. 12. 2026"
@@ -53,8 +124,7 @@
         "label": "poutnicimkk@seznam.cz",
         "href": "mailto:poutnicimkk@seznam.cz"
       }
-    ],
-    "pinned": true
+    ]
   },
   {
     "id": "vystava-betlemu-2026",

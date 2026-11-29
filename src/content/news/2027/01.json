@@ -1,0 +1,28 @@
+[
+  {
+    "id": "seminar-zivot-v-duchu-2027",
+    "title": "Seminář Život v Duchu",
+    "start": "2027-01-10",
+    "end": "2027-03-14",
+    "place": "Tišnov, fara",
+    "venue": "tisnov-fara",
+    "text": "Desetitýdenní obnova na tišnovské faře, setkání vždy v neděli v 19:00 od 10. ledna 2027. Seminář vede P. Petr Beneš.",
+    "lead": "Chceš obnovit svůj vztah k Bohu, najít svá obdarování a začít je používat v Církvi? Pak přijď na desetitýdenní obnovu.",
+    "body": "<p>Vrcholem semináře je zakusit nové, hlubší setkání s Duchem svatým.</p><p>Každý týden se uskuteční společné setkání s modlitbou chval, uvedením do tématu týdne, sdílením a adorací. Začínáme 10. 1. 2027 a setkání budou vždy v neděli v 19:00 na tišnovské faře. Seminář vede P. Petr Beneš.</p><p>Přihlášení přes QR kód na plakátu.</p>",
+    "longTerm": {
+      "weeklyAt": "19:00"
+    },
+    "published": "2026-11-29",
+    "poster": {
+      "src": "/uploads/aktuality/seminar-zivot-v-duchu-2027-plakat-poster.webp",
+      "alt": "Plakát: Seminář Život v Duchu"
+    },
+    "attachments": [
+      {
+        "label": "Plakát",
+        "file": "/uploads/aktuality/seminar-zivot-v-duchu-2027-plakat.png",
+        "size": 1760651
+      }
+    ]
+  }
+]
