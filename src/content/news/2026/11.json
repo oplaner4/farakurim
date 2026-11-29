@@ -368,5 +368,24 @@
         "size": 348471
       }
     ]
+  },
+  {
+    "id": "den-modliteb-za-veznici-kurim-2026",
+    "title": "Den modliteb za věznici Kuřim",
+    "start": "2026-11-29",
+    "text": "Tišnovské děkanství zve k modlitbě za věznici Kuřim, její zaměstnance, vězně i jejich oběti.",
+    "lead": "Přijměte pozvání k modlitbě za věznici Kuřim, její zaměstnance, vězně i jejich oběti.",
+    "published": "2026-11-29",
+    "poster": {
+      "src": "/uploads/aktuality/den-modliteb-za-veznici-kurim-2026-plakat-poster.webp",
+      "alt": "Plakát: Den modliteb za věznici Kuřim"
+    },
+    "attachments": [
+      {
+        "label": "Plakát",
+        "file": "/uploads/aktuality/den-modliteb-za-veznici-kurim-2026-plakat.png",
+        "size": 826635
+      }
+    ]
   }
 ]
