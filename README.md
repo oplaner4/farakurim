@@ -21,7 +21,9 @@ Working on it with Claude Code: `CLAUDE.md` adds the rules an agent follows on t
   parish's service sheet DOCX with `pnpm stage-content sheet`; its tests skip the conversion without LibreOffice
 - **Bash, ssh and rsync**, and SSH key access to the server, to release (`pnpm release` with newly staged uploads,
   `pnpm release --local`) and for `pnpm pull-uploads`: set up once as in
-  [docs/deployment.md § SSH access](docs/deployment.md#ssh-access). On Windows, Git Bash has ssh but not rsync
+  [docs/deployment.md § SSH access](docs/deployment.md#ssh-access). On Windows, Git Bash has ssh but not rsync, and
+  pnpm runs scripts in cmd.exe until you point it at Git Bash once:
+  `pnpm config set --global scriptShell "C:\Program Files\Git\bin\bash.exe"`
 - Optional: `pip install --user fonttools brotli` to regenerate the web fonts (`pnpm fonts`), and PHP to try
   `public/biblicky-citat.php` locally (`php -S`)
 
