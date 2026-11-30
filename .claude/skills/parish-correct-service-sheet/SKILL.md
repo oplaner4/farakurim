@@ -5,63 +5,77 @@ description: Correct a week's service sheet (the "pořad bohoslužeb" or "ohlá�
 
 # Correct a service sheet
 
-Never edit a sheet in `src/content/service-sheets.json` by hand: a correction reruns `pnpm stage-content sheet` with a corrected
+Never edit a sheet in `src/content/service-sheets.json` by hand: a correction reruns a command with a corrected
 record, which replaces the sheet of the same week.
 
-## 1. Find the week
+## 1. Pick the flow
 
-Take the sheet of the week the user names, or the corrected source's heading shows ("od … do …", its `validFrom`), from
-`src/content/service-sheets.json`. A week no longer in the file (the script removes the sheets before the current one)
-cannot be corrected.
+- **a) A corrected document** (the DOCX, or the week's PDF): its heading ("od … do …") gives the week, and its PDF
+  goes on the site with the corrected record (`pnpm stage-content sheet --corrected`).
+- **b) A correction in words** (no file): the user's words give the week, and only the record changes; the PDF on
+  the site stays (`pnpm replace-sheet`).
 
-## 2. Write the corrected record
+Either way the corrected record starts from the week's sheet in `src/content/service-sheets.json`: write
+`record.json` in the session's scratchpad (never in the repo) from it, its `days` and `announcements` only, without
+`validFrom`, `validTo` and `rev` (the scripts set them), and change only what is wrong. The sheet holds the fixes no
+document has (`<strong>`, categories, `newsId`). A week no longer in the file (the scripts remove the sheets before
+the current one) cannot be corrected.
 
-Write `record.json` in the session's scratchpad (never in the repo) from the sheet: its `days` and `announcements`
-only, without `validFrom`, `validTo` and `rev` (the script sets them). Change only what is wrong.
+The fields follow **`parish-create-service-sheet`** step 2 (rows, `mass` and `service`, privacy, announcements). A
+cancelled or moved service changes the week's `rows` only.
 
-- a corrected DOCX: draft its week (also `--from` and `--to` when the week is not the DOCX's newest) to `draft.json`,
-  never to `record.json`, which holds the sheet. The draft also lists the events a new announcement can link (for
-  `newsId`). Compare the draft with the sheet and take over only the differences in the text, keeping the sheet's
-  fixes (`<strong>`, categories, `newsId`); the draft is the only reading of the DOCX, as
-  **`parish-create-service-sheet`** step 1 says.
+## 2a. Write the corrected record (with a document)
+
+- **A DOCX:** draft its week (also `--from` and `--to` when the week is not the DOCX's newest) to `draft.json`, never
+  to `record.json`, which holds the sheet. The draft is the only reading of the DOCX, as
+  **`parish-create-service-sheet`** step 1 says, and it also lists the events a new announcement can link (for
+  `newsId`):
 
   ```sh
   pnpm stage-content sheet draft "<docx>" --corrected --out <scratchpad>/draft.json
   ```
 
-- a corrected PDF of the week (no DOCX): read [`pdf.md`](pdf.md) beside this file instead of the DOCX bullet;
-- a correction the user describes: change those rows or announcements.
+  Then write `record.json` from the sheet of the draft's week, compare the draft with it and take over only the
+  differences in the text, keeping the sheet's fixes.
 
-The fields follow **`parish-create-service-sheet`** step 2 (rows, `mass` and `service`, privacy, announcements).
-A cancelled or moved service changes the week's `rows` only.
+- **A PDF of the week:** read [`pdf.md`](pdf.md) beside this file instead.
 
-## 3. Confirm with the user
+## 2b. Write the corrected record (in words)
 
-With a corrected PDF or DOCX (with a DOCX, also `--from` and `--to` when the week is not its newest):
+Take the sheet of the week the user names, or the one whose `validFrom`…`validTo` holds the date of the service or
+announcement they mean, write `record.json` from it and change those rows or announcements.
+
+## 3a. Check (with a document)
+
+With a DOCX, also `--from` and `--to` when the week is not its newest:
 
 ```sh
 pnpm stage-content sheet "<source>" --record <scratchpad>/record.json --corrected --check
 ```
 
-When only the record changes, without a source:
+## 3b. Check (in words)
 
 ```sh
 pnpm replace-sheet <scratchpad>/record.json --from <validFrom> --to <validTo> --check
 ```
 
-`replace-sheet` also prints what differs from the sheet (`Changed: …`): each day's changed fields and rows
-(`2026-11-10 row 2`, `added 2026-11-10 row 3`, `removed 2026-11-11 row 1`) and announcements (`announcement 2`). It
-must list only what you meant to change: anything else there means the record was not copied from the sheet.
+It also prints what differs from the sheet (`Changed: …`): each day's changed fields and rows (`2026-11-10 row 2`,
+`added 2026-11-10 row 3`, `removed 2026-11-11 row 1`) and announcements (`announcement 2`). It must list only what
+you meant to change: anything else there means the record was not copied from the sheet.
 
-Show the user what changes (day by day, the rows and announcements that differ).
+## 4. Confirm with the user
+
+Show the user what changes (day by day, the rows and announcements that differ) and, with a document, that its PDF
+replaces the one on the site.
 
 Wait for the user's yes or corrections to these before staging anything.
 
-## 4. Stage
+## 5. Stage
 
-Run the same command without `--check`. It replaces the sheet of the same week and runs the service sheet test.
+Run the command of step 3a or 3b without `--check`. It replaces the sheet of the same week and runs the service sheet
+test.
 
-## 5. Publish
+## 6. Publish
 
 Follow **`parish-publish-content`**. The release brings the "Bohoslužby" calendar in line: its preview lists the changes.
 
@@ -79,5 +93,6 @@ report and "Service sheets"). Follow it on top of the steps above. A local run n
   from the sheet.
 - Drafting to `record.json`: the draft overwrites the record built from the sheet. Draft to `draft.json`.
 - Leaving out `--corrected` with a corrected PDF or DOCX.
+- Running `replace-sheet` with a corrected document: the record changes, but the old PDF stays on the site.
 - Putting `validFrom`, `validTo` or `rev` into `record.json`: the script reads the dates from the heading and sets
   `rev`.

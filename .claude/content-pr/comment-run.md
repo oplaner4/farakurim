@@ -44,7 +44,7 @@ The steps of `parish-correct-event` apply, and these:
 The steps of `parish-correct-service-sheet` apply, and these:
 
 - **Allowed:** correct a week the PR holds (services, intentions, announcements) in its record only, as there is no
-  DOCX: write `record.json` from the sheet as step 2 says, then run
+  DOCX: write `record.json` from the sheet as step 2b says, then run
   `pnpm replace-sheet <scratchpad>/record.json --from <validFrom> --to <validTo>`.
 - **Out of bounds:** a replaced sheet PDF or DOCX (a comment cannot add a file), a week the PR does not hold, anything
   else. Instead: push a commit, run `parish-correct-service-sheet` locally with the file, or correct it after the merge.

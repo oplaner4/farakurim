@@ -1,7 +1,7 @@
 # A corrected service sheet from a PDF
 
-Only when the corrected source is a **PDF of the week** (no DOCX). It replaces the corrected DOCX bullet of step 2 of
-**`parish-correct-service-sheet`**; `record.json` is still written from the sheet as step 2 says, and steps 3 to 5
+Only when the corrected source is a **PDF of the week** (no DOCX). It replaces the DOCX bullet of step 2a of
+**`parish-correct-service-sheet`**; `record.json` is still written from the sheet as step 1 says, and steps 3a to 6
 apply as written there.
 
 ## 1. Draft the week

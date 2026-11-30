@@ -51,8 +51,8 @@ written, and never stop the run for it.
 
 ### Unattended correction
 
-The run's week is already staged or published. The rules above and the report below apply, and steps 1 to 4 of
-`parish-correct-service-sheet` change:
+The run's week is already staged or published. The rules above and the report below apply, and steps 1 to 5 of
+`parish-correct-service-sheet` (flow a, a corrected document) change:
 
 - It is a correction, always, even when nothing seems to differ: build the record from the draft as
   `parish-create-service-sheet` step 2 says (not from the sheet), and stage it (with the prompt's `--from` and
