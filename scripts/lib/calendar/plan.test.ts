@@ -400,6 +400,37 @@ describe("planSync", () => {
     expect(change.kind === "update" && change.fields).toEqual(["description"]);
   });
 
+  /** A free repeating event from 1 October 2025 without an end, and its occurrences on `dates`. */
+  const earlierSeries = (dates: string[]) => {
+    const started = {
+      ...master("old"),
+      start: { dateTime: "2025-10-02T18:30:00+02:00" },
+      end: { dateTime: "2025-10-02T20:00:00+02:00" },
+      recurrence: ["RRULE:FREQ=WEEKLY"],
+    };
+    const occurrences = dates.map((date) => ({
+      ...google(`old_${date}`, date, "Obnova v Duchu svatém"),
+      recurringEventId: "old",
+    }));
+    return { started, occurrences };
+  };
+
+  it("asks about a free repeating event that started before a weekly record and repeats on its dates", () => {
+    const { started, occurrences } = earlierSeries(["2026-10-01", "2026-10-08"]);
+    const { changes, reports } = planSync([weekly], snapshot(occurrences, [started]), TODAY);
+    expect(changes).toEqual([]);
+    expect(reports).toEqual([
+      { kind: "earlier-series", desired: expect.objectContaining({ key: "weekly" }), candidate: started },
+    ]);
+  });
+
+  it("adds a weekly record when a free repeating event with its title no longer repeats on its dates", () => {
+    const { started, occurrences } = earlierSeries(["2026-09-24"]);
+    const { changes, reports } = planSync([weekly], snapshot(occurrences, [started]), TODAY);
+    expect(reports).toEqual([]);
+    expect(changes).toEqual([addOf("weekly")]);
+  });
+
   it("updates the rule of an owned repeating event when the record's end changes", () => {
     const owned = master("m", "Obnova.\n\nhttps://farakurim.cz/aktuality/obnova/", "20270331T215900Z");
     const { changes } = planSync([weekly], snapshot([], [owned]), TODAY);

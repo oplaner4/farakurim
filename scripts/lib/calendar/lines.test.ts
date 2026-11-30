@@ -95,6 +95,9 @@ describe("planLines", () => {
     expect(planLines(plan([], [{ kind: "ask", desired: weeklyItem, candidates: [a] }]), false)).toEqual([
       `ask: Události, weekly from 2026-10-01: "Adorace" on 2026-10-12: paste https://farakurim.cz/aktuality/obnova/ into its description if it is this event; if none of them is, add it in Události weekly from 2026-10-01 with that URL in its description; until then nothing changes`,
     ]);
+    expect(planLines(plan([], [{ kind: "earlier-series", desired: weeklyItem, candidate: a }]), false)).toEqual([
+      `ask: Události, weekly from 2026-10-01: "Adorace" repeats since 2026-10-12: split it on 2026-10-01 ("this and following events") and paste https://farakurim.cz/aktuality/obnova/ into the new part's description; pasted into the whole series, it would start on 2026-10-01 and lose its earlier occurrences; until then nothing changes`,
+    ]);
     const unpaired: Report = {
       kind: "unpaired",
       newsId: "adoracni-den-2026",
@@ -127,12 +130,14 @@ describe("problemLines", () => {
     const unpaired: Report = { kind: "unpaired", newsId: "adoracni-den-2026", meetings: ["2026-10-19"], events: [a] };
     const reports: Report[] = [
       { kind: "ask", desired: item, candidates: [a] },
+      { kind: "earlier-series", desired: weeklyItem, candidate: a },
       unpaired,
       { kind: "orphan", path: "/aktuality/x/", event: a },
       { kind: "deleted", desired: item },
     ];
     expect(problemLines(plan([add], reports))).toEqual([
       expect.stringMatching(/^ask: Události, 2026-10-12: "/),
+      expect.stringMatching(/^ask: Události, weekly from 2026-10-01: "Adorace" repeats since /),
       expect.stringMatching(/^ask: Události, 2026-10-19: cannot pair /),
     ]);
     expect(problemLines(plan([add]))).toEqual([]);

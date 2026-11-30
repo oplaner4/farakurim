@@ -51,6 +51,15 @@ function reportLine(report: Report): string {
           "nothing changes",
       );
     }
+    case "earlier-series": {
+      const { meeting, newsId } = report.desired;
+      return ask(
+        `Události, ${dateOf(report.desired)}: "${report.candidate.summary ?? ""}" repeats since ${dayOf(report.candidate)}: ` +
+          `split it on ${meeting.start} ("this and following events") and paste https://farakurim.cz${pagePath(newsId)} ` +
+          `into the new part's description; pasted into the whole series, it would start on ${meeting.start} and lose ` +
+          "its earlier occurrences; until then nothing changes",
+      );
+    }
     case "unpaired": {
       const events = report.events.map(titled).join(", ");
       return ask(
@@ -77,7 +86,7 @@ export function planLines(plan: SyncPlan, apply: boolean, failures: Map<Change, 
 }
 
 /** The reports that leave a record out of line in the calendar until a person acts. */
-const NEEDS_PERSON = new Set<Report["kind"]>(["ask", "unpaired"]);
+const NEEDS_PERSON = new Set<Report["kind"]>(["ask", "earlier-series", "unpaired"]);
 
 /** The lines of the reports in `plan` that need a person; none when nothing does. */
 export function problemLines(plan: SyncPlan): string[] {

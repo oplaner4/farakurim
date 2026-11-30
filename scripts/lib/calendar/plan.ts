@@ -13,7 +13,9 @@ import { matchingTitles } from "./titles";
 // Plans the sync of the event records to the Události calendar without writing anything. A calendar event belongs
 // to a record when its description holds the record's page URL ("owned"); a meeting without one claims the only
 // calendar event without any page URL that day whose title matches, asks when that is not clear, or gets a new
-// calendar event. Owned and claimed events are brought in line with the record, field by field.
+// calendar event. A weekly record matches a repeating calendar event that repeats on its dates; one that started
+// before them is asked about, as linking it would move its start and drop its earlier occurrences. Owned and claimed
+// events are brought in line with the record, field by field.
 
 export type Change =
   | { kind: "add"; desired: DesiredEvent; body: GoogleEventBody }
@@ -31,6 +33,7 @@ export type Change =
 export type Report =
   | { kind: "ask"; desired: DesiredEvent; candidates: GoogleEvent[] }
   | { kind: "unpaired"; newsId: string; meetings: IsoDate[]; events: GoogleEvent[] }
+  | { kind: "earlier-series"; desired: DesiredEvent; candidate: GoogleEvent }
   | { kind: "orphan"; path: string; event: GoogleEvent }
   | { kind: "deleted"; desired: DesiredEvent };
 
@@ -71,7 +74,7 @@ export function planSync(
   const unowned = events.flatMap((event) =>
     planRecord(event, snapshot, today, run, event.venue ? venues[event.venue] : undefined),
   );
-  const unclaimed = unowned.filter((meeting) => !claimOnDay(meeting, run));
+  const unclaimed = unowned.filter((meeting) => !claimOnDay(meeting, snapshot.instances, run));
   for (const meeting of unclaimed) planElsewhere(meeting, today, run);
   run.reports.push(...orphans(events, snapshot.instances, today));
   return { changes: run.changes, reports: run.reports };
@@ -173,21 +176,37 @@ function pairOwned(
   };
 }
 
+/** Whether repeating `master` has an occurrence, as `instances` expands it, from `from` to `to`. */
+const repeatsWithin = (master: GoogleEvent, instances: GoogleEvent[], from: IsoDate, to: IsoDate): boolean =>
+  instances.some(
+    (instance) => instance.recurringEventId === master.id && isLive(instance) && overlaps(instance, from, to),
+  );
+
 /**
  * Claims the only free calendar event with a matching title on the meeting's days, or on the day before the move of
- * a moved record, and asks when there are several or that one is claimed already. False when there is none.
+ * a moved record, and asks when there are several or that one is claimed already. A repeating one is on the days of
+ * a weekly meeting when it repeats on them; when it started before them, it is asked about instead of claimed.
+ * False when there is none.
  */
-function claimOnDay({ event, item, free }: Unowned, run: Run): boolean {
+function claimOnDay({ event, item, free }: Unowned, instances: GoogleEvent[], run: Run): boolean {
   const { start, end } = item.meeting;
   const previousStart = event.change?.status === "moved" && start === event.start ? event.change.previousStart : null;
-  const onDay = free.filter((candidate) => overlaps(candidate, start, end));
+  const isSeries = (candidate: GoogleEvent) => item.key === "weekly" && candidate.recurrence !== undefined;
+  const until = item.weeklyUntil ?? end;
+  const onDay = free.filter(
+    (candidate) =>
+      overlaps(candidate, start, end) || (isSeries(candidate) && repeatsWithin(candidate, instances, start, until)),
+  );
   const onPreviousDay = previousStart
     ? free.filter((candidate) => overlaps(candidate, previousStart, previousStart))
     : [];
   const candidates = onDay.length > 0 ? onDay : onPreviousDay;
   if (candidates.length === 0) return false;
   const [only] = candidates;
-  if (candidates.length === 1 && !run.claimed.has(only.id)) {
+  if (candidates.length === 1 && !run.claimed.has(only.id) && isSeries(only) && (firstDay(only) ?? start) < start) {
+    run.claimed.add(only.id);
+    run.reports.push({ kind: "earlier-series", desired: item, candidate: only });
+  } else if (candidates.length === 1 && !run.claimed.has(only.id)) {
     run.claimed.add(only.id);
     update(item, only, true, run);
   } else {
