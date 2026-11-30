@@ -41,6 +41,33 @@
     ]
   },
   {
+    "id": "farni-kavarna-2026",
+    "title": "Farní kavárna",
+    "start": "2026-12-06",
+    "end": "2027-06-27",
+    "startTime": "10:30",
+    "endTime": "11:30",
+    "place": "Kuřim, fara",
+    "venue": "kurim-fara",
+    "text": "Přijďte po druhé nedělní mši posedět, pokecat, zahrát si hry nebo zasportovat na hřišti a v pingpongárně. K tomu dobrá káva, zákusek z domácí výroby, čaj, pivo a šťáva.",
+    "body": "<p>Přijďte po druhé nedělní mši posedět, pokecat, zahrát si hry nebo zasportovat na hřišti a v pingpongárně. K tomu dobrá káva, zákusek z domácí výroby, čaj, pivo a šťáva.</p><p><strong>Dobrovolné příspěvky na nápoje:</strong></p><ul><li>káva 15 Kč</li><li>pivo (alko, nealko) 15 Kč</li><li>čaj, šťáva 5 Kč</li></ul>",
+    "longTerm": {
+      "weeklyAt": "10:30"
+    },
+    "published": "2026-11-30",
+    "poster": {
+      "src": "/uploads/aktuality/farni-kavarna-2026-plakat-poster.webp",
+      "alt": "Plakát: Farní kavárna"
+    },
+    "attachments": [
+      {
+        "label": "Plakát",
+        "file": "/uploads/aktuality/farni-kavarna-2026-plakat.pdf",
+        "size": 96631
+      }
+    ]
+  },
+  {
     "id": "farni-kalendar-ve-vasem-telefonu-2026",
     "title": "Farní kalendář ve vašem telefonu",
     "start": "2026-12-13",
