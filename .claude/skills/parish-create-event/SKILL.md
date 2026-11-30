@@ -36,7 +36,7 @@ Write the text from the source, in Czech; do not invent facts. Leave out what th
 | `lead`                 | Optional: one inviting sentence under the detail title (also the page description). Defaults to `text`.                                                                                      |
 | `body`                 | Optional HTML for "O akci" (`<p>`, `<strong>`, `<ul><li>`) when the source says more than `text`: a few short paragraphs, no links (`links`).                                                |
 | `program`              | Rows `{ time, title, note? }` when the source has a programme ([example](examples.md#programme)).                                                                                            |
-| `links`                | `{ label, href }` for every web address and e-mail (`mailto:`) in the source, with a readable label ([example](examples.md#links-and-registration)).                                         |
+| `links`                | `{ label, href }` for every web address and e-mail (`mailto:`) in the source, also behind a QR code (step 3a), with a readable label ([example](examples.md#links-and-registration)).        |
 | `price`                | `"300 Kč"`, `"zdarma"`, when stated.                                                                                                                                                         |
 | `registrationDeadline` | ISO date of "přihlášky do …".                                                                                                                                                                |
 | `sessions`             | Listed meeting dates of a series, in order from `start` to `end`: `["2026-10-11", …]`, or `{ date, startTime?, endTime?, end? }` with its own time or days ([examples](examples.md#series)). |
@@ -102,6 +102,12 @@ pnpm stage-content event "<source>" "<label>" ["<source>" "<label>" …] [--no-p
 
 Read its output: its lines go into step 4, a refusal is handled as "When a command refuses" below says.
 
+The check also reads the QR codes on the files: you cannot read one from the image. For each
+`tell: … which is not in links`, add the link to `links`, labelled by the words next to the code on the poster
+("Přihláška", "Více informací") or else by what the page is, and run the check again. A code that differs from a link
+already there only by a tracking parameter (`?r=qr`) is that link: keep the one printed. A code you leave out (a
+payment, a Wi-Fi) or one that `… is not a link` is named in step 4 with why.
+
 ## 3b. Check the record (only without a file)
 
 Run the check. The script does the checking, not you: it adds nothing and prints what it would do, or refuses:
@@ -116,7 +122,7 @@ Read its output: its lines go into step 4, a refusal is handled as "When a comma
 
 Show the extracted fields and, with files, each file with its label as written, in their order, and which one becomes
 the poster in a short list (the script takes any label, so a typo like `Plakat` would go on the page). Point out guesses: the year, an
-inferred end date, `longTerm`. Name the `venue`, and show a new venue with its pin link and a new alias. For a pinned event, say which event loses "Doporučujeme" (the `Would unpin …` line of
+inferred end date, `longTerm`. Mark the links that came from a QR code. Name the `venue`, and show a new venue with its pin link and a new alias. For a pinned event, say which event loses "Doporučujeme" (the `Would unpin …` line of
 step 3a or 3b).
 
 Wait for the user's yes or corrections to these before staging or adding anything.

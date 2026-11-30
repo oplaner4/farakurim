@@ -56,7 +56,9 @@ pnpm stage-content event "<source>" "<label>" ["<source>" "<label>" …] --corre
 
 A file replaces the attachment with the same `label`, so take the label from `attachments`; another label adds a
 file at the end. The other attachments stay. The poster is rendered again when the file it was made from is
-corrected; otherwise it changes only as below.
+corrected; otherwise it changes only as below. The check also reads the QR codes on the files: a link one leads to
+that is missing from `links` (`tell: … which is not in links`) goes into the corrected record's `links`, as
+`parish-create-event` step 3a says.
 
 Another attachment (an image or PDF) as the poster, or no poster:
 

@@ -53,8 +53,9 @@ event skips steps 3 to 5; the others go ahead.
 
 ### Steps 3 to 6
 
-- **Step 3:** skip the `--check` runs of steps 3a and 3b: step 5a or 5b checks everything first and stages nothing
-  when it refuses, so fix `record.json` and run it again.
+- **Step 3:** skip the `--check` run of step 3b, and run step 3a's only for the links behind the QR codes it
+  reports: step 5a or 5b checks everything else first and stages nothing when it refuses, so fix `record.json` and run
+  it again. A QR code left out is named, with why, in the event's `origin`.
 - **Step 4** is the report: no confirmation, the questions take its place.
 - **Step 5:** the scratchpad is the prompt's (`record.json`; write nothing in the repo); run step 5a or 5b one event
   after another. A refusal that fixing `record.json` does not clear refuses the event; its `next:` lines say what to

@@ -8,11 +8,12 @@
 // (replaceEvent()). The poster follows the file it was made from: it is rendered again when that file is
 // corrected, and otherwise stays (setEventPoster() changes it). Files on the server are never overwritten, so once
 // a file is there the corrected one is named …-r2.<ext> (then -r3, …); before that it replaces the staged file.
+// The check also reads the QR codes on the files and says which link is missing from the record's links.
 
 import { statSync } from "node:fs";
 import { extname } from "node:path";
 import { readEvents } from "@/content/news";
-import type { EventAttachment, NewsEvent } from "@/content/types/news";
+import type { EventAttachment, EventLink, NewsEvent } from "@/content/types/news";
 import { slug } from "@/lib/shared/slug";
 import { POSTER_SUFFIX, posterHref } from "@/lib/news/posters";
 import { newsEventSchema } from "@/lib/news/schema";
@@ -20,6 +21,7 @@ import { UPLOAD_EXTENSIONS, UPLOADS_PATH } from "@/lib/shared/uploads";
 import { fileRev, revSuffix } from "@/lib/shared/revision";
 import { addEvent, takenIdError, targetLine } from "../news/add-event";
 import { planPoster, POSTER_EXTENSIONS, type PosterRender } from "../news/event-poster";
+import { qrCodeLines } from "../news/qr-codes";
 import { replaceEvent, replaceLines } from "../news/replace-event";
 import { unpinnedLines } from "../news/pin-event";
 import { next, refusal } from "../output";
@@ -221,6 +223,7 @@ export async function stageEvent(
   const poster = posterIndex(files, input, { noPoster, corrected });
   const planned = input && (await planRecord(env, input, files, poster, { corrected, check, current }));
   const lines = [...(planned?.lines ?? []), ...(await stageFiles(env, files, poster, { corrected, check }))];
+  if (check) lines.push(...(await qrCodeLines(files, input?.links as EventLink[] | undefined)));
   if (!planned || check) return { lines, written: [] };
   if (planned.render) await renderPoster(planned.render.from, planned.render.to);
   const result = writeRecord(env, planned.record, corrected);

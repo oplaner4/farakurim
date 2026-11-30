@@ -20,6 +20,8 @@
 //       corrected or added files of an event already there and replaces its record (the --record, else with --id
 //       the one on the site) with the files in it: each in the next -r<rev> once its file is on the server, else
 //       under its name; the poster follows its file.
+//       With --check it also reads the QR codes on the files and names each link they lead to that the record's links
+//       miss.
 //   sheet <pdf|docx> --record <record.json> [--from YYYY-MM-DD --to YYYY-MM-DD] [--corrected]
 //       reads the week from the heading ("od 4. 10. 2026 do 11. 10. 2026"), stages
 //       porady_bohosluzeb/<validFrom>-porad-bohosluzeb[-r<rev>].pdf and adds the confirmed sheet (--record:

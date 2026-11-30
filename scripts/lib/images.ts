@@ -68,40 +68,41 @@ export async function toWebp(
   return { width: info.width, height: info.height };
 }
 
-/** Renders pages `first`..`last` of `pdf`, `width` px wide, to the WebP `dest(page)` of each page. */
-async function pdfToWebp(
+/**
+ * Renders pages `first`..`last` of `pdf` as images with the pdftoppm `options` (the size, and the format: `-png` or
+ * `-tiff`) and hands each to `onPage` with its page number, in page order. Returns what `onPage` returned.
+ */
+export async function withPdfPages<T>(
   pdf: string,
   [first, last]: [number, number],
-  dest: (page: number) => string,
-  options: { width: number; quality: number },
-) {
+  options: string[],
+  onPage: (image: string, page: number) => Promise<T>,
+): Promise<T[]> {
   const tmp = mkdtempSync(join(tmpdir(), "images-"));
   try {
-    const size = String(options.width);
-    poppler("pdftoppm", [
-      "-f",
-      `${first}`,
-      "-l",
-      `${last}`,
-      "-scale-to-x",
-      size,
-      "-scale-to-y",
-      "-1",
-      "-png",
-      pdf,
-      join(tmp, "p"),
-    ]);
-    const sizes = [];
-    // pdftoppm names the pages p-1.png, p-01.png or p-001.png, padded to the page count's digits.
+    poppler("pdftoppm", ["-f", `${first}`, "-l", `${last}`, ...options, pdf, join(tmp, "p")]);
+    const results = [];
+    // pdftoppm names the pages p-1.png, p-01.png or p-001.png (or .tif), padded to the page count's digits.
     for (const file of readdirSync(tmp).sort()) {
-      const page = /^p-0*(\d+)\.png$/.exec(file)?.[1];
-      if (page) sizes.push(await toWebp(join(tmp, file), dest(Number(page)), options));
+      const page = /^p-0*(\d+)\.(png|tif)$/.exec(file)?.[1];
+      if (page) results.push(await onPage(join(tmp, file), Number(page)));
     }
-    return sizes;
+    return results;
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
 }
+
+/** Renders pages `first`..`last` of `pdf`, `width` px wide, to the WebP `dest(page)` of each page. */
+const pdfToWebp = (
+  pdf: string,
+  range: [number, number],
+  dest: (page: number) => string,
+  options: { width: number; quality: number },
+) =>
+  withPdfPages(pdf, range, ["-scale-to-x", String(options.width), "-scale-to-y", "-1", "-png"], (png, page) =>
+    toWebp(png, dest(page), options),
+  );
 
 /** An event poster (page 1 of a PDF, or an image) as a WebP at `dest`. Returns its size. */
 export async function renderPoster(src: string, dest: string) {

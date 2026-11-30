@@ -7,7 +7,7 @@ import { addEvent } from "../news/add-event";
 import { type EventFile, type EventOptions, labelSuffix, stageEvent, withAttachment } from "./event";
 import { POSTER_WIDTH } from "../images";
 import { useStageFixture } from "../test-helpers/content";
-import { pdfWithText } from "../test-helpers/documents";
+import { hasPoppler, pdfWithText } from "../test-helpers/documents";
 
 describe("labelSuffix", () => {
   it("turns any label into an ASCII kebab-case suffix", () => {
@@ -185,6 +185,23 @@ describe("stageEvent", { timeout: 30_000 }, () => {
       { label: "Plakát", file: "/uploads/aktuality/test-hody-2026-plakat.jpg", size: expect.any(Number) },
     ]);
   });
+
+  it.skipIf(!hasPoppler)(
+    "with check names the QR codes on the files and the links missing from the record",
+    async () => {
+      const source = download("plakat.pdf", pdfWithText([{ qr: "https://forms.gle/abc" }]));
+      const links = [{ label: "Web farnosti", href: "https://example.cz/" }];
+      expect(
+        (await stageOne({ source, id: "test-hody-2026", label: "Plakát", record: { ...record, links }, check: true }))
+          .lines,
+      ).toEqual([
+        "Would add the record test-hody-2026",
+        "Would stage uploads/aktuality/test-hody-2026-plakat.pdf and its -poster.webp",
+        "tell: the QR code on Plakát (page 1) leads to https://forms.gle/abc, which is not in links",
+        "next: put each link a QR code leads to into links with a readable label, or say why it stays out",
+      ]);
+    },
+  );
 
   it("moves the pin to a pinned record and names the record it unpins", async () => {
     // A known pinned record far ahead, whatever the real records pin.
