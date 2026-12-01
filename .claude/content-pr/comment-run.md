@@ -30,7 +30,7 @@ The steps of `parish-correct-event` apply, and these:
 
 - **Allowed:** correct an event the PR adds (its record in `src/content/news/`): text, date, time, place, programme,
   links, an attachment's label, and which attachment is the poster, with `pnpm replace-event` and `pnpm event-poster` as
-  in step 3.
+  in step 4 (flows a and c).
 - **Venue:** a changed place takes its venue as `parish-manage-venues` section E says (a new venue or alias added before
   the record is replaced, shown in the reply with its pin link).
 - **Out of bounds:** a new event, dropping, pinning or splitting an event, a file (a comment cannot add one), a date
