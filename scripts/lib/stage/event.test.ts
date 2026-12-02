@@ -354,11 +354,12 @@ describe("stageEvent", { timeout: 30_000 }, () => {
     });
 
     it("takes no poster with noPoster or when the first file is not an image or PDF", async () => {
-      const [posterFile, program, route] = await files();
-      const noPoster = await stageEvent(env, { id, files: [posterFile, program], noPoster: true, check: true });
+      // No PDF here: the check reads the files' QR codes, and a PDF would need poppler, which CI lacks.
+      const [posterFile, , route] = await files();
+      const noPoster = await stageEvent(env, { id, files: [posterFile, route], noPoster: true, check: true });
       expect(noPoster.lines).toEqual([
         "Would stage uploads/aktuality/test-farni-den-2026-plakat.jpg",
-        "Would stage uploads/aktuality/test-farni-den-2026-program.pdf",
+        "Would stage uploads/aktuality/test-farni-den-2026-mapka-trasy.mp3",
       ]);
       const audioFirst = await stageEvent(env, { id, files: [route, posterFile], check: true });
       expect(audioFirst.lines.every((line) => !line.includes("poster"))).toBe(true);
