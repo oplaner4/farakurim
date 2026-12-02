@@ -3,10 +3,10 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
 # typescript-eslint pins minimatch ^10, whose denial of service advisory (Dependabot alert #27) is fixed only in 11.0.1.
-# 11.0.7 also fixes the quadratic compile time of alert #30. Remove once @typescript-eslint/typescript-estree depends on
+# 11.0.8 also fixes alerts #30 and #32. Remove once @typescript-eslint/typescript-estree depends on
 # minimatch ^11 itself.
 overrides:
-  "@typescript-eslint/typescript-estree>minimatch": ^11.0.7
+  "@typescript-eslint/typescript-estree>minimatch": ^11.0.8
 # eslint-config-next pulls in these plugins, whose peer ranges stop at ESLint 9 although they run on ESLint 10 (ESLint 9
 # is no longer supported). Remove an entry once that plugin's release declares ESLint 10.
 peerDependencyRules:
