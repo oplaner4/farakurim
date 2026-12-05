@@ -36,15 +36,20 @@
 //       announcements, a PDF week's with every day of the week and no services or announcements yet. Checks the week
 //       as `sheet` does, says when its sheet is already there (--record replaces it) or when the DOCX has a newer
 //       week, and prints the events its announcements can link as newsId; stages nothing (so it takes no --check).
-//   petrklic <pdf> --year <year> --number <number> [--note "<note>"] [--corrected]
+//   petrklic <pdf> --year <year> --number <number> [--note "<note>"] [--corrected] [--draft-event <record.json>]
 //       checks the issue, stages petrklic/<id>/petrklic-<id>.pdf with cover.webp and pages/ and adds the
 //       issue to src/content/petrklic.json (with --check it only validates). --corrected stages a corrected PDF of an
 //       issue already there and replaces its record: in the next petrklic/<id>-r<rev>/ once the issue is on
 //       the server, else in its folder.
-//   petrklic --from <id> --year <year> --number <number> [--note "<note>"]
+//   petrklic --from <id> --year <year> --number <number> [--note "<note>"] [--draft-event <record.json>]
 //       an issue whose year, number or note was wrong: stages its own PDF (staged, or downloaded from the site)
 //       under the new id and moves its record there. A released old folder stays online, an unreleased one is
 //       removed, and it names the lines of public/.htaccess that still redirect to the old PDF.
+//   --draft-event writes the draft of the issue's announcement on the Aktuality page (not with --check, which only
+//       says it would): for a new current issue a long-term event with the cover as poster and the PDF attached, to
+//       add with `pnpm add-event`; for a corrected or moved issue its announcement (the event linking the old PDF or
+//       cover) with the new ones, its id kept, to replace with `pnpm replace-event`. Without it, a corrected or moved
+//       issue's announcement is named, as it would keep linking the old PDF.
 // A source without a folder is also looked for in ~/Downloads/.
 // Requires pdftoppm, pdfinfo, pdftotext, pdfseparate and pdfunite (poppler-utils) for PDFs, and LibreOffice (or Word on
 // Windows) for a DOCX.

@@ -2,15 +2,21 @@
 // the issue to src/content/petrklic.json (addPetrklic()). The folder is the id, or <id>-r<rev> for a corrected PDF,
 // which replaces the issue's record: files on the server are never overwritten, so a corrected PDF of a released
 // issue needs a new folder, while an unreleased one is replaced in its folder. An issue whose year, number or note
-// was wrong (`from`, its old id) is staged again from its own PDF under the new id.
+// was wrong (`from`, its old id) is staged again from its own PDF under the new id. With `draftEvent`, it writes the
+// draft of the issue's announcement there (announcement.ts): a new one for a new current issue, or for a corrected or
+// moved issue its announcement corrected to the new PDF and cover.
 
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, extname, join } from "node:path";
+import { readEvents } from "@/content/news";
 import type { PetrklicRecord } from "@/content/types/petrklic";
-import { issueFiles, issueId, issuePath } from "@/lib/petrklic/issues";
+import { issueFiles, issueId, issueLabel, issuePath } from "@/lib/petrklic/issues";
+import { pragueDate } from "@/lib/shared/prague";
 import { UPLOADS_PATH } from "@/lib/shared/uploads";
 import { addPetrklic, petrklicLines, readPetrklic } from "../petrklic/add-petrklic";
+import { correctedAnnouncement, draftAnnouncement, findAnnouncements } from "../petrklic/announcement";
+import { writeContentFile } from "../content-files";
 import { next, refusal, tell } from "../output";
 import { onServer, serverUrl, UPLOADS_DIR } from "../uploads";
 import { correctedHint, correctedRev, MAX_MB, sourceFile, stage, stagedLine, type StageEnv } from "./core";
@@ -26,6 +32,10 @@ export type PetrklicOptions = {
   corrected?: boolean;
   /** The id of an issue already in petrklic.json whose year, number or note was wrong. */
   from?: string;
+  /** Where to write the draft of the issue's announcement (a new current issue, or a corrected or moved one). */
+  draftEvent?: string;
+  /** The release date's instant, for a new announcement's start; now by default. */
+  now?: Date;
   check?: boolean;
 };
 
@@ -66,12 +76,13 @@ async function issueRecord(env: StageEnv, options: PetrklicOptions, moved: Moved
   const rev = current || moved ? await correctedRev(env, current?.rev, (r) => pdfPath(id, r)) : undefined;
   const pageCount = pdfPageCount(src);
   const record = { year, number, ...(note !== undefined && { note }), ...(rev !== undefined && { rev }), pageCount };
-  return { src, id, rev, record };
+  // Taken now: an unreleased moved issue's old folder, which holds its `src`, is removed once it is staged again.
+  return { src, size: statSync(src).size, id, rev, record, current };
 }
 
 async function stageIssue(env: StageEnv, options: PetrklicOptions, moved: MovedIssue | undefined) {
   const { corrected = false, from, check = false } = options;
-  const { src, id, rev, record } = await issueRecord(env, options, moved);
+  const { src, size, id, rev, record, current } = await issueRecord(env, options, moved);
   const add = { replace: corrected, from };
   const checked = addPetrklic(env.petrklicFile, record, { ...add, check: true });
   const pdf = pdfPath(id, rev);
@@ -99,6 +110,12 @@ async function stageIssue(env: StageEnv, options: PetrklicOptions, moved: MovedI
       ),
       ...petrklicLines(result, check),
       ...(moved ? movedLines(env, moved, pdf, check) : []),
+      ...announcementLines(env, options, {
+        record,
+        previous: current ?? moved?.record,
+        position: result.position,
+        size,
+      }),
     ],
     written: result.written,
   };
@@ -149,4 +166,42 @@ function movedLines(env: StageEnv, moved: MovedIssue, pdf: string, check: boolea
     lines.push(next(`in public/.htaccess, line ${redirects.join(", ")}, change ${oldUrl} to ${UPLOADS_PATH}${pdf}`));
   }
   return lines;
+}
+
+/**
+ * Drafts the issue's announcement to `options.draftEvent` (with `check`, only says it would) and returns what to tell:
+ * for a new issue (no `previous` record), a new announcement when it is the current issue and its id is free; for a
+ * corrected or moved issue, its announcement (the first event linking the `previous` PDF or cover) linking the new PDF
+ * and cover. Without `draftEvent`, a corrected or moved issue's announcement is named, as it would keep the old PDF.
+ */
+function announcementLines(
+  env: StageEnv,
+  { draftEvent: out, now = new Date(), check = false }: PetrklicOptions,
+  {
+    record,
+    previous,
+    position,
+    size,
+  }: { record: PetrklicRecord; previous?: PetrklicRecord; position: number; size: number },
+): string[] {
+  const events = readEvents(env.newsDir);
+  const write = (draft: ReturnType<typeof draftAnnouncement>, what: string) => {
+    if (!check) writeContentFile(out ?? "", draft);
+    return `${check ? "Would write" : "Wrote"} the draft of ${what} ${draft.id} to ${out}`;
+  };
+  if (!previous) {
+    if (out === undefined) return [];
+    if (position !== 1) return [`No draft event: ${issueLabel(record)} is not the current issue`];
+    const draft = draftAnnouncement(record, size, pragueDate(now));
+    if (events.some((e) => e.id === draft.id)) return [tell(`the event ${draft.id} already exists: no draft written`)];
+    return [write(draft, "the new event")];
+  }
+  const [announcement, ...others] = findAnnouncements(events, previous);
+  if (!announcement) return [];
+  const old = `${issueLabel(previous)}'s old PDF`;
+  const lines =
+    out === undefined
+      ? [next(`pass --draft-event <record.json> to draft the event ${announcement.id}, which links ${old}`)]
+      : [write(correctedAnnouncement(announcement, previous, record, size), "the corrected event")];
+  return [...lines, ...others.map((e) => next(`correct the event ${e.id} too: it links ${old}`))];
 }

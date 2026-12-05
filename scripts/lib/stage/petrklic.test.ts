@@ -1,7 +1,9 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { issueId } from "@/lib/petrklic/issues";
+import { issueId, issueLabel } from "@/lib/petrklic/issues";
 import { readPetrklic } from "../petrklic/add-petrklic";
+import { draftAnnouncement } from "../petrklic/announcement";
 import { stagePetrklic } from "./petrklic";
 import { useStageFixture } from "../test-helpers/content";
 import { hasPoppler, pdfWithText } from "../test-helpers/documents";
@@ -141,6 +143,7 @@ describe.skipIf(!hasPoppler)("stagePetrklic", { timeout: 30_000 }, () => {
       `Replaced ${id} with 9/2006 (2 pages) at position ${position} (not the current issue: newer issues come first)`,
       `tell: The old folder https://example.cz/uploads/petrklic/${id}/ stays online: files on the server are never deleted`,
       `next: in public/.htaccess, line 2, change ${old} to /uploads/petrklic/2006-9/petrklic-2006-9.pdf`,
+      `next: pass --draft-event <record.json> to draft the event petrklic-${id}, which links ${issueLabel(current)}'s old PDF`,
     ]);
     expect(readPetrklic(env.petrklicFile).issues[position - 1]).toEqual({ year: 2006, number: 9, pageCount: 2 });
     expect(readPetrklic(env.petrklicFile).issues[0]).toEqual(issues[1]);
@@ -163,6 +166,52 @@ describe.skipIf(!hasPoppler)("stagePetrklic", { timeout: 30_000 }, () => {
     await expect(stagePetrklic(env, { from: id, year: 2099, number: 2 })).rejects.toThrow(
       "is neither staged nor on the server",
     );
+  });
+
+  describe("the draft of the announcement", () => {
+    const now = new Date("2099-06-14T10:00:00Z");
+    const out = () => join(env.home, "record.json");
+    const draft = () => JSON.parse(readFileSync(out(), "utf8"));
+
+    it("drafts a new current issue's announcement, only saying so with --check", async () => {
+      const source = download("Petrklic.pdf", pdfWithText(["Petrklic"]));
+      const options = { source, year: 2099, number: 2, draftEvent: out(), now };
+      const check = await stagePetrklic(env, { ...options, check: true });
+      expect(check.lines.at(-1)).toBe(`Would write the draft of the new event petrklic-2099-2 to ${out()}`);
+      expect(existsSync(out())).toBe(false);
+      const result = await stagePetrklic(env, options);
+      expect(result.lines.at(-1)).toBe(`Wrote the draft of the new event petrklic-2099-2 to ${out()}`);
+      const size = statSync(uploaded("petrklic", "2099-2", "petrklic-2099-2.pdf")).size;
+      expect(draft()).toEqual(draftAnnouncement({ year: 2099, number: 2, pageCount: 1 }, size, "2099-06-14"));
+    });
+
+    it("drafts none for an older issue", async () => {
+      const source = download("Petrklic.pdf", pdfWithText(["Petrklic"]));
+      const result = await stagePetrklic(env, { source, year: 2006, number: 9, draftEvent: out(), now, check: true });
+      expect(result.lines.at(-1)).toBe("No draft event: 9/2006 is not the current issue");
+    });
+
+    it("drafts a released issue's announcement with the corrected PDF's folder, keeping its id", async () => {
+      const current = readPetrklic(env.petrklicFile).issues[0];
+      const id = issueId(current);
+      fetchMock.mockImplementation(async (url: string) => {
+        const released = url.endsWith(`/uploads/petrklic/${id}/petrklic-${id}.pdf`);
+        return new Response(null, { status: released ? 200 : 404 });
+      });
+      const source = download("Petrklic oprava.pdf", pdfWithText(["Petrklic", "Strana 2"]));
+      const { year, number, note } = current;
+      const result = await stagePetrklic(env, { source, year, number, note, corrected: true, draftEvent: out() });
+      expect(result.lines.at(-1)).toBe(`Wrote the draft of the corrected event petrklic-${id} to ${out()}`);
+      expect(draft()).toMatchObject({
+        id: `petrklic-${id}`,
+        attachments: [
+          {
+            file: `/uploads/petrklic/${id}-r2/petrklic-${id}.pdf`,
+            size: statSync(join(env.home, "Downloads", source)).size,
+          },
+        ],
+      });
+    });
   });
 
   it("removes the folder it staged when rendering fails, so no half issue goes out", async () => {

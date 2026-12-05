@@ -15,8 +15,8 @@ const USAGE = `Usage: pnpm stage-content event --record <json> <source> <label> 
        pnpm stage-content event --corrected (--record <json> | --id <id>) <source> <label> [<source> <label> …] [--check]
        pnpm stage-content sheet <pdf|docx> --record <json> [--from YYYY-MM-DD --to YYYY-MM-DD] [--corrected] [--check]
        pnpm stage-content sheet draft <pdf|docx> --out <json> [--from YYYY-MM-DD --to YYYY-MM-DD] [--corrected]
-       pnpm stage-content petrklic <pdf> --year <year> --number <number> [--note "<note>"] [--corrected] [--check]
-       pnpm stage-content petrklic --from <id> --year <year> --number <number> [--note "<note>"] [--check]
+       pnpm stage-content petrklic <pdf> --year <year> --number <number> [--note "<note>"] [--corrected] [--draft-event <json>] [--check]
+       pnpm stage-content petrklic --from <id> --year <year> --number <number> [--note "<note>"] [--draft-event <json>] [--check]
 Largest source file: ${Object.entries(MAX_MB)
   .map(([command, mb]) => `${command} ${mb} MB`)
   .join(", ")}`;
@@ -40,7 +40,10 @@ const COMMANDS: Record<string, { positionals: (count: number) => boolean; option
   // The PDF or DOCX.
   "sheet draft": { positionals: (n) => n === 1, options: ["from", "to", "corrected", "out"] },
   // The PDF, or none with --from (the issue's own PDF).
-  petrklic: { positionals: (n) => n <= 1, options: ["year", "number", "note", "corrected", "from", "check"] },
+  petrklic: {
+    positionals: (n) => n <= 1,
+    options: ["year", "number", "note", "corrected", "from", "draft-event", "check"],
+  },
 };
 
 /** The command a command line names (`sheet draft` takes two words) and its arguments. */
@@ -108,6 +111,7 @@ export async function runStage(env: StageEnv, argv: string[]): Promise<StageResu
       year: { type: "string" },
       number: { type: "string" },
       note: { type: "string" },
+      "draft-event": { type: "string" },
       corrected: { type: "boolean" },
       check: { type: "boolean" },
     },
@@ -146,6 +150,7 @@ export async function runStage(env: StageEnv, argv: string[]): Promise<StageResu
     note: values.note,
     corrected: values.corrected,
     from: values.from,
+    draftEvent: values["draft-event"],
     check,
   });
   return { lines, format: written.length > 0 ? { files: written, tests: "src/content/petrklic.test.ts" } : undefined };
