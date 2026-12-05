@@ -71,7 +71,9 @@
     "id": "pruvodce-adventem-2026",
     "title": "Průvodce adventem s knihou Tobiáš",
     "start": "2026-12-06",
+    "end": "2026-12-23",
     "text": "Elektronická verze tištěného Průvodce adventem s knihou Tobiáš od Brněnské diecéze je k dispozici ke stažení do mobilních zařízení.",
+    "longTerm": true,
     "published": "2026-12-05",
     "poster": {
       "src": "/uploads/aktuality/pruvodce-adventem-2026-plakat-poster.webp",
