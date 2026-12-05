@@ -179,6 +179,176 @@
           "html": "<p>Slovo otce biskupa Pavla Konzbula:</p><p>Milí přátelé, rád bych v souvislosti s nadcházejícím adventem připomenul povolání ke stálému jáhenství, které vnímám jako znamení času. Jáhni jsou strážci služby slovu, oltáři a všem potřebným. Je to jedna z nejstarších a současně nejnovějších služeb v církvi. Prosím tedy ty z vás, kteří o tomto povolání uvažujete, neváhejte. Přihlášku pošlete na Biskupství brněnské <strong>do konce ledna příštího roku</strong>.</p><p>S přáním požehnaného adventního času žehná + biskup Pavel</p>"
         }
       ]
+    },
+    {
+      "validFrom": "2026-12-06",
+      "validTo": "2026-12-13",
+      "days": [
+        {
+          "date": "2026-12-06",
+          "feast": "2. neděle adventní",
+          "solemnity": true,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za rodinu Pořízkovu, Meluzínovu a Pernicovu",
+              "mass": true
+            },
+            {
+              "time": "9:30",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za † manžela, živou a † rodinu Janskou a DO",
+              "mass": true
+            },
+            {
+              "time": "11:00",
+              "place": "moravske-kninice",
+              "title": "Mše sv.",
+              "detail": "za Bohumila Vlasáka, manželku, dvoje rodiče, dva bratry a DO",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-07",
+          "feast": "sv. Ambrož",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "7:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za dar víry a uzdravení syna Petra a jeho ženy Marie a za ochranu P. Marie",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "feast": "Slavnost Neposkvrněného početí Panny Marie",
+          "solemnity": true,
+          "rows": [
+            {
+              "time": "6:30",
+              "place": "moravske-kninice",
+              "title": "Mše sv.",
+              "detail": "za Lídu Císařovou a na poděkování za pomoc v těžkých situacích",
+              "mass": true
+            },
+            {
+              "time": "18:30",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za urovnání vztahů v rodině",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "solemnity": false,
+          "rows": []
+        },
+        {
+          "date": "2026-12-10",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "17:30",
+              "place": "kurim",
+              "title": "Adorace",
+              "service": true
+            },
+            {
+              "time": "18:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za zdraví, ochranu a pomoc P. Marie pro paní Janskou a za zdraví celé její rodiny",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "16:45",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za Ivana Kaniu a Jana Slaného",
+              "mass": true
+            },
+            {
+              "time": "18:00",
+              "place": "moravske-kninice",
+              "title": "Mše sv.",
+              "detail": "za 3. a 4. růži Živého růžence",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "9:30",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za Komunitu Emmanuel",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "feast": "3. neděle adventní",
+          "solemnity": true,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za Libora Kříže k nedožitým 70 narozeninám a za jeho rodiče",
+              "mass": true
+            },
+            {
+              "time": "9:30",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za živé a † farníky a dobrodince naší farnosti",
+              "mass": true
+            },
+            {
+              "time": "11:00",
+              "place": "moravske-kninice",
+              "title": "Mše sv.",
+              "detail": "za rodiny a mládež naší farnosti a upevnění víry",
+              "mass": true
+            }
+          ]
+        }
+      ],
+      "announcements": [
+        {
+          "category": "info",
+          "html": "<p><strong>Dnes (6. 12.)</strong> po mši svaté si na faře vyzvedněte knihy, které jste si objednali před týdnem.</p>"
+        },
+        {
+          "category": "info",
+          "html": "<p><strong>Od zítřka (7. 12.)</strong> začíná Výstava betlémů pro školy a školky, pro veřejnost se výstava otvírá <strong>19. 12.</strong></p>",
+          "newsId": "vystava-betlemu-2026"
+        },
+        {
+          "category": "thanks",
+          "html": "<p>Na charitativním jarmarku v České dne 22. 11. 2026 se vybralo 152 935,- Kč na pomoc SOS Ukrajina. Za vaše dary a podporu děkujeme.</p>",
+          "newsId": "charitativni-jarmark-2026"
+        }
+      ]
     }
   ]
 }
