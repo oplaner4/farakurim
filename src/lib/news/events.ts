@@ -154,8 +154,12 @@ export function groupEvents(events: NewsEvent[], today: IsoDate): EventGroup[] {
 /** Detail page (design/DESIGN.md §13): `/aktuality/<id>/`, so it stays when the title is reworded. */
 export const eventHref = (event: NewsEvent) => `${links.news}${event.id}/`;
 
-/** The `.ics` download of "Přidat do kalendáře" (§13.2). */
-export const eventCalendarHref = (event: NewsEvent) => `${eventHref(event)}kalendar.ics`;
+/**
+ * The `.ics` download of "Přidat do kalendáře" (§13.2), or none: a cancelled event (§13.7) has nothing to add, and a
+ * long-term event without a weekly time (an exhibition, a Petrklíč announcement) has no day to add it on.
+ */
+export const eventCalendarHref = (event: NewsEvent): string | undefined =>
+  isCancelled(event) || event.longTerm === true ? undefined : `${eventHref(event)}kalendar.ics`;
 
 /**
  * The detail page's `<title>` before the parish name (design/DESIGN.md §13.5). When other events share the title

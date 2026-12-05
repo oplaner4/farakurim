@@ -10,9 +10,9 @@ import { CalendarIcon, PinIcon } from "@/components/ui/icons/contact-icons";
 import { EventActions } from "./EventActions";
 
 /**
- * "Kdy a kde" (§13.2): date, place with a map link, and the calendar and share actions. A cancelled event (§13.7) gets
- * a grey panel without the corner shards, its date struck through and no calendar file; a postponed one names its
- * first date under the new one. The map link is a pin at the venue, or a search of the place.
+ * "Kdy a kde" (§13.2): date, place with a map link, and the calendar (where eventCalendarHref() gives a file) and share
+ * actions. A cancelled event (§13.7) gets a grey panel without the corner shards and its date struck through; a
+ * postponed one names its first date under the new one. The map link is a pin at the venue, or a search of the place.
  */
 export function EventWhenWhere({ event, venue }: { event: NewsEvent; venue?: Venue }) {
   const when = formatEventWhen(event, { longMonth: true });
@@ -75,7 +75,7 @@ export function EventWhenWhere({ event, venue }: { event: NewsEvent; venue?: Ven
       <EventActions
         title={event.title}
         end={eventEnd(event)}
-        calendarHref={cancelled ? undefined : eventCalendarHref(event)}
+        calendarHref={eventCalendarHref(event)}
         renderedAt={BUILD_TIME}
       />
     </section>

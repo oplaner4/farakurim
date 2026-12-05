@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { events as allEvents } from "@/content/news";
 import {
   currentNews,
+  eventCalendarHref,
   eventHref,
   eventPageTitle,
   eventTags,
@@ -13,7 +14,7 @@ import {
   NEWS_FILTERS,
   otherEvents,
 } from "./events";
-import { at, event, events, ids, TODAY } from "@/test/fixtures";
+import { at, event, events, ids, newsEvent, TODAY } from "@/test/fixtures";
 
 describe("currentNews", () => {
   it("drops finished and long-term items, sorts by start and applies the limit", () => {
@@ -97,6 +98,15 @@ describe("detail URLs", () => {
     const jubilee = findEventById(allEvents, "jubileum-800-2026");
     expect(jubilee?.title).toBe("Slavnostní mše k jubileu 800 let");
     expect(eventHref(jubilee!)).toBe("/aktuality/jubileum-800-2026/");
+  });
+
+  it("offer the calendar file except for a cancelled event or a long-term one without a weekly time", () => {
+    const base = newsEvent({ id: "hody-2026" });
+    const long = { ...base, end: "2026-12-31" };
+    expect(eventCalendarHref(base)).toBe("/aktuality/hody-2026/kalendar.ics");
+    expect(eventCalendarHref({ ...long, longTerm: { weeklyAt: "18:30" } })).toBe("/aktuality/hody-2026/kalendar.ics");
+    expect(eventCalendarHref({ ...long, longTerm: true })).toBeUndefined();
+    expect(eventCalendarHref({ ...base, change: { status: "cancelled" } })).toBeUndefined();
   });
 });
 
