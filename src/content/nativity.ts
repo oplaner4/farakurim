@@ -91,7 +91,8 @@ export const nativitySeasons: NativitySeason[] = [
         notes: [
           "prostor pod kůrem",
           "venku u věže",
-          "dvě oratoře v 1. patře – každá má vlastní vchod zvenku (věží a bočním vchodem)",
+          // Only the side-entrance oratory in 2026: the parish closed the one entered through the tower.
+          "oratoř v 1. patře – vstup zvenku bočním vchodem",
         ],
         color: "blue",
       },
