@@ -30,5 +30,35 @@
         "href": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=f-mRGQNXZkGV7m_ZXLWhBHqtAyAipe5OjBMUpOIPweFUMVUxMUhKQVMyUVVRVVUwSU4yU0RNODM1QS4u&origin=QRCode"
       }
     ]
+  },
+  {
+    "id": "farni-ples-2027",
+    "title": "Farní ples",
+    "start": "2027-01-15",
+    "startTime": "19:00",
+    "place": "Kuřim, Společenské a kulturní centrum",
+    "venue": "kurim-spolecenske-a-kulturni-centrum",
+    "text": "Římskokatolická farnost Kuřim zve na farní ples ve Společenském a kulturním centru Kuřim. Hrají Kanci paní nadlesní „9K Band“.",
+    "lead": "Římskokatolická farnost Kuřim zve na farní ples s cimbálovou muzikou, předtančením, divadlem a plesovou tombolou.",
+    "body": "<p>K tanci hrají Kanci paní nadlesní „9K Band“.</p><ul><li>cimbálová muzika</li><li>předtančení</li><li>divadlo</li><li>plesová tombola</li><li>občerstvení zajištěno</li></ul><p>Místenka stojí 450 Kč v hlavním sále a 350 Kč v přísálí. Dotazy a rezervace na telefonu +420 608 417 259.</p>",
+    "price": "450 Kč (hlavní sál) / 350 Kč (přísálí)",
+    "published": "2026-12-05",
+    "poster": {
+      "src": "/uploads/aktuality/farni-ples-2027-plakat-poster.webp",
+      "alt": "Plakát: Farní ples"
+    },
+    "attachments": [
+      {
+        "label": "Plakát",
+        "file": "/uploads/aktuality/farni-ples-2027-plakat.jpg",
+        "size": 463464
+      }
+    ],
+    "links": [
+      {
+        "label": "Předprodej vstupenek a informace",
+        "href": "https://www.farnipleskurim.cz"
+      }
+    ]
   }
 ]
