@@ -68,6 +68,36 @@
     ]
   },
   {
+    "id": "pruvodce-adventem-2026",
+    "title": "Průvodce adventem s knihou Tobiáš",
+    "start": "2026-12-06",
+    "end": "2026-12-23",
+    "text": "Elektronická verze tištěného Průvodce adventem s knihou Tobiáš od Brněnské diecéze je k dispozici ke stažení do mobilních zařízení.",
+    "longTerm": true,
+    "published": "2026-12-05",
+    "poster": {
+      "src": "/uploads/aktuality/pruvodce-adventem-2026-plakat-poster.webp",
+      "alt": "Plakát: Průvodce adventem s knihou Tobiáš"
+    },
+    "attachments": [
+      {
+        "label": "Plakát",
+        "file": "/uploads/aktuality/pruvodce-adventem-2026-plakat.jpg",
+        "size": 165387
+      }
+    ],
+    "links": [
+      {
+        "label": "Google Play",
+        "href": "https://play.google.com/store/search?q=pr%C5%AFvodce+adventem&c=apps&hl=cs"
+      },
+      {
+        "label": "App Store",
+        "href": "https://apps.apple.com/cz/app/pr%C5%AFvodceadventem/id1544459568?l=cs"
+      }
+    ]
+  },
+  {
     "id": "farni-kalendar-ve-vasem-telefonu-2026",
     "title": "Farní kalendář ve vašem telefonu",
     "start": "2026-12-13",
