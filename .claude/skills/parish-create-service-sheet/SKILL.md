@@ -28,13 +28,13 @@ Draft the record (it also refuses a week before the current sheet or overlapping
 pnpm stage-content sheet draft "<source>" --out <scratchpad>/record.json
 ```
 
-It prints the week and the events an announcement can link (for `newsId`), and writes `days` and
-`announcements` to `record.json`. The days a two-week table leaves out become days without services, printed in a
-`tell: Days without services: …` line. A table it cannot read (a date outside the week, a weekday that does not fit
-the date, times that do not pair with the services, a table that does not start and end on the heading's dates)
-stops it with the week and day: ask the user what the document should say (its `ask:` line when it prints one), as
-the error is in their document. The draft
-is a starting point: step 2 says what to check in it.
+It prints the week and the events an announcement can link (for `newsId`), and writes `days` and `announcements` to
+`record.json`. The draft holds every date of the week; a day the document gives no services (dashes in its row, or left
+out of a two-week table) has `"rows": []`. Keep it and never ask about it: "no services that day" is information too. A
+table it cannot read (a date outside the week, a weekday that does not fit the date, times that do not pair with the
+services, a table that does not start and end on the heading's dates) stops it with the week and day: ask the user what
+the document should say (its `ask:` line when it prints one), as the error is in their document. The draft is a starting
+point: step 2 says what to check in it.
 
 The DOCX holds the whole year's intentions with names: the draft is your only reading of it (never open it yourself:
 no unzip, no conversion), and only the week's page is staged, never the DOCX. The draft keeps Word's bold and italic;

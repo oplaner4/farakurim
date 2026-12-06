@@ -221,9 +221,8 @@ describe("stageSheet", { timeout: 30_000 }, () => {
    */
   async function draftNewestWeek(source: string) {
     const { lines } = await draft({ source });
-    expect(lines.slice(0, 3)).toEqual([
+    expect(lines.slice(0, 2)).toEqual([
       `Wrote the draft record of 2099-10-04 – 2099-10-11 to ${draftPath()}`,
-      "tell: Days without services: 2099-10-05, 2099-10-06, 2099-10-07, 2099-10-08, 2099-10-09, 2099-10-10",
       "Events for newsId (not ended by 2099-09-20):",
     ]);
     return { draft: draftPath() };

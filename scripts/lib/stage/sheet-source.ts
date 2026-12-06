@@ -151,8 +151,6 @@ export async function sourceWeek(
   if (options.draft !== undefined) {
     const draft = await fromDocument(() => docxSheet.draft());
     lines.push(writeDraft(options.draft, week, draft));
-    const empty = draft.days.filter((day) => day.rows.length === 0).map((day) => day.date);
-    if (empty.length > 0) lines.push(tell(`Days without services: ${empty.join(", ")}`));
   }
   return { pdf: docxWeekPdf(src, week, dir), week, lines };
 }
