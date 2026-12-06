@@ -1,6 +1,67 @@
 {
   "albums": [
     {
+      "id": "mikulas-2026",
+      "title": "Mikuláš",
+      "date": "2026-12-06",
+      "href": "https://www.zonerama.com/FarnostKurim/Album/17464005",
+      "photoCount": 13,
+      "photos": [
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-1-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-1-1600.webp"
+        },
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-2-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-2-1600.webp"
+        },
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-3-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-3-1600.webp"
+        },
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-4-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-4-1600.webp"
+        },
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-5-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-5-1600.webp"
+        },
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-6-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-6-1600.webp"
+        },
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-7-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-7-1600.webp"
+        },
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-8-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-8-1600.webp"
+        },
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-9-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-9-1600.webp"
+        },
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-10-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-10-1600.webp"
+        },
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-11-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-11-1600.webp"
+        },
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-12-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-12-1600.webp"
+        },
+        {
+          "small": "/uploads/fotogalerie/mikulas-2026/foto-13-800.webp",
+          "large": "/uploads/fotogalerie/mikulas-2026/foto-13-1600.webp"
+        }
+      ]
+    },
+    {
       "id": "cervena-streda-800-let-kurimi-2026",
       "title": "Červená středa – 800 let Kuřimi",
       "date": "2026-11-25",
@@ -234,75 +295,6 @@
         {
           "small": "/uploads/fotogalerie/adoracni-den-2026/foto-1-800.webp",
           "large": "/uploads/fotogalerie/adoracni-den-2026/foto-1-1600.webp"
-        }
-      ]
-    },
-    {
-      "id": "pesi-pout-vranov-2026",
-      "title": "Pěší pouť na Vranov",
-      "date": "2026-09-27",
-      "href": "https://www.zonerama.com/FarnostKurim/Album/16583642",
-      "photoCount": 15,
-      "photos": [
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-1-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-1-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-2-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-2-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-3-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-3-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-4-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-4-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-5-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-5-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-6-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-6-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-7-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-7-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-8-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-8-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-9-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-9-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-10-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-10-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-11-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-11-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-12-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-12-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-13-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-13-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-14-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-14-1600.webp"
-        },
-        {
-          "small": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-15-800.webp",
-          "large": "/uploads/fotogalerie/pesi-pout-vranov-2026/foto-15-1600.webp"
         }
       ]
     }
