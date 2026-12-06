@@ -203,7 +203,20 @@ describe("planSync", () => {
   it("follows the URL of a moved record to its old day", () => {
     const record = testEvent({ start: "2026-10-19", change: { status: "moved", previousStart: "2026-10-12" } });
     const { changes } = planSync([record], snapshot([linked("a", "2026-10-12")]), TODAY);
-    expect(changes).toEqual([expect.objectContaining({ kind: "update", claim: false, fields: ["start", "end"] })]);
+    expect(changes).toEqual([
+      expect.objectContaining({ kind: "update", claim: false, fields: ["summary", "start", "end"] }),
+    ]);
+    expect(changes[0].body.summary).toBe("Přesunuto: Adorační den kuřimské farnosti (z pondělí 12. 10.)");
+  });
+
+  it("leaves a moved record's event alone once it holds the new title, and still finds an unlinked one by its title", () => {
+    const record = testEvent({ start: "2026-10-19", change: { status: "moved", previousStart: "2026-10-12" } });
+    const title = "Přesunuto: Adorační den kuřimské farnosti (z pondělí 12. 10.)";
+    const synced = { ...linked("a", "2026-10-19"), summary: title };
+    expect(planSync([record], snapshot([synced]), TODAY)).toEqual({ changes: [], reports: [] });
+    const unlinked = google("b", "2026-10-19", title);
+    const { changes } = planSync([record], snapshot([unlinked]), TODAY);
+    expect(changes).toEqual([expect.objectContaining({ kind: "update", claim: true, target: unlinked })]);
   });
 
   it("lets only the first of two records claim the same free event", () => {
@@ -349,7 +362,7 @@ describe("planSync", () => {
     const { changes, reports } = planSync([record], snapshot([past]), "2026-10-10");
     expect(reports).toEqual([]);
     expect(changes).toEqual([
-      expect.objectContaining({ kind: "update", claim: false, target: past, fields: ["start", "end"] }),
+      expect.objectContaining({ kind: "update", claim: false, target: past, fields: ["summary", "start", "end"] }),
     ]);
   });
 

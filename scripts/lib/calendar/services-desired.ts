@@ -72,7 +72,7 @@ const STATUS_LINES: Record<FixedStatus, string | undefined> = {
 
 /** The event's title: a moved mass's says where it comes from (`movedTitle`), the others carry their status's prefix. */
 const summaryOf = (base: string, status: DesiredService["status"], movedFrom?: ClockTime): string =>
-  status === "moved" ? movedTitle(base, movedFrom) : `${STATUS_PREFIXES[status]}${base}`;
+  status === "moved" ? movedTitle(base, movedFrom && fromClockTime(movedFrom)) : `${STATUS_PREFIXES[status]}${base}`;
 
 /** The description's line of the status, if any. */
 function statusLine(status: DesiredService["status"], movedFrom?: ClockTime): string | undefined {

@@ -3,7 +3,8 @@ import { SITE_URL } from "@/content/site";
 import type { NewsEvent } from "@/content/types/news";
 import type { IsoDate } from "@/content/types/shared";
 import type { Venue } from "@/content/types/venues";
-import type { GoogleEvent } from "@/lib/calendar/google-calendar";
+import { movedTitle, type GoogleEvent } from "@/lib/calendar/google-calendar";
+import { calendarMove } from "@/lib/news/change";
 import { eventHref } from "@/lib/news/events";
 import { DEFAULT_DURATION, nextDay, utcStamp } from "@/lib/news/ics";
 import { eventEnd, meetingsOf, type Meeting } from "@/lib/news/timing";
@@ -22,7 +23,7 @@ export type DesiredEvent = {
   meeting: Meeting;
   /** The event's last day, for a weekly one. */
   weeklyUntil?: IsoDate;
-  /** The title, with the "Zrušeno: " prefix for a cancelled meeting. */
+  /** The title, "Zrušeno: " for a cancelled meeting, "Přesunuto: … (ze soboty 17. 10.)" for a moved event. */
   summary: string;
   location?: string;
   description: string;
@@ -42,6 +43,8 @@ export function desiredEvents(event: NewsEvent, today: IsoDate, venue?: Venue): 
   const weekly = !event.sessions && event.longTerm && event.longTerm !== true;
   if (event.longTerm === true && !event.sessions) return [];
   const url = `${SITE_URL}${eventHref(event)}`;
+  const move = calendarMove(event);
+  const title = move ? movedTitle(event.title, move.from) : event.title;
   return meetingsOf(event)
     .filter((meeting) => (weekly ? eventEnd(event) : meeting.end) >= today)
     .map((meeting) => {
@@ -52,7 +55,7 @@ export function desiredEvents(event: NewsEvent, today: IsoDate, venue?: Venue): 
         googleId: calendarEventId(event.id, key),
         meeting,
         ...(weekly && { weeklyUntil: eventEnd(event) }),
-        summary: meeting.cancelled ? `${CANCELLED_PREFIX}${event.title}` : event.title,
+        summary: meeting.cancelled ? `${CANCELLED_PREFIX}${event.title}` : title,
         ...(venue ? { location: venueLocation(venue) } : event.place && { location: event.place }),
         description: `${event.lead ?? event.text}\n\n${url}`,
       };

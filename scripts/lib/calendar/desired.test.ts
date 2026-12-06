@@ -77,6 +77,24 @@ describe("desiredEvents", () => {
     expect(desiredEvents(event, "2026-06-01")[0].summary).toBe("Zrušeno: Farní den");
   });
 
+  it("titles a moved event Přesunuto with where it comes from, a series and a weekly event plainly", () => {
+    const moved = (change: Partial<NewsEvent["change"]> & object, fields: Partial<NewsEvent> = {}) =>
+      desiredEvents(
+        testEvent({ change: { status: "moved", ...change }, ...fields } as Partial<NewsEvent>),
+        "2026-06-01",
+      );
+    expect(moved({ previousStart: "2026-06-06" })[0].summary).toBe("Přesunuto: Farní den (ze soboty 6. 6.)");
+    expect(moved({ previousStart: "2026-06-13", previousStartTime: "17:00" })[0].summary).toBe(
+      "Přesunuto: Farní den (ze 17:00)",
+    );
+    expect(moved({ previousStart: "2026-06-13", previousEndTime: "20:00" })[0].summary).toBe("Přesunuto: Farní den");
+    expect(
+      moved({ previousStart: "2026-06-06" }, { sessions: ["2026-06-13", "2026-06-20"] }).map((item) => item.summary),
+    ).toEqual(["Farní den", "Farní den"]);
+    const weeklyMoved = { ...weekly, change: { status: "moved", previousStart: "2026-09-24" } } as NewsEvent;
+    expect(desiredEvents(weeklyMoved, "2026-10-01")[0].summary).toBe("Obnova v Duchu svatém");
+  });
+
   it("prefixes only a dropped meeting of a series", () => {
     const event = testEvent({
       start: "2026-01-13",

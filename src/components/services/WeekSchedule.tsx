@@ -3,7 +3,8 @@
 import { clsx } from "clsx";
 import { useState } from "react";
 import { formatWeekdayDate } from "@/lib/shared/czech";
-import { movedLabel } from "@/lib/services/moves";
+import { movedLabel } from "@/lib/calendar/google-calendar";
+import { fromClockTime } from "@/lib/shared/czech";
 import { showWeekLabel, weekView, type ShownDay } from "@/lib/services/service-sheet";
 import { useToday } from "@/hooks/use-now";
 import { TextButton } from "@/components/ui/TextButton";
@@ -99,7 +100,7 @@ export function WeekSchedule({ days, oneWeek, renderedAt }: Props) {
                           {row.detail && ` – ${row.detail}`}
                           {(row.changed || row.movedFrom) && (
                             <span className="ml-1.5 rounded-full bg-orange-tint px-2 py-px text-12 font-bold whitespace-nowrap text-orange-ink-deep">
-                              {row.movedFrom ? movedLabel(row.movedFrom) : "změna"}
+                              {row.movedFrom ? movedLabel(fromClockTime(row.movedFrom)) : "změna"}
                             </span>
                           )}
                         </span>

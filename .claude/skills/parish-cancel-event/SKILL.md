@@ -77,4 +77,4 @@ Follow **`parish-publish-content`**.
 - Cancelling a whole series when only one meeting is dropped: use `cancelledMeetings`.
 - Writing `record.json` from scratch instead of `--draft`, or editing `src/content/news/` by hand instead of `pnpm replace-event`.
 - Deleting a cancelled event from the Události calendar, or renaming or moving it by hand, instead of letting the
-  release add "Zrušeno: " or move it.
+  release add "Zrušeno: ", or move it and title it "Přesunuto: … (ze soboty 17. 10.)" (a series keeps its title).

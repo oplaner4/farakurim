@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ServiceEntry } from "@/content/types/services";
-import { isMovedAway, movedLabel, moveTo, serviceMoves } from "./moves";
+import { isMovedAway, moveTo, serviceMoves } from "./moves";
 
 const kurim = (time: string, title?: string): ServiceEntry => ({ time, place: "kurim", ...(title && { title }) });
 const knin = (time: string): ServiceEntry => ({ time, place: "moravske-kninice" });
@@ -92,16 +92,5 @@ describe("moveTo and isMovedAway", () => {
     expect(isMovedAway(moves, kurim("9:30"))).toBe(true);
     expect(isMovedAway(moves, kurim("8:00"))).toBe(false);
     expect(isMovedAway(moves, kurim("9:30", "Adorace"))).toBe(false);
-  });
-});
-
-describe("movedLabel", () => {
-  it("names the regular time after z or ze", () => {
-    expect([movedLabel("8:00"), movedLabel("7:00"), movedLabel("17:30"), movedLabel()]).toEqual([
-      "přesunuto z 8:00",
-      "přesunuto ze 7:00",
-      "přesunuto ze 17:30",
-      "přesunuto",
-    ]);
   });
 });

@@ -5,6 +5,7 @@ import {
   eventsUrl,
   fetchGoogleCalendar,
   parseEventsPage,
+  movedLabel,
   movedTitle,
   parseTitle,
   readCalendars,
@@ -220,13 +221,18 @@ describe("toEntries", () => {
     ]);
   });
 
-  it('turns the title prefix "Přesunuto: " into the moved status, taking off the regular time', () => {
+  it('turns the title prefix "Přesunuto: " into the moved status, taking off where it comes from', () => {
     expect(parseTitle("Přesunuto: Mše svatá v Kuřimi (z 9:30)")).toEqual({
       title: "Mše svatá v Kuřimi",
       cancelled: false,
       changed: false,
       moved: true,
-      movedFrom: "9:30",
+      movedFrom: "z 9:30",
+    });
+    expect(parseTitle("Přesunuto: Koncert (ze soboty 17. 10.)")).toMatchObject({
+      title: "Koncert",
+      moved: true,
+      movedFrom: "ze soboty 17. 10.",
     });
     expect(parseTitle("přesunuto:Mše svatá v Kuřimi")).toEqual({
       title: "Mše svatá v Kuřimi",
@@ -234,22 +240,28 @@ describe("toEntries", () => {
       changed: false,
       moved: true,
     });
-    // only a moved title loses its "(z …)"
+    // only a moved title loses its "(z …)", and only a bracket starting with z or ze
     expect(parseTitle("Změna: Mše svatá (z 9:30)")).toMatchObject({ title: "Mše svatá (z 9:30)", moved: false });
     expect(parseTitle("Mše svatá (z 9:30)")).toMatchObject({ title: "Mše svatá (z 9:30)", moved: false });
+    expect(parseTitle("Přesunuto: Koncert (Sokolovna)")).toEqual({
+      title: "Koncert (Sokolovna)",
+      cancelled: false,
+      changed: false,
+      moved: true,
+    });
     const day = { start: { dateTime: "2026-12-07T07:00:00+01:00" }, end: { dateTime: "2026-12-07T08:00:00+01:00" } };
     const [entry] = toEntries([{ id: "m", summary: "Přesunuto: Mše svatá v Kuřimi (z 8:00)", ...day }], "services", []);
-    expect(entry).toMatchObject({ title: "Mše svatá v Kuřimi", moved: true, movedFrom: "8:00", time: "7:00" });
+    expect(entry).toMatchObject({ title: "Mše svatá v Kuřimi", moved: true, movedFrom: "z 8:00", time: "7:00" });
     expect(entry.changed).toBeUndefined();
     expect(entry.cancelled).toBeUndefined();
   });
 
   it("reads back what movedTitle writes", () => {
     for (const [title, from] of [
-      ["Mše svatá v Kuřimi", "9:30"],
-      ["Mše svatá v Moravských Knínicích", "11:00"],
-      ["Mše svatá v Kuřimi", "7:00"],
-      ["Mše svatá v Kuřimi", "17:30"],
+      ["Mše svatá v Kuřimi", "z 9:30"],
+      ["Mše svatá v Kuřimi", "ze 7:00"],
+      ["Koncert (Sokolovna)", "ze soboty 17. 10."],
+      ["Pouť", "z pátku 16. 10."],
       ["Mše svatá v Jinačovicích", undefined],
     ] as const) {
       expect(parseTitle(movedTitle(title, from))).toEqual({
@@ -260,8 +272,14 @@ describe("toEntries", () => {
         ...(from && { movedFrom: from }),
       });
     }
-    expect(movedTitle("Mše svatá v Kuřimi", "9:30")).toBe("Přesunuto: Mše svatá v Kuřimi (z 9:30)");
-    expect(movedTitle("Mše svatá v Kuřimi", "7:00")).toBe("Přesunuto: Mše svatá v Kuřimi (ze 7:00)");
+    expect(movedTitle("Koncert", "ze soboty 17. 10.")).toBe("Přesunuto: Koncert (ze soboty 17. 10.)");
+  });
+
+  it("labels the pill with where it comes from, or only přesunuto when compact or not known", () => {
+    expect(movedLabel("z 8:00")).toBe("přesunuto z 8:00");
+    expect(movedLabel("ze soboty 17. 10.")).toBe("přesunuto ze soboty 17. 10.");
+    expect(movedLabel("ze soboty 17. 10.", true)).toBe("přesunuto");
+    expect(movedLabel()).toBe("přesunuto");
   });
 
   it('turns the title prefix "Změna: " into the changed status', () => {

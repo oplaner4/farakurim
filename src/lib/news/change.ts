@@ -7,6 +7,7 @@ import {
   formatNumericDate,
   formatShortDate,
   formatShortDates,
+  fromClockTime,
   plural,
   weekdayName,
 } from "@/lib/shared/czech";
@@ -36,6 +37,19 @@ export function eventNote(event: NewsEvent): { kind: EventNoteKind; label: strin
     return { kind: "changed", label: "Změna:", text: note ? `${text} ${note}` : text };
   }
   return undefined;
+}
+
+/**
+ * How the calendars show a moved event that is not a series (a single or a multi-day one): where it comes from, with
+ * its preposition, "ze soboty 17. 10." for another date, "z 18:00" for another time of the same day, none when only
+ * its end changed. Undefined for any other event, a series and a weekly one included, which keep their plain title.
+ */
+export function calendarMove(event: NewsEvent): { from?: string } | undefined {
+  const { change } = event;
+  if (change?.status !== "moved" || event.sessions || event.longTerm) return undefined;
+  if (change.previousStart !== event.start) return { from: formatFromWeekdayDate(change.previousStart) };
+  const before = change.previousStartTime;
+  return before && before !== eventTimes(event).startTime ? { from: fromClockTime(before) } : {};
 }
 
 /**

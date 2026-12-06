@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { eventChangeBanner, eventNote } from "./change";
+import { calendarMove, eventChangeBanner, eventNote } from "./change";
 import { event } from "@/test/fixtures";
 
 const lecture = (change: Parameters<typeof event>[3]) => event("prednaska-2026", "2026-10-24", undefined, change);
@@ -40,6 +40,24 @@ describe("eventNote", () => {
 
   it("is missing for an event without a change", () => {
     expect(eventNote(lecture({}))).toBeUndefined();
+  });
+});
+
+describe("calendarMove", () => {
+  const moved = { status: "moved", previousStart: "2026-10-17" } as const;
+
+  it("names the old date of an event moved to another day, the old time of one moved within its day", () => {
+    expect(calendarMove(lecture({ change: moved }))).toEqual({ from: "ze soboty 17. 10." });
+    const sameDay = lecture({ change: { status: "moved", previousStart: "2026-10-24", previousStartTime: "18:00" } });
+    expect(calendarMove({ ...sameDay, start: "2026-10-24", startTime: "19:00" })).toEqual({ from: "z 18:00" });
+    expect(calendarMove({ ...sameDay, start: "2026-10-24", startTime: "18:00" })).toEqual({});
+  });
+
+  it("is none for an event that was not moved, a series and a long-term one", () => {
+    expect(calendarMove(lecture({}))).toBeUndefined();
+    expect(calendarMove(lecture({ change: { status: "cancelled" } }))).toBeUndefined();
+    expect(calendarMove(lecture({ change: moved, sessions: ["2026-10-24", "2026-10-31"] }))).toBeUndefined();
+    expect(calendarMove(lecture({ change: moved, longTerm: true }))).toBeUndefined();
   });
 });
 

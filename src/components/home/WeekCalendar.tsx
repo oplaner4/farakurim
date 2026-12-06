@@ -171,7 +171,7 @@ function DayCard({
             <span aria-hidden="true" className="w-1 flex-none rounded-full bg-magenta" />
             <span className="flex min-w-0 flex-col text-14 leading-compact">
               <span className="text-12 font-bold text-magenta-ink">{itemTime(event)}</span>
-              <CalendarItemTitle item={event} className="line-clamp-2 font-bold" />
+              <CalendarItemTitle item={event} className="line-clamp-2 font-bold" movedPill="short" />
             </span>
           </span>
         ))}

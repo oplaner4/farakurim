@@ -4,6 +4,7 @@ import type { CalendarEntry, CalendarId } from "@/content/types/calendar";
 import type { NewsEvent } from "@/content/types/news";
 import type { Place, PlaceId } from "@/content/types/services";
 import type { ClockTime, IsoDate } from "@/content/types/shared";
+import { calendarMove } from "@/lib/news/change";
 import { eventMeetings, eventTimes } from "@/lib/news/timing";
 import { clockMinutes } from "@/lib/shared/clock";
 import { capitalize, plural, relativeDayName } from "@/lib/shared/czech";
@@ -30,7 +31,7 @@ export type AgendaItem = {
   changed?: true;
   /** Shown with a "přesunuto z 9:30" pill before the title (`movedLabel`). */
   moved?: true;
-  movedFrom?: ClockTime;
+  movedFrom?: string;
 };
 
 export type DateRange = { from: IsoDate; to: IsoDate };
@@ -276,7 +277,9 @@ export function newsEntries(events: NewsEvent[], href: (event: NewsEvent) => str
     const { id, title, start, end = start, place, longTerm } = event;
     if (longTerm === true) return [];
     const cancelled = event.change?.status === "cancelled" && { cancelled: true as const };
-    const base = { calendar: "events" as const, title, place, href: href(event), ...cancelled };
+    const move = calendarMove(event);
+    const moved = move && { moved: true as const, ...(move.from && { movedFrom: move.from }) };
+    const base = { calendar: "events" as const, title, place, href: href(event), ...cancelled, ...moved };
     const atTime = (time: ClockTime | undefined) => (time ? { time } : {});
     if (event.sessions) {
       return eventMeetings(event).map((meeting) => ({

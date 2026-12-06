@@ -1,9 +1,7 @@
 import { addDays, format, subMinutes } from "date-fns";
 import * as z from "zod/mini";
 import type { CalendarEntry, CalendarId } from "@/content/types/calendar";
-import type { ClockTime } from "@/content/types/shared";
 import type { DateRange } from "./agenda";
-import { fromClockTime } from "@/lib/shared/czech";
 import { inPrague, pragueDate, pragueDateTime } from "@/lib/shared/prague";
 import { links as siteLinks, SITE_HOST } from "@/content/site";
 
@@ -132,23 +130,31 @@ const CHANGED_PREFIX = /^změna\s*:\s*/i;
 /** "Přesunuto: " at the start of a Google event's title, in any case. */
 const MOVED_PREFIX = /^přesunuto\s*:\s*/i;
 
-/** The regular time a moved service comes from, at the end of its title: " (z 9:30)", " (ze 7:00)". */
-const MOVED_FROM = /\s*\(ze? (\d{1,2}:\d{2})\)$/;
+/** Where a moved event comes from, at the end of its title: " (z 9:30)", " (ze 7:00)", " (ze soboty 17. 10.)". */
+const MOVED_FROM = /\s*\((ze? [^()]+)\)$/;
 
 /**
- * The title of a moved service, as `parseTitle` reads it back: "Přesunuto: Mše svatá v Kuřimi (z 9:30)", the regular
- * time it comes from at the end (where a phone's calendar shows it too) when known.
+ * The title of a moved mass or event, as `parseTitle` reads it back: "Přesunuto: Mše svatá v Kuřimi (z 9:30)",
+ * "Přesunuto: Koncert (ze soboty 17. 10.)". `movedFrom`, where it comes from with its preposition, ends it when known
+ * (where a phone's calendar shows it too).
  */
-export const movedTitle = (title: string, movedFrom?: ClockTime): string =>
-  `Přesunuto: ${title}${movedFrom ? ` (${fromClockTime(movedFrom)})` : ""}`;
+export const movedTitle = (title: string, movedFrom?: string): string =>
+  `Přesunuto: ${title}${movedFrom ? ` (${movedFrom})` : ""}`;
+
+/**
+ * The pill of a moved mass or event: "přesunuto z 9:30", "přesunuto ze soboty 17. 10.", or "přesunuto" without
+ * `movedFrom` or where space is short (`short`).
+ */
+export const movedLabel = (movedFrom?: string, short = false): string =>
+  movedFrom && !short ? `přesunuto ${movedFrom}` : "přesunuto";
 
 export type ParsedTitle = {
   title: string;
   cancelled: boolean;
   changed: boolean;
   moved: boolean;
-  /** A moved service's regular time, from the end of its title (`movedTitle`); shown, never computed with. */
-  movedFrom?: ClockTime;
+  /** Where a moved event comes from, with its preposition, from the end of its title (`movedTitle`); shown only. */
+  movedFrom?: string;
 };
 
 /**

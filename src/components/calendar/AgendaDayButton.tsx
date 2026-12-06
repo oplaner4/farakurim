@@ -50,6 +50,7 @@ export function AgendaDayButton({ day, modifiers, className, ...rest }: DayButto
           <CalendarItemTitle
             item={event}
             linked={false}
+            movedPill="hidden"
             labelClassName={selected ? "text-magenta-ink-deep" : "text-ink-2"}
           />
         </span>

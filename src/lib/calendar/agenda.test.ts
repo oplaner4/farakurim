@@ -186,6 +186,12 @@ describe("newsEntries", () => {
     ]);
   });
 
+  it("marks a moved event as moved, with where it comes from", () => {
+    const change = { status: "moved", previousStart: "2026-10-03" } as const;
+    const events: NewsEvent[] = [{ ...base, id: "hody", title: "Hody", start: "2026-10-10", change }];
+    expect(newsEntries(events, href)[0]).toMatchObject({ moved: true, movedFrom: "ze soboty 3. 10." });
+  });
+
   it("splits series into their meetings and skips long-term events without a day", () => {
     const events: NewsEvent[] = [
       {
