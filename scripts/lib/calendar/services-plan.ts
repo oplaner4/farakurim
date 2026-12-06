@@ -1,6 +1,7 @@
 import { places } from "@/content/masses";
 import type { PlaceId } from "@/content/types/services";
 import type { GoogleEvent } from "@/lib/calendar/google-calendar";
+import { pragueDateTime } from "@/lib/shared/prague";
 import type { GoogleEventBody } from "./google-body";
 import { bodyOf, differingFields, type BodyField } from "./in-line";
 import { SERVICES_URL, type DesiredService } from "./services-desired";
@@ -8,7 +9,8 @@ import { SERVICES_URL, type DesiredService } from "./services-desired";
 // Plans the sync of the desired services to the Bohoslužby calendar without writing anything. A calendar event is
 // owned when its description holds the marker URL. A desired service takes the owned event with its id, else the
 // owned event at its date, start and church, else claims the only unmarked single event at that time naming its
-// church; failing all, it is added. Owned events no service wants any more are deleted, unless they are over.
+// church; failing all, it is added. Owned events no service wants any more are deleted, unless they are over. A moved
+// mass holds the id of its regular time, so its event moves with it.
 
 export type ServicesChange =
   | { kind: "add"; desired: DesiredService }
@@ -36,6 +38,13 @@ export const isOwned = (event: GoogleEvent): boolean => event.description?.inclu
 const isLive = (event: GoogleEvent) => event.status !== "cancelled";
 
 const startOf = (event: { start: { dateTime?: string } }): number => Date.parse(event.start.dateTime ?? "");
+
+/**
+ * When the service counts as started: its start, or for a moved mass the later of its start and its regular time, as
+ * its event still sits at that time until the sync moves it (moved earlier, it is moved while the old time is ahead).
+ */
+const startedAt = (service: DesiredService): number =>
+  Math.max(startOf(service.body), service.movedFrom ? pragueDateTime(service.date, service.movedFrom).getTime() : 0);
 
 /** The place's name and its locative without the preposition: "Kuřim", "Kuřimi". */
 const placeWords = (place: PlaceId): string[] =>
@@ -66,7 +75,7 @@ export function planServices(desired: DesiredService[], instances: GoogleEvent[]
   const ownedBySlot = live.filter((event) => isOwned(event) && !ids.has(event.id));
   const unmarked = live.filter((event) => !isOwned(event));
   // A service that has started is not rewritten.
-  const upcoming = desired.filter((service) => startOf(service.body) > now.getTime());
+  const upcoming = desired.filter((service) => startedAt(service) > now.getTime());
   for (const service of upcoming) {
     const byId = instances.find((event) => event.id === service.googleId);
     if (byId && !isLive(byId)) {

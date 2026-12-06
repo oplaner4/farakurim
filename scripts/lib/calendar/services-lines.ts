@@ -28,12 +28,14 @@ function changeEntry(change: Exclude<ServicesChange, { kind: "add" }>, apply: bo
     case "update": {
       const { slot: target } = eventSlot(change.target);
       const fields = fieldNames(change.fields);
-      return {
-        date: change.desired.date,
-        text: change.claim
-          ? `${did("claim", "claimed")} ${target} and ${did("update", "updated")} its ${fields}`
-          : `${did("update", "updated")} ${target}: ${fields}`,
-      };
+      // A new start is a moved mass (or one moved back): its event goes to the service's time.
+      const others = fieldNames(change.fields.filter((field) => field !== "start" && field !== "end"));
+      const text = change.claim
+        ? `${did("claim", "claimed")} ${target} and ${did("update", "updated")} its ${fields}`
+        : change.fields.includes("start")
+          ? `${did("move", "moved")} ${target} to ${change.desired.time}${others && ` and ${did("update", "updated")} its ${others}`}`
+          : `${did("update", "updated")} ${target}: ${fields}`;
+      return { date: change.desired.date, text };
     }
     case "restore":
       return {

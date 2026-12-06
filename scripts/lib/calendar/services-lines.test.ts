@@ -42,7 +42,7 @@ const add = (date: string, time: string): ServicesChange => ({ kind: "add", desi
 const update = (claim: boolean, fields: Extract<ServicesChange, { kind: "update" }>["fields"]): ServicesChange => ({
   kind: "update",
   desired: service("2026-10-20", "8:00"),
-  target: google("u", "2026-10-20", "08:00", "Mše svatá v Kuřimi"),
+  target: google("u", "2026-10-20", "07:00", "Mše svatá v Kuřimi"),
   claim,
   fields,
   body: {},
@@ -84,7 +84,7 @@ describe("servicesLines", () => {
       'Bohoslužby, 2026-10-13: delete 18:00 "Mše svatá v Kuřimi"',
       'Bohoslužby, 2026-10-14: restore 8:00 "Mše svatá v Kuřimi" (it was deleted)',
       'Bohoslužby, 2026-10-18: add 8:00 "Mše svatá v Kuřimi", 9:30 "Mše svatá v Kuřimi"',
-      'Bohoslužby, 2026-10-20: update 8:00 "Mše svatá v Kuřimi": time',
+      'Bohoslužby, 2026-10-20: move 7:00 "Mše svatá v Kuřimi" to 8:00',
       'ask: Bohoslužby, 2026-10-25: 9:00 "Mše svatá v Kuřimi" doubles "Mše svatá v Kuřimi" (repeating): remove it by hand',
     ]);
   });
@@ -96,7 +96,7 @@ describe("servicesLines", () => {
       'Bohoslužby, 2026-10-13: deleted 18:00 "Mše svatá v Kuřimi" — failed: HTTP 403',
       'Bohoslužby, 2026-10-14: restored 8:00 "Mše svatá v Kuřimi" (it was deleted)',
       'Bohoslužby, 2026-10-18: added 8:00 "Mše svatá v Kuřimi", 9:30 "Mše svatá v Kuřimi"',
-      'Bohoslužby, 2026-10-20: updated 8:00 "Mše svatá v Kuřimi": time',
+      'Bohoslužby, 2026-10-20: moved 7:00 "Mše svatá v Kuřimi" to 8:00',
       'ask: Bohoslužby, 2026-10-25: 9:00 "Mše svatá v Kuřimi" doubles "Mše svatá v Kuřimi" (repeating): remove it by hand',
     ]);
   });
@@ -126,6 +126,23 @@ describe("servicesLines", () => {
     );
     expect(lines).toEqual([
       'ask: Bohoslužby, 2026-10-25: 9:00 "Mše svatá v Kuřimi" doubles "Mše", "Mše sv.": remove them by hand',
+    ]);
+  });
+
+  it("says a moved mass's event moves to its new time, and what else changes", () => {
+    const move: ServicesChange = {
+      kind: "update",
+      desired: service("2026-10-18", "10:30", "Změna: Mše svatá v Kuřimi (z 9:30)"),
+      target: google("m", "2026-10-18", "09:30", "Zrušeno: Mše svatá v Kuřimi"),
+      claim: false,
+      fields: ["summary", "description", "start", "end"],
+      body: {},
+    };
+    expect(servicesLines(plan([move]), false)).toEqual([
+      'Bohoslužby, 2026-10-18: move 9:30 "Zrušeno: Mše svatá v Kuřimi" to 10:30 and update its title, description',
+    ]);
+    expect(servicesLines(plan([move]), true)).toEqual([
+      'Bohoslužby, 2026-10-18: moved 9:30 "Zrušeno: Mše svatá v Kuřimi" to 10:30 and updated its title, description',
     ]);
   });
 

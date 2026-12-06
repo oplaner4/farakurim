@@ -109,22 +109,71 @@ describe("desiredServices on a sheet day", () => {
     },
   ]);
 
-  it("cancels a dropped regular service and marks the new time as a change", () => {
+  it("moves a mass clearly moved to another time of its church, under its regular time's id", () => {
     const events = day("2026-11-01", content({ sheets: [moved] }));
+    expect(events.map((e) => e.body.summary)).toEqual([
+      "Mše svatá v Kuřimi",
+      "Změna: Mše svatá v Kuřimi (z 9:30)",
+      "Mše svatá v Moravských Knínicích",
+    ]);
+    const [, move] = events;
+    expect(move).toMatchObject({ status: "changed", time: "10:00", movedFrom: "9:30" });
+    expect(move.googleId).toBe(serviceEventId("2026-11-01", "9:30", "kurim"));
+    expect(move.body.start.dateTime).toBe("2026-11-01T10:00:00+01:00");
+    expect(move.body.description).toBe(
+      "Slavnost Všech svatých\nZměna oproti pravidelnému pořadu bohoslužeb.\nPřesunuto z 9:30.\n\n" +
+        `Pořad bohoslužeb: ${SERVICES_URL}`,
+    );
+    expect(events.filter((e) => e.movedFrom === undefined).every((e) => e.status === "regular")).toBe(true);
+  });
+
+  it("cancels a dropped regular service and marks the new time as a change when the move is not clear", () => {
+    const twoAdded = sheet("2026-10-26", "2026-11-01", [
+      {
+        date: "2026-11-01",
+        feast: "Slavnost Všech svatých",
+        rows: [mass("8:00"), mass("10:00"), mass("18:00"), mass("11:00", "moravske-kninice")],
+      },
+    ]);
+    const events = day("2026-11-01", content({ sheets: [twoAdded] }));
     expect(events.map((e) => e.body.summary)).toEqual([
       "Mše svatá v Kuřimi",
       "Zrušeno: Mše svatá v Kuřimi",
       "Změna: Mše svatá v Kuřimi",
       "Mše svatá v Moravských Knínicích",
+      "Změna: Mše svatá v Kuřimi",
     ]);
     const [, cancelled, changed] = events;
-    expect(events.map((e) => e.status)).toEqual(["regular", "cancelled", "changed", "regular"]);
+    expect(events.map((e) => e.status)).toEqual(["regular", "cancelled", "changed", "regular", "changed"]);
+    expect(events.some((e) => e.movedFrom !== undefined)).toBe(false);
     expect(cancelled.body.description).toContain("Tato bohoslužba se nekoná.");
     expect(changed.body.description).toContain("Změna oproti pravidelnému pořadu bohoslužeb.");
+    expect(changed.body.description).not.toContain("Přesunuto");
+    expect(changed.googleId).toBe(serviceEventId("2026-11-01", "10:00", "kurim"));
     expect(cancelled.body.description.startsWith("Slavnost Všech svatých\n")).toBe(true);
     // the cancelled 9:30 keeps its note, and it ends at the next start in the church
     expect(cancelled.body.description).toContain("s katechezí pro děti (ve školním roce)");
     expect(cancelled.body.end.dateTime).toBe("2026-11-01T10:00:00+01:00");
+  });
+
+  it("moves a mass of a later exception too", () => {
+    const later = [
+      {
+        date: "2026-11-08",
+        services: [
+          { time: "8:00", place: "kurim" },
+          { time: "9:30", place: "kurim" },
+          { time: "10:00", place: "moravske-kninice" },
+        ],
+      },
+    ] satisfies ScheduleException[];
+    const events = day("2026-11-08", content({ later }));
+    expect(events.map((e) => e.body.summary)).toEqual([
+      "Mše svatá v Kuřimi",
+      "Mše svatá v Kuřimi",
+      "Změna: Mše svatá v Moravských Knínicích (z 11:00)",
+    ]);
+    expect(events[2].googleId).toBe(serviceEventId("2026-11-08", "11:00", "moravske-kninice"));
   });
 
   it("gives two identical sheet rows one event", () => {

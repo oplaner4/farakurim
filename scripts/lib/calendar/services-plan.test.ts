@@ -3,8 +3,16 @@ import { places } from "@/content/masses";
 import { venues } from "@/content/venues";
 import { venueLocation } from "@/lib/shared/venues";
 import type { GoogleEvent } from "@/lib/calendar/google-calendar";
-import { isOwned, planServices } from "./services-plan";
-import { SERVICES_URL, serviceEventId, type DesiredService } from "./services-desired";
+import type { ServiceSheetRecord } from "@/content/types/services";
+import { massRow, sundayMasses } from "@/test/fixtures";
+import { isOwned, planServices, type ServicesPlan } from "./services-plan";
+import {
+  desiredServices,
+  SERVICES_URL,
+  serviceEventId,
+  type DesiredService,
+  type ServicesContent,
+} from "./services-desired";
 
 const NOW = new Date("2026-10-24T08:00:00Z");
 const DESCRIPTION = `Pořad bohoslužeb: ${SERVICES_URL}`;
@@ -204,5 +212,113 @@ describe("planServices", () => {
     expect(changes).toHaveLength(1);
     expect(changes[0]).toMatchObject({ kind: "update", claim: true, target: e });
     expect(changes[0].kind === "update" && changes[0].fields).toEqual(["summary", "description"]);
+  });
+});
+
+describe("planServices with a moved mass", () => {
+  const DATE = "2026-11-01";
+  /** The services of the Sunday with Kuřim's masses at `kurim` and the 11:00 in Moravské Knínice. */
+  const desired = (...kurim: string[]): DesiredService[] => {
+    const sheet: ServiceSheetRecord = {
+      validFrom: DATE,
+      validTo: DATE,
+      days: [{ date: DATE, rows: [...kurim.map((time) => massRow(time)), massRow("11:00", "moravske-kninice")] }],
+      announcements: [],
+    };
+    const content: ServicesContent = { regular: sundayMasses, sheets: [sheet], later: [], places, venues };
+    return desiredServices(content, { from: DATE, to: DATE });
+  };
+
+  /** The calendar after `plan` was written to it. */
+  const applied = (calendar: GoogleEvent[], plan: ServicesPlan): GoogleEvent[] =>
+    plan.changes.reduce((events, change) => {
+      switch (change.kind) {
+        case "add":
+          return [...events, written(change.desired)];
+        case "restore":
+          return events.map((e) => (e.id === change.target.id ? written(change.desired) : e));
+        case "update":
+          return events.map((e) => (e.id === change.target.id ? { ...e, ...change.body } : e));
+        case "delete":
+          return events.map((e) => (e.id === change.target.id ? { ...e, status: "cancelled" } : e));
+      }
+    }, calendar);
+
+  /** Plans `wanted` against `calendar`, writes it and checks that a second run has nothing to do. */
+  const sync = (wanted: DesiredService[], calendar: GoogleEvent[], now = NOW) => {
+    const plan = planServices(wanted, calendar, now);
+    const after = applied(calendar, plan);
+    expect(planServices(wanted, after, now)).toEqual({ changes: [], reports: [] });
+    return { plan, after };
+  };
+
+  const idOf = (time: string) => serviceEventId(DATE, time, "kurim");
+  const live = (events: GoogleEvent[]) => events.filter((e) => e.status !== "cancelled");
+
+  it("moves the cancelled event of the old pair and deletes the changed one, once", () => {
+    const before = desired("8:00", "10:30", "18:00"); // not clear: a cancelled 9:30 and two changes
+    const calendar = before.map((service) => written(service));
+    const { plan, after } = sync(desired("8:00", "10:30"), calendar);
+    expect(plan.changes).toEqual([
+      expect.objectContaining({
+        kind: "update",
+        target: expect.objectContaining({ id: idOf("9:30") }),
+        fields: ["summary", "description", "start", "end"],
+      }),
+      { kind: "delete", target: expect.objectContaining({ id: idOf("10:30") }) },
+      { kind: "delete", target: expect.objectContaining({ id: idOf("18:00") }) },
+    ]);
+    const moved = after.find((e) => e.id === idOf("9:30"));
+    expect(moved?.summary).toBe("Změna: Mše svatá v Kuřimi (z 9:30)");
+    expect(moved?.start.dateTime).toBe("2026-11-01T10:30:00+01:00");
+    expect(live(after).map((e) => e.summary)).toEqual([
+      "Mše svatá v Kuřimi",
+      "Změna: Mše svatá v Kuřimi (z 9:30)",
+      "Mše svatá v Moravských Knínicích",
+    ]);
+  });
+
+  it("moves the regular event and back when the move is withdrawn", () => {
+    const regularDay = desired("8:00", "9:30").map((service) => written(service));
+    const { plan, after } = sync(desired("8:00", "10:30"), regularDay);
+    expect(plan.changes).toEqual([
+      expect.objectContaining({ kind: "update", target: expect.objectContaining({ id: idOf("9:30") }) }),
+    ]);
+    const { plan: back, after: restored } = sync(desired("8:00", "9:30"), after);
+    expect(back.changes).toEqual([
+      expect.objectContaining({ kind: "update", target: expect.objectContaining({ id: idOf("9:30") }) }),
+    ]);
+    // the update also writes the time zone the sync gives every start and end
+    const shown = (e: GoogleEvent) => [e.id, e.summary, e.description, e.start.dateTime, e.end.dateTime];
+    expect(restored.map(shown)).toEqual(regularDay.map(shown));
+  });
+
+  it("moves the event again to a new time, and back to a cancelled one when the move stops being clear", () => {
+    const { after } = sync(desired("8:00", "10:30"), []);
+    const { plan, after: again } = sync(desired("8:00", "11:00"), after);
+    expect(plan.changes).toEqual([
+      expect.objectContaining({ kind: "update", target: expect.objectContaining({ id: idOf("9:30") }) }),
+    ]);
+    expect(again.find((e) => e.id === idOf("9:30"))?.summary).toBe("Změna: Mše svatá v Kuřimi (z 9:30)");
+    const { after: unclear } = sync(desired("8:00", "10:30", "18:00"), again);
+    expect(live(unclear).map((e) => [e.summary, e.start.dateTime?.slice(11, 16)])).toEqual([
+      ["Mše svatá v Kuřimi", "08:00"],
+      ["Zrušeno: Mše svatá v Kuřimi", "09:30"],
+      ["Mše svatá v Moravských Knínicích", "11:00"],
+      ["Změna: Mše svatá v Kuřimi", "10:30"],
+      ["Změna: Mše svatá v Kuřimi", "18:00"],
+    ]);
+  });
+
+  it("moves a mass moved earlier while its regular time is ahead, and leaves it once both are over", () => {
+    const regularDay = desired("8:00", "9:30").map((service) => written(service));
+    const earlier = desired("7:30", "8:00");
+    const between = new Date("2026-11-01T08:00:00Z"); // 9:00 in Prague: after 7:30, before 9:30
+    const { plan } = sync(earlier, regularDay, between);
+    expect(plan.changes).toEqual([
+      expect.objectContaining({ kind: "update", target: expect.objectContaining({ id: idOf("9:30") }) }),
+    ]);
+    const after = new Date("2026-11-01T09:00:00Z"); // 10:00 in Prague
+    expect(planServices(earlier, regularDay, after).changes).toEqual([]);
   });
 });

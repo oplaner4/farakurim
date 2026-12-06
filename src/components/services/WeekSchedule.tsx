@@ -2,15 +2,14 @@
 
 import { clsx } from "clsx";
 import { useState } from "react";
-import type { SheetDay } from "@/content/types/services";
 import { formatWeekdayDate } from "@/lib/shared/czech";
-import { showWeekLabel, weekView } from "@/lib/services/service-sheet";
+import { showWeekLabel, weekView, type ShownDay } from "@/lib/services/service-sheet";
 import { useToday } from "@/hooks/use-now";
 import { TextButton } from "@/components/ui/TextButton";
 
 type Props = {
-  /** The sheet's days (`markChanges`), with place names instead of IDs. */
-  days: SheetDay[];
+  /** The sheet's days (`markChanges`, `markMoves`), with place names instead of IDs. */
+  days: ShownDay[];
   /** The service sheet covers one week (`isOneWeek`); a longer sheet drops "tento týden" from the labels. */
   oneWeek: boolean;
   renderedAt: number;
@@ -97,9 +96,9 @@ export function WeekSchedule({ days, oneWeek, renderedAt }: Props) {
                         <span className="min-w-0 basis-full md:flex-1 md:basis-0">
                           {row.title}
                           {row.detail && ` – ${row.detail}`}
-                          {row.changed && (
+                          {(row.changed || row.movedFrom) && (
                             <span className="ml-1.5 rounded-full bg-orange-tint px-2 py-px text-12 font-bold whitespace-nowrap text-orange-ink-deep">
-                              změna
+                              {row.movedFrom ? `přesunuto z ${row.movedFrom}` : "změna"}
                             </span>
                           )}
                         </span>

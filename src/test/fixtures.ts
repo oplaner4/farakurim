@@ -1,4 +1,5 @@
 import type { NewsEvent } from "@/content/types/news";
+import type { RegularService, SheetRow } from "@/content/types/services";
 import type { Venue } from "@/content/types/venues";
 import { pragueDateTime } from "@/lib/shared/prague";
 
@@ -68,3 +69,13 @@ export const ids = (list: NewsEvent[]) => list.map((e) => e.id);
 
 /** An instant of a Prague date and time, as `useNow()` gives it. */
 export const at = (date: string, time = "12:00") => pragueDateTime(date, time).getTime();
+
+/** A regular Sunday: two masses in Kuřim and one in Moravské Knínice, the schedule a moved mass is tested against. */
+export const sundayMasses: RegularService[] = [
+  { weekday: 0, time: "8:00", place: "kurim" },
+  { weekday: 0, time: "9:30", place: "kurim" },
+  { weekday: 0, time: "11:00", place: "moravske-kninice" },
+];
+
+/** A service sheet's mass row at `time`, in Kuřim unless another `place` is given. */
+export const massRow = (time: string, place = "kurim"): SheetRow => ({ time, place, title: "Mše sv.", mass: true });

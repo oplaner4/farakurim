@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { regularServices } from "@/content/masses";
 import type { Announcement, RegularService, SheetDay } from "@/content/types/services";
+import { massRow, sundayMasses } from "@/test/fixtures";
 import {
   currentSheet,
   isChangedMass,
   isOneWeek,
   markChanges,
+  markMoves,
   periodDates,
   scheduleExceptions,
   sheetCovering,
@@ -316,5 +318,32 @@ describe("isChangedMass", () => {
     expect(isChangedMass("2026-10-18", "10:00", "kurim", regularServices)).toBe(true);
     expect(isChangedMass("2026-10-20", "8:00", "kurim", regularServices)).toBe(false); // Tuesday: no regular mass
     expect(isChangedMass("2026-07-05", "9:30", "kurim", regularServices)).toBe(true); // 9:30 on its break
+  });
+});
+
+describe("markMoves", () => {
+  const movedFrom = (rows: SheetDay["rows"]) =>
+    markMoves([{ date: "2026-11-01", rows }], sundayMasses)[0].rows.map((r) => r.movedFrom);
+
+  it("names the regular time of a mass clearly moved within its church", () => {
+    expect(movedFrom([massRow("8:00"), massRow("10:30"), massRow("11:00", "moravske-kninice")])).toEqual([
+      undefined,
+      "9:30",
+      undefined,
+    ]);
+  });
+
+  it("names none when the move is not clear, or for rows outside the parish and other services", () => {
+    expect(
+      movedFrom([massRow("8:00"), massRow("10:30"), massRow("18:00"), massRow("11:00", "moravske-kninice")]),
+    ).toEqual([undefined, undefined, undefined, undefined]);
+    expect(
+      movedFrom([
+        massRow("8:00"),
+        { time: "10:30", place: "kurim", title: "Pohřeb" },
+        massRow("10:30", "Tišnov"),
+        massRow("11:00", "moravske-kninice"),
+      ]),
+    ).toEqual([undefined, undefined, undefined, undefined]);
   });
 });

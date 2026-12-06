@@ -6,8 +6,10 @@ import {
   type RegularService,
   type ScheduleException,
   type ServiceSheet,
+  type ServiceEntry,
   type ServiceSheetRecord,
   type SheetDay,
+  type SheetRow,
 } from "@/content/types/services";
 import type { ClockTime, IsoDate } from "@/content/types/shared";
 import { plural } from "@/lib/shared/czech";
@@ -15,6 +17,7 @@ import { inPrague, pragueDate, pragueDateTime, pragueWeekday } from "@/lib/share
 import { revSuffix } from "@/lib/shared/revision";
 import { UPLOADS_PATH } from "@/lib/shared/uploads";
 import { servicesOnDate } from "./masses";
+import { moveTo, serviceMoves } from "./moves";
 
 // The weekly service sheets as structured content (design/DESIGN.md §14.5–14.7).
 
@@ -52,16 +55,17 @@ export function sheetExceptions(
 ): ScheduleException[] {
   return periodDates(sheet.validFrom, sheet.validTo).map((date) => {
     const rows = sheet.days.find((d) => d.date === date)?.rows ?? [];
-    return {
-      date,
-      reason: "dle ohlášek",
-      services: rows.flatMap((r) => {
-        if (!isPlaceId(r.place, places)) return [];
-        if (r.mass) return [{ time: r.time, place: r.place }];
-        if (r.service) return [{ time: r.time, place: r.place, title: r.title }];
-        return [];
-      }),
-    };
+    return { date, reason: "dle ohlášek", services: rowServices(rows, places) };
+  });
+}
+
+/** The masses and mass-like services that `rows` list at the parish churches `places`. */
+function rowServices(rows: SheetRow[], places: readonly PlaceId[]): ServiceEntry[] {
+  return rows.flatMap((r) => {
+    if (!isPlaceId(r.place, places)) return [];
+    if (r.mass) return [{ time: r.time, place: r.place }];
+    if (r.service) return [{ time: r.time, place: r.place, title: r.title }];
+    return [];
   });
 }
 
@@ -140,12 +144,35 @@ export function markChanges(days: SheetDay[], regular: RegularService[]): SheetD
   }));
 }
 
+/** A sheet row as the weekly schedule shows it: a moved mass also names the regular time it comes from. */
+export type ShownRow = SheetRow & { movedFrom?: ClockTime };
+
+export type ShownDay = Omit<SheetDay, "rows"> & { rows: ShownRow[] };
+
+/**
+ * Gives a mass clearly moved to another time of its day and church (`serviceMoves`, as the Bohoslužby calendar moves
+ * it) the regular time it comes from, `movedFrom`.
+ */
+export function markMoves(days: SheetDay[], regular: RegularService[]): ShownDay[] {
+  return days.map((day) => {
+    const regularDay = servicesOnDate(day.date, { regular, exceptions: [] });
+    const moves = serviceMoves(regularDay, rowServices(day.rows, PLACE_IDS));
+    return {
+      ...day,
+      rows: day.rows.map((row) => {
+        const move = row.mass && isPlaceId(row.place, PLACE_IDS) && moveTo(moves, { time: row.time, place: row.place });
+        return move ? { ...row, movedFrom: move.movedFrom } : row;
+      }),
+    };
+  });
+}
+
 /** Changes first, the rest in the editor's order (§14.5). */
 export const sortAnnouncements = (items: Announcement[]): Announcement[] =>
   [...items].sort((a, b) => Number(b.category === "change") - Number(a.category === "change"));
 
-export type WeekView = {
-  days: SheetDay[];
+export type WeekView<T extends Pick<SheetDay, "date"> = SheetDay> = {
+  days: T[];
   /** Days before today that the toggle can show; 0 hides the toggle. */
   pastCount: number;
 };
@@ -154,7 +181,7 @@ export type WeekView = {
  * Today and the coming days, or the whole week when `showPast` is set. Once the whole week is over, all
  * days show and there is nothing to toggle.
  */
-export function weekView(days: SheetDay[], today: IsoDate, showPast: boolean): WeekView {
+export function weekView<T extends Pick<SheetDay, "date">>(days: T[], today: IsoDate, showPast: boolean): WeekView<T> {
   const upcoming = days.filter((d) => d.date >= today);
   if (upcoming.length === 0) return { days, pastCount: 0 };
   const pastCount = days.length - upcoming.length;

@@ -18,7 +18,7 @@ import { venueMapHref } from "@/lib/shared/links";
 import { venues } from "@/content/venues";
 import { weeklySchedule } from "@/lib/services/masses";
 import { eventHref } from "@/lib/news/events";
-import { isOneWeek, markChanges } from "@/lib/services/service-sheet";
+import { isOneWeek, markChanges, markMoves } from "@/lib/services/service-sheet";
 
 export const metadata: Metadata = {
   title: "Pořad bohoslužeb",
@@ -41,9 +41,10 @@ const churches: ChurchSchedule[] = (Object.keys(places) as PlaceId[]).map((id) =
   };
 });
 
-// The days tagged "změna" where they differ from the regular schedule, with place names instead of IDs.
+// The days tagged "změna" where they differ from the regular schedule, a moved mass with its regular time, with place
+// names instead of IDs.
 const shownDays = (sheet: ServiceSheet) =>
-  markChanges(sheet.days, regularServices).map((day) => ({
+  markMoves(markChanges(sheet.days, regularServices), regularServices).map((day) => ({
     ...day,
     rows: day.rows.map((row) => ({ ...row, place: places[row.place as PlaceId]?.name ?? row.place })),
   }));
