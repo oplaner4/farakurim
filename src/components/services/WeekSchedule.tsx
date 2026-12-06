@@ -78,28 +78,35 @@ export function WeekSchedule({ days, oneWeek, renderedAt }: Props) {
                     {day.feast}
                   </span>
                 )}
-                <ul className="flex flex-col gap-1.5">
-                  {day.rows.map((row) => (
-                    <li
-                      key={`${row.time} ${row.place} ${row.title}`}
-                      className="flex flex-wrap items-baseline gap-x-3 gap-y-1"
-                    >
-                      <strong className="basis-13 md:basis-14 lg:basis-16">{row.time}</strong>
-                      <span className="min-w-0 flex-1 text-14 text-muted md:flex-none md:basis-37.5 lg:basis-45">
-                        {row.place}
-                      </span>
-                      <span className="min-w-0 basis-full md:flex-1 md:basis-0">
-                        {row.title}
-                        {row.detail && ` – ${row.detail}`}
-                        {row.changed && (
-                          <span className="ml-1.5 rounded-full bg-orange-tint px-2 py-px text-12 font-bold whitespace-nowrap text-orange-ink-deep">
-                            změna
-                          </span>
-                        )}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                {day.rows.length === 0 ? (
+                  <span className="text-muted">
+                    <span aria-hidden>—</span>
+                    <span className="sr-only">Bez bohoslužeb</span>
+                  </span>
+                ) : (
+                  <ul className="flex flex-col gap-1.5">
+                    {day.rows.map((row) => (
+                      <li
+                        key={`${row.time} ${row.place} ${row.title}`}
+                        className="flex flex-wrap items-baseline gap-x-3 gap-y-1"
+                      >
+                        <strong className="basis-13 md:basis-14 lg:basis-16">{row.time}</strong>
+                        <span className="min-w-0 flex-1 text-14 text-muted md:flex-none md:basis-37.5 lg:basis-45">
+                          {row.place}
+                        </span>
+                        <span className="min-w-0 basis-full md:flex-1 md:basis-0">
+                          {row.title}
+                          {row.detail && ` – ${row.detail}`}
+                          {row.changed && (
+                            <span className="ml-1.5 rounded-full bg-orange-tint px-2 py-px text-12 font-bold whitespace-nowrap text-orange-ink-deep">
+                              změna
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </li>
           );
