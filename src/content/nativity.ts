@@ -59,8 +59,9 @@ const sharedScene = { since: 2024, maxHeight: "nejvýše 20 cm", where: "do kost
 
 export const nativitySeasons: NativitySeason[] = [
   // No guest collection for now (left out until the parish confirms one).
-  // The contest, the walk and the intentions mass are not known yet: add them (2025's below) once the parish
-  // announces them. The opening days follow the city's A2 poster (2609-00032).
+  // The contest and the walk are not known yet: add them (2025's below) once the parish announces them. The opening
+  // days follow the city's A2 poster (2609-00032). The intentions mass is the regular Sunday mass, so it needs no
+  // schedule exception.
   {
     year: 2026,
     edition: 7,
@@ -108,6 +109,7 @@ export const nativitySeasons: NativitySeason[] = [
     venue: "kurim-kostel",
     highlights,
     sharedScene: { ...sharedScene, from: "2026-12-06", to: "2026-12-24" },
+    intentionsMass: { date: "2027-01-10", time: "9:30" },
     // From the 2025 album "Nafocené betlémy z výstavy" (its foto-1), until the parish chooses a 2026 photo.
     photo: {
       ...photo(2026, "vystava"),
