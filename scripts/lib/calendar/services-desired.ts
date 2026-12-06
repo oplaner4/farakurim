@@ -19,6 +19,7 @@ import { venueLocation } from "@/lib/shared/venues";
 import { isMovedAway, moveTo, serviceMoves } from "@/lib/services/moves";
 import { isChangedMass, periodDates, scheduleExceptions } from "@/lib/services/service-sheet";
 import { clockMinutes } from "@/lib/shared/clock";
+import { fromClockTime } from "@/lib/shared/czech";
 import { inPrague, pragueDate, pragueDateTime } from "@/lib/shared/prague";
 import { pragueTime, type GoogleEventBody } from "./google-body";
 
@@ -74,8 +75,10 @@ const summaryOf = (base: string, status: DesiredService["status"], movedFrom?: C
   status === "moved" ? movedTitle(base, movedFrom) : `${STATUS_PREFIXES[status]}${base}`;
 
 /** The description's line of the status, if any. */
-const statusLine = (status: DesiredService["status"], movedFrom?: ClockTime): string | undefined =>
-  status === "moved" ? `Přesunuto z ${movedFrom}.` : STATUS_LINES[status];
+function statusLine(status: DesiredService["status"], movedFrom?: ClockTime): string | undefined {
+  if (status !== "moved") return STATUS_LINES[status];
+  return movedFrom && `Přesunuto ${fromClockTime(movedFrom)}.`;
+}
 
 /** A deterministic Google id: lowercase hex of the key, so it never collides with an Události id (`<id>/<key>`). */
 export const serviceEventId = (date: IsoDate, time: ClockTime, place: PlaceId, title = ""): string =>

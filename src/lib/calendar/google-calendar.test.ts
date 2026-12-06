@@ -248,6 +248,8 @@ describe("toEntries", () => {
     for (const [title, from] of [
       ["Mše svatá v Kuřimi", "9:30"],
       ["Mše svatá v Moravských Knínicích", "11:00"],
+      ["Mše svatá v Kuřimi", "7:00"],
+      ["Mše svatá v Kuřimi", "17:30"],
       ["Mše svatá v Jinačovicích", undefined],
     ] as const) {
       expect(parseTitle(movedTitle(title, from))).toEqual({
@@ -259,6 +261,7 @@ describe("toEntries", () => {
       });
     }
     expect(movedTitle("Mše svatá v Kuřimi", "9:30")).toBe("Přesunuto: Mše svatá v Kuřimi (z 9:30)");
+    expect(movedTitle("Mše svatá v Kuřimi", "7:00")).toBe("Přesunuto: Mše svatá v Kuřimi (ze 7:00)");
   });
 
   it('turns the title prefix "Změna: " into the changed status', () => {

@@ -3,6 +3,7 @@ import * as z from "zod/mini";
 import type { CalendarEntry, CalendarId } from "@/content/types/calendar";
 import type { ClockTime } from "@/content/types/shared";
 import type { DateRange } from "./agenda";
+import { fromClockTime } from "@/lib/shared/czech";
 import { inPrague, pragueDate, pragueDateTime } from "@/lib/shared/prague";
 import { links as siteLinks, SITE_HOST } from "@/content/site";
 
@@ -131,15 +132,15 @@ const CHANGED_PREFIX = /^změna\s*:\s*/i;
 /** "Přesunuto: " at the start of a Google event's title, in any case. */
 const MOVED_PREFIX = /^přesunuto\s*:\s*/i;
 
-/** The regular time a moved service comes from, at the end of its title: " (z 9:30)". */
-const MOVED_FROM = /\s*\(z (\d{1,2}:\d{2})\)$/;
+/** The regular time a moved service comes from, at the end of its title: " (z 9:30)", " (ze 7:00)". */
+const MOVED_FROM = /\s*\(ze? (\d{1,2}:\d{2})\)$/;
 
 /**
  * The title of a moved service, as `parseTitle` reads it back: "Přesunuto: Mše svatá v Kuřimi (z 9:30)", the regular
  * time it comes from at the end (where a phone's calendar shows it too) when known.
  */
 export const movedTitle = (title: string, movedFrom?: ClockTime): string =>
-  `Přesunuto: ${title}${movedFrom ? ` (z ${movedFrom})` : ""}`;
+  `Přesunuto: ${title}${movedFrom ? ` (${fromClockTime(movedFrom)})` : ""}`;
 
 export type ParsedTitle = {
   title: string;

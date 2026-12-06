@@ -166,6 +166,14 @@ describe("desiredServices on a sheet day", () => {
     expect(events.some((e) => e.movedFrom !== undefined)).toBe(false);
   });
 
+  it("names a regular time read with ze after ze", () => {
+    const friday = sheet("2026-10-19", "2026-10-25", [{ date: "2026-10-23", rows: [mass("18:00")] }]);
+    const regularFriday: RegularService[] = [{ weekday: 5, time: "17:00", place: "kurim" }];
+    const [move] = day("2026-10-23", content({ regular: regularFriday, sheets: [friday] }));
+    expect(move.body.summary).toBe("Přesunuto: Mše svatá v Kuřimi (ze 17:00)");
+    expect(move.body.description).toContain("Přesunuto ze 17:00.");
+  });
+
   it("moves a mass of a later exception too", () => {
     const later = [
       {

@@ -135,6 +135,12 @@ const VE_HOURS = new Set([2, 3, 4, 12, 13, 14, 20, 21, 22, 23]);
 /** "v 9:30", "ve 14:00" */
 export const atClockTime = (time: string) => `${VE_HOURS.has(Number(time.split(":")[0])) ? "ve" : "v"} ${time}`;
 
+/** The hours that take "ze": ze dvou, ze tří, ze čtyř, ze sedmi, ze sedmnácti. */
+const ZE_HOURS = new Set([2, 3, 4, 7, 17]);
+
+/** "z 8:00", "ze 7:00", "ze 17:30": the time something moved from. */
+export const fromClockTime = (time: string) => `${ZE_HOURS.has(Number(time.split(":")[0])) ? "ze" : "z"} ${time}`;
+
 /** "18:00–20:30", "9:30"; undefined without a start time. */
 export const formatTimes = ({ startTime, endTime }: EventTimes) =>
   startTime && (endTime ? `${startTime}–${endTime}` : startTime);

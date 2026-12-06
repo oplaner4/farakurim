@@ -1,6 +1,7 @@
 import type { PlaceId, ServiceEntry } from "@/content/types/services";
 import type { ClockTime } from "@/content/types/shared";
 import { clockMinutes } from "@/lib/shared/clock";
+import { fromClockTime } from "@/lib/shared/czech";
 
 // A mass moved to another time of the same day and church, as the service sheets and the schedule exceptions only say
 // by listing the day's services: the Bohoslužby calendar moves the regular mass's event, the Pořad bohoslužeb page
@@ -44,8 +45,9 @@ export function serviceMoves(regularDay: ServiceEntry[], planned: ServiceEntry[]
   });
 }
 
-/** The pill of a moved mass: "přesunuto z 9:30", or "přesunuto" when the regular time is not known. */
-export const movedLabel = (movedFrom?: ClockTime): string => (movedFrom ? `přesunuto z ${movedFrom}` : "přesunuto");
+/** The pill of a moved mass: "přesunuto z 9:30", "přesunuto ze 7:00", or "přesunuto" when the time is not known. */
+export const movedLabel = (movedFrom?: ClockTime): string =>
+  movedFrom ? `přesunuto ${fromClockTime(movedFrom)}` : "přesunuto";
 
 /** The move that brought the mass `service` to its time, if any. */
 export const moveTo = (moves: ServiceMove[], service: ServiceEntry): ServiceMove | undefined =>

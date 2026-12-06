@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   atClockTime,
+  fromClockTime,
   eventCount,
   foundCount,
   eventDateBlock,
@@ -179,6 +180,20 @@ describe("status texts", () => {
       "ve středu",
       "ve čtvrtek",
       "v neděli",
+    ]);
+  });
+
+  it("puts ze before 2, 3, 4, 7 and 17 o'clock, z before the other hours", () => {
+    const ze = Array.from({ length: 24 }, (_, hour) => `${hour}:30`)
+      .filter((time) => fromClockTime(time).startsWith("ze "))
+      .map((time) => Number(time.split(":")[0]));
+    expect(ze).toEqual([2, 3, 4, 7, 17]);
+    expect(["8:00", "7:00", "17:30", "6:30", "23:00"].map(fromClockTime)).toEqual([
+      "z 8:00",
+      "ze 7:00",
+      "ze 17:30",
+      "z 6:30",
+      "z 23:00",
     ]);
   });
 
