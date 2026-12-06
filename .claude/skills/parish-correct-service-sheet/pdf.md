@@ -10,16 +10,15 @@ apply as written there.
 pnpm stage-content sheet draft "<pdf>" --corrected --out <scratchpad>/draft.json
 ```
 
-Without `--from` and `--to`: the week is read from the PDF's heading, so a PDF of another week, or one overlapping
-another sheet, is refused before anything is compared. The script does not read the PDF's table, so the draft holds
-only the week's days: what it gives is that check and the events a new announcement can link (for `newsId`). It goes
-to `draft.json`, never to `record.json`, which holds the sheet.
+Without `--from` and `--to`. The draft checks the PDF's week and lists the events a new announcement can link (for
+`newsId`); its days are not used. It goes to `draft.json`, never to `record.json`, which holds the sheet.
 
 ## 2. Compare the PDF with the sheet
 
 Read the PDF as **`parish-create-service-sheet`**'s `pdf.md` step 2 says (the rendered page with the `Read` tool, the
-wording with `pdftotext -layout`). Compare the PDF with the sheet, day by day and announcement by announcement, and take over every difference into `record.json`, keeping the
-sheet's fixes (`<strong>`, categories, `newsId`) where the text did not change.
+wording with `pdftotext -layout`). Compare the PDF with the sheet, day by day and announcement by announcement, and
+take over every difference into `record.json`, keeping the sheet's fixes (`<strong>`, categories, `newsId`) where the
+text did not change.
 
 ## Common mistakes
 

@@ -18,11 +18,10 @@ record, which replaces the sheet of the same week.
 Either way the corrected record starts from the week's sheet in `src/content/service-sheets.json`: write
 `record.json` in the session's scratchpad (never in the repo) from it, its `days` and `announcements` only, without
 `validFrom`, `validTo` and `rev` (the scripts set them), and change only what is wrong. The sheet holds the fixes no
-document has (`<strong>`, categories, `newsId`). A week no longer in the file (the scripts remove the sheets before
-the current one) cannot be corrected.
+document has (`<strong>`, categories, `newsId`). A week no longer in the file cannot be corrected.
 
-The fields follow **`parish-create-service-sheet`** step 2 (rows, `mass` and `service`, privacy, announcements). A
-cancelled or moved service changes the week's `rows` only.
+The fields follow **`parish-create-service-sheet`**: step 1 for the DOCX privacy rule, step 2 for the fields (rows,
+`mass` and `service`, announcements). A cancelled or moved service changes the week's `rows` only.
 
 ## 2a. Write the corrected record (with a document)
 
@@ -72,8 +71,7 @@ Wait for the user's yes or corrections to these before staging anything.
 
 ## 5. Stage
 
-Run the command of step 3a or 3b without `--check`. It replaces the sheet of the same week and runs the service sheet
-test.
+Run the command of step 3a or 3b without `--check`. It replaces the sheet of the same week.
 
 ## 6. Publish
 
