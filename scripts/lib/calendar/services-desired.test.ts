@@ -156,6 +156,17 @@ describe("desiredServices on a sheet day", () => {
     expect(cancelled.body.end.dateTime).toBe("2026-11-01T10:00:00+01:00");
   });
 
+  it("cancels the regular mass and adds the new one when they are more than 3 hours apart", () => {
+    const christmasEve = sheet("2026-12-20", "2026-12-27", [{ date: "2026-12-24", rows: [mass("22:00")] }]);
+    const events = day("2026-12-24", content({ sheets: [christmasEve] }));
+    expect(events.map((e) => e.body.summary)).toEqual([
+      "Zrušeno: Adorace v Kuřimi",
+      "Zrušeno: Mše svatá v Kuřimi",
+      "Změna: Mše svatá v Kuřimi",
+    ]);
+    expect(events.some((e) => e.movedFrom !== undefined)).toBe(false);
+  });
+
   it("moves a mass of a later exception too", () => {
     const later = [
       {

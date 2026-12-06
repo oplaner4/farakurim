@@ -48,6 +48,26 @@ describe("serviceMoves", () => {
     expect(serviceMoves(sunday, [kurim("8:00"), knin("11:00"), knin("9:30")])).toEqual([]);
   });
 
+  it("moves a mass up to 3 hours either way, as the hody swap of the churches", () => {
+    expect(serviceMoves(sunday, [kurim("8:00"), kurim("9:30"), knin("8:00")])).toEqual([
+      { place: "moravske-kninice", time: "8:00", movedFrom: "11:00" },
+    ]);
+    expect(serviceMoves(sunday, [kurim("8:00"), kurim("12:30"), knin("11:00")])).toEqual([
+      { place: "kurim", time: "12:30", movedFrom: "9:30" },
+    ]);
+  });
+
+  it("finds no move more than 3 hours away: the feasts' own times and an evening mass held in the morning", () => {
+    // 24. 12. 2023 (a Sunday): the midnight mass instead of the 9:30
+    expect(serviceMoves(sunday, [kurim("8:00"), kurim("22:00"), knin("11:00")])).toEqual([]);
+    // 24. 12. 2026 (a Thursday): 18:00 to 22:00
+    expect(serviceMoves([kurim("18:00")], [kurim("22:00")])).toEqual([]);
+    // the Easter Vigil on a first Saturday
+    expect(serviceMoves([kurim("8:00")], [kurim("20:00")])).toEqual([]);
+    expect(serviceMoves(sunday, [kurim("8:00"), kurim("12:45"), knin("11:00")])).toEqual([]);
+    expect(serviceMoves([kurim("18:00")], [kurim("8:00")])).toEqual([]);
+  });
+
   it("leaves the titled services out", () => {
     const thursday = [kurim("17:30", "Adorace"), kurim("18:00")];
     expect(serviceMoves(thursday, [kurim("17:00", "Adorace"), kurim("18:00")])).toEqual([]);
