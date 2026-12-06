@@ -14,7 +14,7 @@ import type { Venue, VenueId } from "@/content/types/venues";
 import type { ClockTime, IsoDate } from "@/content/types/shared";
 import type { DateRange } from "@/lib/calendar/agenda";
 import { servicesOnDate } from "@/lib/services/masses";
-import { movedTitle } from "@/lib/calendar/google-calendar";
+import { movedTitle, statusTitle } from "@/lib/calendar/google-calendar";
 import { venueLocation } from "@/lib/shared/venues";
 import { isMovedAway, moveTo, serviceMoves } from "@/lib/services/moves";
 import { isChangedMass, periodDates, scheduleExceptions } from "@/lib/services/service-sheet";
@@ -57,22 +57,19 @@ export const SERVICES_URL = `${SITE_URL}${links.services}`;
 const WINDOW_MONTHS = 6;
 const DEFAULT_MINUTES = 60;
 const MASS_TITLE = "Mše svatá";
-/** A moved mass's title and line name its regular time (`summaryOf`, `statusLine`). */
+/** A moved mass's line names its regular time (`statusLine`). */
 type FixedStatus = Exclude<DesiredService["status"], "moved">;
-const STATUS_PREFIXES: Record<FixedStatus, string> = {
-  regular: "",
-  changed: "Změna: ",
-  cancelled: "Zrušeno: ",
-};
 const STATUS_LINES: Record<FixedStatus, string | undefined> = {
   regular: undefined,
   changed: "Změna oproti pravidelnému pořadu bohoslužeb.",
   cancelled: "Tato bohoslužba se nekoná.",
 };
 
-/** The event's title: a moved mass's says where it comes from (`movedTitle`), the others carry their status's prefix. */
-const summaryOf = (base: string, status: DesiredService["status"], movedFrom?: ClockTime): string =>
-  status === "moved" ? movedTitle(base, movedFrom && fromClockTime(movedFrom)) : `${STATUS_PREFIXES[status]}${base}`;
+/** The event's title: a moved mass's says where it comes from (`movedTitle`), a changed or cancelled one has its prefix. */
+function summaryOf(base: string, status: DesiredService["status"], movedFrom?: ClockTime): string {
+  if (status === "regular") return base;
+  return status === "moved" ? movedTitle(base, movedFrom && fromClockTime(movedFrom)) : statusTitle(status, base);
+}
 
 /** The description's line of the status, if any. */
 function statusLine(status: DesiredService["status"], movedFrom?: ClockTime): string | undefined {

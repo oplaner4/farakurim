@@ -3,7 +3,7 @@ import { SITE_URL } from "@/content/site";
 import type { NewsEvent } from "@/content/types/news";
 import type { IsoDate } from "@/content/types/shared";
 import type { Venue } from "@/content/types/venues";
-import { movedTitle, type GoogleEvent } from "@/lib/calendar/google-calendar";
+import { movedTitle, statusTitle, type GoogleEvent } from "@/lib/calendar/google-calendar";
 import { calendarMove } from "@/lib/news/change";
 import { eventHref } from "@/lib/news/events";
 import { DEFAULT_DURATION, nextDay, utcStamp } from "@/lib/news/ics";
@@ -29,8 +29,6 @@ export type DesiredEvent = {
   description: string;
 };
 
-const CANCELLED_PREFIX = "Zrušeno: ";
-
 /** A deterministic Google event id: lowercase hex of `<id>/<key>`, valid in Google's base32hex alphabet. */
 export const calendarEventId = (newsId: string, key: IsoDate | "weekly"): string =>
   Buffer.from(`${newsId}/${key}`, "utf8").toString("hex");
@@ -55,7 +53,7 @@ export function desiredEvents(event: NewsEvent, today: IsoDate, venue?: Venue): 
         googleId: calendarEventId(event.id, key),
         meeting,
         ...(weekly && { weeklyUntil: eventEnd(event) }),
-        summary: meeting.cancelled ? `${CANCELLED_PREFIX}${event.title}` : title,
+        summary: meeting.cancelled ? statusTitle("cancelled", event.title) : title,
         ...(venue ? { location: venueLocation(venue) } : event.place && { location: event.place }),
         description: `${event.lead ?? event.text}\n\n${url}`,
       };

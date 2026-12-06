@@ -7,6 +7,7 @@ import {
   parseEventsPage,
   movedLabel,
   movedTitle,
+  statusTitle,
   parseTitle,
   readCalendars,
   refererInit,
@@ -254,6 +255,23 @@ describe("toEntries", () => {
     expect(entry).toMatchObject({ title: "Mše svatá v Kuřimi", moved: true, movedFrom: "z 8:00", time: "7:00" });
     expect(entry.changed).toBeUndefined();
     expect(entry.cancelled).toBeUndefined();
+  });
+
+  it("reads back every status prefix the syncs write, in any case", () => {
+    for (const status of ["cancelled", "changed", "moved"] as const) {
+      const written = parseTitle(statusTitle(status, "Farní den"));
+      expect(written).toEqual({
+        title: "Farní den",
+        cancelled: status === "cancelled",
+        changed: status === "changed",
+        moved: status === "moved",
+      });
+      expect(parseTitle(statusTitle(status, "Farní den").toUpperCase().replace(": ", " :"))).toMatchObject({
+        title: "FARNÍ DEN",
+        [status]: true,
+      });
+    }
+    expect(statusTitle("cancelled", "Farní den")).toBe("Zrušeno: Farní den");
   });
 
   it("reads back what movedTitle writes", () => {

@@ -121,14 +121,22 @@ export function eventDays({ start, end }: GoogleEvent): { date: string; end?: st
   return { date, time, ...(last > date && { end: last }) };
 }
 
-/** "Zrušeno: " at the start of a Google event's title, in any case. */
-const CANCELLED_PREFIX = /^zrušeno\s*:\s*/i;
+/**
+ * The title prefixes that carry an event's status, as the syncs write them (`statusTitle`, `movedTitle`) and
+ * `parseTitle` reads them: the parish prefixes a cancelled event (§16.4), the sync a changed or a moved one too.
+ */
+export const STATUS_PREFIXES = { cancelled: "Zrušeno: ", changed: "Změna: ", moved: "Přesunuto: " } as const;
 
-/** "Změna: " at the start of a Google event's title, in any case. */
-const CHANGED_PREFIX = /^změna\s*:\s*/i;
+export type TitleStatus = keyof typeof STATUS_PREFIXES;
 
-/** "Přesunuto: " at the start of a Google event's title, in any case. */
-const MOVED_PREFIX = /^přesunuto\s*:\s*/i;
+/** "Zrušeno: Farní den", "Změna: Mše svatá v Kuřimi" */
+export const statusTitle = (status: TitleStatus, title: string): string => `${STATUS_PREFIXES[status]}${title}`;
+
+/** Each prefix at the start of a title, in any case and with any spaces around its colon ("zrušeno:Drakiáda"). */
+const PREFIX_PATTERNS = (Object.keys(STATUS_PREFIXES) as TitleStatus[]).map((status) => ({
+  status,
+  pattern: new RegExp(`^${STATUS_PREFIXES[status].split(":")[0]}\\s*:\\s*`, "i"),
+}));
 
 /** Where a moved event comes from, at the end of its title: " (z 9:30)", " (ze 7:00)", " (ze soboty 17. 10.)". */
 const MOVED_FROM = /\s*\((ze? [^()]+)\)$/;
@@ -139,7 +147,7 @@ const MOVED_FROM = /\s*\((ze? [^()]+)\)$/;
  * (where a phone's calendar shows it too).
  */
 export const movedTitle = (title: string, movedFrom?: string): string =>
-  `Přesunuto: ${title}${movedFrom ? ` (${movedFrom})` : ""}`;
+  statusTitle("moved", `${title}${movedFrom ? ` (${movedFrom})` : ""}`);
 
 /**
  * The pill of a moved mass or event: "přesunuto z 9:30", "přesunuto ze soboty 17. 10.", or "přesunuto" without
@@ -158,23 +166,22 @@ export type ParsedTitle = {
 };
 
 /**
- * A Google event's title without its "Zrušeno: ", "Změna: " or "Přesunuto: " prefix, and which one it had: the parish
- * keeps a cancelled event and prefixes its title (§16.4), and the sync prefixes a changed or a moved service
- * (`movedTitle`, whose regular time is taken off the title too), so the prefix is the status.
+ * A Google event's title without its status prefix (`STATUS_PREFIXES`), and which one it had, as the prefix is the
+ * status; a moved one also loses where it comes from (`movedTitle`).
  */
 export function parseTitle(summary: string | undefined): ParsedTitle {
   const trimmed = summary?.trim() ?? "";
-  const cancelled = CANCELLED_PREFIX.exec(trimmed);
-  const changed = cancelled ? null : CHANGED_PREFIX.exec(trimmed);
-  const moved = cancelled || changed ? null : MOVED_PREFIX.exec(trimmed);
-  const prefix = cancelled ?? changed ?? moved;
-  const title = prefix ? trimmed.slice(prefix[0].length) : trimmed;
-  const from = moved ? MOVED_FROM.exec(title) : null;
+  const match = PREFIX_PATTERNS.map(({ status, pattern }) => ({ status, found: pattern.exec(trimmed) })).find(
+    ({ found }) => found,
+  );
+  const status = match?.status;
+  const title = match?.found ? trimmed.slice(match.found[0].length) : trimmed;
+  const from = status === "moved" ? MOVED_FROM.exec(title) : null;
   return {
     title: from ? title.slice(0, from.index) : title,
-    cancelled: cancelled !== null,
-    changed: changed !== null,
-    moved: moved !== null,
+    cancelled: status === "cancelled",
+    changed: status === "changed",
+    moved: status === "moved",
     ...(from && { movedFrom: from[1] }),
   };
 }
