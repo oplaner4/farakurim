@@ -28,6 +28,9 @@ export type AgendaItem = {
   cancelled?: true;
   /** Shown with a "změna" pill before the title. */
   changed?: true;
+  /** Shown with a "přesunuto z 9:30" pill before the title (`movedLabel`). */
+  moved?: true;
+  movedFrom?: ClockTime;
 };
 
 export type DateRange = { from: IsoDate; to: IsoDate };
@@ -70,13 +73,22 @@ export function parseDayParam(value: string | null): IsoDate | undefined {
 /** A time for sorting a day's items: all-day items (no time) first. */
 const minutes = (time?: ClockTime) => (time ? clockMinutes(time) : -1);
 
+/** The status fields an entry passes on to its items, only those it has. */
+const statusOf = ({ cancelled, changed, moved, movedFrom }: CalendarEntry): Partial<AgendaItem> => ({
+  ...(cancelled && { cancelled }),
+  ...(changed && { changed }),
+  ...(moved && { moved }),
+  ...(movedFrom && { movedFrom }),
+});
+
 /**
  * Items per day from `from` to `to`: all-day items first, then by time. A multi-day entry shows on each of its
  * days; only the first one carries its start time.
  */
 export function agendaByDate(entries: CalendarEntry[], { from, to }: DateRange): Map<IsoDate, AgendaItem[]> {
   const days = new Map<IsoDate, AgendaItem[]>(datesBetween(from, to).map((date) => [date, []]));
-  for (const { id, calendar, title, date, end = date, time, place, href, cancelled, changed } of entries) {
+  for (const entry of entries) {
+    const { id, calendar, title, date, end = date, time, place, href } = entry;
     if (end < from || date > to) continue;
     for (const day of datesBetween(date < from ? from : date, end > to ? to : end)) {
       days.get(day)!.push({
@@ -86,8 +98,7 @@ export function agendaByDate(entries: CalendarEntry[], { from, to }: DateRange):
         ...(day === date && time && { time }),
         ...(place && { place }),
         ...(href && { href }),
-        ...(cancelled && { cancelled }),
-        ...(changed && { changed }),
+        ...statusOf(entry),
       });
     }
   }

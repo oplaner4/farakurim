@@ -29,4 +29,8 @@ export type CalendarEntry = {
   cancelled?: true;
   /** A Bohoslužby event whose title starts with "Změna: ": a service that differs from the regular schedule. */
   changed?: true;
+  /** An event whose title starts with "Přesunuto: ": a mass the sync moved to another time of its day. */
+  moved?: true;
+  /** The regular time a moved mass comes from ("(z 9:30)" at the end of its title), for its pill only. */
+  movedFrom?: ClockTime;
 };

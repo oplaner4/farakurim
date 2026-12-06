@@ -113,16 +113,15 @@ describe("desiredServices on a sheet day", () => {
     const events = day("2026-11-01", content({ sheets: [moved] }));
     expect(events.map((e) => e.body.summary)).toEqual([
       "Mše svatá v Kuřimi",
-      "Změna: Mše svatá v Kuřimi (z 9:30)",
+      "Přesunuto: Mše svatá v Kuřimi (z 9:30)",
       "Mše svatá v Moravských Knínicích",
     ]);
     const [, move] = events;
-    expect(move).toMatchObject({ status: "changed", time: "10:00", movedFrom: "9:30" });
+    expect(move).toMatchObject({ status: "moved", time: "10:00", movedFrom: "9:30" });
     expect(move.googleId).toBe(serviceEventId("2026-11-01", "9:30", "kurim"));
     expect(move.body.start.dateTime).toBe("2026-11-01T10:00:00+01:00");
     expect(move.body.description).toBe(
-      "Slavnost Všech svatých\nZměna oproti pravidelnému pořadu bohoslužeb.\nPřesunuto z 9:30.\n\n" +
-        `Pořad bohoslužeb: ${SERVICES_URL}`,
+      "Slavnost Všech svatých\nPřesunuto z 9:30.\n\n" + `Pořad bohoslužeb: ${SERVICES_URL}`,
     );
     expect(events.filter((e) => e.movedFrom === undefined).every((e) => e.status === "regular")).toBe(true);
   });
@@ -182,7 +181,7 @@ describe("desiredServices on a sheet day", () => {
     expect(events.map((e) => e.body.summary)).toEqual([
       "Mše svatá v Kuřimi",
       "Mše svatá v Kuřimi",
-      "Změna: Mše svatá v Moravských Knínicích (z 11:00)",
+      "Přesunuto: Mše svatá v Moravských Knínicích (z 11:00)",
     ]);
     expect(events[2].googleId).toBe(serviceEventId("2026-11-08", "11:00", "moravske-kninice"));
   });

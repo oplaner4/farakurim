@@ -269,11 +269,11 @@ describe("planServices with a moved mass", () => {
       { kind: "delete", target: expect.objectContaining({ id: idOf("18:00") }) },
     ]);
     const moved = after.find((e) => e.id === idOf("9:30"));
-    expect(moved?.summary).toBe("Změna: Mše svatá v Kuřimi (z 9:30)");
+    expect(moved?.summary).toBe("Přesunuto: Mše svatá v Kuřimi (z 9:30)");
     expect(moved?.start.dateTime).toBe("2026-11-01T10:30:00+01:00");
     expect(live(after).map((e) => e.summary)).toEqual([
       "Mše svatá v Kuřimi",
-      "Změna: Mše svatá v Kuřimi (z 9:30)",
+      "Přesunuto: Mše svatá v Kuřimi (z 9:30)",
       "Mše svatá v Moravských Knínicích",
     ]);
   });
@@ -299,7 +299,7 @@ describe("planServices with a moved mass", () => {
     expect(plan.changes).toEqual([
       expect.objectContaining({ kind: "update", target: expect.objectContaining({ id: idOf("9:30") }) }),
     ]);
-    expect(again.find((e) => e.id === idOf("9:30"))?.summary).toBe("Změna: Mše svatá v Kuřimi (z 9:30)");
+    expect(again.find((e) => e.id === idOf("9:30"))?.summary).toBe("Přesunuto: Mše svatá v Kuřimi (z 9:30)");
     const { after: unclear } = sync(desired("8:00", "10:30", "18:00"), again);
     expect(live(unclear).map((e) => [e.summary, e.start.dateTime?.slice(11, 16)])).toEqual([
       ["Mše svatá v Kuřimi", "08:00"],

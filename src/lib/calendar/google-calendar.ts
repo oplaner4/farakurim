@@ -1,6 +1,7 @@
 import { addDays, format, subMinutes } from "date-fns";
 import * as z from "zod/mini";
 import type { CalendarEntry, CalendarId } from "@/content/types/calendar";
+import type { ClockTime } from "@/content/types/shared";
 import type { DateRange } from "./agenda";
 import { inPrague, pragueDate, pragueDateTime } from "@/lib/shared/prague";
 import { links as siteLinks, SITE_HOST } from "@/content/site";
@@ -127,19 +128,47 @@ const CANCELLED_PREFIX = /^zrušeno\s*:\s*/i;
 /** "Změna: " at the start of a Google event's title, in any case. */
 const CHANGED_PREFIX = /^změna\s*:\s*/i;
 
+/** "Přesunuto: " at the start of a Google event's title, in any case. */
+const MOVED_PREFIX = /^přesunuto\s*:\s*/i;
+
+/** The regular time a moved service comes from, at the end of its title: " (z 9:30)". */
+const MOVED_FROM = /\s*\(z (\d{1,2}:\d{2})\)$/;
+
 /**
- * A Google event's title without its "Zrušeno: " or "Změna: " prefix, and which one it had: the parish keeps a
- * cancelled event and prefixes its title (§16.4), and the sync prefixes a changed service, so the prefix is the status.
+ * The title of a moved service, as `parseTitle` reads it back: "Přesunuto: Mše svatá v Kuřimi (z 9:30)", the regular
+ * time it comes from at the end (where a phone's calendar shows it too) when known.
  */
-export function parseTitle(summary: string | undefined): { title: string; cancelled: boolean; changed: boolean } {
+export const movedTitle = (title: string, movedFrom?: ClockTime): string =>
+  `Přesunuto: ${title}${movedFrom ? ` (z ${movedFrom})` : ""}`;
+
+export type ParsedTitle = {
+  title: string;
+  cancelled: boolean;
+  changed: boolean;
+  moved: boolean;
+  /** A moved service's regular time, from the end of its title (`movedTitle`); shown, never computed with. */
+  movedFrom?: ClockTime;
+};
+
+/**
+ * A Google event's title without its "Zrušeno: ", "Změna: " or "Přesunuto: " prefix, and which one it had: the parish
+ * keeps a cancelled event and prefixes its title (§16.4), and the sync prefixes a changed or a moved service
+ * (`movedTitle`, whose regular time is taken off the title too), so the prefix is the status.
+ */
+export function parseTitle(summary: string | undefined): ParsedTitle {
   const trimmed = summary?.trim() ?? "";
   const cancelled = CANCELLED_PREFIX.exec(trimmed);
   const changed = cancelled ? null : CHANGED_PREFIX.exec(trimmed);
-  const prefix = cancelled ?? changed;
+  const moved = cancelled || changed ? null : MOVED_PREFIX.exec(trimmed);
+  const prefix = cancelled ?? changed ?? moved;
+  const title = prefix ? trimmed.slice(prefix[0].length) : trimmed;
+  const from = moved ? MOVED_FROM.exec(title) : null;
   return {
-    title: prefix ? trimmed.slice(prefix[0].length) : trimmed,
+    title: from ? title.slice(0, from.index) : title,
     cancelled: cancelled !== null,
     changed: changed !== null,
+    moved: moved !== null,
+    ...(from && { movedFrom: from[1] }),
   };
 }
 
@@ -155,7 +184,7 @@ export function toEntries(events: GoogleEvent[], calendar: CalendarId, linkableP
     const days = eventDays(event);
     if (!days) return [];
     const href = calendar === "events" ? eventPaths(event.description).find((path) => pages.has(path)) : undefined;
-    const { title, cancelled, changed } = parseTitle(event.summary);
+    const { title, cancelled, changed, moved, movedFrom } = parseTitle(event.summary);
     return [
       {
         id: event.id,
@@ -163,6 +192,8 @@ export function toEntries(events: GoogleEvent[], calendar: CalendarId, linkableP
         title: title || "Bez názvu",
         ...(cancelled && { cancelled: true as const }),
         ...(changed && { changed: true as const }),
+        ...(moved && { moved: true as const }),
+        ...(movedFrom && { movedFrom }),
         ...(event.location && { place: event.location }),
         ...(href && { href }),
         ...days,

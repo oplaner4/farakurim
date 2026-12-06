@@ -44,6 +44,9 @@ export function serviceMoves(regularDay: ServiceEntry[], planned: ServiceEntry[]
   });
 }
 
+/** The pill of a moved mass: "přesunuto z 9:30", or "přesunuto" when the regular time is not known. */
+export const movedLabel = (movedFrom?: ClockTime): string => (movedFrom ? `přesunuto z ${movedFrom}` : "přesunuto");
+
 /** The move that brought the mass `service` to its time, if any. */
 export const moveTo = (moves: ServiceMove[], service: ServiceEntry): ServiceMove | undefined =>
   isMass(service) ? moves.find((m) => m.place === service.place && m.time === service.time) : undefined;

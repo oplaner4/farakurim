@@ -5,6 +5,7 @@ import {
   eventsUrl,
   fetchGoogleCalendar,
   parseEventsPage,
+  movedTitle,
   parseTitle,
   readCalendars,
   refererInit,
@@ -219,17 +220,60 @@ describe("toEntries", () => {
     ]);
   });
 
+  it('turns the title prefix "Přesunuto: " into the moved status, taking off the regular time', () => {
+    expect(parseTitle("Přesunuto: Mše svatá v Kuřimi (z 9:30)")).toEqual({
+      title: "Mše svatá v Kuřimi",
+      cancelled: false,
+      changed: false,
+      moved: true,
+      movedFrom: "9:30",
+    });
+    expect(parseTitle("přesunuto:Mše svatá v Kuřimi")).toEqual({
+      title: "Mše svatá v Kuřimi",
+      cancelled: false,
+      changed: false,
+      moved: true,
+    });
+    // only a moved title loses its "(z …)"
+    expect(parseTitle("Změna: Mše svatá (z 9:30)")).toMatchObject({ title: "Mše svatá (z 9:30)", moved: false });
+    expect(parseTitle("Mše svatá (z 9:30)")).toMatchObject({ title: "Mše svatá (z 9:30)", moved: false });
+    const day = { start: { dateTime: "2026-12-07T07:00:00+01:00" }, end: { dateTime: "2026-12-07T08:00:00+01:00" } };
+    const [entry] = toEntries([{ id: "m", summary: "Přesunuto: Mše svatá v Kuřimi (z 8:00)", ...day }], "services", []);
+    expect(entry).toMatchObject({ title: "Mše svatá v Kuřimi", moved: true, movedFrom: "8:00", time: "7:00" });
+    expect(entry.changed).toBeUndefined();
+    expect(entry.cancelled).toBeUndefined();
+  });
+
+  it("reads back what movedTitle writes", () => {
+    for (const [title, from] of [
+      ["Mše svatá v Kuřimi", "9:30"],
+      ["Mše svatá v Moravských Knínicích", "11:00"],
+      ["Mše svatá v Jinačovicích", undefined],
+    ] as const) {
+      expect(parseTitle(movedTitle(title, from))).toEqual({
+        title,
+        cancelled: false,
+        changed: false,
+        moved: true,
+        ...(from && { movedFrom: from }),
+      });
+    }
+    expect(movedTitle("Mše svatá v Kuřimi", "9:30")).toBe("Přesunuto: Mše svatá v Kuřimi (z 9:30)");
+  });
+
   it('turns the title prefix "Změna: " into the changed status', () => {
     expect(parseTitle("Změna: Mše svatá v Kuřimi")).toEqual({
       title: "Mše svatá v Kuřimi",
       cancelled: false,
       changed: true,
+      moved: false,
     });
     expect(parseTitle("změna:Adorace v Kuřimi").changed).toBe(true);
     expect(parseTitle("Zrušeno: Mše svatá v Kuřimi")).toEqual({
       title: "Mše svatá v Kuřimi",
       cancelled: true,
       changed: false,
+      moved: false,
     });
     expect(parseTitle("Mše svatá (změna)").changed).toBe(false);
     const day = { start: { date: "2026-10-16" }, end: { date: "2026-10-17" } };

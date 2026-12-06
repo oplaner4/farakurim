@@ -132,7 +132,7 @@ describe("servicesLines", () => {
   it("says a moved mass's event moves to its new time, and what else changes", () => {
     const move: ServicesChange = {
       kind: "update",
-      desired: service("2026-10-18", "10:30", "Změna: Mše svatá v Kuřimi (z 9:30)"),
+      desired: service("2026-10-18", "10:30", "Přesunuto: Mše svatá v Kuřimi (z 9:30)"),
       target: google("m", "2026-10-18", "09:30", "Zrušeno: Mše svatá v Kuřimi"),
       claim: false,
       fields: ["summary", "description", "start", "end"],

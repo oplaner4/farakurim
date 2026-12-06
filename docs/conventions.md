@@ -8,7 +8,8 @@ short.
   - public addresses: route folders (`/aktuality/`), the paths and names of uploaded files, HTML ids (they are URL
     fragments: `#obsah`, `#plakat`), the redirects in `public/.htaccess`;
   - content values in `src/content/` (texts, labels, ids that become URLs) and the parish's conventions outside the
-    code (the "Bohoslužby" and "Události" calendars, the `Zrušeno: ` title prefix);
+    code (the "Bohoslužby" and "Události" calendars, the `Zrušeno: ` title prefix and
+    the sync's `Přesunuto: `);
   - proper names, also inside identifiers (Petrklíč as `petrklic`, places, Fond PULS);
   - quoted Czech in English text (`"Doporučujeme"`, source text, the trigger words in a skill's description).
 

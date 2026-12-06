@@ -79,6 +79,11 @@ describe("agendaByDate", () => {
     expect(days.get("2026-10-02")![0].changed).toBe(true);
   });
 
+  it("passes the moved status and the regular time on to the item", () => {
+    const moved = entry({ id: "x", date: "2026-10-02", calendar: "services", moved: true, movedFrom: "8:00" });
+    expect(agendaByDate([moved], range).get("2026-10-02")![0]).toMatchObject({ moved: true, movedFrom: "8:00" });
+  });
+
   it("shows a multi-day entry on each day, with the time on the first one only", () => {
     const days = agendaByDate([entry({ id: "x", date: "2026-10-01", end: "2026-10-03", time: "18:00" })], range);
     expect(days.get("2026-10-02")).toEqual([{ key: "events:x:2026-10-02", calendar: "events", title: "x" }]);
