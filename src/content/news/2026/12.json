@@ -252,5 +252,26 @@
         "href": "https://farakurim.cz/betlemy/"
       }
     ]
+  },
+  {
+    "id": "vanocni-pribeh-2026",
+    "title": "Vánoční příběh",
+    "start": "2026-12-24",
+    "startTime": "15:00",
+    "place": "Kuřim, kostel sv. Maří Magdalény",
+    "venue": "kurim-kostel",
+    "text": "Na Štědrý den vás zveme na Vánoční příběh za doprovodu dětské scholy.",
+    "published": "2026-12-06",
+    "poster": {
+      "src": "/uploads/aktuality/vanocni-pribeh-2026-plakat-poster.webp",
+      "alt": "Plakát: Vánoční příběh 24. prosince 2026 v 15 hodin"
+    },
+    "attachments": [
+      {
+        "label": "Plakát",
+        "file": "/uploads/aktuality/vanocni-pribeh-2026-plakat.png",
+        "size": 4988086
+      }
+    ]
   }
 ]
