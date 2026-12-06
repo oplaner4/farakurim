@@ -59,8 +59,11 @@ describe("serviceSheetSchema", () => {
     );
   });
 
-  it("needs every date of the period once, in order", () => {
+  it("needs the first and last date of the period, the dates once and in order", () => {
     expect(problems(sheet({ days: [sheet().days[0]] }))).toContain("missing 2026-10-12");
+    expect(problems(sheet({ days: [sheet().days[1]] }))).toContain("missing 2026-10-11");
+    const gap = sheet({ validTo: "2026-10-13", days: [sheet().days[0], { date: "2026-10-13", rows: [] }] });
+    expect(problems(gap)).toBe("");
     expect(problems(sheet({ days: [sheet().days[1], sheet().days[0]] }))).toContain("in date order");
     expect(problems(sheet({ days: [...sheet().days, { date: "2026-10-13", rows: [] }] }))).toContain(
       "2026-10-13 is outside",

@@ -64,7 +64,7 @@ describe("sheetExceptions", () => {
     expect(result).toHaveLength(4);
   });
 
-  it("covers every day of a two-week sheet", () => {
+  it("covers every date of a two-week sheet, also those it does not list", () => {
     const twoWeeks = sheetExceptions({ validFrom: "2026-10-04", validTo: "2026-10-18", days }, ["kurim"]);
     expect(twoWeeks.map((x) => x.date)).toHaveLength(15);
     expect(twoWeeks.at(-1)).toEqual({ date: "2026-10-18", reason: "dle ohlášek", services: [] });

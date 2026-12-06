@@ -57,12 +57,13 @@ export const serviceSheetSchema = z
       ctx.addIssue({ code: "custom", path: ["validTo"], message: "must be after validFrom" });
       return;
     }
-    // During the sheet's period only its rows count (sheetExceptions()), so a missing day would have no services.
+    // The days the document shows: a date it leaves out has no services, as an empty day (sheetExceptions()). The
+    // first and last day are always there, so a sheet cannot lose its week's start or end.
     const period = periodDates(sheet.validFrom, sheet.validTo);
     const dates = sheet.days.map((d) => d.date);
-    const missing = period.filter((d) => !dates.includes(d));
-    if (missing.length > 0) {
-      ctx.addIssue({ code: "custom", path: ["days"], message: `missing ${missing.join(", ")}` });
+    const ends = [sheet.validFrom, sheet.validTo].filter((d) => !dates.includes(d));
+    if (ends.length > 0) {
+      ctx.addIssue({ code: "custom", path: ["days"], message: `missing ${ends.join(", ")}` });
     }
     dates.forEach((d, i) => {
       if (!period.includes(d)) {

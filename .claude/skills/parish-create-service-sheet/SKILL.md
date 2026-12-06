@@ -29,12 +29,12 @@ pnpm stage-content sheet draft "<source>" --out <scratchpad>/record.json
 ```
 
 It prints the week and the events an announcement can link (for `newsId`), and writes `days` and `announcements` to
-`record.json`. The draft holds every date of the week; a day the document gives no services (dashes in its row, or left
-out of a two-week table) has `"rows": []`. Keep it and never ask about it: "no services that day" is information too. A
-table it cannot read (a date outside the week, a weekday that does not fit the date, times that do not pair with the
-services, a table that does not start and end on the heading's dates) stops it with the week and day: ask the user what
-the document should say (its `ask:` line when it prints one), as the error is in their document. The draft is a starting
-point: step 2 says what to check in it.
+`record.json`. The draft holds the days the document shows; a day written with dashes has `"rows": []`. Keep it and
+never ask about it: "no services that day" is information too. A date the document leaves out (a two-week table lists
+only its days with services) is not in the sheet. A table it cannot read (a date outside the week, a weekday that does
+not fit the date, times that do not pair with the services, a table that does not start and end on the heading's dates)
+stops it with the week and day: ask the user what the document should say (its `ask:` line when it prints one), as the
+error is in their document. The draft is a starting point: step 2 says what to check in it.
 
 The DOCX holds the whole year's intentions with names: the draft is your only reading of it (never open it yourself:
 no unzip, no conversion), and only the week's page is staged, never the DOCX. The draft keeps Word's bold and italic;
@@ -46,16 +46,16 @@ The sheet is `record.json` in the session's scratchpad (never in the repo) with 
 `validFrom` and `validTo` come from the heading, and the script sets `rev` (the PDF's version, with `--corrected`).
 Fix the draft, then check the record against the fields below.
 
-**Week**: the week `sheet draft` printed from the heading (not part of the record): enter every date of it
-in `days`. A heading can cover **two weeks** (around Christmas, Easter or a holiday): it is still **one**
-`ServiceSheet` with every day of both weeks, never split into two. Everything below that says "the week" means the
-sheet's whole period.
+**Week**: the week `sheet draft` printed from the heading (not part of the record): `days` holds the days of it the
+document shows, always its first and last. A heading can cover **two weeks** (around Christmas, Easter or a holiday): it
+is still **one** `ServiceSheet` with the days of both weeks, never split into two. Everything below that says "the week"
+means the sheet's whole period.
 
 ### Fix the draft
 
-`sheet draft` already wrote `record.json`. What it gets right: every date of the week (the days the table leaves out
-without rows), the rows in time order, `time` as `"8:00"`, `place` as the parish church's id, the `title` / `detail`
-split at " – ", the announcements word for word with Word's bold and italic kept and addresses linked. What it
+`sheet draft` already wrote `record.json`. What it gets right: the days of the table with their dates (a day written
+with dashes without rows), the rows in time order, `time` as `"8:00"`, `place` as the parish church's id, the `title` /
+`detail` split at " – ", the announcements word for word with Word's bold and italic kept and addresses linked. What it
 guesses or leaves out, so check each against the fields below and fix `record.json` in place:
 
 - `html`: one announcement per empty paragraph in the document, so the parish's formatting can split or clutter one:
@@ -72,7 +72,7 @@ guesses or leaves out, so check each against the fields below and fix `record.js
 
 ### The fields
 
-**Days** (`days[]`, one per date, in order):
+**Days** (`days[]`, one per day the document shows, in date order):
 
 | Field       | How to fill it                                                                                         |
 | ----------- | ------------------------------------------------------------------------------------------------------ |

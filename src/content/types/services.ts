@@ -131,6 +131,10 @@ export type ServiceSheet = {
   validTo: IsoDate;
   /** Revision of a released week's corrected PDF, from 2: a new file name, as a released upload is never replaced. */
   rev?: number;
+  /**
+   * The days the document shows, in date order, always `validFrom` and `validTo`: a day written with dashes has no
+   * rows, a date it leaves out (a two-week sheet lists only its days with services) is not here and has no services.
+   */
   days: SheetDay[];
   /** In the editor's order; changes are shown first. */
   announcements: Announcement[];

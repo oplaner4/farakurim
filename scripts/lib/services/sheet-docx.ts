@@ -183,8 +183,8 @@ function tableGrid(rows: Cell[][], where: string): (Cell | null)[][] {
 }
 
 /**
- * The days of the week's table: one per table row, or more rows of one day in merged cells, and the days the table
- * leaves out without rows.
+ * The days of the week's table: one per table row, or more rows of one day in merged cells. A day written with dashes
+ * has no rows; a date the table leaves out (a two-week sheet lists only its days with services) is not a day.
  */
 function tableDays(rows: Cell[][], week: Week): SheetDay[] {
   const where = `the week ${period(week)}`;
@@ -209,8 +209,7 @@ function tableDays(rows: Cell[][], week: Week): SheetDay[] {
     );
   }
   for (const day of days) day.rows.sort((a, b) => clockMinutes(a.time) - clockMinutes(b.time));
-  // A two-week sheet leaves out the days without services; the sheet lists every day, those with no rows.
-  return dates.map((date) => days.find((d) => d.date === date) ?? emptyDay(date));
+  return days;
 }
 
 /** A week's heading, its table and its announcements, each the paragraphs up to an empty one. */

@@ -14,8 +14,9 @@ Draft the record (it refuses a week before the current sheet or overlapping anot
 pnpm stage-content sheet draft "<source>" --out <scratchpad>/record.json
 ```
 
-It reads only the week from the PDF's heading: `record.json` holds every date of the week with no rows (Sundays
-marked `solemnity`) and no announcements. It also prints the events an announcement can link (for `newsId`).
+It reads only the week from the PDF's heading: `record.json` holds every date of the week with no rows (Sundays marked
+`solemnity`), as the script cannot tell which dates the PDF leaves out (step 3 deletes them), and no announcements. It
+also prints the events an announcement can link (for `newsId`).
 
 ## 2. Read the PDF
 
@@ -36,8 +37,9 @@ of `parish-create-service-sheet` says (a heading over two weeks is still one she
 - Assign each row to its day and place from the rendered page: in the layout text the date and feast sit in the
   middle of the day's rows.
 - Join the wrapped lines of a long intention into one `detail`.
-- Keep every day of the draft, a day without services with `"rows": []`; add each day's `feast`, and `solemnity`
-  where the PDF marks a solemnity.
+- Delete the dates the PDF has no row for (a two-week sheet lists only its days with services), never the first or last;
+  keep a day written with dashes with `"rows": []`. Add each day's `feast`, and `solemnity` where the PDF marks a
+  solemnity.
 - Copy the announcements below the table word for word, one per notice (as "One notice per announcement" says), and add their `<strong>`, links and `newsId` yourself.
 
 Then check the record against "The fields" and continue with step 3 of `parish-create-service-sheet`.

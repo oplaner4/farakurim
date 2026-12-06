@@ -430,7 +430,10 @@ describe("stageSheet", { timeout: 30_000 }, () => {
       });
       const draft = join(env.home, "draft.json");
       await expect(draftSheet(env, { source: yearDocx(), out: draft })).rejects.toThrow("no Word or LibreOffice");
-      expect(JSON.parse(readFileSync(draft, "utf8")).days).toHaveLength(8);
+      expect(JSON.parse(readFileSync(draft, "utf8")).days.map((d: { date: string }) => d.date)).toEqual([
+        "2099-10-04",
+        "2099-10-11",
+      ]);
     });
 
     it("refuses a converted document whose pages lack the week's heading", async () => {

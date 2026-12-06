@@ -164,9 +164,9 @@ describe("docxWeeks", () => {
     );
     const { days } = (await docxWeeks(file))[0].draft();
     expect(days[0].rows[0]).toMatchObject({ title: "Mše sv.", detail: "za Lukáše", mass: true });
-    expect(days.map((d) => d.solemnity)).toEqual([true, false, false, true, false, false, true, true]);
-    expect(days[6].rows.map((r) => r.service)).toEqual([undefined]);
-    expect(days[7].rows.map((r) => r.service)).toEqual([undefined, undefined, true]);
+    expect(days.map((d) => d.solemnity)).toEqual([true, false, true, true, true]);
+    expect(days[3].rows.map((r) => r.service)).toEqual([undefined]);
+    expect(days[4].rows.map((r) => r.service)).toEqual([undefined, undefined, true]);
   });
 
   it("reads a day whose date cell is merged over several rows", async () => {
@@ -212,7 +212,7 @@ describe("docxWeeks", () => {
       "Uvedení Páně do chrámu – Hromnice",
       "Slavnost sv. Maří Magdaleny – 17. neděle v mezidobí",
     ]);
-    expect(days[7].rows.map((r) => r.place)).toEqual(["kurim", "moravske-kninice", "jinacovice"]);
+    expect(days[1].rows.map((r) => r.place)).toEqual(["kurim", "moravske-kninice", "jinacovice"]);
   });
 
   it("refuses a table it cannot read, naming the week and the day", async () => {
@@ -234,19 +234,19 @@ describe("docxWeeks", () => {
     );
   });
 
-  it("adds the days a two-week table leaves out, without services", async () => {
+  it("keeps a day written with dashes and leaves out the dates a two-week table leaves out", async () => {
     const file = docx(
       heading("ROZPIS BOHOSLUŽEB V TÝDNU od 19. 7. 2026 do 2. 8. 2026") +
         table([
           [["19. 7.", "Ne"], [], ["Kuřim"], ["8:00"], ["Mše sv."]],
+          [["22. 7.", "St"], [], [], ["–"], ["–"]],
           [["2. 8.", "Ne"], [], ["Kuřim"], ["8:00"], ["Mše sv."]],
         ]),
     );
     const { days } = (await docxWeeks(file))[0].draft();
-    expect(days).toHaveLength(15);
-    expect(days[1]).toEqual({ date: "2026-07-20", solemnity: false, rows: [] });
-    expect(days[7]).toEqual({ date: "2026-07-26", solemnity: true, rows: [] });
-    expect(days[14].rows).toHaveLength(1);
+    expect(days.map((d) => d.date)).toEqual(["2026-07-19", "2026-07-22", "2026-08-02"]);
+    expect(days[1]).toEqual({ date: "2026-07-22", solemnity: false, rows: [] });
+    expect(days[2].rows).toHaveLength(1);
   });
 
   it("refuses a file that is not a DOCX", async () => {
