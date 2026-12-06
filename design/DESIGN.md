@@ -820,7 +820,7 @@ the page, word for word.
 - A white list box with one row per day, separated by hairlines:
   - **Day column** (64 / 100 / 140 px): "Ne 4. 10." in bold, blue for Sundays and solemnities; today gets the blue tint background and a "dnes" pill.
   - **Feast line** (13 px bold, magenta-ink for Sundays, muted otherwise): "27. neděle v mezidobí", "sv. Václav"…
-  - **Service rows**: time (bold) | place (muted) | text ("Mše sv. – za …", "Adorace", "Pohřeb – …"). On mobile the text wraps onto its own line under time and place. Changed services get an orange **"změna"** tag.
+  - **Service rows**: time (bold) | place (muted) | text ("Mše sv. – za …", "Adorace", "Pohřeb – …"). On mobile the text wraps onto its own line under time and place. Changed services get an orange **"změna"** tag; a mass moved to another time of its day and church gets the same tag reading **"přesunuto z 8:00"** (the regular time it comes from; "ze" before 2, 3, 4, 7 and 17 o'clock).
 - **Privacy:** the PDF's mass intentions and funeral notices name private people. The mockups show `[úmysl]` / `[jméno]` instead. **The parish should decide** whether names are published on the website (searchable and indexed forever) or only in the PDF. The data model should support a "show on web" flag per row.
 
 ### 14.7 Data for ohlášky
