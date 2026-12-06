@@ -6,9 +6,8 @@ It replaces steps 1 and 2 of **`parish-create-service-sheet`** up to "The fields
 
 ## 1. Draft the week
 
-Draft the record (it refuses a week before the current sheet or overlapping another). When it prints
-`state: staged` (the week was staged before) or refuses with `state: published` (the week is released), take it to
-**`parish-correct-service-sheet`**.
+Draft the record. When it prints `state: staged` (the week was staged before) or refuses with `state: published` (the
+week is released), take it to **`parish-correct-service-sheet`**.
 
 ```sh
 pnpm stage-content sheet draft "<source>" --out <scratchpad>/record.json
@@ -48,4 +47,5 @@ Then check the record against "The fields" and continue with step 3 of `parish-c
 
 - Assigning a row to the wrong day: the date sits in the middle of the day's rows in the layout text.
 - Leaving a wrapped intention cut in half.
+- Splitting "Mše sv. – za …" into the wrong `title` / `detail`.
 - Reading only the table: the announcements below it are published word for word too.
