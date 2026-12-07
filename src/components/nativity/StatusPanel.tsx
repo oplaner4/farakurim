@@ -4,8 +4,8 @@ import type { AlbumPhoto } from "@/content/types/gallery";
 import type { StatusPanel as Status } from "@/lib/nativity/status";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { CalendarIcon, PinIcon } from "@/components/ui/icons/contact-icons";
-import { FileIcon } from "@/components/ui/icons/media-icons";
 import { NativityStarIcon } from "@/components/ui/icons/nativity-icons";
+import { PlanButton } from "./PlanButton";
 
 /**
  * The status panel (design/DESIGN.md §30.2): the countdown before the exhibition, today's hours or the next opening
@@ -14,11 +14,13 @@ import { NativityStarIcon } from "@/components/ui/icons/nativity-icons";
 type Props = {
   status: Status;
   planUrl: string;
+  planImage?: string;
+  year: number;
   hasResults: boolean;
   photo?: AlbumPhoto & { alt: string };
 };
 
-export function StatusPanel({ status, planUrl, hasResults, photo }: Props) {
+export function StatusPanel({ status, planUrl, planImage, year, hasResults, photo }: Props) {
   const { state, pill, title, text } = status;
   return (
     <section
@@ -66,10 +68,9 @@ export function StatusPanel({ status, planUrl, hasResults, photo }: Props) {
           )}
           {state === "during" && (
             <>
-              <ButtonLink href={planUrl} variant="accent" size="small">
-                <FileIcon size={18} />
-                Plánek výstavy (PDF)
-              </ButtonLink>
+              <PlanButton url={planUrl} image={planImage} year={year} hashId="planek-vystavy" variant="accent">
+                Plánek výstavy
+              </PlanButton>
               <ButtonLink href="#kde" variant="outline-orange" size="small">
                 <PinIcon size={18} />
                 Kde co najdete

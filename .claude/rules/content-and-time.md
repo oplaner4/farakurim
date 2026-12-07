@@ -187,7 +187,8 @@ Most uploaded files are staged by the content scripts. These are placed by hand 
 - `skupiny/<group>/`: the group pages' photos and video thumbnails (WebP, `small` 480 px square, `large` ≤ 1600 px);
 - `tabor/vedouci/`: the Tábor team photos (WebP 4:5, `small` 320 px, `large` 720 px);
 - `tabor/rocniky/<year>.webp`: the Ročníky cover photos (800 px wide);
-- `betlemy/`: the 2025 exhibition's plan (`orientacni-planek.pdf`), and `betlemy/<year>/` the season's plan (from
-  2026 on, `orientacni-planek.pdf`) and photos (WebP, 800 and
+- `betlemy/`: the 2025 exhibition's plan (`orientacni-planek.pdf`), and `betlemy/<year>/` the season's plan (a PDF
+  and, from the 2026 plan `orientacni-planek-2026`, its WebP image about 2600 px wide that the plan buttons open in
+  the lightbox; a released plan is never replaced, so a new version gets a new name) and photos (WebP, 800 and
   1600 px wide: `vystava`, `foto-N` and `soutez-N`, chosen from the year's Zonerama album and the contest results;
   `novinka` and one per exhibitor named after them, `dusek`, from the parish's photos; a video's 9:16 poster).

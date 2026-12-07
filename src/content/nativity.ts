@@ -16,12 +16,6 @@ const photo = (year: number, name: string) => ({
   large: `${UPLOADS_PATH}betlemy/${year}/${name}-1600.webp`,
 });
 
-/** The plan of a season: 2025's at betlemy/, later ones in betlemy/<year>/ (a released upload is never replaced). */
-const planUrl = (year: number) =>
-  year === 2025
-    ? `${UPLOADS_PATH}betlemy/orientacni-planek.pdf`
-    : `${UPLOADS_PATH}betlemy/${year}/orientacni-planek.pdf`;
-
 const highlights = [
   { title: "Betlémy dětí z MŠ a ZŠ", text: "Vyrobily je děti z mateřských a základních škol z Kuřimi a okolí." },
   { title: "Rodinné betlémy", text: "Zapůjčili je obyvatelé Kuřimi a okolí a známí sběratelé." },
@@ -81,8 +75,11 @@ export const nativitySeasons: NativitySeason[] = [
         accessible: true,
       },
     ],
-    // 2025's plan without the tower oratory, with the novelty on the parish courtyard by the gate.
-    planUrl: planUrl(2026),
+    // Drawn in the site's design on the church's floor plan (Kostel_pudorysny rez.pdf), without the tower oratory, with
+    // the novelty on the parish courtyard by the gate. Its image opens in the lightbox. (A released upload is never
+    // replaced, so each version of a plan gets a new file name.)
+    planUrl: `${UPLOADS_PATH}betlemy/2026/orientacni-planek-2026.pdf`,
+    planImage: `${UPLOADS_PATH}betlemy/2026/orientacni-planek-2026.webp`,
     venue: "kurim-kostel",
     novelty: {
       title: "Malovaný betlém br. Milana Dolečka",
@@ -252,7 +249,7 @@ export const nativitySeasons: NativitySeason[] = [
         accessible: true,
       },
     ],
-    planUrl: planUrl(2025),
+    planUrl: `${UPLOADS_PATH}betlemy/orientacni-planek.pdf`,
     venue: "kurim-kostel",
     highlights,
     contest: {

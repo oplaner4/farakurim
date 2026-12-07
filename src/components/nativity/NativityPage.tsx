@@ -119,6 +119,8 @@ export function NativityPage({ seasons, albums, oldSiteResults, renderedAt }: Pr
       <StatusPanel
         status={status}
         planUrl={season.planUrl}
+        planImage={season.planImage}
+        year={season.year}
         hasResults={!!season.contest?.results}
         photo={season.photo}
       />

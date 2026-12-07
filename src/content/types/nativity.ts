@@ -135,6 +135,8 @@ export type NativitySeason = {
   places: NativityPlace[];
   /** "Orientační plánek (PDF)" */
   planUrl: string;
+  /** The plan as an image: the plan buttons open it in the lightbox, with `planUrl` to download. */
+  planImage?: string;
   /** The venue "Navigovat" leads to. */
   venue: VenueId;
   novelty?: NativityNovelty;

@@ -4,9 +4,9 @@ import { venues } from "@/content/venues";
 import { venueMapHref } from "@/lib/shared/links";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PinIcon } from "@/components/ui/icons/contact-icons";
-import { FileIcon } from "@/components/ui/icons/media-icons";
 import { AccessibleIcon } from "@/components/ui/icons/nativity-icons";
 import { NativitySection } from "./NativitySection";
+import { PlanButton } from "./PlanButton";
 
 const tints: Record<NativityPlace["color"], { card: string; shard: string; ink: string; dot: string }> = {
   blue: { card: "bg-blue-tint", shard: "bg-blue", ink: "text-blue-ink", dot: "bg-blue" },
@@ -58,10 +58,15 @@ export function Places({ season }: { season: NativitySeason }) {
         })}
       </div>
       <div className="flex flex-wrap gap-2">
-        <ButtonLink href={season.planUrl} variant="outline-orange" size="small">
-          <FileIcon size={18} />
-          Orientační plánek (PDF)
-        </ButtonLink>
+        <PlanButton
+          url={season.planUrl}
+          image={season.planImage}
+          year={season.year}
+          hashId="planek"
+          variant="outline-orange"
+        >
+          Orientační plánek
+        </PlanButton>
         <ButtonLink href={venueMapHref(venues[season.venue])} variant="outline-orange" size="small">
           <PinIcon size={18} />
           Navigovat

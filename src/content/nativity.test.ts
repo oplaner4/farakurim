@@ -58,7 +58,7 @@ describe("Betlémy (nativity.ts)", () => {
   });
 
   it("gives each season valid dates for the shared scene and the mass", () => {
-    for (const { year, sharedScene, intentionsMass, planUrl } of nativitySeasons) {
+    for (const { year, sharedScene, intentionsMass, planUrl, planImage } of nativitySeasons) {
       const dates = [sharedScene.from, sharedScene.to, ...(intentionsMass ? [intentionsMass.date] : [])];
       expect(
         dates.filter((d) => !isIsoDate(d)),
@@ -68,6 +68,7 @@ describe("Betlémy (nativity.ts)", () => {
       if (intentionsMass) expect(isClock(intentionsMass.time), String(year)).toBe(true);
       expect(/^\d{3} \d{3} \d{3}$/.test(sharedScene.phone), String(year)).toBe(true);
       expect(isUpload(planUrl), String(year)).toBe(true);
+      if (planImage) expect(isUpload(planImage), String(year)).toBe(true);
     }
   });
 
