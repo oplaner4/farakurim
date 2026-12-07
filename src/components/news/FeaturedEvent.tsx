@@ -8,7 +8,7 @@ import { eventAnchor } from "./EventCard";
 import { CalendarIcon, PinIcon } from "@/components/ui/icons/contact-icons";
 import { ImageIcon } from "@/components/ui/icons/media-icons";
 import { PosterPlaceholder } from "@/components/ui/PosterPlaceholder";
-import { PosterLink } from "./PosterLink";
+import { PosterLink } from "@/components/ui/PosterLink";
 
 /**
  * "Doporučujeme" panel (design/DESIGN.md §11.2). Mobile: text, then the poster beside the button

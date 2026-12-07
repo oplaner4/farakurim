@@ -12,8 +12,12 @@ import { LightboxButton, LightboxControls, LightboxShell, LightboxTopBar } from 
 const PLUGINS = [Zoom];
 
 type Props = {
-  /** The poster image, also the "Stáhnout" file. */
+  /** The poster image, also the "Stáhnout" file unless `download` is given. */
   src: string;
+  /** The file "Stáhnout" downloads: the plan's PDF behind its image (Betlémy). */
+  download?: string;
+  /** The top bar's heading, also the dialog's label: "Plakát", "Orientační plánek". */
+  heading?: string;
   title: string;
   alt: string;
   onClose: () => void;
@@ -21,9 +25,10 @@ type Props = {
 
 /**
  * The poster lightbox (design/DESIGN.md §21.3): the poster fitted to the screen, zoomed by the toolbar
- * ("Celý", 150, 200, 300 %), the wheel, +/−, pinch or a double tap, and panned by dragging; "Stáhnout" downloads it.
+ * ("Celý", 150, 200, 300 %), the wheel, +/−, pinch or a double tap, and panned by dragging; "Stáhnout" downloads it
+ * (or its `download` file). The Betlémy plan opens in it too.
  */
-export function PosterLightbox({ src, title, alt, onClose }: Props) {
+export function PosterLightbox({ src, download = src, heading = "Plakát", title, alt, onClose }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const zoomRef = useRef<ZoomRef>(null);
   const [zoom, setZoom] = useState(1);
@@ -31,7 +36,7 @@ export function PosterLightbox({ src, title, alt, onClose }: Props) {
   return (
     <LightboxShell
       variant="poster"
-      label={`Plakát: ${title}`}
+      label={`${heading}: ${title}`}
       closeRef={closeRef}
       slides={[{ src, alt }]}
       index={0}
@@ -43,27 +48,37 @@ export function PosterLightbox({ src, title, alt, onClose }: Props) {
       on={{ zoom: ({ zoom: z }) => setZoom(z) }}
       render={{
         buttonZoom: () => null,
-        controls: () => <PosterControls src={src} title={title} zoom={zoom} zoomRef={zoomRef} closeRef={closeRef} />,
+        controls: () => (
+          <PosterControls
+            download={download}
+            heading={heading}
+            title={title}
+            zoom={zoom}
+            zoomRef={zoomRef}
+            closeRef={closeRef}
+          />
+        ),
       }}
     />
   );
 }
 
 type ControlsProps = {
-  src: string;
+  download: string;
+  heading: string;
   title: string;
   zoom: number;
   zoomRef: RefObject<ZoomRef | null>;
   closeRef: RefObject<HTMLButtonElement | null>;
 };
 
-function PosterControls({ src, title, zoom, zoomRef, closeRef }: ControlsProps) {
+function PosterControls({ download, heading, title, zoom, zoomRef, closeRef }: ControlsProps) {
   const changeZoom = (z: number) => zoomRef.current?.changeZoom(z);
   const zoomed = zoom > 1.01;
   return (
     <LightboxControls>
       {/* Zoomed, the poster pans under the bars, which then cover it. */}
-      <LightboxTopBar heading="Plakát" title={title} closeRef={closeRef} className={clsx(zoomed && "bg-lightbox")} />
+      <LightboxTopBar heading={heading} title={title} closeRef={closeRef} className={clsx(zoomed && "bg-lightbox")} />
       <div
         className={clsx("mt-auto flex flex-col items-center gap-2.5 px-4 pt-3.5 pb-7 md:pb-6", zoomed && "bg-lightbox")}
       >
@@ -98,13 +113,13 @@ function PosterControls({ src, title, zoom, zoomRef, closeRef }: ControlsProps) 
             +
           </LightboxButton>
           <a
-            href={src}
+            href={download}
             download
             className="pointer-events-auto ml-1.5 flex min-h-12 items-center gap-2 rounded-full bg-white px-4.5 text-15 font-bold text-lightbox no-underline hover:bg-lightbox-ink-2 hover:text-lightbox focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <DownloadIcon size={18} />
             <span>
-              Stáhnout<span className="max-md:hidden"> ({fileType(src)})</span>
+              Stáhnout<span className="max-md:hidden"> ({fileType(download)})</span>
             </span>
           </a>
         </div>

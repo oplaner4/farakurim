@@ -12,7 +12,7 @@ import { FileIcon } from "@/components/ui/icons/media-icons";
 import { ExternalLinkIcon } from "@/components/ui/icons/navigation-icons";
 import { POSTER_TINTS, PosterPlaceholder } from "@/components/ui/PosterPlaceholder";
 import { EventNoteLine } from "./EventNoteLine";
-import { PosterLink } from "./PosterLink";
+import { PosterLink } from "@/components/ui/PosterLink";
 
 const tagStyles: Record<EventTagKind, string> = {
   now: "bg-magenta text-white",

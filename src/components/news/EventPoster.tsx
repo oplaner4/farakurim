@@ -4,7 +4,7 @@ import { fileType } from "@/lib/shared/czech";
 import { isImageFile } from "@/lib/shared/lightbox";
 import { ZoomInIcon } from "@/components/ui/icons/media-icons";
 import { PosterPlaceholder } from "@/components/ui/PosterPlaceholder";
-import { PosterLink } from "./PosterLink";
+import { PosterLink } from "@/components/ui/PosterLink";
 
 type Props = {
   poster: NewsEvent["poster"];

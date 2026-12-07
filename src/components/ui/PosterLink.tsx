@@ -17,17 +17,22 @@ type Props = Omit<ComponentProps<"a">, "href" | "onClick"> & {
   /** The event title (the lightbox's top bar). */
   title: string;
   alt: string;
+  /** The lightbox's heading and "Stáhnout" file, when not "Plakát" and the image (PosterLightbox). */
+  heading?: string;
+  download?: string;
 };
 
 /** A link to a poster image that opens the poster lightbox (design/DESIGN.md §21.3) instead. */
-export function PosterLink({ href, hashId, title, alt, children, ...rest }: Props) {
+export function PosterLink({ href, hashId, title, alt, heading, download, children, ...rest }: Props) {
   const open = useLocationHash() === `#${hashId}`;
   return (
     <>
       <a href={href} onPointerEnter={loadLightbox} onClick={openHash(`#${hashId}`)} {...rest}>
         {children}
       </a>
-      {open && <PosterLightbox src={href} title={title} alt={alt} onClose={clearHash} />}
+      {open && (
+        <PosterLightbox src={href} download={download} heading={heading} title={title} alt={alt} onClose={clearHash} />
+      )}
     </>
   );
 }
