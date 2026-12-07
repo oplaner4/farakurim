@@ -16,7 +16,11 @@ const photo = (year: number, name: string) => ({
   large: `${UPLOADS_PATH}betlemy/${year}/${name}-1600.webp`,
 });
 
-const planUrl = `${UPLOADS_PATH}betlemy/orientacni-planek.pdf`;
+/** The plan of a season: 2025's at betlemy/, later ones in betlemy/<year>/ (a released upload is never replaced). */
+const planUrl = (year: number) =>
+  year === 2025
+    ? `${UPLOADS_PATH}betlemy/orientacni-planek.pdf`
+    : `${UPLOADS_PATH}betlemy/${year}/orientacni-planek.pdf`;
 
 const highlights = [
   { title: "Betlémy dětí z MŠ a ZŠ", text: "Vyrobily je děti z mateřských a základních škol z Kuřimi a okolí." },
@@ -77,7 +81,8 @@ export const nativitySeasons: NativitySeason[] = [
         accessible: true,
       },
     ],
-    planUrl,
+    // 2025's plan without the tower oratory, with the novelty on the parish courtyard by the gate.
+    planUrl: planUrl(2026),
     venue: "kurim-kostel",
     novelty: {
       title: "Malovaný betlém br. Milana Dolečka",
@@ -247,7 +252,7 @@ export const nativitySeasons: NativitySeason[] = [
         accessible: true,
       },
     ],
-    planUrl,
+    planUrl: planUrl(2025),
     venue: "kurim-kostel",
     highlights,
     contest: {
