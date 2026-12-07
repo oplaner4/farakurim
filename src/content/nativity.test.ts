@@ -72,14 +72,16 @@ describe("Betlémy (nativity.ts)", () => {
   });
 
   it("links the photos as uploads of the season's own folder", () => {
-    for (const { year, photo, photos, contest, novelty, exhibitors = [] } of nativitySeasons) {
+    for (const { year, photo, photos, contest, novelty, exhibitors = [], videos = [] } of nativitySeasons) {
       const all = [
         photo,
         novelty?.photo,
         ...(photos ?? []),
         ...(contest?.results ?? []).map((r) => r.photo),
         ...exhibitors.map((e) => e.photo),
-      ].flatMap((p) => (p ? [p.small, p.large] : []));
+      ]
+        .flatMap((p) => (p ? [p.small, p.large] : []))
+        .concat(videos.flatMap((v) => (v.poster ? [v.poster] : [])));
       expect(
         all.filter((p) => !isUpload(p) || !p.startsWith(`/uploads/betlemy/${year}/`)),
         String(year),

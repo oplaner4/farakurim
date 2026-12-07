@@ -33,6 +33,6 @@ screenshots plus block positions (`getBoundingClientRect()` of each `section[ari
   quotes, team (every member with a photo) and years (a theme only where known) instead of the placeholders, Betlémy's
   2025 photos (designed placeholders for a season without them) and poster placeholder instead of `[foto betlému]` /
   `[plakát s trasou]`, the exhibitors' and the novelty's real photos, Instagram's real player instead of the mockup's
-  drawn one, designed video posters instead of `[náhled videa]`, and white digits on the
+  drawn one, the reels' cover frames instead of `[náhled videa]`, and white digits on the
   blue 2nd-place circle, and calendar entries: the build
   links every event and keeps a mass in the services calendar when an event shares its time.

@@ -29,8 +29,8 @@ const sharedScene = { since: 2024, maxHeight: "nejvýše 20 cm", where: "do kost
 
 export const nativitySeasons: NativitySeason[] = [
   // The novelty and the exhibitors come from the parish's texts and photos (their own words lightly edited, as in
-  // the design handoff). The videos' titles are shortened from the parish's descriptions; their posters stay designed
-  // placeholders until the parish sends stills.
+  // the design handoff). The videos' titles are shortened from the parish's descriptions; their posters are the reels'
+  // cover frames.
   // The contest and the walk are not known yet: add them (2025's below) once the parish announces them. The opening
   // days follow the city's A2 poster (2609-00032). The intentions mass is the regular Sunday mass, so it needs no
   // schedule exception.
@@ -190,9 +190,21 @@ export const nativitySeasons: NativitySeason[] = [
       highlights[2],
     ],
     videos: [
-      { title: "První pozvánka na výstavu betlémů 2026", url: "https://www.instagram.com/reel/DgN60e5uij-/" },
-      { title: "První betlémy už jsou na faře", url: "https://www.instagram.com/reel/DgiwfsPut5k/" },
-      { title: "Vyfoťte se jako součást betléma", url: "https://www.instagram.com/reel/DglUbSFuxPm/" },
+      {
+        title: "První pozvánka na výstavu betlémů 2026",
+        url: "https://www.instagram.com/reel/DgN60e5uij-/",
+        poster: `${UPLOADS_PATH}betlemy/2026/video-1.webp`,
+      },
+      {
+        title: "První betlémy už jsou na faře",
+        url: "https://www.instagram.com/reel/DgiwfsPut5k/",
+        poster: `${UPLOADS_PATH}betlemy/2026/video-2.webp`,
+      },
+      {
+        title: "Vyfoťte se jako součást betléma",
+        url: "https://www.instagram.com/reel/DglUbSFuxPm/",
+        poster: `${UPLOADS_PATH}betlemy/2026/video-3.webp`,
+      },
     ],
     sharedScene: { ...sharedScene, from: "2026-12-06", to: "2026-12-24" },
     intentionsMass: { date: "2027-01-10", time: "9:30" },
