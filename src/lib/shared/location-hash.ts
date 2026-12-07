@@ -4,6 +4,8 @@
 // in sync. `useLocationHash()` reads it; these helpers change it with `pushState` / `replaceState`, which fire no
 // `hashchange`, so they announce the change with their own event.
 
+import { isModifiedClick } from "./links";
+
 /** Fired after the helpers below change the hash. */
 export const HASH_EVENT = "locationhashchange";
 
@@ -43,3 +45,14 @@ export function clearHash() {
 export function forgetPushedHash() {
   pushed = false;
 }
+
+/**
+ * Click handler of a link that opens a lightbox at `hash` (`"#foto-3"`, `"#video-2"`). A modified click (new tab)
+ * and a visit without JS follow the link's own `href` instead.
+ */
+export const openHash =
+  (hash: string) => (e: Parameters<typeof isModifiedClick>[0] & { preventDefault: () => void }) => {
+    if (isModifiedClick(e)) return;
+    e.preventDefault();
+    pushHash(hash);
+  };

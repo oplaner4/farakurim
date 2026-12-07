@@ -12,8 +12,8 @@ import {
   photoFromHash,
   photoHash,
 } from "@/lib/gallery/albums";
-import { externalLinkAttrs, isModifiedClick } from "@/lib/shared/links";
-import { clearHash, pushHash, replaceHash } from "@/lib/shared/location-hash";
+import { externalLinkAttrs } from "@/lib/shared/links";
+import { clearHash, openHash, replaceHash } from "@/lib/shared/location-hash";
 import { useLocationHash } from "@/hooks/use-location-hash";
 import { useSnapCarousel } from "@/hooks/use-snap-carousel";
 import { ArrowButton } from "@/components/ui/ArrowButton";
@@ -89,11 +89,7 @@ export function AlbumStrip({ album, position }: Props) {
                 {...externalLinkAttrs(album.href)}
                 className="group block aspect-4/3 overflow-hidden rounded-18 lg:rounded-20"
                 onPointerEnter={loadLightbox}
-                onClick={(e) => {
-                  if (isModifiedClick(e)) return;
-                  e.preventDefault();
-                  pushHash(photoHash(album, i + 1));
-                }}
+                onClick={openHash(photoHash(album, i + 1))}
               >
                 <AlbumPhotoTile
                   photo={album.photos?.[i]}

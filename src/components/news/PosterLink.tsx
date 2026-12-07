@@ -2,8 +2,7 @@
 
 import dynamic from "next/dynamic";
 import type { ComponentProps } from "react";
-import { isModifiedClick } from "@/lib/shared/links";
-import { clearHash, pushHash } from "@/lib/shared/location-hash";
+import { clearHash, openHash } from "@/lib/shared/location-hash";
 import { useLocationHash } from "@/hooks/use-location-hash";
 
 // The lightbox library loads with the first poster opened (or hovered).
@@ -25,16 +24,7 @@ export function PosterLink({ href, hashId, title, alt, children, ...rest }: Prop
   const open = useLocationHash() === `#${hashId}`;
   return (
     <>
-      <a
-        href={href}
-        onPointerEnter={loadLightbox}
-        onClick={(e) => {
-          if (isModifiedClick(e)) return;
-          e.preventDefault();
-          pushHash(`#${hashId}`);
-        }}
-        {...rest}
-      >
+      <a href={href} onPointerEnter={loadLightbox} onClick={openHash(`#${hashId}`)} {...rest}>
         {children}
       </a>
       {open && <PosterLightbox src={href} title={title} alt={alt} onClose={clearHash} />}

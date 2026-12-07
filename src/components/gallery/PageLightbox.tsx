@@ -1,12 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { MouseEvent } from "react";
 import type { AlbumPhoto } from "@/content/types/gallery";
 import type { PhotoLabel } from "./PhotoLightbox";
 import { photoFromHash, photoHash } from "@/lib/shared/lightbox";
-import { isModifiedClick } from "@/lib/shared/links";
-import { clearHash, pushHash, replaceHash } from "@/lib/shared/location-hash";
+import { clearHash, openHash, replaceHash } from "@/lib/shared/location-hash";
 import { useLocationHash } from "@/hooks/use-location-hash";
 
 // The lightbox library loads with the first photo opened, hovered or focused.
@@ -17,11 +15,7 @@ const PhotoLightbox = dynamic(() => loadPageLightbox().then((m) => m.PhotoLightb
  * Click handler of a link to the N-th photo (1-based): opens the lightbox at `#foto-N`. A modified click (new tab)
  * and a visit without JS follow the link to the photo file.
  */
-export const openPagePhoto = (n: number) => (e: MouseEvent) => {
-  if (isModifiedClick(e)) return;
-  e.preventDefault();
-  pushHash(photoHash(n));
-};
+export const openPagePhoto = (n: number) => openHash(photoHash(n));
 
 type Props = {
   name: string;

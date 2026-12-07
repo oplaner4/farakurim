@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CopyButton } from "@/components/ui/CopyButton";
-import { ChevronDownIcon, ExternalLinkIcon } from "@/components/ui/icons/navigation-icons";
+import { Disclosure } from "@/components/ui/Disclosure";
+import { ExternalLinkIcon } from "@/components/ui/icons/navigation-icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { PulsYear, SupportPage } from "@/content/types/support";
 import { formatCzk, formatShortDate } from "@/lib/shared/czech";
@@ -25,11 +26,11 @@ const amount = (value: number | null) => (value === null ? "–" : formatCzk(val
 /** Fond PULS by year, as on the old site; collapsed, so the card stays short. */
 function PulsTable({ years }: { years: PulsYear[] }) {
   return (
-    <details className="group border-t border-line">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-15 font-bold text-blue-ink">
-        Příspěvky farnosti podle let
-        <ChevronDownIcon size={18} className="group-open:rotate-180 motion-safe:transition-transform" />
-      </summary>
+    <Disclosure
+      summary="Příspěvky farnosti podle let"
+      className="border-t border-line"
+      summaryClassName="min-h-11 text-blue-ink"
+    >
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-14">
           <thead>
@@ -62,7 +63,7 @@ function PulsTable({ years }: { years: PulsYear[] }) {
           </tbody>
         </table>
       </div>
-    </details>
+    </Disclosure>
   );
 }
 
