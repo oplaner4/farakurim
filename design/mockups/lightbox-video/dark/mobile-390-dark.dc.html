@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Lightbox – video z Instagramu – mobil, tmavý režim</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oxygen:wght@300;400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1118}
+a{color:#FFFFFF}
+</style>
+</helmet>
+<div role="dialog" aria-modal="true" aria-label="Video {{n}} z 3: {{title}}" style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #0B1118; color: #FFFFFF; font-family: Oxygen, 'Segoe UI', 'Helvetica Neue', sans-serif; font-size: 16px; line-height: 1.5; overflow: hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px">
+    <div style="display: flex; flex-direction: column; min-width: 0; line-height: 1.3">
+      <span style="font-size: 15px; font-weight: 700">Video {{n}} / 3</span>
+      <span style="font-size: 14px; color: #C3CCD8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{title}}</span>
+    </div>
+    <a href="/betlemy#videa" aria-label="Zavřít (Esc)" style="flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: rgba(255,255,255,0.14); color: #FFFFFF; cursor: pointer; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+  </div>
+  <div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px 12px"><div aria-label="Přehrávač Instagramu" style="flex: none; width: 342px; border-radius: 12px; background: #FFFFFF; color: #1B2533; overflow: hidden; font-size: 14px"><div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #E6EAF0; border: 2px solid #F39200; box-sizing: border-box"></span><strong style="flex: 1; min-width: 0">[účet na Instagramu]</strong><span style="padding: 6px 12px; border-radius: 8px; background: #EAF3FB; color: #165A93; font-weight: 700; font-size: 13px">Zobrazit profil</span></div><div role="img" aria-label="Video {{n}} z 3: {{title}}" style="aspect-ratio: 4 / 5; background: #DCEBF8; color: #165A93; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-weight: 700"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg>[přehrávač Instagramu – video {{n}}]</div><div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px"><strong style="color: #165A93">Zobrazit víc na Instagramu</strong><span aria-hidden="true" style="height: 8px; width: 80%; border-radius: 4px; background: #E6EAF0"></span><span aria-hidden="true" style="height: 8px; width: 55%; border-radius: 4px; background: #E6EAF0"></span></div></div></div>
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 16px 28px"><div style="display: flex; align-items: center; gap: 10px"><button type="button" aria-label="Předchozí video" onClick="{{prev}}" style="flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: rgba(255,255,255,0.14); color: #FFFFFF; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><a href="{{url}}" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: #FFFFFF; color: #0B1118; font-size: 15px; font-weight: 700; text-decoration: none">Otevřít na Instagramu<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a><button type="button" aria-label="Další video" onClick="{{next}}" style="flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: rgba(255,255,255,0.14); color: #FFFFFF; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div><span style="font-size: 13px; color: #9AA6B5">Přejeďte prstem na další video</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const V = [['[Název videa 1]', 'https://www.instagram.com/reel/DgN60e5uij-/'], ['[Název videa 2]', 'https://www.instagram.com/reel/DgiwfsPut5k/'], ['[Název videa 3]', 'https://www.instagram.com/reel/DglUbSFuxPm/']];
+    const i = st.i || 0, go = (k) => this.setState({ i: (k + V.length) % V.length });
+    return {
+      n: i + 1, title: V[i][0], url: V[i][1],
+      prev: () => go(i - 1), next: () => go(i + 1)
+    };
+  }
+}
+</script>
+</body>
+</html>

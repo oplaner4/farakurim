@@ -38,6 +38,7 @@ Every page has a **light and a dark theme**.
 | `mockups/tabor-o-taboru/`, `mockups/tabor-vedouci/`, `mockups/tabor-kontakt/`, `mockups/tabor-rocniky/`, `mockups/lightbox-tym/` (each `{light,dark}`) | Tábor (section 29), and a leader's photo in the lightbox (29.3) |
 | `mockups/betlemy/`, `mockups/betlemy-pred-zahajenim/`, `mockups/betlemy-po-skonceni/` (each `{light,dark}`) | Betlémy `/betlemy` during, before and after the exhibition (section 30) |
 | `mockups/komponenty/sezonni-menu.dc.html` (+ `-dark`) | The seasonal main-menu item (4.1a) |
+| `mockups/lightbox-video/{light,dark}/` | The video lightbox with an Instagram reel (section 30, Betlémy ve videu) |
 | `assets/logo-farnost-kurim.svg` | Cleaned logo (also the future favicon) |
 
 Desktop mockups are fluid with content max-width 1200 px; mobile and tablet are
@@ -1376,9 +1377,9 @@ the opening days entered in the admin:
 
 | State | When | Order of blocks |
 |---|---|---|
-| **Před zahájením** | from 1. 11. to the first opening day | header, "Na této stránce", status, Společný betlém, Otevírací doba, Kde, Putování, Co uvidíte, Soutěž, Modlitba, Z minulých ročníků, Proč betlémy |
-| **Během výstavy** | first – last opening day | header, "Na této stránce", status, Otevírací doba, Kde, Co uvidíte, Soutěž, Společný betlém, Putování, Modlitba, Z minulých ročníků, Proč betlémy |
-| **Po skončení** | from the day after the last opening day (also out of season, reached from the footer) | header, "Na této stránce", status, Výsledky soutěže, Fotografie, Modlitba (only the mass date), Proč betlémy |
+| **Před zahájením** | from 1. 11. to the first opening day | header, "Na této stránce", status, Společný betlém, Otevírací doba, Kde, Putování, Co uvidíte, Videa, Soutěž, Modlitba, Z minulých ročníků, Proč betlémy |
+| **Během výstavy** | first – last opening day | header, "Na této stránce", status, Otevírací doba, Kde, Co uvidíte, Videa, Soutěž, Společný betlém, Putování, Modlitba, Z minulých ročníků, Proč betlémy |
+| **Po skončení** | from the day after the last opening day (also out of season, reached from the footer) | header, "Na této stránce", status, Výsledky soutěže, Děkujeme vystavovatelům, Fotografie, Videa, Modlitba (only the mass date), Proč betlémy |
 
 ### 30.2 Blocks
 
@@ -1388,9 +1389,20 @@ the opening days entered in the admin:
   - before: white pill "Výstava začne za 21 dní", H2 "Zahájení v sobotu 19. prosince ve 14:00", the places and the last day; buttons **"Přinést figurku do betlému"** (orange fill, dark text) and "Otevírací doba";
   - during, on an opening day: green pill "Právě otevřeno" (`role="status"`) while open, H2 "Dnes otevřeno 14:00–17:00", and "Příště …"; on other days "Příště otevřeno v pátek 1. ledna 14:00–17:00". Buttons **"Plánek výstavy (PDF)"** and "Kde co najdete";
   - after: "Výstava 2026 skončila", H2 "Děkujeme za návštěvu!", buttons "Výsledky soutěže" and "Fotografie z výstavy".
-- **Otevírací doba:** a list box (radius 18), one row per opening day: weekday + date, hours (bold, `#8A4B00`), and an optional note (zahájení, komentovaná prohlídka, vánoční příběh se scholou, poslední den). Today: green tint row with a "dnes" pill; past days at 55 % opacity. Under it the 24. 12. note.
-- **Kde výstavu najdete:** two cards with a corner shard: **Kostel sv. Maří Magdaleny** (blue tint: pod kůrem, venku u věže, dvě oratoře v 1. patře s vlastními vchody) and **Fara – sbírka Zdeňka Jílka** (green tint: sál v přízemí, vstup bočním vchodem dřevěnou brankou, white pill "Bezbariérový vstup"). Buttons "Orientační plánek (PDF)" and "Navigovat".
-- **Co uvidíte:** a featured panel (orange tint) for the year's guest collection – "Novinka na faře" pill, H3, short text, material chips, the guided tour (date, time, place) in a white row, and "Vystavují také" (name · place, what) as a list; then three small surface cards: Betlémy dětí z MŠ a ZŠ, Rodinné betlémy, Venkovní betlém ZŠ DiviZna.
+- **Otevírací doba:** a list box (radius 18), one row per opening day: weekday + date, hours (bold, `#8A4B00`), and an optional note (zahájení, vánoční příběh se scholou, poslední den). Today: green tint row with a "dnes" pill; past days at 55 % opacity. Under it the 24. 12. note.
+- **Kde výstavu najdete:** two cards with a corner shard: **Kostel sv. Maří Magdaleny** (blue tint: pod kůrem, venku u věže, dvě oratoře v 1. patře s vlastními vchody) and **Fara** (green tint: sál v přízemí, vstup bočním vchodem dřevěnou brankou, white pill "Bezbariérový vstup"). Buttons "Orientační plánek (PDF)" and "Navigovat".
+- **Co uvidíte:**
+  - **Novinka roku** – a featured panel (orange tint, corner shard): 4:3 photo of the nativity, pill "Novinka roku · největší betlém výstavy", H3 (e.g. "Malovaný betlém br. Milana Dolečka"), short text, where to find it (`[upřesníme]` in the mockup), and a white "O autorovi" box with a short bio (on mobile a collapsed `<details>` "O autorovi"). Desktop: photo left, text right; tablet/mobile stacked.
+  - **Betlemáři, kteří nám zapůjčili betlémy** – H3, one lead line with the total ("…přivezli **kolem 150 betlémů**"), then a card grid (1 / 2 / 3 columns). Desktop/tablet card: 4:3 photo, tag pill (technique, e.g. "mechanické betlémy"), name (H4), place, a 2–3 line teaser in the third person, and a `<details>` "Celý medailonek" (chevron) with the exhibitor's own words (lightly edited). Mobile card: compact – 88 px thumbnail beside name, place and tag; the teaser (bold) and the full text are both inside "Celý medailonek", so the list stays short. A card without a full text has no expander. No per-exhibitor counts.
+  - Then three small surface cards: Betlémy dětí z MŠ a ZŠ (with the total, "**Kolem 30 betlémů** vyrobily děti…"), Rodinné betlémy (lent by people from Kuřim and around), Venkovní betlém ZŠ DiviZna.
+- **Děkujeme vystavovatelům** (after state only, after Výsledky soutěže): H2, one line of thanks and name pills (name + place as written on the card, e.g. "Bohumil Dušek z Prahy") – the novelty author first, then the exhibitors. The "Poděkování" chip in "Na této stránce" links here.
+- **Betlémy ve videu** (all states; after Co uvidíte, in the after state after Fotografie; chip "Videa" in "Na této stránce"): H2, one lead line, cards of Instagram reels and a privacy note.
+  - **Click-to-load:** nothing from Instagram loads on the page. Each card shows our own poster (9:16, radius 18, an orange play circle, a white "Reel · Instagram" pill) and is a link-button labelled "Přehrát video: {title} (otevře přehrávač Instagramu)".
+  - **Tap → video lightbox** (the section 21 lightbox, mockup `mockups/lightbox-video/`): top bar "Video n / 3" + title and Zavřít; in the middle Instagram's own embed (`instagram.com/reel/{id}/embed`, loaded only now; width about 340–400 px, it brings its own header and footer); Předchozí / Další video (sides on tablet/desktop, bottom bar on mobile, swipe on mobile, ← → and Esc on the keyboard); a white "Otevřít na Instagramu ↗" pill. One video → no prev/next (as in 21).
+  - Under each card: the title (H3) and "Otevřít na Instagramu ↗" (new window) as a fallback.
+  - Layout: desktop three 280 px columns (left-aligned), tablet 3 columns, mobile a horizontal swipe row of 200 px cards with scroll snap.
+  - Note under the list (info icon, muted): "Video se načte z Instagramu až po klepnutí na přehrát. Instagram pak může ukládat cookies."
+  - The account must be public. Store the clean reel URL without tracking parameters (`https://www.instagram.com/reel/DgN60e5uij-/`).
 - **Soutěž o nej betlém** (blue): before/during a blue-tint card explaining the contest of the 3rd classes and that visitors vote at the exhibition, with number tiles (tříd, obcí). After: **results** – a one-line summary (classes, ballots, invalid ballots) and a podium of 3 cards (place in a coloured circle, class, school, photo of the nativity, teacher, votes); 1 / 3 / 3 columns.
 - **Společný kuřimský betlém** (green tint): what to bring, three white facts (Výška: nejvýše 20 cm · Kdy: 6.–24. 12. · Kam: do kostela v Kuřimi) and a "Dotazy" box with the phone as a `tel:` link. Shown first in the "before" state, because that's when people need it.
 - **Betlémské putování Kuřimí** (magenta): text with the number of nativities, two cards (Pro děti: collecting letters from the stars; Pro dospělé), the date and start of the route (`[upřesníme]` in the mockup) and the poster with the route (opens in the poster lightbox, section 21).
@@ -1405,7 +1417,10 @@ the opening days entered in the admin:
 | season / year, ročník | "Advent a Vánoce 2026 · 7. ročník" |
 | opening days[] | date, from–to, note; drive the states (30.1), the status panel and the seasonal menu item (4.1a) |
 | places[] | name, address, notes (list), accessibility flag, map query; plan PDF |
-| guest collection | title, text, materials (chips), guided tour (date, time, place), exhibitors[] (name, place, what) |
+| totals | approx. number of nativities from exhibitors ("kolem 150") and from schools and nurseries ("kolem 30") |
+| videos[] | title, Instagram reel URL (clean, public account), poster image (our own still), optional length |
+| novelty | title, text, where, photo, author (name, place, bio) |
+| exhibitors[] | name, place, tag (technique), teaser (3rd person), full text (own words, optional), photo; order as entered. Exhibitors without a text yet are left out. Photos of people only with consent. |
 | contest | text; after the exhibition: classes count, ballots, invalid, results[] (place, class, school, teacher, votes, photo) |
 | shared nativity | text, max height, from–to, where, phone |
 | walk (putování) | text, number of nativities, date and start, poster image |
