@@ -76,7 +76,7 @@ export const nativitySeasons: NativitySeason[] = [
       {
         name: "Fara",
         address: "Křížkovského 55/5",
-        notes: ["sál v přízemí", "vstup bočním vchodem dřevěnou brankou"],
+        notes: ["sál v přízemí", "vstup branou přes farní dvorek"],
         color: "green",
         accessible: true,
       },
