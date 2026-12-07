@@ -29,19 +29,51 @@ export type NativityPlace = {
   accessible?: boolean;
 };
 
-/** "Vystavují také": who lent a nativity scene, where from and what it is. */
-export type NativityExhibitor = { name: string; place: string; work: string };
+/** A photo of the season's exhibition, uploaded to betlemy/<year>/, with its alt text. */
+export type NativityPhoto = AlbumPhoto & { alt: string };
 
-/** The year's guest collection, the featured panel of "Co uvidíte". */
-export type NativityGuestCollection = {
-  /** The pill above the title: "Novinka na faře". */
-  label: string;
+/** "Novinka roku": the year's featured nativity scene, the first panel of "Co uvidíte". */
+export type NativityNovelty = {
   title: string;
   text: string;
-  /** The material chips. */
-  materials: string[];
-  tour?: { title: string; date: IsoDate; from: ClockTime; to: ClockTime; place: string };
-  exhibitors: NativityExhibitor[];
+  /** Where the visitors find it, after the text: "Najdete ho na farním dvorku." */
+  where?: string;
+  photo?: NativityPhoto;
+  author: {
+    /** As in the thanks: "br. Milan Doleček". */
+    name: string;
+    /** "z Vranova u Brna" */
+    place: string;
+    /** "O autorovi" */
+    bio: string;
+  };
+};
+
+/**
+ * One card of "Betlemáři, kteří nám zapůjčili betlémy", in the order entered. Exhibitors without a text yet are left
+ * out; photos of people only with their consent.
+ */
+export type NativityExhibitor = {
+  name: string;
+  /** After the name, with its preposition: "z Prahy". Left out when the name says it ("Kuřimské ženy z paličkování"). */
+  place?: string;
+  /** The technique pill: "mechanické betlémy". */
+  tag: string;
+  /** Two or three lines in the third person. */
+  teaser: string;
+  /** "Celý medailonek": the exhibitor's own words, lightly edited, one string per paragraph. */
+  text?: string[];
+  /** A photo of their nativity scene, 4:3. */
+  photo?: AlbumPhoto;
+};
+
+/** An Instagram reel of "Betlémy ve videu", played in the video lightbox only after a click. */
+export type NativityVideo = {
+  title: string;
+  /** The clean reel URL of a public account, without tracking parameters: https://www.instagram.com/reel/<id>/. */
+  url: string;
+  /** Our own still, 9:16; a designed placeholder until there is one. */
+  poster?: string;
 };
 
 /** One of the three places on the podium of "Soutěž o nej betlém". */
@@ -105,9 +137,15 @@ export type NativitySeason = {
   planUrl: string;
   /** The venue "Navigovat" leads to. */
   venue: VenueId;
-  guest?: NativityGuestCollection;
-  /** The small cards under the guest collection. */
-  highlights: { title: string; text: string }[];
+  novelty?: NativityNovelty;
+  /** "Betlemáři, kteří nám zapůjčili betlémy"; also named in "Děkujeme vystavovatelům" after the exhibition. */
+  exhibitors?: NativityExhibitor[];
+  /** What the exhibitors brought, in bold in the lead line: "kolem 150 betlémů". */
+  exhibitorsTotal?: string;
+  /** The small cards at the end of "Co uvidíte"; `count` starts the text in bold ("Kolem 30 betlémů"). */
+  highlights: { title: string; text: string; count?: string }[];
+  /** "Betlémy ve videu"; the block is left out without videos. */
+  videos?: NativityVideo[];
   /** "Soutěž o nej betlém"; the block is left out until the contest is known. */
   contest?: NativityContest;
   sharedScene: NativitySharedScene;
@@ -116,7 +154,7 @@ export type NativitySeason = {
   /** The mass for the intentions written at the exhibition; its date "upřesníme" until it is known. */
   intentionsMass?: NativityIntentionsMass;
   /** The status panel's photo, uploaded to betlemy/<year>/; a designed placeholder until there is one. */
-  photo?: AlbumPhoto & { alt: string };
+  photo?: NativityPhoto;
   /** Photos from the season's album, shown after the exhibition (6, the first ones in the grid, all in the lightbox). */
   photos?: AlbumPhoto[];
 };

@@ -92,6 +92,7 @@
   --color-shadow-cover: rgb(168 88 0 / 0.18);
   --color-shadow-poster: rgb(214 11 81 / 0.12); /* Aktuality featured poster */
   --color-shadow-page: rgb(27 37 51 / 0.12); /* Petrklíč pages and archive covers */
+  --color-shadow-play: rgb(0 0 0 / 0.18); /* the play circle on a video poster (same in both themes) */
   --color-field-line: #7d8a9b; /* text input border, 3:1 on both backgrounds (same in both themes) */
 
   /* Lightbox (design/DESIGN.md §21): near-black with white text, the same in both themes. */
@@ -189,6 +190,7 @@
   --shadow-page: 0 6px 18px var(--color-shadow-page);
   --shadow-badge: 0 1px 3px var(--color-shadow-page); /* the magnifier badge on a team photo (Tábor – Vedoucí) */
   --shadow-menu: 0 16px 32px var(--color-shadow-page); /* desktop "Více" panel over the page */
+  --shadow-play: 0 4px 14px var(--color-shadow-play); /* the play circle of Betlémy ve videu */
 
   --aspect-a4: 1 / 1.414; /* Petrklíč covers and pages */
 

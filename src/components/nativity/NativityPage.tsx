@@ -17,32 +17,39 @@ import { Places } from "./Places";
 import { Prayer } from "./Prayer";
 import { SharedScene } from "./SharedScene";
 import { StatusPanel } from "./StatusPanel";
+import { Thanks } from "./Thanks";
+import { Videos } from "./Videos";
 import { Walk } from "./Walk";
 import { WhatToSee } from "./WhatToSee";
 import { WhyNativity } from "./WhyNativity";
 
-type Block = "doba" | "kde" | "co" | "soutez" | "figurka" | "putovani" | "modlitba" | "foto";
+type Block = "doba" | "kde" | "co" | "videa" | "soutez" | "figurka" | "putovani" | "modlitba" | "dekujeme" | "foto";
 
-/** The blocks of each state in their order (design/DESIGN.md §30.1); the anchor pills list all but the photos. */
+/** The blocks of each state in their order (design/DESIGN.md §30.1). */
 const ORDER: Record<ExhibitionState, Block[]> = {
-  before: ["figurka", "doba", "kde", "putovani", "co", "soutez", "modlitba", "foto"],
-  during: ["doba", "kde", "co", "soutez", "figurka", "putovani", "modlitba", "foto"],
-  after: ["soutez", "foto", "modlitba"],
+  before: ["figurka", "doba", "kde", "putovani", "co", "videa", "soutez", "modlitba", "foto"],
+  during: ["doba", "kde", "co", "videa", "soutez", "figurka", "putovani", "modlitba", "foto"],
+  after: ["soutez", "dekujeme", "foto", "videa", "modlitba"],
 };
+
+/** The blocks without an anchor pill: "Z minulých ročníků" before and during, the mass after the exhibition. */
+const UNLISTED: Record<ExhibitionState, Block[]> = { before: ["foto"], during: ["foto"], after: ["modlitba"] };
 
 const ANCHOR_LABELS: Record<Block, string> = {
   doba: "Otevírací doba",
   kde: "Kde",
   co: "Co uvidíte",
+  videa: "Videa",
   soutez: "Soutěž",
   figurka: "Společný betlém",
   putovani: "Putování",
   modlitba: "Modlitba",
+  dekujeme: "Poděkování",
   foto: "Fotografie",
 };
 
-/** After the exhibition the pills name what the blocks have become. */
-const AFTER_LABELS: Partial<Record<Block, string>> = { soutez: "Výsledky soutěže", modlitba: "Poděkování" };
+/** After the exhibition the contest pill names its results. */
+const AFTER_LABELS: Partial<Record<Block, string>> = { soutez: "Výsledky soutěže" };
 
 type Props = {
   /** The seasons the page can show from the build day on, newest first. */
@@ -67,15 +74,19 @@ export function NativityPage({ seasons, albums, oldSiteResults, renderedAt }: Pr
   const photosTitle = `Výstava betlémů ${season.year}`;
   const album = albums.find((a) => a.year === season.year);
 
-  // A block whose content is not known yet (the contest, the walk) is left out, pill included.
+  // A block whose content is not known yet (the contest, the walk, the videos) is left out, pill included.
   const blocks: Record<Block, ReactNode> = {
     doba: <OpeningHours season={season} today={today} />,
     kde: <Places season={season} />,
     co: <WhatToSee season={season} />,
+    videa: season.videos && <Videos videos={season.videos} />,
     soutez: season.contest && <Contest contest={season.contest} voting={state === "during"} after={after} />,
     figurka: <SharedScene scene={season.sharedScene} />,
     putovani: season.walk && <Walk walk={season.walk} />,
     modlitba: <Prayer mass={season.intentionsMass} after={after} today={today} />,
+    dekujeme: (season.novelty || season.exhibitors) && (
+      <Thanks novelty={season.novelty} exhibitors={season.exhibitors} />
+    ),
     foto: (
       <Photos
         year={season.year}
@@ -90,7 +101,7 @@ export function NativityPage({ seasons, albums, oldSiteResults, renderedAt }: Pr
   };
   const order = ORDER[state].filter((id) => blocks[id]);
   const anchors = order
-    .filter((id) => after || id !== "foto")
+    .filter((id) => !UNLISTED[state].includes(id))
     .map((id) => ({ id, label: (after && AFTER_LABELS[id]) || ANCHOR_LABELS[id] }));
 
   return (

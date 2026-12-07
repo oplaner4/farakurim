@@ -2,17 +2,17 @@
 
 import { clsx } from "clsx";
 import { type RefObject, useRef } from "react";
-import { useController, useLightboxState, type RenderSlideProps } from "yet-another-react-lightbox";
+import { isImageSlide, useController, useLightboxState, type RenderSlideProps } from "yet-another-react-lightbox";
 import type { PhotoSet } from "@/content/types/gallery";
 import { photoAlt } from "@/lib/gallery/albums";
 import { formatLongDate } from "@/lib/shared/czech";
 import { thumbStart } from "@/lib/shared/lightbox";
 import { NEW_TAB } from "@/lib/shared/links";
-import { ChevronLeftIcon, ChevronRightIcon, ExternalLinkIcon } from "@/components/ui/icons/navigation-icons";
+import { ExternalLinkIcon } from "@/components/ui/icons/navigation-icons";
 import {
-  LightboxButton,
   LightboxControls,
   LightboxShell,
+  LightboxStepButton,
   LightboxTopBar,
   lightboxButton,
 } from "@/components/ui/Lightbox";
@@ -61,7 +61,7 @@ export function PhotoLightbox({ album, index, position, onView, onClose, labels,
 
   // An album without photo URLs shows the strip's placeholders, 4:3 in the free space.
   const renderSlide = ({ slide, rect }: RenderSlideProps) => {
-    if (slide.src) return undefined;
+    if (!isImageSlide(slide) || slide.src) return undefined;
     const width = Math.min(rect.width, (rect.height * 4) / 3);
     const i = slides.indexOf(slide as (typeof slides)[number]);
     return (
@@ -87,7 +87,7 @@ export function PhotoLightbox({ album, index, position, onView, onClose, labels,
       // One photo: nothing to swipe to.
       carousel={{ finite: count === 1 }}
       close={onClose}
-      on={{ view: ({ index: i }) => onView(i) }}
+      onView={onView}
       render={{
         slide: renderSlide,
         // The photo is at most 760 px wide on tablet and 1040 px on desktop (§21.1).
@@ -108,21 +108,16 @@ type ControlsProps = Pick<Props, "album" | "position" | "labels" | "hint"> & {
 
 function PhotoControls({ album, position, closeRef, labels, hint }: ControlsProps) {
   const { currentIndex } = useLightboxState();
-  const { prev, next } = useController();
   const count = album.photoCount;
   const single = count === 1;
   const date = album.date && formatLongDate(album.date);
   const label = labels?.[currentIndex];
 
-  const prevButton = (className: string) => (
-    <LightboxButton label="Předchozí fotografie" align="start" placement={className} onClick={() => prev()}>
-      <ChevronLeftIcon size={24} />
-    </LightboxButton>
+  const prevButton = (placement: string) => (
+    <LightboxStepButton direction="prev" label="Předchozí fotografie" placement={placement} />
   );
-  const nextButton = (className: string) => (
-    <LightboxButton label="Další fotografie" placement={className} onClick={() => next()}>
-      <ChevronRightIcon size={24} />
-    </LightboxButton>
+  const nextButton = (placement: string) => (
+    <LightboxStepButton direction="next" label="Další fotografie" placement={placement} />
   );
 
   return (

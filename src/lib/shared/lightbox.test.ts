@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { isImageFile, photoFromHash, photoHash, thumbStart, zoomLabel, zoomStep } from "./lightbox";
+import {
+  isImageFile,
+  photoFromHash,
+  photoHash,
+  thumbStart,
+  videoFromHash,
+  videoHash,
+  zoomLabel,
+  zoomStep,
+} from "./lightbox";
 
 describe("poster zoom", () => {
   it("labels the fitted size and percentages", () => {
@@ -46,5 +55,15 @@ describe("photo hash", () => {
     expect(photoFromHash("#foto-0", 19)).toBeNull();
     expect(photoFromHash("#foto-20", 19)).toBeNull();
     expect(photoFromHash("#obsah", 19)).toBeNull();
+    expect(photoFromHash("#foto-1.5", 19)).toBeNull();
+    expect(photoFromHash("#foto-", 19)).toBeNull();
+  });
+
+  it("links and reads the videos apart from the photos", () => {
+    expect(videoHash(2)).toBe("#video-2");
+    expect(videoFromHash(videoHash(2), 3)).toBe(1);
+    expect(videoFromHash("#video-4", 3)).toBeNull();
+    expect(videoFromHash(photoHash(2), 3)).toBeNull();
+    expect(photoFromHash(videoHash(2), 3)).toBeNull();
   });
 });

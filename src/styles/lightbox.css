@@ -47,3 +47,17 @@
     padding: --spacing(24) --spacing(6) --spacing(31);
   }
 }
+
+/* Videos: the top bar; the side arrows from tablet; at the bottom the Instagram pill with the hint, on mobile between
+   the arrows. The embed keeps its own width (about 340–380 px). */
+.lightbox-video .yarl__slide {
+  padding: --spacing(18) --spacing(3) --spacing(30);
+
+  @variant md {
+    padding: --spacing(20) --spacing(24) --spacing(27);
+  }
+
+  @variant lg {
+    padding: --spacing(22) --spacing(28) --spacing(28);
+  }
+}

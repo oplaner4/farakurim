@@ -146,7 +146,13 @@ build-time next mass.
   the years' Zonerama albums, also the season's own album after it. A season's photos (the status panel's
   `photo`, the `photos` shown after the exhibition, which open the page's lightbox at `#foto-N`, and the podium's) are
   uploaded to `betlemy/<year>/`, chosen from the year's album; without them, and for the route poster, designed
-  placeholders stand in. Add the next season before 1. 11.
+  placeholders stand in. "Co uvidíte" shows the season's `novelty` (Novinka roku, with its author's bio) and its
+  `exhibitors` in the order entered (a card each: technique tag, a third-person teaser, their own words as "Celý
+  medailonek"; leave out an exhibitor without a text yet, and publish photos of people only with consent); after the
+  exhibition the same names (author first) are the pills of "Děkujeme vystavovatelům". `videos` are Instagram reels
+  stored as clean reel URLs (`isReelUrl()`, a public account): nothing loads from Instagram until a poster opens the
+  video lightbox at `#video-N`, which embeds `…/reel/<id>/embed` (named on the privacy page). Add the next season
+  before 1. 11.
 - The seasonal main-menu item (design §4.1a): Petrklíč's place shows Betlémy from 1. 11. to the exhibition's last day
   and Tábor from 1. 3. to `nextCamp.end` (none while the end is unset), computed from the content by
   `server/seasonal-nav.ts` (`seasonalPeriods()`) and picked in the browser by `SeasonalNavItem`.
@@ -182,4 +188,5 @@ Most uploaded files are staged by the content scripts. These are placed by hand 
 - `tabor/vedouci/`: the Tábor team photos (WebP 4:5, `small` 320 px, `large` 720 px);
 - `tabor/rocniky/<year>.webp`: the Ročníky cover photos (800 px wide);
 - `betlemy/`: the exhibition's plan (`orientacni-planek.pdf`), and `betlemy/<year>/` the season's photos (WebP, 800 and
-  1600 px wide: `vystava`, `foto-N` and `soutez-N`, chosen from the year's Zonerama album and the contest results).
+  1600 px wide: `vystava`, `foto-N` and `soutez-N`, chosen from the year's Zonerama album and the contest results;
+  `novinka` and one per exhibitor named after them, `dusek`, from the parish's photos; a video's 9:16 poster).

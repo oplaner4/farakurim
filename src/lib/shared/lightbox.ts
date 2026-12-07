@@ -25,15 +25,27 @@ export const isImageFile = (file: string) => IMAGE_EXTENSIONS.includes(`.${fileT
 export const thumbStart = (index: number, count: number, size: number) =>
   Math.max(0, Math.min(count - size, index - Math.floor(size / 2)));
 
+/** Hash of the N-th item (1-based) of a page's lightbox: "#foto-3", "#video-2". */
+const itemHash = (prefix: string, n: number) => `#${prefix}-${n}`;
+
+/** The item (0-based) a hash with `prefix` opens, or `null` when it is not one of the `count` items. */
+function itemFromHash(prefix: string, hash: string, count: number): number | null {
+  const match = new RegExp(`^#${prefix}-(\\d+)$`).exec(hash);
+  const n = match ? Number(match[1]) : 0;
+  return n >= 1 && n <= count ? n - 1 : null;
+}
+
 /**
  * Hash of the N-th photo (1-based) open in the lightbox of a page with one set of photos (a group page, Vedoucí):
  * "#foto-3".
  */
-export const photoHash = (n: number) => `#foto-${n}`;
+export const photoHash = (n: number) => itemHash("foto", n);
 
 /** The photo (0-based) a hash opens, or `null` when it is not one of the `count` photos. */
-export function photoFromHash(hash: string, count: number): number | null {
-  const match = /^#foto-(\d+)$/.exec(hash);
-  const n = match ? Number(match[1]) : 0;
-  return n >= 1 && n <= count ? n - 1 : null;
-}
+export const photoFromHash = (hash: string, count: number) => itemFromHash("foto", hash, count);
+
+/** Hash of the N-th video (1-based) open in the video lightbox (Betlémy ve videu, §30.2): "#video-2". */
+export const videoHash = (n: number) => itemHash("video", n);
+
+/** The video (0-based) a hash opens, or `null` when it is not one of the `count` videos. */
+export const videoFromHash = (hash: string, count: number) => itemFromHash("video", hash, count);

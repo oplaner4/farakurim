@@ -64,11 +64,15 @@ export default function PrivacyPage() {
               <strong>Mapy.com</strong> – mapa na stránce Kontakty,
             </li>
             <li>
-              <strong>YouTube</strong> – videa, a to až když je spustíte.
+              <strong>YouTube</strong> – videa, a to až když je spustíte,
+            </li>
+            <li>
+              <strong>Instagram</strong> – videa na stránce Betlémy, a to až když je spustíte.
             </li>
           </ul>
           <p>
-            Vložená mapa a přehrávač videa mohou ve vašem prohlížeči ukládat vlastní údaje podle pravidel těchto služeb.
+            Vložená mapa a přehrávače videí mohou ve vašem prohlížeči ukládat vlastní údaje (například cookies) podle
+            pravidel těchto služeb.
           </p>
         </div>
       </section>

@@ -4,15 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { clsx } from "clsx";
 import type { ComponentProps, ComponentPropsWithoutRef, ReactNode, Ref, RefObject } from "react";
 import YetAnotherLightbox, { type LightboxExternalProps, useController } from "yet-another-react-lightbox";
-import { CloseIcon } from "./icons/navigation-icons";
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./icons/navigation-icons";
 import { Tooltip } from "./Tooltip";
 import "@/styles/lightbox.css";
 
 /** The round translucent buttons of the lightbox (design/DESIGN.md §21.1): close 48 px, prev/next 56 px. */
 export const lightboxButton = cva(
-  "pointer-events-auto flex flex-none cursor-pointer items-center justify-center rounded-full bg-lightbox-button text-white no-underline hover:bg-lightbox-button-hover hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+  "pointer-events-auto flex flex-none cursor-pointer items-center justify-center rounded-full no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
   {
     variants: {
+      tone: {
+        dark: "bg-lightbox-button text-white hover:bg-lightbox-button-hover hover:text-white",
+        /* "Otevřít na Instagramu": white, the video lightbox's main action. */
+        light: "bg-white text-lightbox hover:bg-lightbox-ink-2 hover:text-lightbox",
+      },
       size: {
         close: "size-12",
         nav: "size-14",
@@ -22,24 +27,36 @@ export const lightboxButton = cva(
         label: "min-h-12 min-w-18 px-3 text-15 font-bold",
       },
     },
-    defaultVariants: { size: "close" },
+    defaultVariants: { tone: "dark", size: "close" },
   },
 );
 
 type ShellProps = Omit<LightboxExternalProps, "open" | "labels" | "className"> & {
   /** `aria-label` of the dialog: "Fotografie z alba …", "Plakát: …". */
   label: string;
-  /** `lightbox-photo` or `lightbox-poster`: the slide padding in src/styles/lightbox.css. */
-  variant: "photo" | "poster";
+  /** `lightbox-photo`, `lightbox-poster` or `lightbox-video`: the slide padding in src/styles/lightbox.css. */
+  variant: "photo" | "poster" | "video";
   /** Moves the focus to the close button once the lightbox has opened. */
   closeRef: RefObject<HTMLButtonElement | null>;
+  /** Called with the slide (0-based) the lightbox moves to, e.g. to keep the URL hash in step. */
+  onView?: (index: number) => void;
 };
 
 /**
  * yet-another-react-lightbox (dialog with `aria-modal`, the page made inert behind it, focus returned to the
  * opener, scroll lock, swipe and arrow keys) without its own buttons: the variants draw the design's controls.
  */
-export function LightboxShell({ label, variant, closeRef, render, on, carousel, controller, ...rest }: ShellProps) {
+export function LightboxShell({
+  label,
+  variant,
+  closeRef,
+  onView,
+  render,
+  on,
+  carousel,
+  controller,
+  ...rest
+}: ShellProps) {
   return (
     <YetAnotherLightbox
       open
@@ -58,7 +75,11 @@ export function LightboxShell({ label, variant, closeRef, render, on, carousel, 
       carousel={{ padding: 0, ...carousel }}
       controller={{ closeOnBackdropClick: true, ...controller }}
       render={{ buttonPrev: () => null, buttonNext: () => null, ...render }}
-      on={{ ...on, entered: () => closeRef.current?.focus() }}
+      on={{
+        ...on,
+        ...(onView && { view: ({ index }: { index: number }) => onView(index) }),
+        entered: () => closeRef.current?.focus(),
+      }}
       {...rest}
     />
   );
@@ -135,5 +156,28 @@ export function LightboxButton({ size = "nav", label, side, align, placement, cl
     <Tooltip label={label} side={side} align={align} tone="lightbox" className={placement}>
       <button type="button" aria-label={label} className={lightboxButton({ size, className })} {...rest} />
     </Tooltip>
+  );
+}
+
+type StepProps = Pick<ButtonProps, "size" | "placement"> & {
+  direction: "prev" | "next";
+  /** "Předchozí fotografie", "Další video". */
+  label: string;
+};
+
+/** The previous / next button of a lightbox: a chevron that moves the carousel (wrapping around unless finite). */
+export function LightboxStepButton({ direction, label, size, placement }: StepProps) {
+  const controller = useController();
+  const prev = direction === "prev";
+  return (
+    <LightboxButton
+      size={size}
+      label={label}
+      align={prev ? "start" : undefined}
+      placement={placement}
+      onClick={() => controller[direction]()}
+    >
+      {prev ? <ChevronLeftIcon size={24} /> : <ChevronRightIcon size={24} />}
+    </LightboxButton>
   );
 }

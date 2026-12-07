@@ -5,7 +5,7 @@ import { UPLOADS_PATH } from "@/lib/shared/uploads";
  * Betlémy (design/DESIGN.md §30): the exhibition seasons, newest first. A season's page takes over on 1. 11. of its
  * year and shows the finished season until the next one starts. 2025 comes from the old site's pages (Výstava,
  * Putování, the 2025 results and their photos, its photos from the year's album). 2026 takes the 2025 texts with the
- * dates moved, which the parish has confirmed.
+ * dates moved, which the parish has confirmed; its novelty, exhibitors and videos are new (design §30.2).
  * A season leaves out the contest and the walk (and their blocks) until they are known; without the intentions mass
  * "Místo pro modlitbu" says its date "upřesníme".
  */
@@ -18,47 +18,18 @@ const photo = (year: number, name: string) => ({
 
 const planUrl = `${UPLOADS_PATH}betlemy/orientacni-planek.pdf`;
 
-const guestCollection = {
-  label: "Novinka na faře",
-  title: "Betlémy ze sbírky Zdeňka Jílka a jeho přátel",
-  text: "Sběratel z Tišnova vlastní asi 220 betlémů, hlavně dřevěných. Spoluautorem výstavy je Luboš Plachý z Molenburku u Sloupu.",
-  materials: [
-    "dřevo",
-    "šustí",
-    "sláma",
-    "papír",
-    "lýko",
-    "překližka",
-    "polyresin",
-    "sklo",
-    "keramika",
-    "porcelán",
-    "krušnohorské",
-  ],
-  exhibitors: [
-    { name: "Jana Svobodová", place: "Drásov", work: "betlém z těsta" },
-    { name: "Antonín Srba", place: "Železný", work: "pohyblivý dřevěný betlém" },
-    { name: "Martin Drápela", place: "Osová Bítýška", work: "keramické figurky" },
-    { name: "Marcela Petrášová", place: "Lažánky", work: "betlém z březových polínek" },
-    { name: "Adriana Patáková", place: "Tišnov", work: "perníkový betlém" },
-    { name: "Bohumil Dušek", place: "Praha", work: "mechanické betlémy" },
-    { name: "manželé Štefkovi", place: "Blažovice", work: "tištěné papírové betlémy na překližce" },
-    { name: "Jaroslav Ševčík", place: "Veverská Bítýška", work: "papírové a keramické betlémy" },
-  ],
-};
-
 const highlights = [
   { title: "Betlémy dětí z MŠ a ZŠ", text: "Vyrobily je děti z mateřských a základních škol z Kuřimi a okolí." },
   { title: "Rodinné betlémy", text: "Zapůjčili je obyvatelé Kuřimi a okolí a známí sběratelé." },
   { title: "Venkovní betlém ZŠ DiviZna", text: "Je součástí betlémského putování městem." },
 ];
 
-const tourTitle = "Komentovaná prohlídka se Zdeňkem Jílkem";
 const walk = { stops: 9, note: "předposlední zastávkou je venkovní betlém ZŠ DiviZna" };
 const sharedScene = { since: 2024, maxHeight: "nejvýše 20 cm", where: "do kostela v Kuřimi", phone: "725 867 515" };
 
 export const nativitySeasons: NativitySeason[] = [
-  // No guest collection for now (left out until the parish confirms one).
+  // The novelty and the exhibitors come from the parish's texts and photos (their own words lightly edited, as in
+  // the design handoff). The videos' titles and posters are placeholders until the parish sends them.
   // The contest and the walk are not known yet: add them (2025's below) once the parish announces them. The opening
   // days follow the city's A2 poster (2609-00032). The intentions mass is the regular Sunday mass, so it needs no
   // schedule exception.
@@ -107,7 +78,121 @@ export const nativitySeasons: NativitySeason[] = [
     ],
     planUrl,
     venue: "kurim-kostel",
-    highlights,
+    novelty: {
+      title: "Malovaný betlém br. Milana Dolečka",
+      text: "Největší betlém letošní výstavy pro nás namaloval řeholní bratr a malíř Milan Doleček z Vranova u Brna.",
+      where: "Najdete ho na farním dvorku.",
+      photo: {
+        ...photo(2026, "novinka"),
+        alt: "Malovaný betlém se Svatou rodinou, třemi králi, pastýřem a andělem mezi dvěma borovicemi",
+      },
+      author: {
+        name: "br. Milan Doleček",
+        place: "z Vranova u Brna",
+        bio: "Br. Milan Doleček O.M. (*1976) je řeholní bratr Řádu nejmenších bratří sv. Františka z Pauly. Vystudoval kamenosochařskou tvorbu na UMPRUM v Uherském Hradišti a dva roky pracoval jako reprodukční sochař. Od roku 2005 působí v klášteře paulánů ve Vranově u Brna. V roce 2018 studoval klasickou olejomalbu v Římě u malíře Luciana Regoliho. Od roku 2015 tvoří jako umělec na volné noze: maluje olejem, vyřezává dřevěné sochy, kreslí a dělá grafiku.",
+      },
+    },
+    exhibitorsTotal: "kolem 150 betlémů",
+    exhibitors: [
+      {
+        name: "Bohumil Dušek",
+        place: "z Prahy",
+        tag: "mechanické betlémy",
+        teaser:
+          "Betlémům se věnuje od 80. let. Staví pohyblivé mechanické betlémy, opravuje staré a je dlouholetým šéfredaktorem časopisu Betlemář.",
+        text: [
+          "Betlémům se věnuje od 80. let minulého století. Nejprve to byly tradiční vyřezávané jesličkové archy nebo skříňkové betlémy, potom se soustředil hlavně na konstruování betlémů mechanických. Stal se tak jedním z mála pokračovatelů výrobců pohyblivých betlémů v Čechách. Opravuje také poničené betlémy a rekonstruuje staré mechanické betlémy.",
+          "Betlémy i sbírá; z jeho sbírky každoročně putují na vánoční výstavy u nás i v zahraničí (Německo, Rakousko, Ukrajina). Od roku 2010 organizoval výtvarnou soutěž pro děti a mládež s betlémskou tematikou. Je jedním ze zakládajících členů Spolku českých betlemářů a dlouholetým šéfredaktorem časopisu Betlemář. Za svou činnost při udržování betlemářské tradice obdržel několik ocenění.",
+        ],
+        photo: photo(2026, "dusek"),
+      },
+      {
+        name: "Jarmila Svobodová",
+        place: "ze Sivic",
+        tag: "vystřihovací betlémy",
+        teaser:
+          "Betlémy sbírá od dětství a sama je vystřihuje – dříve se svými dětmi, dnes už s vnoučaty. Doma jich má několik stovek.",
+        text: [
+          "„V dětství byl u nás doma betlém důležitější než stromeček, s tatínkem jsme ho rádi stavěli. Ve dvanácti letech jsem si vystříhala svůj první, Alšův, pak další…“ říká paní Svobodová.",
+          "Zhruba od 500 kusů je přestala počítat. Betlémy si průběžně vyráběla a vystřihovala, dostávala je jako dar nebo si je vozila z dovolených. Postupně je vystřihovala se svými dětmi a nyní už i s vnoučaty.",
+        ],
+        photo: photo(2026, "svobodova"),
+      },
+      {
+        name: "Jiří Samek",
+        place: "z Banína",
+        tag: "sbírka",
+        teaser:
+          "Sběratel z Banína u Svitav. Betlémy začal shánět a vystavovat před 24 lety, když mu v novém domově chyběly výstavy.",
+        text: [
+          "„Jmenuji se Jiří Samek a bydlím v Baníně, malé obci asi 11 km od Svitav. Jsem betlémář sběratel. K betlémům jsem se dostal před 24 lety, kdy jsem se do Banína přestěhoval. Chyběly mi tu výstavy, a tak jsem začal v okolí betlémy shánět a vystavovat. Za tu dobu mám už pěknou sbírku.“",
+        ],
+        photo: photo(2026, "samek"),
+      },
+      {
+        name: "Dana Minksová",
+        place: "z Lelekovic",
+        tag: "řezba z polystyrenu",
+        teaser:
+          "Řidička brněnské „šaliny“, malířka a řezbářka. Figurky vyřezává z polystyrenu; její Lelekovický hradní betlém má i kostel se zvonem a světlem.",
+        text: [
+          "„V roce 2013 jsem onemocněla nemocí, která mi neumožňovala malovat obrazy. Řekla jsem si, že by pomohl další smysl – hmat – a začala jsem tvořit prostorově. Nejdřív vznikl malý betlém z drátků a korálků, jenže jeden z králů potřeboval koně. Bývalý manžel mi poradil, ať si ho vyřežu z bloku stavebního polystyrenu ve sklepě. Kdyby tehdy tušil, co tím způsobí, asi by to nenavrhl.“",
+          "„Následovalo období pokusů a omylů. Prvními nástroji byly stavební a modelářský skalpel, akrylové barvy a lepidlo, materiálem darovaný polystyren, který zbyl na stavbách. Mezitím se mi narodil syn a tvořila jsem dál i s ním. Jeho největším přáním byl ‚Bim, bam‘ kostel v Lelekovicích – byla to výzva na několik měsíců, včetně zvonu a světla. K betlému přibylo i dioráma Studnaři na památku mého dědečka a kmotra a kulisa trosek Lelekovického hradu; tak vznikl ‚Lelekovický hradní betlém‘.“",
+          "„V roce 2021 mě oslovili farníci z Kuřimi a následovala několikaletá spolupráce při vystavování v kostele sv. Maří Magdaleny. Jako poděkování vznikl model kuřimského kostela. Letos je betlém zase v Kuřimi a v práci budu pokračovat, pomáhá mi už i můj jedenáctiletý syn.“",
+        ],
+        photo: photo(2026, "minksova"),
+      },
+      {
+        name: "manželé Štefkovi",
+        place: "z Blažovic",
+        tag: "papír na překližce",
+        teaser:
+          "Začali opravou betléma v blažovickém kostele. Dnes tvoří menší betlémy z papírových předloh českých malířů, dřeva a sušených tújí.",
+        text: [
+          "„Před devíti lety se tatínek Josef staral o betlém v našem kostele, ale pro stáří už ho nedokázal opravovat. Pustili jsme se tedy do oprav s manželem a dílo se celkem zdařilo. To byl podnět a chuť začít vyrábět menší betlémky.“",
+          "„Spoustu informací jsme našli na internetu. Papírové betlémy různých českých malířů necháváme přefotit na lepicí fólii, nalepíme je na překližku a s pomocí dřeva, polystyrenu, pěny a sušených tújí tvoříme betlémky. Ta práce nás baví a přináší radost nejen nám, ale i těm, kdo od nás betlémy mají.“",
+        ],
+        photo: photo(2026, "stefkovi"),
+      },
+      {
+        name: "Tamara a Miroslav Foltýnovi",
+        place: "z Brna-Medlánek",
+        tag: "papírové betlémy",
+        teaser:
+          "Paní Tamara betlémy vystřihuje, pan Miroslav je prostorově staví. Mají všech 24 betlémů pana Škopka a v Kuřimi vystavují letos poprvé.",
+        text: [
+          "„Betlémy nesbíráme dlouho – od mládí se věnuji lodnímu modelářství, ke kterému jsem po svatbě a přestěhování do Brna přitáhl i tchána, později mladšího syna a také manželku. Když tchyně a tchán zestárli a potřebovali trvalou domácí péči, začali jsme se ve volných chvílích věnovat betlémům, převážně papírovým. Manželka od roku 2009 pomáhá v Medlánkách organizovat výstavy, nejen ty vánoční s betlémy.“",
+          "„Od rodičů jsem zdědil Wenigovy Pražské jesličky a Český betlém z Nového Města nad Metují od pana Škopka, který otec sestavil v roce 1969. Od sestry a švagra jsme dostali Lidový betlém Vojtěcha Kubašty z roku 1953. Když jsem betlém z Nového Města opravil, začal jsem pátrat po tvorbě pana Škopka – dnes máme všech jeho 24 betlémů, k vystavení jsou zatím čtyři. Podobně to bylo s betlémy Vojtěcha Kubašty (asi dva nám ještě chybí) a paní Moštové, od níž máme téměř všechny kromě soukromých pro její rodinu.“",
+          "„Další betlémy vybíráme podle toho, co se nám líbí, některé jsme získali výměnou. Vystřihování je práce manželky, já se věnuji prostorovému osazení – stavím betlémy na širší plochu, aby se postavičky tolik nezakrývaly. Máme i betlémy keramické a figurkové.“",
+          "„Vystavujeme v Medlánkách, několik let půjčujeme betlémy na tradiční výstavu v Katolickém domě v Žebětíně a letos poprvé budou i na faře v Kuřimi. Od roku 2019 je po celý vánoční čas vystavujeme také za okny našeho domu na Kytnerově ulici a jednou týdně je obměňujeme. V adventu jezdíme po výstavách betlémů v okolí Brna i po celé republice.“",
+        ],
+        photo: photo(2026, "foltynovi"),
+      },
+      {
+        name: "Kuřimské ženy z paličkování",
+        tag: "paličkované betlémy",
+        teaser:
+          "Kroužek paličkování pod vedením paní Starostové s námi spolupracuje už třetím rokem. Letos kromě vlastních betlémů vytvořily i jeden velký společný.",
+        text: [
+          "Ženy z kroužku paličkování pod vedením paní Starostové se pravidelně scházejí v klubu seniorů a každý rok vystavují svá díla v klubu Kotelna v Kuřimi. Na výstavě betlémů jsou s námi už třetím rokem – kromě samostatných paličkovaných betlémů pro nás letos vytvořily i jeden větší společný betlém.",
+        ],
+        photo: photo(2026, "palickovani"),
+      },
+    ],
+    highlights: [
+      {
+        title: "Betlémy dětí z MŠ a ZŠ",
+        count: "Kolem 30 betlémů",
+        text: "vyrobily děti z mateřských a základních škol z Kuřimi a okolí.",
+      },
+      { title: "Rodinné betlémy", text: "Zapůjčili je obyvatelé Kuřimi a okolí." },
+      highlights[2],
+    ],
+    videos: [
+      { title: "Betlémy v Kuřimi – video 1", url: "https://www.instagram.com/reel/DgN60e5uij-/" },
+      { title: "Betlémy v Kuřimi – video 2", url: "https://www.instagram.com/reel/DgiwfsPut5k/" },
+      { title: "Betlémy v Kuřimi – video 3", url: "https://www.instagram.com/reel/DglUbSFuxPm/" },
+    ],
     sharedScene: { ...sharedScene, from: "2026-12-06", to: "2026-12-24" },
     intentionsMass: { date: "2027-01-10", time: "9:30" },
     // From the 2025 album "Nafocené betlémy z výstavy" (its foto-1), until the parish chooses a 2026 photo.
@@ -151,10 +236,6 @@ export const nativitySeasons: NativitySeason[] = [
     ],
     planUrl,
     venue: "kurim-kostel",
-    guest: {
-      ...guestCollection,
-      tour: { title: tourTitle, date: "2025-12-21", from: "10:30", to: "12:00", place: "fara" },
-    },
     highlights,
     contest: {
       entrants: "třetími třídami",

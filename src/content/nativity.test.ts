@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { nativityAlbums, nativitySeasons, oldSiteContestResults } from "./nativity";
 import { duplicates, isClock, isSorted } from "@/test/content-checks";
+import { isReelUrl } from "@/lib/nativity/videos";
 import { clockMinutes } from "@/lib/shared/clock";
 import { isIsoDate } from "@/lib/shared/prague";
 import { isUpload } from "@/lib/shared/uploads";
@@ -56,14 +57,9 @@ describe("Betlémy (nativity.ts)", () => {
     }
   });
 
-  it("gives each season valid dates for the tour, the shared scene and the mass", () => {
-    for (const { year, guest, sharedScene, intentionsMass, planUrl } of nativitySeasons) {
-      const dates = [
-        sharedScene.from,
-        sharedScene.to,
-        ...(intentionsMass ? [intentionsMass.date] : []),
-        ...(guest?.tour ? [guest.tour.date] : []),
-      ];
+  it("gives each season valid dates for the shared scene and the mass", () => {
+    for (const { year, sharedScene, intentionsMass, planUrl } of nativitySeasons) {
+      const dates = [sharedScene.from, sharedScene.to, ...(intentionsMass ? [intentionsMass.date] : [])];
       expect(
         dates.filter((d) => !isIsoDate(d)),
         String(year),
@@ -76,15 +72,40 @@ describe("Betlémy (nativity.ts)", () => {
   });
 
   it("links the photos as uploads of the season's own folder", () => {
-    for (const { year, photo, photos, contest } of nativitySeasons) {
-      const all = [photo, ...(photos ?? []), ...(contest?.results ?? []).map((r) => r.photo)].flatMap((p) =>
-        p ? [p.small, p.large] : [],
-      );
+    for (const { year, photo, photos, contest, novelty, exhibitors = [] } of nativitySeasons) {
+      const all = [
+        photo,
+        novelty?.photo,
+        ...(photos ?? []),
+        ...(contest?.results ?? []).map((r) => r.photo),
+        ...exhibitors.map((e) => e.photo),
+      ].flatMap((p) => (p ? [p.small, p.large] : []));
       expect(
         all.filter((p) => !isUpload(p) || !p.startsWith(`/uploads/betlemy/${year}/`)),
         String(year),
       ).toEqual([]);
       if (photo) expect(photo.alt.trim(), String(year)).not.toBe("");
+      if (novelty?.photo) expect(novelty.photo.alt.trim(), String(year)).not.toBe("");
+    }
+  });
+
+  it("names each exhibitor once, with a tag and a teaser", () => {
+    for (const { year, exhibitors = [] } of nativitySeasons) {
+      expect(duplicates(exhibitors.map((e) => e.name)), String(year)).toEqual([]);
+      expect(
+        exhibitors.filter((e) => !e.tag.trim() || !e.teaser.trim() || e.text?.some((p) => !p.trim())),
+        String(year),
+      ).toEqual([]);
+    }
+  });
+
+  it("links each video as a clean reel URL, once", () => {
+    for (const { year, videos = [] } of nativitySeasons) {
+      expect(
+        videos.filter((v) => !isReelUrl(v.url) || !v.title.trim() || (v.poster && !isUpload(v.poster))),
+        String(year),
+      ).toEqual([]);
+      expect(duplicates(videos.map((v) => v.url)), String(year)).toEqual([]);
     }
   });
 
