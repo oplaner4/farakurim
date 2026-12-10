@@ -57,7 +57,7 @@ export type NativityExhibitor = {
   name: string;
   /** After the name, with its preposition: "z Prahy". Left out when the name says it ("Kuřimské ženy z paličkování"). */
   place?: string;
-  /** The technique pill: "mechanické betlémy". */
+  /** The pill under the photo: the technique or the kind of nativity scene, "soustružené figurky". */
   tag: string;
   /** Two or three lines in the third person. */
   teaser: string;

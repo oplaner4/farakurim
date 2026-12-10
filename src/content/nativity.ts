@@ -99,7 +99,7 @@ export const nativitySeasons: NativitySeason[] = [
       {
         name: "Bohumil Dušek",
         place: "z Prahy",
-        tag: "mechanické betlémy",
+        tag: "soustružené figurky",
         teaser:
           "Betlémům se věnuje od 80. let. Staví pohyblivé mechanické betlémy, opravuje staré a je dlouholetým šéfredaktorem časopisu Betlemář.",
         text: [
@@ -111,7 +111,7 @@ export const nativitySeasons: NativitySeason[] = [
       {
         name: "Jarmila Svobodová",
         place: "ze Sivic",
-        tag: "vystřihovací betlémy",
+        tag: "háčkovaný betlém",
         teaser:
           "Betlémy sbírá od dětství a sama je vystřihuje – dříve se svými dětmi, dnes už s vnoučaty. Doma jich má několik stovek.",
         text: [
@@ -123,7 +123,7 @@ export const nativitySeasons: NativitySeason[] = [
       {
         name: "Jiří Samek",
         place: "z Banína",
-        tag: "sbírka",
+        tag: "italský betlém",
         teaser:
           "Sběratel z Banína u Svitav. Betlémy začal shánět a vystavovat před 24 lety, když mu v novém domově chyběly výstavy.",
         text: [
@@ -147,7 +147,7 @@ export const nativitySeasons: NativitySeason[] = [
       {
         name: "manželé Štefkovi",
         place: "z Blažovic",
-        tag: "papír na překližce",
+        tag: "Svatá rodina v jeskyni",
         teaser:
           "Začali opravou betléma v blažovickém kostele. Dnes tvoří menší betlémy z papírových předloh českých malířů, dřeva a sušených tújí.",
         text: [
@@ -159,7 +159,7 @@ export const nativitySeasons: NativitySeason[] = [
       {
         name: "Tamara a Miroslav Foltýnovi",
         place: "z Brna-Medlánek",
-        tag: "papírové betlémy",
+        tag: "orlickoústecký betlém",
         teaser:
           "Paní Tamara betlémy vystřihuje, pan Miroslav je prostorově staví. Mají všech 24 betlémů pana Škopka a v Kuřimi vystavují letos poprvé.",
         text: [
