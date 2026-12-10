@@ -1,22 +1,14 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { freshTempDir } from "../test-helpers/files";
+import { freshTempDir, writeSizedFile } from "../test-helpers/files";
 import { byFolder, formatSize, stagedFiles, unusedFiles } from "./unused";
 
 const tempDir = freshTempDir("unused-uploads");
 
-/** Writes `bytes` bytes to `rel` under `dir`, creating its folder. */
-function stage(dir: string, rel: string, bytes: number) {
-  mkdirSync(join(dir, rel, ".."), { recursive: true });
-  writeFileSync(join(dir, rel), Buffer.alloc(bytes));
-}
-
 describe("stagedFiles and unusedFiles", () => {
   it("lists the staged files as the site links them, and those no link names", () => {
-    stage(tempDir(), "aktuality/a.pdf", 10);
-    stage(tempDir(), "fotogalerie/x-2026/foto-1-800.webp", 20);
-    stage(tempDir(), "porady_bohosluzeb/2026-10-04-porad-bohosluzeb.pdf", 30);
+    writeSizedFile(tempDir(), "aktuality/a.pdf", 10);
+    writeSizedFile(tempDir(), "fotogalerie/x-2026/foto-1-800.webp", 20);
+    writeSizedFile(tempDir(), "porady_bohosluzeb/2026-10-04-porad-bohosluzeb.pdf", 30);
     const staged = stagedFiles(tempDir());
     expect(staged).toEqual([
       { link: "/uploads/aktuality/a.pdf", bytes: 10 },

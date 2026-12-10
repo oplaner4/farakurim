@@ -1,8 +1,7 @@
-import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ROOT } from "../content-files";
-import { freshTempDir } from "../test-helpers/files";
+import { freshTempDir, writeSizedFile } from "../test-helpers/files";
 import { execute, parseCommand } from "./command";
 import { linkedUploads } from "./linked";
 
@@ -30,12 +29,8 @@ describe("execute", () => {
 
   it("prints the staged files nothing links, a total per folder and the sum", async () => {
     const [linked] = await linkedUploads(ROOT);
-    const write = (rel: string, bytes: number) => {
-      mkdirSync(join(tempDir(), rel, ".."), { recursive: true });
-      writeFileSync(join(tempDir(), rel), Buffer.alloc(bytes));
-    };
-    write(linked.slice("/uploads/".length), 1000);
-    write("stare/a.pdf", 2000);
+    writeSizedFile(tempDir(), linked.slice("/uploads/".length), 1000);
+    writeSizedFile(tempDir(), "stare/a.pdf", 2000);
     expect(await run("unused")).toEqual([
       "/uploads/stare/a.pdf  2.0 kB",
       "",
