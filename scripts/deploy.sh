@@ -87,7 +87,7 @@ cmd_check_uploads() {
     pnpm --silent uploads linked | LC_ALL=C sort -u > "$tmp/linked"
   fi
   [ -s "$tmp/linked" ] || fail "pnpm uploads linked listed no file."
-  ssh "$SSH_TARGET" "cd $WEB_ROOT && find $UPLOADS -type f" | sed 's|^|/|' | LC_ALL=C sort -u > "$tmp/on-server"
+  cmd_list_uploads | cut -d' ' -f2- | LC_ALL=C sort -u > "$tmp/on-server"
   LC_ALL=C comm -23 "$tmp/linked" "$tmp/on-server" > "$tmp/missing"
   if [ -s "$tmp/missing" ]; then
     cat "$tmp/missing"
