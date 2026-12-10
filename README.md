@@ -98,8 +98,7 @@ they show the build's verse. The "Zdroj: www.vira.cz" link is vira.cz's conditio
 | `pnpm mockups`           | Render the design mockups and serve them at http://localhost:4174/mockups/                                                              |
 | `pnpm release`           | Publish the site (see [Deployment](#deployment))                                                                                        |
 | `pnpm pull-uploads`      | Download the server's uploaded files missing in the staging folder                                                                      |
-| `pnpm uploads linked`    | List, read-only, every uploaded file the site links (`check-uploads` checks them on the server)                                         |
-| `pnpm uploads unused`    | List, read-only, the staged uploads nothing links, with their sizes (run `pnpm pull-uploads` first); deletes nothing                    |
+| `pnpm uploads`           | List, read-only, the uploads the site links (`linked`) or the staged ones nothing links (`unused`)                                      |
 | `pnpm github-check`      | Check, read-only, that the GitHub repository has the setup the workflows need ([GitHub setup](docs/github-setup.md#checking-the-setup)) |
 | `pnpm icons`             | Regenerate `src/app/icon.png` and `apple-icon.png` from `src/app/icon.svg`                                                              |
 | `pnpm fonts`             | Build `src/fonts/farnost-sans-*.woff2` (Oxygen with fixed `ť ď ľ Ľ`) from `fonts-source/`                                               |
