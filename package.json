@@ -33,7 +33,8 @@
     "release": "scripts/release.sh",
     "pull-uploads": "scripts/deploy.sh pull-uploads",
     "mockups": "python3 scripts/render-mockups.py && python3 -m http.server -d .design-preview 4174",
-    "prepare": "husky"
+    "prepare": "husky",
+    "uploads": "tsx scripts/uploads.ts"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",
