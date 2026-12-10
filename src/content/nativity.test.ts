@@ -73,12 +73,22 @@ describe("Betlémy (nativity.ts)", () => {
   });
 
   it("links the photos as uploads of the season's own folder", () => {
-    for (const { year, photo, photos, contest, novelty, exhibitors = [], videos = [] } of nativitySeasons) {
+    for (const {
+      year,
+      photo,
+      photos,
+      contest,
+      novelty,
+      exhibitors = [],
+      videos = [],
+      prayerPlace,
+    } of nativitySeasons) {
       const all = [
         photo,
         novelty?.photo,
+        prayerPlace?.photo,
         ...(photos ?? []),
-        ...(contest?.results ?? []).map((r) => r.photo),
+        ...(contest?.candidates ?? []).map((c) => c.photo),
         ...exhibitors.map((e) => e.photo),
       ]
         .flatMap((p) => (p ? [p.small, p.large] : []))
@@ -89,6 +99,7 @@ describe("Betlémy (nativity.ts)", () => {
       ).toEqual([]);
       if (photo) expect(photo.alt.trim(), String(year)).not.toBe("");
       if (novelty?.photo) expect(novelty.photo.alt.trim(), String(year)).not.toBe("");
+      if (prayerPlace) expect(prayerPlace.photo.alt.trim(), String(year)).not.toBe("");
     }
   });
 
@@ -112,9 +123,25 @@ describe("Betlémy (nativity.ts)", () => {
     }
   });
 
-  it("puts the contest results on a podium of three, by votes", () => {
+  it("numbers the contest's candidates 1, 2, 3 … in order", () => {
+    for (const { year, contest } of nativitySeasons) {
+      if (!contest) continue;
+      expect(
+        contest.candidates.map((c) => c.number),
+        String(year),
+      ).toEqual(contest.candidates.map((_, i) => i + 1));
+    }
+  });
+
+  it("puts three of the contest's candidates on a podium, by votes", () => {
     for (const { year, contest } of nativitySeasons) {
       if (!contest?.results) continue;
+      const numbers = contest.results.map((r) => r.number);
+      expect(duplicates(numbers), String(year)).toEqual([]);
+      expect(
+        numbers.filter((n) => !contest.candidates.some((c) => c.number === n)),
+        String(year),
+      ).toEqual([]);
       expect(contest.results.length, String(year)).toBe(3);
       expect(
         isSorted(contest.results, (a, b) => a.votes >= b.votes),

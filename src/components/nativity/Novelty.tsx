@@ -5,14 +5,14 @@ import { Disclosure } from "@/components/ui/Disclosure";
 
 /**
  * "Novinka roku" (design/DESIGN.md §30.2): the year's featured nativity scene on the orange tint, its photo beside
- * the text on desktop (stacked below), and "O autorovi": a white box, on mobile a collapsed `<details>`.
+ * the text on tablet and desktop (stacked below), and "O autorovi": a white box, on mobile a collapsed `<details>`.
  */
 export function Novelty({ novelty }: { novelty: NativityNovelty }) {
   const { title, text, where, photo, author } = novelty;
   return (
-    <div className="relative grid gap-5 overflow-hidden rounded-24 bg-orange-tint p-5 md:rounded-26 md:p-6 lg:grid-cols-2 lg:gap-7 lg:rounded-28 lg:p-7">
+    <div className="relative flex flex-wrap gap-x-7 gap-y-5 overflow-hidden rounded-24 bg-orange-tint p-5 md:rounded-26 md:p-6 lg:rounded-28 lg:p-7">
       <span aria-hidden="true" className="absolute top-0 right-0 size-16 bg-orange shard-tr" />
-      <div className="relative aspect-4/3 overflow-hidden rounded-14 md:rounded-16 lg:rounded-18">
+      <div className="relative aspect-4/3 min-w-0 grow basis-75 self-start overflow-hidden rounded-14 md:rounded-16 lg:basis-95 lg:rounded-18">
         <AlbumPhotoTile
           photo={photo}
           size="large"
@@ -22,7 +22,7 @@ export function Novelty({ novelty }: { novelty: NativityNovelty }) {
           shardClassName="h-12 w-16"
         />
       </div>
-      <div className="relative flex min-w-0 flex-col gap-3">
+      <div className="relative flex min-w-0 grow basis-85 flex-col gap-3">
         <span className="flex items-center gap-1.5 self-start rounded-full bg-orange px-3 py-1 text-13 font-bold text-on-orange">
           <NativityStarIcon size={14} />
           Novinka roku · největší betlém výstavy

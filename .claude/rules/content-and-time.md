@@ -139,20 +139,21 @@ build-time next mass.
   the photos share one lightbox at `#foto-N`, in page order. Each year of `campYears` (newest first) links its
   Zonerama album, with a cover photo the parish chose; a year without an album yet shows a tent on its tint.
 - Betlémy (`content/nativity.ts`, types in `types/nativity.ts`, design §30): one page at `/betlemy/` (the old
-  Rozcestník, Výstava and Putování redirect to it). `nativitySeasons` (newest first) holds one record per exhibition;
-  a season takes over on 1. 11. of its year (`currentSeason()`) and its opening days decide the state, before, during
-  or after the exhibition (`exhibitionState()`), which orders the blocks, and the status panel (`statusPanel()` in
+  Rozcestník, Výstava and Putování redirect to it). `nativitySeasons` (newest first) holds one record per exhibition; a
+  season takes over on 1. 11. of its year (`currentSeason()`) and its opening days decide the state, before, during or
+  after the exhibition (`exhibitionState()`), which orders the blocks, and the status panel (`statusPanel()` in
   `src/lib/nativity/`), all chosen in the browser by `NativityPage` from the build time's choice. `nativityAlbums` are
-  the years' Zonerama albums, also the season's own album after it. A season's photos (the status panel's
-  `photo`, the `photos` shown after the exhibition, which open the page's lightbox at `#foto-N`, and the podium's) are
-  uploaded to `betlemy/<year>/`, chosen from the year's album; without them, and for the route poster, designed
-  placeholders stand in. "Co uvidíte" shows the season's `novelty` (Novinka roku, with its author's bio) and its
-  `exhibitors` in the order entered (a card each: technique tag, a third-person teaser, their own words as "Celý
-  medailonek"; leave out an exhibitor without a text yet, and publish photos of people only with consent); after the
-  exhibition the same names (author first) are the pills of "Děkujeme vystavovatelům". `videos` are Instagram reels
-  stored as clean reel URLs (`isReelUrl()`, a public account): nothing loads from Instagram until a poster opens the
-  video lightbox at `#video-N`, which embeds `…/reel/<id>/embed` (named on the privacy page). Add the next season
-  before 1. 11.
+  the years' Zonerama albums, also the season's own album after it. A season's photos (the status panel's `photo`, the
+  `photos` shown after the exhibition, which open the page's lightbox at `#foto-N`, the contest candidates' and the
+  prayer place's) are uploaded to `betlemy/<year>/`, chosen from the year's album or sent by the parish; without them,
+  and for the route poster, designed placeholders stand in. "Co uvidíte" shows the season's `novelty` (Novinka roku,
+  with its author's bio) and its `exhibitors` in the order entered (a card each: technique tag, a third-person teaser,
+  their own words as "Celý medailonek"; leave out an exhibitor without a text yet, and publish photos of people only
+  with consent); after the exhibition the same names (author first) are the pills of "Děkujeme vystavovatelům". The
+  `contest` lists its `candidates` by ballot number ("č. 1", as at the exhibition); after the exhibition its `results`
+  name the podium by those numbers. `videos` are Instagram reels stored as clean reel URLs (`isReelUrl()`, a public
+  account): nothing loads from Instagram until a poster opens the video lightbox at `#video-N`, which embeds
+  `…/reel/<id>/embed` (named on the privacy page). Add the next season before 1. 11.
 - The seasonal main-menu item (design §4.1a): Petrklíč's place shows Betlémy from 1. 11. to the exhibition's last day
   and Tábor from 1. 3. to `nextCamp.end` (none while the end is unset), computed from the content by
   `server/seasonal-nav.ts` (`seasonalPeriods()`) and picked in the browser by `SeasonalNavItem`.
@@ -187,8 +188,9 @@ Most uploaded files are staged by the content scripts. These are placed by hand 
 - `skupiny/<group>/`: the group pages' photos and video thumbnails (WebP, `small` 480 px square, `large` ≤ 1600 px);
 - `tabor/vedouci/`: the Tábor team photos (WebP 4:5, `small` 320 px, `large` 720 px);
 - `tabor/rocniky/<year>.webp`: the Ročníky cover photos (800 px wide);
-- `betlemy/`: the 2025 exhibition's plan (`orientacni-planek.pdf`), and `betlemy/<year>/` the season's plan (a PDF
-  and, from the 2026 plan `orientacni-planek-2026`, its WebP image about 2600 px wide that the plan buttons open in
-  the lightbox; a released plan is never replaced, so a new version gets a new name) and photos (WebP, 800 and
-  1600 px wide: `vystava`, `foto-N` and `soutez-N`, chosen from the year's Zonerama album and the contest results;
-  `novinka` and one per exhibitor named after them, `dusek`, from the parish's photos; a video's 9:16 poster).
+- `betlemy/`: the 2025 exhibition's plan (`orientacni-planek.pdf`), and `betlemy/<year>/` the season's plan (a PDF and,
+  from the 2026 plan `orientacni-planek-2026`, its WebP image about 2600 px wide that the plan buttons open in the
+  lightbox; a released plan is never replaced, so a new version gets a new name) and photos (WebP, 800 and 1600 px wide:
+  `vystava`, `foto-N` and `soutez-N` (the contest candidate number N), chosen from the year's Zonerama album or sent by
+  the parish, and `modlitba`, the prayer place; `novinka` and one per exhibitor named after them, `dusek`, from the
+  parish's photos; a video's 9:16 poster).

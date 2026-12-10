@@ -76,25 +76,30 @@ export type NativityVideo = {
   poster?: string;
 };
 
-/** One of the three places on the podium of "Soutěž o nej betlém". */
-export type NativityContestPlace = {
+/** One nativity scene of "Soutěž o nej betlém", by the number visitors write on their ballot. */
+export type NativityContestCandidate = {
+  /** "č. 1": the same number as on the ballot and at the exhibition. */
+  number: number;
+  /** "3.A", "3. třídy – společná práce" */
   className: string;
   school: string;
-  teacher: string;
-  votes: number;
-  /** The class's nativity scene, 4:3, uploaded to betlemy/<year>/. */
+  /** The nativity scene, uploaded to betlemy/<year>/; a designed placeholder until there is one. */
   photo?: AlbumPhoto;
 };
 
+/** One of the three places on the podium, 1st to 3rd: the candidate's number and its votes. */
+export type NativityContestResult = { number: number; votes: number };
+
 export type NativityContest = {
-  /** The entrants, after "Betlémy vyrobené": "třetími třídami". */
+  /** Who made them, after "které vyrobily": "třetí třídy". */
   entrants: string;
-  /** The number tiles before the results: classes and villages taking part. */
-  classes: number;
-  villages: number;
+  /** Where their schools are, after "základních škol": "z Kuřimi a Moravských Knínic". */
+  from: string;
+  /** "Soutěžní betlémy", by number. */
+  candidates: NativityContestCandidate[];
   /** After the exhibition: one line on the voting, then the podium, 1st to 3rd. */
   summary?: string;
-  results?: NativityContestPlace[];
+  results?: NativityContestResult[];
 };
 
 /** "Společný kuřimský betlém": the figures visitors bring. */
@@ -121,6 +126,9 @@ export type NativityWalk = {
 
 /** "Místo pro modlitbu": the mass for the intentions written at the exhibition. */
 export type NativityIntentionsMass = { date: IsoDate; time: ClockTime };
+
+/** "Místo pro modlitbu" before and during the exhibition: the place's photo (16:9) and the line written there. */
+export type NativityPrayerPlace = { photo: NativityPhoto; quote?: string };
 
 export type NativitySeason = {
   year: number;
@@ -155,6 +163,8 @@ export type NativitySeason = {
   walk?: NativityWalk;
   /** The mass for the intentions written at the exhibition; its date "upřesníme" until it is known. */
   intentionsMass?: NativityIntentionsMass;
+  /** The candles and the box for intentions; without it "Místo pro modlitbu" shows a candle icon. */
+  prayerPlace?: NativityPrayerPlace;
   /** The status panel's photo, uploaded to betlemy/<year>/; a designed placeholder until there is one. */
   photo?: NativityPhoto;
   /** Photos from the season's album, shown after the exhibition (6, the first ones in the grid, all in the lightbox). */

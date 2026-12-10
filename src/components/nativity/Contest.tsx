@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
-import type { NativityContest } from "@/content/types/nativity";
+import type { NativityContest, NativityContestCandidate } from "@/content/types/nativity";
 import { plural } from "@/lib/shared/czech";
-import { ImageIcon } from "@/components/ui/icons/media-icons";
+import { AlbumPhotoTile } from "@/components/gallery/AlbumPhotoTile";
 import { NativitySection } from "./NativitySection";
 
 /** The podium's colours, 1st to 3rd. */
@@ -11,21 +11,29 @@ const podium = [
   { card: "bg-green-tint", fill: "bg-green text-on-green" },
 ];
 
+const photoAlt = (c: NativityContestCandidate) => `Soutěžní betlém č. ${c.number}: ${c.className}, ${c.school}`;
+
 /**
- * "Soutěž o nej betlém" (design/DESIGN.md §30.2): how the contest works and how many classes take part before and
- * during the exhibition; after it, the results with a podium of three.
+ * "Soutěž o nej betlém" (design/DESIGN.md §30.2): before and during the exhibition how the vote works and the
+ * candidates by their ballot number ("Soutěžní betlémy": five columns, on mobile a row of 168 px cards that scrolls
+ * sideways to the screen edges); after it, the results with a podium of three.
  */
-export function Contest({ contest, voting, after }: { contest: NativityContest; voting: boolean; after: boolean }) {
+export function Contest({ contest, after }: { contest: NativityContest; after: boolean }) {
+  const { candidates } = contest;
   if (after) {
+    const podiumCandidates = (contest.results ?? []).flatMap((r) => {
+      const candidate = candidates.find((c) => c.number === r.number);
+      return candidate ? [{ ...candidate, votes: r.votes }] : [];
+    });
     return (
       <NativitySection id="soutez" title="Výsledky soutěže o nej betlém" color="blue">
         {contest.results ? (
           <>
             {contest.summary && <p className="text-ink-2">{contest.summary}</p>}
             <ol className="grid gap-3 md:grid-cols-3">
-              {contest.results.map((r, i) => (
+              {podiumCandidates.map((c, i) => (
                 <li
-                  key={r.className}
+                  key={c.number}
                   className={clsx("relative flex flex-col gap-2 overflow-hidden rounded-20 p-4.5", podium[i].card)}
                 >
                   <span
@@ -42,31 +50,24 @@ export function Contest({ contest, voting, after }: { contest: NativityContest; 
                       {i + 1}.<span className="sr-only"> místo</span>
                     </span>
                     <span className="flex flex-col leading-card">
-                      <strong className="text-20">{r.className}</strong>
-                      <span className="text-15 text-ink-2">{r.school}</span>
+                      <strong className="text-20">{c.className}</strong>
+                      <span className="text-15 text-ink-2">{c.school}</span>
                     </span>
                   </div>
-                  {r.photo ? (
-                    <img
-                      src={r.photo.small}
-                      srcSet={`${r.photo.small} 800w, ${r.photo.large} 1600w`}
-                      sizes="(min-width: 75rem) 23rem, (min-width: 48rem) 30vw, 100vw"
-                      alt={`Betlém třídy ${r.className}, ${r.school}`}
-                      loading="lazy"
-                      className="aspect-4/3 w-full rounded-14 object-cover"
+                  <div className="aspect-4/3 overflow-hidden rounded-14">
+                    <AlbumPhotoTile
+                      photo={c.photo}
+                      size="small"
+                      index={1}
+                      alt={photoAlt(c)}
+                      iconSize={28}
+                      shardClassName="h-8 w-10"
                     />
-                  ) : (
-                    <div
-                      aria-hidden="true"
-                      className="flex aspect-4/3 items-center justify-center rounded-14 bg-raised text-muted"
-                    >
-                      <ImageIcon size={28} />
-                    </div>
-                  )}
+                  </div>
                   <span className="flex justify-between gap-2 text-15">
-                    <span className="text-ink-2">{r.teacher}</span>
+                    <span className="text-ink-2">Betlém č. {c.number}</span>
                     <strong>
-                      {r.votes} {plural(r.votes, ["hlas", "hlasy", "hlasů"])}
+                      {c.votes} {plural(c.votes, ["hlas", "hlasy", "hlasů"])}
                     </strong>
                   </span>
                 </li>
@@ -81,33 +82,50 @@ export function Contest({ contest, voting, after }: { contest: NativityContest; 
   }
   return (
     <NativitySection id="soutez" title="Soutěž o nej betlém" color="blue">
-      <div className="flex flex-col gap-4 rounded-24 bg-blue-tint p-5 md:flex-row md:items-center md:gap-6 md:rounded-26 md:p-6 lg:rounded-28 lg:p-7">
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <h3 className="text-22 leading-heading font-bold">
-            {voting ? "Hlasujte pro nejhezčí betlém" : "Jak soutěž probíhá"}
-          </h3>
-          <p className="text-ink-2">
-            Betlémy vyrobené <strong>{contest.entrants}</strong> základních škol z Kuřimi a okolí.{" "}
-            {voting
-              ? "Vítěze vybíráte vy – hlasovat můžete přímo na výstavě. Výsledky zveřejníme po jejím skončení."
-              : "Hlasovat budete moci přímo na výstavě, výsledky zveřejníme po jejím skončení."}
-          </p>
-        </div>
-        <div className="flex gap-2.5">
-          {[
-            [contest.classes, plural(contest.classes, ["třída", "třídy", "tříd"])],
-            [contest.villages, plural(contest.villages, ["obec", "obce", "obcí"])],
-          ].map(([n, label]) => (
-            <span
-              key={label}
-              className="flex size-23 flex-col items-center justify-center rounded-18 bg-raised text-center leading-heading"
-            >
-              <strong className="text-28 text-blue-ink">{n}</strong>
-              <span className="text-13 text-ink-2">{label}</span>
-            </span>
-          ))}
-        </div>
+      <div className="flex flex-col gap-2 rounded-24 bg-blue-tint p-5 md:rounded-26 md:p-6 lg:rounded-28 lg:p-7">
+        <h3 className="text-22 leading-heading font-bold">Hlasujte pro nejhezčí betlém</h3>
+        <p className="text-ink-2">
+          Soutěží{" "}
+          <strong>
+            {candidates.length} {plural(candidates.length, ["betlém", "betlémy", "betlémů"])}
+          </strong>
+          , které vyrobily <strong>{contest.entrants}</strong> základních škol {contest.from}. Vítěze vybíráte vy –
+          hlasovat můžete přímo na výstavě, každý betlém má své číslo. Výsledky zveřejníme po jejím skončení.
+        </p>
       </div>
+      <h3 className="mt-1 text-20 leading-heading font-bold">Soutěžní betlémy</h3>
+      <ol className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1.5 md:mx-0 md:grid md:grid-cols-5 md:items-start md:overflow-visible md:p-0 lg:gap-3">
+        {candidates.map((c) => (
+          <li
+            key={c.number}
+            className="relative flex w-42 flex-none snap-start flex-col overflow-hidden rounded-18 bg-surface md:w-auto md:min-w-0"
+          >
+            <div className="relative aspect-4/3 overflow-hidden">
+              <AlbumPhotoTile
+                photo={c.photo}
+                size="small"
+                index={1}
+                alt={photoAlt(c)}
+                iconSize={24}
+                shardClassName="h-6 w-8"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute top-2 left-2 flex h-10 min-w-10 items-center justify-center rounded-full bg-blue px-2.5 text-17 font-bold text-white"
+              >
+                č. {c.number}
+              </span>
+            </div>
+            <div className="flex flex-col px-3 pt-2.5 pb-3 leading-card">
+              <strong className="text-16">
+                <span className="sr-only">Č. {c.number}: </span>
+                {c.className}
+              </strong>
+              <span className="text-14 text-muted">{c.school}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
     </NativitySection>
   );
 }

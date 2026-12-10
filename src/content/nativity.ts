@@ -29,9 +29,8 @@ export const nativitySeasons: NativitySeason[] = [
   // The novelty and the exhibitors come from the parish's texts and photos (their own words lightly edited, as in
   // the design handoff). The videos' titles are shortened from the parish's descriptions; their posters are the reels'
   // cover frames.
-  // The contest and the walk are not known yet: add them (2025's below) once the parish announces them. The opening
-  // days follow the city's A2 poster (2609-00032). The intentions mass is the regular Sunday mass, so it needs no
-  // schedule exception.
+  // The walk is not known yet: add it (2025's below) once the parish announces it. The opening days follow the city's
+  // A2 poster (2609-00032). The intentions mass is the regular Sunday mass, so it needs no schedule exception.
   {
     year: 2026,
     edition: 7,
@@ -208,8 +207,32 @@ export const nativitySeasons: NativitySeason[] = [
         poster: `${UPLOADS_PATH}betlemy/2026/video-3.webp`,
       },
     ],
+    // The candidates and their numbers follow the design handoff; the photos are the parish's, by number.
+    contest: {
+      entrants: "třetí třídy",
+      from: "z Kuřimi a Moravských Knínic",
+      candidates: [
+        { number: 1, className: "3.A", school: "ZŠ Tyršova Kuřim", photo: photo(2026, "soutez-1") },
+        {
+          number: 2,
+          className: "3. třídy – společná práce",
+          school: "ZŠ Jungmannova",
+          photo: photo(2026, "soutez-2"),
+        },
+        { number: 3, className: "3.B", school: "ZŠ Tyršova Kuřim", photo: photo(2026, "soutez-3") },
+        { number: 4, className: "3. třída", school: "ZŠ a MŠ Moravské Knínice", photo: photo(2026, "soutez-4") },
+        { number: 5, className: "3.C", school: "ZŠ Tyršova Kuřim", photo: photo(2026, "soutez-5") },
+      ],
+    },
     sharedScene: { ...sharedScene, from: "2026-12-06", to: "2026-12-24" },
     intentionsMass: { date: "2027-01-10", time: "9:30" },
+    prayerPlace: {
+      photo: {
+        ...photo(2026, "modlitba"),
+        alt: "Místo pro modlitbu: svíčky v písku s nápisem Betlém 2026 a krabička na prosby",
+      },
+      quote: "Zapálená svíce je symbolem dobra, které přejeme sobě i druhým.",
+    },
     // From the 2025 album "Nafocené betlémy z výstavy" (its foto-1), until the parish chooses a 2026 photo.
     photo: {
       ...photo(2026, "vystava"),
@@ -252,34 +275,26 @@ export const nativitySeasons: NativitySeason[] = [
     planUrl: `${UPLOADS_PATH}betlemy/orientacni-planek.pdf`,
     venue: "kurim-kostel",
     highlights,
+    // The 2025 ballot numbers were not published: the candidates are the podium only, numbered by place.
     contest: {
-      entrants: "třetími třídami",
-      classes: 7,
-      villages: 3,
+      entrants: "třetí třídy",
+      from: "z Kuřimi, Lelekovic a Moravských Knínic",
+      candidates: [
+        { number: 1, className: "3.A", school: "ZŠ Tyršova Kuřim", photo: photo(2025, "soutez-1") },
+        { number: 2, className: "3.B", school: "ZŠ Lelekovice", photo: photo(2025, "soutez-2") },
+        {
+          number: 3,
+          className: "3.C + 4.C",
+          school: "školní družina Jungmannova Kuřim",
+          photo: photo(2025, "soutez-3"),
+        },
+      ],
       summary:
         "Soutěžilo 7 třetích tříd: 4 z Kuřimi, 2 z Lelekovic a 1 z Moravských Knínic. Odevzdáno bylo 574 hlasovacích lístků (15 neplatných). Vítězům gratulujeme a všem třídám děkujeme!",
       results: [
-        {
-          className: "3.A",
-          school: "ZŠ Tyršova Kuřim",
-          teacher: "Mgr. Jana Humpolíčková",
-          votes: 119,
-          photo: photo(2025, "soutez-1"),
-        },
-        {
-          className: "3.B",
-          school: "ZŠ Lelekovice",
-          teacher: "Mgr. Markéta Nečasová",
-          votes: 95,
-          photo: photo(2025, "soutez-2"),
-        },
-        {
-          className: "3.C + 4.C",
-          school: "školní družina Jungmannova Kuřim",
-          teacher: "Monika Obůrková",
-          votes: 90,
-          photo: photo(2025, "soutez-3"),
-        },
+        { number: 1, votes: 119 },
+        { number: 2, votes: 95 },
+        { number: 3, votes: 90 },
       ],
     },
     sharedScene: { ...sharedScene, from: "2025-12-06", to: "2025-12-24" },

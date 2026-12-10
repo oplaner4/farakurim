@@ -80,10 +80,10 @@ export function NativityPage({ seasons, albums, oldSiteResults, renderedAt }: Pr
     kde: <Places season={season} />,
     co: <WhatToSee season={season} />,
     videa: season.videos && <Videos videos={season.videos} />,
-    soutez: season.contest && <Contest contest={season.contest} voting={state === "during"} after={after} />,
+    soutez: season.contest && <Contest contest={season.contest} after={after} />,
     figurka: <SharedScene scene={season.sharedScene} />,
     putovani: season.walk && <Walk walk={season.walk} />,
-    modlitba: <Prayer mass={season.intentionsMass} after={after} today={today} />,
+    modlitba: <Prayer mass={season.intentionsMass} place={season.prayerPlace} after={after} today={today} />,
     dekujeme: (season.novelty || season.exhibitors) && (
       <Thanks novelty={season.novelty} exhibitors={season.exhibitors} />
     ),
