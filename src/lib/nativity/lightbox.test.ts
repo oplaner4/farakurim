@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
-import type { NativityContestCandidate, NativityExhibitor } from "@/content/types/nativity";
-import { candidateAlt, candidateLabel, exhibitorLabel, photoNumber, withPhoto } from "./lightbox";
+import type { NativityContestCandidate, NativityExhibitor, NativityNovelty } from "@/content/types/nativity";
+import {
+  candidateAlt,
+  candidateLabel,
+  exhibitorLabel,
+  exhibitorPhotoNumber,
+  exhibitorPhotoSet,
+  noveltyLabel,
+  photoNumber,
+  withPhoto,
+} from "./lightbox";
 
 const photo = { small: "/s.jpg", large: "/l.jpg" };
 const candidate = (number: number, withImage = true): NativityContestCandidate => ({
@@ -36,5 +45,46 @@ describe("nativity lightbox sets", () => {
       short: "řezba",
     });
     expect(exhibitorLabel({ ...exhibitor, place: undefined }).title).toBe("Bohumil Dušek");
+  });
+
+  const exhibitor = (name: string, withImage = true): NativityExhibitor => ({
+    name,
+    tag: "řezba",
+    teaser: "…",
+    ...(withImage && { photo: { small: `/${name}-s.jpg`, large: `/${name}-l.jpg` } }),
+  });
+  const novelty = (withImage = true): NativityNovelty => ({
+    title: "Malovaný betlém br. Milana Dolečka",
+    text: "…",
+    author: { name: "br. Milan Doleček", place: "z Vranova u Brna", bio: "…" },
+    ...(withImage && { photo: { ...photo, alt: "Malovaný betlém" } }),
+  });
+
+  it("labels the novelty", () => {
+    expect(noveltyLabel(novelty())).toEqual({
+      title: "Malovaný betlém br. Milana Dolečka",
+      caption: "Malovaný betlém br. Milana Dolečka · Novinka roku",
+      short: "Novinka roku",
+    });
+  });
+
+  it("puts the novelty first in the exhibitors' lightbox and numbers the exhibitors after it", () => {
+    const exhibitors = [exhibitor("a"), exhibitor("b", false), exhibitor("c")];
+    const season = { novelty: novelty(), exhibitors };
+    expect(exhibitorPhotoSet(season).map((p) => p.label.title)).toEqual([
+      "Malovaný betlém br. Milana Dolečka",
+      "a",
+      "c",
+    ]);
+    expect(exhibitors.map((e) => exhibitorPhotoNumber(season, e))).toEqual([2, 0, 3]);
+  });
+
+  it("leaves the novelty out of the exhibitors' lightbox without its photo", () => {
+    const exhibitors = [exhibitor("a"), exhibitor("c")];
+    for (const season of [{ novelty: novelty(false), exhibitors }, { exhibitors }]) {
+      expect(exhibitorPhotoSet(season).map((p) => p.label.title)).toEqual(["a", "c"]);
+      expect(exhibitors.map((e) => exhibitorPhotoNumber(season, e))).toEqual([1, 2]);
+    }
+    expect(exhibitorPhotoSet({ novelty: novelty() }).map((p) => p.label.short)).toEqual(["Novinka roku"]);
   });
 });

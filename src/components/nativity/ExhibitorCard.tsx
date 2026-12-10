@@ -32,7 +32,7 @@ export function ExhibitorCard({
 }: {
   exhibitor: NativityExhibitor;
   index: number;
-  /** The photo's place in the exhibitors' lightbox (1-based). */
+  /** The photo's place in the exhibitors' lightbox (1-based, after the novelty's). */
   photoNumber: number;
 }) {
   const { name, place, tag, teaser, text, photo } = exhibitor;

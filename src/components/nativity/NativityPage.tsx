@@ -2,7 +2,13 @@
 
 import { Fragment, type ReactNode } from "react";
 import type { NativityAlbum, NativitySeason } from "@/content/types/nativity";
-import { CONTEST_PHOTOS, EXHIBITOR_PHOTOS, candidateLabel, exhibitorLabel, withPhoto } from "@/lib/nativity/lightbox";
+import {
+  CONTEST_PHOTOS,
+  EXHIBITOR_PHOTOS,
+  candidateLabel,
+  exhibitorPhotoSet,
+  withPhoto,
+} from "@/lib/nativity/lightbox";
 import { currentSeason, type ExhibitionState } from "@/lib/nativity/season";
 import { statusPanel } from "@/lib/nativity/status";
 import { pragueDate } from "@/lib/shared/prague";
@@ -75,7 +81,7 @@ export function NativityPage({ seasons, albums, oldSiteResults, renderedAt }: Pr
   const photosTitle = `Výstava betlémů ${season.year}`;
   const album = albums.find((a) => a.year === season.year);
   const contestPhotos = withPhoto(season.contest?.candidates ?? []);
-  const exhibitorPhotos = withPhoto(season.exhibitors ?? []);
+  const exhibitorPhotos = exhibitorPhotoSet(season);
 
   // A block whose content is not known yet (the contest, the walk, the videos) is left out, pill included.
   const blocks: Record<Block, ReactNode> = {
@@ -145,7 +151,7 @@ export function NativityPage({ seasons, albums, oldSiteResults, renderedAt }: Pr
         <PageLightbox
           name={`Betlémy vystavovatelů ${season.year}`}
           photos={exhibitorPhotos.map((e) => e.photo)}
-          labels={exhibitorPhotos.map(exhibitorLabel)}
+          labels={exhibitorPhotos.map((e) => e.label)}
           hint="Přejeďte prstem na další betlém"
           prefix={EXHIBITOR_PHOTOS}
         />

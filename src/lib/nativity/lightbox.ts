@@ -1,13 +1,18 @@
 import type { AlbumPhoto } from "@/content/types/gallery";
-import type { NativityContestCandidate, NativityExhibitor } from "@/content/types/nativity";
+import type {
+  NativityContestCandidate,
+  NativityExhibitor,
+  NativityNovelty,
+  NativitySeason,
+} from "@/content/types/nativity";
 
-// Betlémy's two extra photo lightboxes (design/DESIGN.md §21, §30.2): the contest entries and the exhibitors'
-// nativity scenes, each its own set beside the exhibition photos (`#foto-N`).
+// Betlémy's two extra photo lightboxes (design/DESIGN.md §21, §30.2): the contest entries and the nativity scenes of
+// "Co uvidíte" (the novelty, then the exhibitors'), each its own set beside the exhibition photos (`#foto-N`).
 
 /** Hash prefix of the contest entries' lightbox: "#soutez-3". */
 export const CONTEST_PHOTOS = "soutez";
 
-/** Hash prefix of the exhibitors' lightbox: "#betlemar-2". */
+/** Hash prefix of the exhibitors' lightbox, the novelty first: "#betlemar-2". */
 export const EXHIBITOR_PHOTOS = "betlemar";
 
 /** The items that have a photo, in their order: the lightbox's set. */
@@ -38,3 +43,24 @@ export const exhibitorLabel = (e: NativityExhibitor) => ({
   caption: `${exhibitorName(e)} · ${e.tag}`,
   short: e.tag,
 });
+
+/** What the lightbox says about the novelty: "Malovaný betlém br. Milana Dolečka · Novinka roku". */
+export const noveltyLabel = (n: NativityNovelty) => ({
+  title: n.title,
+  caption: `${n.title} · Novinka roku`,
+  short: "Novinka roku",
+});
+
+type Scenes = Pick<NativitySeason, "novelty" | "exhibitors">;
+
+/** The exhibitors' lightbox: the novelty (with a photo) first, then the exhibitors with a photo, in their order. */
+export function exhibitorPhotoSet({ novelty, exhibitors = [] }: Scenes) {
+  const first = novelty?.photo ? [{ photo: novelty.photo, label: noveltyLabel(novelty) }] : [];
+  return [...first, ...withPhoto(exhibitors).map((e) => ({ photo: e.photo, label: exhibitorLabel(e) }))];
+}
+
+/** An exhibitor's photo's place (1-based) in the exhibitors' lightbox, after the novelty's; 0 without a photo. */
+export const exhibitorPhotoNumber = ({ novelty, exhibitors = [] }: Scenes, exhibitor: NativityExhibitor) => {
+  const n = photoNumber(exhibitors, exhibitor);
+  return n && n + (novelty?.photo ? 1 : 0);
+};
