@@ -5,7 +5,8 @@
 #
 # Usage: scripts/deploy.sh uploads [--dry-run]        new staged files to the server (never overwrites or deletes)
 #        scripts/deploy.sh pull-uploads [--dry-run]   new files from the server to the staging folder (never overwrites or deletes)
-#        scripts/deploy.sh check-uploads              fail if out/ links an uploaded file that is not on the server
+#        scripts/deploy.sh check-uploads [<list>]     fail if the site links an uploaded file that is not on the server
+#                                                     (<list>: the saved output of pnpm uploads linked; else it runs it)
 #        scripts/deploy.sh out [--dry-run]            sync out/ to the web root (--delete, server-only folders excluded)
 #        scripts/deploy.sh cron [--dry-run]           each folder of cron-scripts/ to its cron's folder on the hosting
 #        scripts/deploy.sh verify                     check that the live site answers
@@ -73,13 +74,18 @@ cmd_pull_uploads() {
 }
 
 cmd_check_uploads() {
-  [ -d out ] || fail "out/ is missing: build first."
   tmp=$(mktemp -d)
-  # Only our own links: root-relative (after a quote or a parenthesis) or on farakurim.cz, not another site's
-  # /wp-content/uploads/. Sorted and compared in the C locale: in another, comm can call sort's order unsorted and
-  # stop before it names the missing files.
-  grep -rhoE "([\"'(]|farakurim\.cz)/$UPLOADS/[A-Za-z0-9._/%-]+\.[A-Za-z0-9]+" out | sed -E 's|^[^/]*||' |
-    LC_ALL=C sort -u > "$tmp/linked"
+  # Every upload the content links (pnpm uploads linked: also the paths the code derives, such as each album photo
+  # width, which out/ never spells out): from the file the check job saved, or made here in the repo. A failing list
+  # stops here (pipefail), and an empty one is refused. Sorted and compared in the C locale: in another, comm can call
+  # sort's order unsorted and stop before it names the missing files.
+  if [ -n "${1:-}" ]; then
+    [ -f "$1" ] || fail "$1 is missing: the list of pnpm uploads linked."
+    LC_ALL=C sort -u "$1" > "$tmp/linked"
+  else
+    pnpm --silent uploads linked | LC_ALL=C sort -u > "$tmp/linked"
+  fi
+  [ -s "$tmp/linked" ] || fail "pnpm uploads linked listed no file."
   ssh "$SSH_TARGET" "cd $WEB_ROOT && find $UPLOADS -type f" | sed 's|^|/|' | LC_ALL=C sort -u > "$tmp/on-server"
   LC_ALL=C comm -23 "$tmp/linked" "$tmp/on-server" > "$tmp/missing"
   if [ -s "$tmp/missing" ]; then
@@ -155,9 +161,9 @@ cmd_verify() {
 case "${1:-}" in
   uploads) shift && cmd_uploads "$@" ;;
   pull-uploads) shift && cmd_pull_uploads "$@" ;;
-  check-uploads) cmd_check_uploads ;;
+  check-uploads) shift && cmd_check_uploads "$@" ;;
   out) shift && cmd_out "$@" ;;
   cron) shift && cmd_cron "$@" ;;
   verify) shift && cmd_verify "$@" ;;
-  *) sed -n '6,11p' "$0" | sed 's/^# \{0,1\}//' >&2 && exit 2 ;;
+  *) sed -n '6,12p' "$0" | sed 's/^# \{0,1\}//' >&2 && exit 2 ;;
 esac

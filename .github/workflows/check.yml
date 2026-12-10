@@ -88,3 +88,15 @@ jobs:
           path: out/
           include-hidden-files: true # out/.htaccess
           retention-days: 7
+
+      # The uploads the site links, for the deploy job's check-uploads, which has no Node: an artifact of its own, as
+      # everything in out/ is published.
+      - name: List the linked uploads
+        if: inputs.release
+        run: pnpm --silent uploads linked > linked-uploads.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.release
+        with:
+          name: linked-uploads
+          path: linked-uploads.txt
+          retention-days: 7
