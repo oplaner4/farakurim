@@ -1396,17 +1396,17 @@ the opening days entered in the admin:
   - **Betlemáři, kteří nám zapůjčili betlémy** – H3, one lead line with the total ("…přivezli **kolem 150 betlémů**"), then a card grid (1 / 2 / 3 columns). Desktop/tablet card: 4:3 photo, tag pill (technique, e.g. "mechanické betlémy"), name (H4), place, a 2–3 line teaser in the third person, and a `<details>` "Celý medailonek" (chevron) with the exhibitor's own words (lightly edited). Mobile card: compact – 88 px thumbnail beside name, place and tag; the teaser (bold) and the full text are both inside "Celý medailonek", so the list stays short. A card without a full text has no expander. No per-exhibitor counts.
   - Then three small surface cards: Betlémy dětí z MŠ a ZŠ (with the total, "**Kolem 30 betlémů** vyrobily děti…"), Rodinné betlémy (lent by people from Kuřim and around), Venkovní betlém ZŠ DiviZna.
 - **Děkujeme vystavovatelům** (after state only, after Výsledky soutěže): H2, one line of thanks and name pills (name + place as written on the card, e.g. "Bohumil Dušek z Prahy") – the novelty author first, then the exhibitors. The "Poděkování" chip in "Na této stránce" links here.
-- **Betlémy ve videu** (all states; after Co uvidíte, in the after state after Fotografie; chip "Videa" in "Na této stránce"): H2, one lead line, cards of Instagram reels and a privacy note.
+- **Betlémy ve videu** (all states; after Co uvidíte, in the after state after Fotografie; chip "Videa" in "Na této stránce"): H2, cards of Instagram reels and a privacy note.
   - **Click-to-load:** nothing from Instagram loads on the page. Each card shows our own poster (9:16, radius 18, an orange play circle, a white "Reel · Instagram" pill) and is a link-button labelled "Přehrát video: {title} (otevře přehrávač Instagramu)".
   - **Tap → video lightbox** (the section 21 lightbox, mockup `mockups/lightbox-video/`): top bar "Video n / 3" + title and Zavřít; in the middle Instagram's own embed (`instagram.com/reel/{id}/embed`, loaded only now; width about 340–400 px, it brings its own header and footer); Předchozí / Další video (sides on tablet/desktop, bottom bar on mobile, swipe on mobile, ← → and Esc on the keyboard); a white "Otevřít na Instagramu ↗" pill. One video → no prev/next (as in 21).
   - Under each card: the title (H3) and "Otevřít na Instagramu ↗" (new window) as a fallback.
-  - Layout: desktop three 280 px columns (left-aligned), tablet 3 columns, mobile a horizontal swipe row of 200 px cards with scroll snap.
+  - Layout: desktop three 280 px columns (left-aligned), tablet 3 columns, mobile a horizontal swipe row of 168 px cards with scroll snap.
   - Note under the list (info icon, muted): "Video se načte z Instagramu až po klepnutí na přehrát. Instagram pak může ukládat cookies."
   - The account must be public. Store the clean reel URL without tracking parameters (`https://www.instagram.com/reel/DgN60e5uij-/`).
-- **Soutěž o nej betlém** (blue): before/during a blue-tint card explaining the contest of the 3rd classes and that visitors vote at the exhibition, with number tiles (tříd, obcí). After: **results** – a one-line summary (classes, ballots, invalid ballots) and a podium of 3 cards (place in a coloured circle, class, school, photo of the nativity, teacher, votes); 1 / 3 / 3 columns.
+- **Soutěž o nej betlém** (blue): before/during a blue-tint card (H3 "Hlasujte pro nejhezčí betlém": how many nativities, made by the 3rd classes of which schools, visitors vote at the exhibition by the nativity's number, results after the end), then H3 **"Soutěžní betlémy"** – one card per candidate: 4:3 photo with the number as a blue pill ("č. 1", top left – the same number as on the ballot), class (bold) and school. Desktop and tablet 5 columns, mobile a horizontal swipe row of 168 px cards. After: **results** – a one-line summary (number of nativities, schools, ballots, invalid ballots) and a podium of 3 cards (place in a coloured circle, class, school, photo of the nativity, "Betlém č. n", votes); 1 / 3 / 3 columns. In the mockup the order and votes are placeholders ("?").
 - **Společný kuřimský betlém** (green tint): what to bring, three white facts (Výška: nejvýše 20 cm · Kdy: 6.–24. 12. · Kam: do kostela v Kuřimi) and a "Dotazy" box with the phone as a `tel:` link. Shown first in the "before" state, because that's when people need it.
 - **Betlémské putování Kuřimí** (magenta): text with the number of nativities, two cards (Pro děti: collecting letters from the stars; Pro dospělé), the date and start of the route (`[upřesníme]` in the mockup) and the poster with the route (opens in the poster lightbox, section 21).
-- **Místo pro modlitbu:** surface card with a candle icon: candles under the choir, the box for intentions, and the mass date for these intentions. After the exhibition: only the mass date.
+- **Místo pro modlitbu:** surface card with a 16:9 photo of the place (candles in sand, the box for intentions; left on desktop/tablet, on top on mobile) and next to it the text – candles under the choir, the box for thanks and intentions, the mass date for these intentions – and the quote from the place as an orange-bordered line: „Zapálená svíce je symbolem dobra, které přejeme sobě i druhým.“ After the exhibition: only the mass date (candle icon, no photo).
 - **Z minulých ročníků / Fotografie:** during and before, year pills 2025 … 2020 linking to the Zonerama albums (new window), and a line linking the contest results 2025 and 2024 on the old site. After: a thumbnail grid of this year's album (opens the photo lightbox) + "Celé album výstavy 2026 na Zonerama", then the year pills.
 - **Proč stavíme betlémy:** a blue-tint fact card (St Francis of Assisi, Greccio 1223; "letos je to 803 let" is computed).
 
@@ -1421,10 +1421,10 @@ the opening days entered in the admin:
 | videos[] | title, Instagram reel URL (clean, public account), poster image (our own still), optional length |
 | novelty | title, text, where, photo, author (name, place, bio) |
 | exhibitors[] | name, place, tag (technique), teaser (3rd person), full text (own words, optional), photo; order as entered. Exhibitors without a text yet are left out. Photos of people only with consent. |
-| contest | text; after the exhibition: classes count, ballots, invalid, results[] (place, class, school, teacher, votes, photo) |
+| contest | text; candidates[] (number, class, school, photo); after the exhibition: ballots, invalid, results[] (place, candidate number, votes) |
 | shared nativity | text, max height, from–to, where, phone |
 | walk (putování) | text, number of nativities, date and start, poster image |
-| prayer | text, mass date and time |
+| prayer | text, quote, photo, mass date and time |
 | albums[] | year, Zonerama URL; this year's album for the "after" state |
 
 ### 30.4 Dark theme
