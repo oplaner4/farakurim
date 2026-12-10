@@ -59,6 +59,14 @@ describe("photo hash", () => {
     expect(photoFromHash("#foto-", 19)).toBeNull();
   });
 
+  it("links and reads another set of photos apart from the page's photos", () => {
+    expect(photoHash(3, "soutez")).toBe("#soutez-3");
+    expect(photoFromHash("#soutez-3", 5, "soutez")).toBe(2);
+    expect(photoFromHash("#soutez-3", 5)).toBeNull();
+    expect(photoFromHash("#foto-3", 5, "soutez")).toBeNull();
+    expect(photoFromHash("#soutez", 5, "soutez")).toBeNull();
+  });
+
   it("links and reads the videos apart from the photos", () => {
     expect(videoHash(2)).toBe("#video-2");
     expect(videoFromHash(videoHash(2), 3)).toBe(1);

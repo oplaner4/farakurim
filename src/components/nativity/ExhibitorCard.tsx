@@ -1,7 +1,9 @@
 import { clsx } from "clsx";
 import type { NativityExhibitor } from "@/content/types/nativity";
+import { EXHIBITOR_PHOTOS } from "@/lib/nativity/lightbox";
 import { AlbumPhotoTile } from "@/components/gallery/AlbumPhotoTile";
 import { Disclosure } from "@/components/ui/Disclosure";
+import { PhotoLink } from "./PhotoLink";
 
 /** The technique pills take the brand tints in turn, in the design's order. */
 const TAGS = [
@@ -21,24 +23,43 @@ const SIZES = "(min-width: 75rem) 392px, (min-width: 48rem) 50vw, 88px";
  * One card of "Betlemáři, kteří nám zapůjčili betlémy" (design/DESIGN.md §30.2). Tablet and desktop: the 4:3 photo,
  * the technique, name and place, the teaser and "Celý medailonek". Mobile: compact, an 88 px thumbnail beside the
  * name, the teaser (in bold) and the full text both inside "Celý medailonek". Without a full text there is no
- * expander, and the teaser shows on mobile too.
+ * expander, and the teaser shows on mobile too. The photo opens the exhibitors' lightbox (`#betlemar-N`, §21).
  */
-export function ExhibitorCard({ exhibitor, index }: { exhibitor: NativityExhibitor; index: number }) {
+export function ExhibitorCard({
+  exhibitor,
+  index,
+  photoNumber,
+}: {
+  exhibitor: NativityExhibitor;
+  index: number;
+  /** The photo's place in the exhibitors' lightbox (1-based). */
+  photoNumber: number;
+}) {
   const { name, place, tag, teaser, text, photo } = exhibitor;
+  const alt = `Betlém: ${name}`;
+  const tileBox = "size-22 flex-none overflow-hidden max-md:rounded-14 md:aspect-4/3 md:size-auto";
+  const tile = (
+    <AlbumPhotoTile
+      photo={photo}
+      size="small"
+      sizes={SIZES}
+      index={index}
+      alt={photo ? "" : alt}
+      iconSize={28}
+      shardClassName="h-6 w-8 md:h-10 md:w-14"
+      className={photo ? "motion-safe:group-hover:scale-103" : undefined}
+    />
+  );
   return (
     <li className="flex flex-col gap-2 rounded-20 bg-surface px-4 pt-3.5 pb-1.5 md:gap-0 md:overflow-hidden md:p-0">
       <div className="flex items-start gap-3.5 md:flex-col md:items-stretch md:gap-0">
-        <div className="size-22 flex-none overflow-hidden max-md:rounded-14 md:aspect-4/3 md:size-auto">
-          <AlbumPhotoTile
-            photo={photo}
-            size="small"
-            sizes={SIZES}
-            index={index}
-            alt={`Betlém: ${name}`}
-            iconSize={28}
-            shardClassName="h-6 w-8 md:h-10 md:w-14"
-          />
-        </div>
+        {photo ? (
+          <PhotoLink photo={photo} n={photoNumber} prefix={EXHIBITOR_PHOTOS} label={alt} className={tileBox}>
+            {tile}
+          </PhotoLink>
+        ) : (
+          <div className={tileBox}>{tile}</div>
+        )}
         <div className="flex min-w-0 flex-col gap-1 md:gap-2 md:px-4.5 md:pt-4">
           <div className="flex flex-col gap-1 md:gap-0">
             <h4 className="text-18 leading-card font-bold md:text-20">{name}</h4>

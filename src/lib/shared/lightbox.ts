@@ -36,13 +36,13 @@ function itemFromHash(prefix: string, hash: string, count: number): number | nul
 }
 
 /**
- * Hash of the N-th photo (1-based) open in the lightbox of a page with one set of photos (a group page, Vedoucí):
- * "#foto-3".
+ * Hash of the N-th photo (1-based) open in a page's photo lightbox: "#foto-3". A page with more than one set of
+ * photos (Betlémy) gives the other sets their own `prefix`: "#soutez-3".
  */
-export const photoHash = (n: number) => itemHash("foto", n);
+export const photoHash = (n: number, prefix = "foto") => itemHash(prefix, n);
 
-/** The photo (0-based) a hash opens, or `null` when it is not one of the `count` photos. */
-export const photoFromHash = (hash: string, count: number) => itemFromHash("foto", hash, count);
+/** The photo (0-based) a hash opens in the set with `prefix`, or `null` when it is not one of the `count` photos. */
+export const photoFromHash = (hash: string, count: number, prefix = "foto") => itemFromHash(prefix, hash, count);
 
 /** Hash of the N-th video (1-based) open in the video lightbox (Betlémy ve videu, §30.2): "#video-2". */
 export const videoHash = (n: number) => itemHash("video", n);

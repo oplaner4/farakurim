@@ -1,8 +1,10 @@
 import { clsx } from "clsx";
 import type { NativityContest, NativityContestCandidate } from "@/content/types/nativity";
+import { CONTEST_PHOTOS, candidateAlt, photoNumber } from "@/lib/nativity/lightbox";
 import { plural } from "@/lib/shared/czech";
 import { AlbumPhotoTile } from "@/components/gallery/AlbumPhotoTile";
 import { NativitySection } from "./NativitySection";
+import { PhotoLink } from "./PhotoLink";
 
 /** The podium's colours, 1st to 3rd. */
 const podium = [
@@ -11,15 +13,40 @@ const podium = [
   { card: "bg-green-tint", fill: "bg-green text-on-green" },
 ];
 
-const photoAlt = (c: NativityContestCandidate) => `Soutěžní betlém č. ${c.number}: ${c.className}, ${c.school}`;
-
 /**
  * "Soutěž o nej betlém" (design/DESIGN.md §30.2): before and during the exhibition how the vote works and the
  * candidates by their ballot number ("Soutěžní betlémy": five columns, on mobile a row of 168 px cards that scrolls
- * sideways to the screen edges); after it, the results with a podium of three.
+ * sideways to the screen edges); after it, the results with a podium of three. A photo opens the entries' lightbox
+ * (`#soutez-N`, §21).
  */
 export function Contest({ contest, after }: { contest: NativityContest; after: boolean }) {
   const { candidates } = contest;
+  const tile = (c: NativityContestCandidate, iconSize: number, shardClassName: string, className?: string) => {
+    const image = (
+      <AlbumPhotoTile
+        photo={c.photo}
+        size="small"
+        index={1}
+        alt={c.photo ? "" : candidateAlt(c)}
+        iconSize={iconSize}
+        shardClassName={shardClassName}
+        className={c.photo ? "motion-safe:group-hover:scale-103" : undefined}
+      />
+    );
+    return c.photo ? (
+      <PhotoLink
+        photo={c.photo}
+        n={photoNumber(candidates, candidates.find((x) => x.number === c.number) ?? c)}
+        prefix={CONTEST_PHOTOS}
+        label={candidateAlt(c)}
+        className={className}
+      >
+        {image}
+      </PhotoLink>
+    ) : (
+      <div className={className}>{image}</div>
+    );
+  };
   if (after) {
     const podiumCandidates = (contest.results ?? []).flatMap((r) => {
       const candidate = candidates.find((c) => c.number === r.number);
@@ -54,16 +81,7 @@ export function Contest({ contest, after }: { contest: NativityContest; after: b
                       <span className="text-15 text-ink-2">{c.school}</span>
                     </span>
                   </div>
-                  <div className="aspect-4/3 overflow-hidden rounded-14">
-                    <AlbumPhotoTile
-                      photo={c.photo}
-                      size="small"
-                      index={1}
-                      alt={photoAlt(c)}
-                      iconSize={28}
-                      shardClassName="h-8 w-10"
-                    />
-                  </div>
+                  {tile(c, 28, "h-8 w-10", "aspect-4/3 overflow-hidden rounded-14")}
                   <span className="flex justify-between gap-2 text-15">
                     <span className="text-ink-2">Betlém č. {c.number}</span>
                     <strong>
@@ -101,17 +119,10 @@ export function Contest({ contest, after }: { contest: NativityContest; after: b
             className="relative flex w-42 flex-none snap-start flex-col overflow-hidden rounded-18 bg-surface md:w-auto md:min-w-0"
           >
             <div className="relative aspect-4/3 overflow-hidden">
-              <AlbumPhotoTile
-                photo={c.photo}
-                size="small"
-                index={1}
-                alt={photoAlt(c)}
-                iconSize={24}
-                shardClassName="h-6 w-8"
-              />
+              {tile(c, 24, "h-6 w-8", "block size-full")}
               <span
                 aria-hidden="true"
-                className="absolute top-2 left-2 flex h-10 min-w-10 items-center justify-center rounded-full bg-blue px-2.5 text-17 font-bold text-white"
+                className="pointer-events-none absolute top-2 left-2 flex h-10 min-w-10 items-center justify-center rounded-full bg-blue px-2.5 text-17 font-bold text-white"
               >
                 č. {c.number}
               </span>

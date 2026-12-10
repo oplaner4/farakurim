@@ -1,4 +1,5 @@
 import type { NativitySeason } from "@/content/types/nativity";
+import { photoNumber } from "@/lib/nativity/lightbox";
 import { ExhibitorCard } from "./ExhibitorCard";
 import { NativitySection } from "./NativitySection";
 import { Novelty } from "./Novelty";
@@ -28,7 +29,7 @@ export function WhatToSee({ season }: { season: NativitySeason }) {
           </p>
           <ul className="grid items-start gap-3 md:grid-cols-2 lg:grid-cols-3">
             {exhibitors.map((e, i) => (
-              <ExhibitorCard key={e.name} exhibitor={e} index={i} />
+              <ExhibitorCard key={e.name} exhibitor={e} index={i} photoNumber={photoNumber(exhibitors, e)} />
             ))}
           </ul>
         </div>
