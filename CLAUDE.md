@@ -43,10 +43,10 @@ says how an agent runs it. What an agent must never get wrong:
   and `scripts/deploy.sh uploads`: ask the user for an explicit yes before any of them. Preview with `pnpm release`,
   and run `pnpm release --yes` only after that yes.
 - **Never connect to the server yourself**: no `ssh`, `scp`, `sftp`, `rsync` or any other command against it, not
-  even to read. Only the scripts reach it (`pnpm release`, `pnpm pull-uploads`, `scripts/deploy.sh`), as they know
-  which folders to leave alone and never overwrite or delete what lives only there. There is nothing to check by
-  hand either: the release checks the linked uploads and verifies the live site. When something on the server needs
-  changing, propose a change to `scripts/deploy.sh` or ask the user.
+  even to read. Only the scripts reach it (`pnpm release`, `pnpm pull-uploads`, `pnpm uploads unused`,
+  `scripts/deploy.sh`), as they know which folders to leave alone and never overwrite or delete what lives only there.
+  There is nothing to check by hand either: the release checks the linked uploads and verifies the live site. When
+  something on the server needs changing, propose a change to `scripts/deploy.sh` or ask the user.
 - **Any change to `scripts/deploy.sh` is critical: show the user the diff and get an explicit yes before you make
   it.** It is the one place that knows the SSH target, the web root, the rsync flags, the server-only folders and the
   verify checks (used by `pnpm release` and the deploy workflow), and the next release runs it with `--delete`

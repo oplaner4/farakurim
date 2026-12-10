@@ -7,6 +7,7 @@
 #        scripts/deploy.sh pull-uploads [--dry-run]   new files from the server to the staging folder (never overwrites or deletes)
 #        scripts/deploy.sh check-uploads [<list>]     fail if the site links an uploaded file that is not on the server
 #                                                     (<list>: the saved output of pnpm uploads linked; else it runs it)
+#        scripts/deploy.sh list-uploads               print each uploaded file on the server with its size (read-only)
 #        scripts/deploy.sh out [--dry-run]            sync out/ to the web root (--delete, server-only folders excluded)
 #        scripts/deploy.sh cron [--dry-run]           each folder of cron-scripts/ to its cron's folder on the hosting
 #        scripts/deploy.sh verify                     check that the live site answers
@@ -95,6 +96,10 @@ cmd_check_uploads() {
   echo "All $(wc -l < "$tmp/linked") linked uploads are on the server."
 }
 
+cmd_list_uploads() {
+  ssh "$SSH_TARGET" "cd $WEB_ROOT && find $UPLOADS -type f -printf '%s /%p\n'"
+}
+
 cmd_out() {
   local n excludes=()
   parse_dry_run "$@"
@@ -162,8 +167,9 @@ case "${1:-}" in
   uploads) shift && cmd_uploads "$@" ;;
   pull-uploads) shift && cmd_pull_uploads "$@" ;;
   check-uploads) shift && cmd_check_uploads "$@" ;;
+  list-uploads) cmd_list_uploads ;;
   out) shift && cmd_out "$@" ;;
   cron) shift && cmd_cron "$@" ;;
   verify) shift && cmd_verify "$@" ;;
-  *) sed -n '6,12p' "$0" | sed 's/^# \{0,1\}//' >&2 && exit 2 ;;
+  *) sed -n '6,13p' "$0" | sed 's/^# \{0,1\}//' >&2 && exit 2 ;;
 esac

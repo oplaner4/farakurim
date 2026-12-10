@@ -1,24 +1,32 @@
 import { describe, expect, it } from "vitest";
-import { freshTempDir, writeSizedFile } from "../test-helpers/files";
-import { byFolder, formatSize, stagedFiles, unusedFiles } from "./unused";
+import { byFolder, formatSize, parseServerList, unusedFiles } from "./unused";
 
-const tempDir = freshTempDir("unused-uploads");
-
-describe("stagedFiles and unusedFiles", () => {
-  it("lists the staged files as the site links them, and those no link names", () => {
-    writeSizedFile(tempDir(), "aktuality/a.pdf", 10);
-    writeSizedFile(tempDir(), "fotogalerie/x-2026/foto-1-800.webp", 20);
-    writeSizedFile(tempDir(), "porady_bohosluzeb/2026-10-04-porad-bohosluzeb.pdf", 30);
-    const staged = stagedFiles(tempDir());
-    expect(staged).toEqual([
+describe("parseServerList and unusedFiles", () => {
+  it("reads the server's files with their sizes, and finds those no link names", () => {
+    const files = parseServerList(
+      [
+        "30 /uploads/porady_bohosluzeb/2026-10-04-porad-bohosluzeb.pdf",
+        "10 /uploads/aktuality/a.pdf",
+        "20 /uploads/fotogalerie/x-2026/foto-1-800.webp",
+        "",
+      ].join("\n"),
+    );
+    expect(files).toEqual([
       { link: "/uploads/aktuality/a.pdf", bytes: 10 },
       { link: "/uploads/fotogalerie/x-2026/foto-1-800.webp", bytes: 20 },
       { link: "/uploads/porady_bohosluzeb/2026-10-04-porad-bohosluzeb.pdf", bytes: 30 },
     ]);
-    expect(unusedFiles(staged, ["/uploads/aktuality/a.pdf", "/uploads/elsewhere.pdf"]).map((f) => f.link)).toEqual([
+    expect(unusedFiles(files, ["/uploads/aktuality/a.pdf", "/uploads/elsewhere.pdf"]).map((f) => f.link)).toEqual([
       "/uploads/fotogalerie/x-2026/foto-1-800.webp",
       "/uploads/porady_bohosluzeb/2026-10-04-porad-bohosluzeb.pdf",
     ]);
+  });
+
+  it("refuses a line in another form, naming it", () => {
+    for (const line of ["/uploads/a.pdf", "x /uploads/a.pdf", "10 uploads/a.pdf", "find: unknown predicate `-printf'"])
+      expect(() => parseServerList(`10 /uploads/b.pdf\n${line}\n`)).toThrow(
+        `unexpected line in the server's list of uploads: ${line}`,
+      );
   });
 });
 

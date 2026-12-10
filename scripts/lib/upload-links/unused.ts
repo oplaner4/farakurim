@@ -1,32 +1,38 @@
-// The staged uploads nothing links: the files of the staging folder (a mirror of the server's after
-// `pnpm pull-uploads`) that are not among the linked ones, with their sizes. Only a list: nothing is deleted.
+// The uploads on the server nothing links: the server's files (as `scripts/deploy.sh list-uploads` prints them) that
+// are not among the linked ones, with their sizes. Only a list: nothing is deleted.
 
-import { readdirSync, statSync } from "node:fs";
-import { join, posix, relative } from "node:path";
+import { posix } from "node:path";
 import { UPLOADS_PATH } from "@/lib/shared/uploads";
 
-export type StagedFile = { link: string; bytes: number };
+export type UploadedFile = { link: string; bytes: number };
 
-/** Every file in `uploadsDir` as the site would link it ("/uploads/aktuality/x.pdf"), with its size, sorted. */
-export function stagedFiles(uploadsDir: string): StagedFile[] {
-  return readdirSync(uploadsDir, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .map((entry) => {
-      const file = join(entry.parentPath, entry.name);
-      const link = `${UPLOADS_PATH}${relative(uploadsDir, file).split("\\").join("/")}`;
-      return { link, bytes: statSync(file).size };
+/** One line of the server's list: "<size> <path>", the path as the site links it. */
+const LIST_LINE = new RegExp(`^(\\d+) (${UPLOADS_PATH}\\S+)$`);
+
+/**
+ * The files of the server's list `text` ("117284 /uploads/aktuality/x.pdf" per line), sorted; a line in another form
+ * throws, naming it, so a changed listing never passes as an empty or partial one.
+ */
+export function parseServerList(text: string): UploadedFile[] {
+  return text
+    .split("\n")
+    .filter((line) => line.trim() !== "")
+    .map((line) => {
+      const match = LIST_LINE.exec(line);
+      if (!match) throw new Error(`unexpected line in the server's list of uploads: ${line}`);
+      return { link: match[2], bytes: Number(match[1]) };
     })
     .sort((a, b) => a.link.localeCompare(b.link));
 }
 
-/** The files of `staged` that `linked` does not name. */
-export const unusedFiles = (staged: StagedFile[], linked: Iterable<string>) => {
+/** The files of `files` that `linked` does not name. */
+export const unusedFiles = (files: UploadedFile[], linked: Iterable<string>) => {
   const used = new Set(linked);
-  return staged.filter((file) => !used.has(file.link));
+  return files.filter((file) => !used.has(file.link));
 };
 
 /** `files` grouped by their folder ("/uploads/fotogalerie/x"), with the count and size of each, by folder. */
-export function byFolder(files: StagedFile[]): { folder: string; count: number; bytes: number }[] {
+export function byFolder(files: UploadedFile[]): { folder: string; count: number; bytes: number }[] {
   const folders = new Map<string, { count: number; bytes: number }>();
   for (const { link, bytes } of files) {
     const folder = posix.dirname(link);

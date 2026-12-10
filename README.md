@@ -98,7 +98,7 @@ they show the build's verse. The "Zdroj: www.vira.cz" link is vira.cz's conditio
 | `pnpm mockups`           | Render the design mockups and serve them at http://localhost:4174/mockups/                                                              |
 | `pnpm release`           | Publish the site (see [Deployment](#deployment))                                                                                        |
 | `pnpm pull-uploads`      | Download the server's uploaded files missing in the staging folder                                                                      |
-| `pnpm uploads`           | List, read-only, the uploads the site links (`linked`) or the staged ones nothing links (`unused`)                                      |
+| `pnpm uploads`           | List, read-only, the uploads the site links (`linked`) or the ones on the server nothing links (`unused`)                               |
 | `pnpm github-check`      | Check, read-only, that the GitHub repository has the setup the workflows need ([GitHub setup](docs/github-setup.md#checking-the-setup)) |
 | `pnpm icons`             | Regenerate `src/app/icon.png` and `apple-icon.png` from `src/app/icon.svg`                                                              |
 | `pnpm fonts`             | Build `src/fonts/farnost-sans-*.woff2` (Oxygen with fixed `ť ď ľ Ľ`) from `fonts-source/`                                               |
@@ -179,9 +179,9 @@ reviews and merges. Corrections are refused there and made with the skills. Setu
 
 Uploaded files (posters, PDFs, photos) are not in git: they are staged in the git-ignored folder `UPLOADS_PATH` names
 (`src/lib/shared/uploads.ts`, e.g. `/uploads/`), which mirrors the one on the server, and linked root-relative;
-`pnpm pull-uploads` downloads the server's files you lack. `pnpm uploads unused` lists the staged files nothing links
-any more (only a list: removing a file from the server is a decision of its own, as old links, e-mails and posts may
-still point to it). The old site's uploads (a server-only folder, `SERVER_ONLY` in `scripts/deploy.sh`) stay on the
+`pnpm pull-uploads` downloads the server's files you lack. `pnpm uploads unused` lists the files on the server nothing
+links any more (only a list: removing a file from the server is a decision of its own, as old links, e-mails and posts
+may still point to it). The old site's uploads (a server-only folder, `SERVER_ONLY` in `scripts/deploy.sh`) stay on the
 server so old links keep working, but new content never links or adds to them.
 
 ## Deployment

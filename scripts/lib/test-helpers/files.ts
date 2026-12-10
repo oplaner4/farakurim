@@ -1,8 +1,8 @@
 // Temp folders, git and the repo's files for the script tests.
 
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { afterEach, beforeEach } from "vitest";
 import { ROOT } from "../content-files";
 import { git } from "../git";
@@ -34,12 +34,6 @@ export function freshTempDir(prefix: string): () => string {
   });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
   return () => dir;
-}
-
-/** Writes `bytes` zero bytes to `rel` under `dir`, creating its folders: a staged upload of that size. */
-export function writeSizedFile(dir: string, rel: string, bytes: number) {
-  mkdirSync(dirname(join(dir, rel)), { recursive: true });
-  writeFileSync(join(dir, rel), Buffer.alloc(bytes));
 }
 
 const TEST_GIT_CONFIG = [
