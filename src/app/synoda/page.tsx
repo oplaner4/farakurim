@@ -6,8 +6,8 @@ import { ExternalLinkIcon } from "@/components/ui/icons/navigation-icons";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { links } from "@/content/site";
+import { synodFiles } from "@/content/synod";
 import { externalLinkAttrs, NEW_TAB } from "@/lib/shared/links";
-import { UPLOADS_PATH } from "@/lib/shared/uploads";
 
 const lead = "Synodální proces katolické církve „Synoda o synodalitě“ a jeho diecézní fáze v naší farnosti.";
 
@@ -16,13 +16,6 @@ export const metadata: Metadata = {
   alternates: { canonical: links.synod },
   description: `${lead} Leták, tematické okruhy a výstupy diecézí.`,
 };
-
-const UPLOADS = `${UPLOADS_PATH}synoda`;
-
-const files = [
-  { label: "Leták", href: `${UPLOADS}/synoda-letak.pdf` },
-  { label: "Deset tématických okruhů", href: `${UPLOADS}/synoda-deset-tematickych-okruhu.pdf` },
-];
 
 /** The final syntheses of the Czech and Moravian dioceses (the old page's list). */
 const syntheses = [
@@ -81,7 +74,7 @@ export default function SynodPage() {
       <section aria-labelledby="informace" className="flex max-w-170 flex-col gap-4">
         <SectionHeading id="informace" title="Informace" color="blue" small />
         <ul className="flex flex-col gap-2 md:flex-row md:flex-wrap">
-          {files.map((file) => (
+          {synodFiles.map((file) => (
             <li key={file.href}>
               <LinkRow href={file.href} icon={<FileIcon size={20} className="shrink-0 text-blue-ink" />}>
                 <span className="flex flex-col leading-card">

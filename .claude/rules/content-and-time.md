@@ -173,7 +173,8 @@ build-time next mass.
 - Pastorační rada (`content/parish-council.ts`, no mockup): the term, the members (names only, as the council
   publishes them) and the meeting reports, newest first, as the council's HTML (`/pastoracni_rada/clenove/` and
   `/zapisy/`, each report at `#zasedani-<date>`). Kněží – rodáci (`content/native-priests.ts`): the old page's
-  wording, in its order. Synoda and Dotazníky – GDPR are fixed texts in their pages.
+  wording, in its order. Synoda and Dotazníky – GDPR are fixed texts in their pages; Synoda's uploaded files are
+  `content/synod.ts`, as every `UPLOADS_PATH` link lives in the content (`pnpm uploads linked` lists them from there).
 - Odkazy (`content/web-links.ts`, design §23): link groups with a colour; "Obce farnosti" reuses `parish.villages`
   (also the footer), and the card's domain is computed (`displayDomain()`).
 

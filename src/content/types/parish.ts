@@ -30,3 +30,6 @@ export type NativePriest = {
   /** Longer paragraphs in HTML (links to the recordings and files). */
   html?: string;
 };
+
+/** A file of the Synoda page, uploaded under UPLOADS_PATH (synoda/). */
+export type SynodFile = { label: string; href: string };
