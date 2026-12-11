@@ -51,6 +51,10 @@ RedirectMatch 301 ^/betlemy/(rozcestnik|vystava|putovani)(?:\.php)?/?$ /betlemy/
 # on the old site.
 RedirectMatch 301 ^/betlemy/(2024|2025)(?:\.php)?/?$ https://stary.farakurim.cz/betlemy/$1
 
+# The old site's uploads (/nahrane/: posters, attachments, service sheets, Petrklíč PDFs) live on only on the old
+# site: links to them from search results, emails and other sites lead to the same file there.
+RedirectMatch 301 ^/nahrane/(.*)$ https://stary.farakurim.cz/nahrane/$1
+
 # Aktuality detail pages moved from a URL made from the title to the record's ID (/aktuality/<id>/). The records
 # still current when the new site went live (5 October 2026) were released under the title URLs, so each one, with its
 # kalendar.ics, leads to the new one. Never reuse one of these paths as an ID: the redirect would hide its page
