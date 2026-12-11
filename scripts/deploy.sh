@@ -19,9 +19,8 @@ SITE=https://farakurim.cz
 # The folder of the uploaded files, in the repo and in WEB_ROOT: UPLOADS_PATH (src/lib/shared/uploads.ts) without
 # its slashes; a test checks it.
 UPLOADS=uploads
-# Not in out/ and only on the server: uploaded files, the old site's files (kept so old links keep working), the old
-# site's virtual tour, the last vira.cz verse.
-SERVER_ONLY=("/$UPLOADS/" /nahrane/ /virtualni_prohlidka/ /cache/)
+# Not in out/ and only on the server: uploaded files, the old site's virtual tour, the last vira.cz verse.
+SERVER_ONLY=("/$UPLOADS/" /virtualni_prohlidka/ /cache/)
 # Days an old build's _next/static/ file stays on the server, so a tab opened before a release still loads the
 # chunks it asks for later (the lightbox, the next page).
 KEEP_STATIC_DAYS=30
