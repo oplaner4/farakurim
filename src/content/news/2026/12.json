@@ -165,7 +165,6 @@
     "body": "<p>Kdo byl letos blahořečený Jan Bula, co záslužného vykonal a proč byl blahořečen? Na tyto otázky odpoví krátké povídání v neděli 13. 12. od 15:30 v kostele sv. Markéty v Moravských Knínicích. Kdo vydrží až do konce, může se těšit na krásnou pohádku. Teple se oblečte a přijďte, těšíme se na vás.</p>",
     "price": "300 Kč",
     "registrationDeadline": "2026-10-10",
-    "pinned": true,
     "poster": {
       "src": "/uploads/aktuality/pout-lukov-trebic-plakat.webp",
       "alt": "Plakát: Farní pouť do Lukova a adventní Třebíče 19. 12. 2026"
@@ -273,6 +272,7 @@
         "file": "/uploads/aktuality/vanocni-pribeh-2026-plakat.png",
         "size": 4988086
       }
-    ]
+    ],
+    "pinned": true
   }
 ]
