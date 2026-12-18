@@ -206,6 +206,16 @@ export const nativitySeasons: NativitySeason[] = [
         url: "https://www.instagram.com/reel/DglUbSFuxPm/",
         poster: `${UPLOADS_PATH}betlemy/2026/video-3.webp`,
       },
+      {
+        title: "Velký Lelekovický betlém opět na výstavě",
+        url: "https://www.instagram.com/reel/Dg_B1lauxq_/",
+        poster: `${UPLOADS_PATH}betlemy/2026/video-4.webp`,
+      },
+      {
+        title: "Výstava je nachystána",
+        url: "https://www.instagram.com/reel/DhESYP_uhFf/",
+        poster: `${UPLOADS_PATH}betlemy/2026/video-5.webp`,
+      },
     ],
     // The candidates and their numbers follow the design handoff; the photos are the parish's, by number.
     contest: {
