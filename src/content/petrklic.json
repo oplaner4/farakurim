@@ -2,6 +2,11 @@
   "issues": [
     {
       "year": 2026,
+      "number": 2,
+      "pageCount": 40
+    },
+    {
+      "year": 2026,
       "number": 1,
       "pageCount": 36
     },

@@ -157,6 +157,28 @@
     ]
   },
   {
+    "id": "petrklic-2026-2",
+    "title": "Petrklíč 2/2026",
+    "start": "2026-12-18",
+    "end": "2027-03-18",
+    "text": "Právě vyšlo nové vydání farního zpravodaje Petrklíč.",
+    "lead": "Vánoční číslo Petrklíče bilancuje jubilejní rok 800 let od první písemné zmínky o našem farním kostele a o Kuřimi.",
+    "body": "<p>V tomto čísle najdete:</p><ul><li>zakládací listinu kuřimského kostela z roku 1226 a okolnosti vzniku středověké Kuřimi</li><li>ohlédnutí za oslavami 800 let od první písemné zmínky o Kuřimi a za výstavou obrazů v kostele</li><li>vzpomínku na Vlastimila Laštůvku</li><li>poutní cestu na Island a do Grónska</li><li>rozhovor o novém webu farnosti a plány farní rady</li><li>pozvánky na Tříkrálovou sbírku 2027, Tříkrálový koncert ZUŠ a farní ples</li></ul>",
+    "longTerm": true,
+    "published": "2026-12-18",
+    "poster": {
+      "src": "/uploads/petrklic/2026-2/cover.webp",
+      "alt": "Obálka Petrklíče 2/2026"
+    },
+    "attachments": [
+      {
+        "label": "Petrklíč 2/2026",
+        "file": "/uploads/petrklic/2026-2/petrklic-2026-2.pdf",
+        "size": 9463364
+      }
+    ]
+  },
+  {
     "id": "pout-lukov-trebic-2026",
     "title": "Farní pouť do Lukova a adventní Třebíče",
     "start": "2026-12-19",
@@ -261,6 +283,7 @@
     "place": "Kuřim, kostel sv. Maří Magdalény",
     "venue": "kurim-kostel",
     "text": "Na Štědrý den vás zveme na Vánoční příběh za doprovodu dětské scholy.",
+    "pinned": true,
     "published": "2026-12-06",
     "poster": {
       "src": "/uploads/aktuality/vanocni-pribeh-2026-plakat-poster.webp",
@@ -272,7 +295,6 @@
         "file": "/uploads/aktuality/vanocni-pribeh-2026-plakat.png",
         "size": 4988086
       }
-    ],
-    "pinned": true
+    ]
   }
 ]
