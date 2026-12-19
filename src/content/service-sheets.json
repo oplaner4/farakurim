@@ -168,6 +168,220 @@
           "html": "<p>Po Vánocích začneme další cyklus přípravy na svátost biřmování. Setkávání biřmovanců bude 2 x měsíčně v neděli odpoledne. Přihlášky pro zájemce jsou na stolečku pod kůrem.</p>"
         }
       ]
+    },
+    {
+      "validFrom": "2026-12-20",
+      "validTo": "2026-12-27",
+      "days": [
+        {
+          "date": "2026-12-20",
+          "feast": "4. neděle adventní",
+          "solemnity": true,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za † tatínka, rodinu Janskou a Vítkovu a DO",
+              "mass": true
+            },
+            {
+              "time": "9:30",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za Boženu Dufkovu, manžela, syny a Silvestra Spousty",
+              "mass": true
+            },
+            {
+              "time": "11:00",
+              "place": "moravske-kninice",
+              "title": "Mše sv.",
+              "detail": "za Ludmilu a Tomáše Staňkovy, jejich rodiče a DO",
+              "mass": true
+            },
+            {
+              "time": "14:00",
+              "place": "kurim",
+              "title": "Zpovídání do 16 hod (více zpovědníků)"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za rodinu Brychtovu",
+              "mass": true
+            },
+            {
+              "time": "14:00",
+              "place": "kurim",
+              "title": "Pohřeb pana Antonína Kaly"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-22",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za Anežku Pernikářovu",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "7:00",
+              "place": "moravske-kninice",
+              "title": "Mše sv.",
+              "detail": "za moudrost v důležitých rozhodnutích",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "feast": "Štědrý den",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "15:00",
+              "place": "kurim",
+              "title": "Vánoční příběh"
+            },
+            {
+              "time": "22:00",
+              "place": "kurim",
+              "title": "Mše sv. s chrámovým sborem",
+              "detail": "za živé a † farníky a dobrodince naší farnosti",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "feast": "Slavnost Narození Páně",
+          "solemnity": true,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za dar zdraví, víry a ochranu Panny Marie pro Karolínku",
+              "mass": true
+            },
+            {
+              "time": "9:30",
+              "place": "kurim",
+              "title": "Mše sv. s chrámovým sborem",
+              "detail": "za dary Ducha svatého a vnímavost v naslouchání",
+              "mass": true
+            },
+            {
+              "time": "11:00",
+              "place": "moravske-kninice",
+              "title": "Mše sv.",
+              "detail": "za † Táňu Oberreiterovou, Dušana Skříšovského, Radka Sadila, Zdenka Buchty, přízeň a DO",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "feast": "Svátek sv. Štěpána",
+          "solemnity": true,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za Bohumilu a Jana Sádlíkovy, prarodiče a DO",
+              "mass": true
+            },
+            {
+              "time": "9:30",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za bratra Martina, jeho manželku a celou rodinu",
+              "mass": true
+            },
+            {
+              "time": "11:00",
+              "place": "moravske-kninice",
+              "title": "Mše sv.",
+              "detail": "za Štěpána Krpálka, manželku, dvoje rodiče a DO",
+              "mass": true
+            },
+            {
+              "time": "16:00",
+              "place": "kurim",
+              "title": "Vánoční zpívání"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "feast": "Svátek Svaté rodiny",
+          "solemnity": true,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za Bohumíra Nechvátala a celou rodinu",
+              "mass": true
+            },
+            {
+              "time": "9:30",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za dar zdraví a víry pro rodinu Bezděkovu a za ochranu Panny Marie",
+              "mass": true
+            },
+            {
+              "time": "11:00",
+              "place": "moravske-kninice",
+              "title": "Mše sv.",
+              "detail": "za zemřelou rodinu Zezulovu",
+              "mass": true
+            }
+          ]
+        }
+      ],
+      "announcements": [
+        {
+          "category": "confession",
+          "html": "<p>Dnes (<strong>20. 12.</strong>) je zpovědní den. <strong>Od 14 do 16 hod</strong> budou přítomni 3 zpovědníci.</p>"
+        },
+        {
+          "category": "info",
+          "html": "<p>Skauti budou roznášet betlémské světlo. Lísteček s adresou, kam mají světlo přinést, můžete vhodit do schránky pod kůrem.</p>"
+        },
+        {
+          "category": "invitation",
+          "html": "<p>Po Vánocích začneme další cyklus přípravy na svátost biřmování. Setkávání biřmovanců bude 2 x měsíčně v neděli odpoledne. Přihlášky pro zájemce jsou na stolečku pod kůrem. Odevzdejte je prosím v sakristii.</p>"
+        },
+        {
+          "category": "info",
+          "html": "<p>V lednu 2027 bude Tříkrálová sbírka. Hlavním koledovacím dnem bude <strong>sobota 9. ledna</strong>. Prosíme o pomoc s vedením skupinek, koledováním a zajištěním zázemí. Hlaste se u Aničky Drahovské.</p>"
+        },
+        {
+          "category": "info",
+          "html": "<p>Vyšlo vánoční číslo farního zpravodaje Petrklíč. K dispozici je na stolečku pod kůrem.</p>",
+          "newsId": "petrklic-2026-2"
+        }
+      ]
     }
   ]
 }
