@@ -4,7 +4,7 @@ import { TeamSection } from "@/components/camp/TeamSection";
 import { PageLightbox } from "@/components/gallery/PageLightbox";
 import { PageShell } from "@/components/layout/PageShell";
 import { LinkCard } from "@/components/ui/LinkCard";
-import { campTeam } from "@/content/camp";
+import { campTeam } from "@/content/loaders/camp";
 import { links } from "@/content/site";
 import { membersWithPhotos, photoCaption, teamGroups } from "@/lib/camp/team";
 

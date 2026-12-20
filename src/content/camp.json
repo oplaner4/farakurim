@@ -1,0 +1,246 @@
+{
+  "hero": {
+    "src": "/uploads/tabor/o-taboru.webp",
+    "small": "/uploads/tabor/o-taboru-nahled.webp",
+    "alt": "Účastníci a vedoucí farního tábora na společné fotografii na louce",
+    "focusY": 62
+  },
+  "next": {
+    "year": 2027,
+    "applications": "zveřejníme zde a v aktualitách"
+  },
+  "quotes": [
+    {
+      "name": "Jakub",
+      "text": "Farní tábor je společenství tvořené vedoucími, praktikanty a dětmi, do kterého každý přináší něco jedinečného. Na to se snažím jako vedoucí tábora dávat důraz."
+    },
+    {
+      "name": "Terka",
+      "text": "Tábor je pro mě příležitost strávit volný čas s dětmi a vrstevníky ve farnosti něčím smysluplným."
+    },
+    {
+      "name": "Štěpánka",
+      "text": "Pro mě je tábor inspirující, možností předávání svých schopností a vědomostí, v neposlední řadě bytí spolu, a to s Bohem i kolektivem."
+    },
+    {
+      "name": "Ondra",
+      "text": "I když zabere plánování tábora spoustu času, vždycky to bývá nezapomenutelný čas plný zážitků se skvělými lidmi."
+    },
+    {
+      "name": "Dori",
+      "text": "Pro mě je to jeden týden, na který pak vzpomínám celý rok."
+    }
+  ],
+  "team": {
+    "year": 2026,
+    "members": [
+      {
+        "name": "Honza",
+        "age": 22,
+        "role": "Hlavní vedoucí",
+        "bio": "Na tábory jezdí od dětství. Baví ho práce s dětmi a příprava programu, hraje na kytaru.",
+        "photo": "honza"
+      },
+      {
+        "name": "Bára",
+        "age": 18,
+        "role": "Zdravotnice",
+        "bio": "Jezdí už několik let, letos poprvé jako zdravotnice. Maturuje na gymnáziu v Tišnově, ráda čte a tvoří.",
+        "photo": "bara"
+      },
+      {
+        "name": "Michal",
+        "age": 22,
+        "role": "Vedoucí",
+        "bio": "Pracuje ve strojírenství. Baví ho hry, filmy, kytara a hudba.",
+        "photo": "michal"
+      },
+      {
+        "name": "Tomáš",
+        "age": 22,
+        "role": "Vedoucí",
+        "bio": "Vedoucím je pošesté. Studuje dějepis a fyziku na Pedagogické fakultě Masarykovy univerzity.",
+        "photo": "tomas"
+      },
+      {
+        "name": "Simča",
+        "age": 19,
+        "role": "Vedoucí",
+        "bio": "Poprvé vedoucí, osmý tábor. Studuje ošetřovatelství, má ráda míčové hry a tanec.",
+        "photo": "simca"
+      },
+      {
+        "name": "Šimon",
+        "age": 20,
+        "role": "Vedoucí",
+        "bio": "Člen SDH Sentice, na táboře popáté.",
+        "photo": "simon"
+      },
+      {
+        "name": "Kuba D.",
+        "age": 17,
+        "role": "Vedoucí",
+        "bio": "Osmý tábor, poprvé jako vedoucí. Má rád hudbu a kamarády.",
+        "photo": "kuba-d"
+      },
+      {
+        "name": "Olda",
+        "role": "Vedoucí",
+        "bio": "Jezdí několik let. Nadšenec do her a sportu.",
+        "photo": "olda"
+      },
+      {
+        "name": "Anička",
+        "age": 16,
+        "role": "Praktikantka",
+        "bio": "Osmý tábor. Gymnázium Tišnov, hudba a kreslení.",
+        "photo": "anicka"
+      },
+      {
+        "name": "Kuba C.",
+        "age": 17,
+        "role": "Praktikant",
+        "bio": "Třetím rokem praktikant. Únikovky, filmy a hudba.",
+        "photo": "kuba-c"
+      },
+      {
+        "name": "Pája",
+        "age": 16,
+        "role": "Praktikantka",
+        "bio": "Třetím rokem praktikantka. Grafická škola v Brně.",
+        "photo": "paja"
+      },
+      {
+        "name": "Agi",
+        "age": 16,
+        "role": "Praktikantka",
+        "bio": "Podruhé praktikantka. Biologie, basketbal a čtení.",
+        "photo": "agi"
+      },
+      {
+        "name": "Kuba S.",
+        "age": 15,
+        "role": "Praktikant",
+        "bio": "Šestý tábor, poprvé praktikant. Sport a kamarádi.",
+        "photo": "kuba-s"
+      },
+      {
+        "name": "Áďa",
+        "age": 16,
+        "role": "Praktikantka",
+        "bio": "Kytara, klavír, focení a skauting.",
+        "photo": "ada"
+      },
+      {
+        "name": "Dominik",
+        "age": 15,
+        "role": "Praktikant",
+        "bio": "Volejbal, hokej a videohry.",
+        "photo": "dominik"
+      },
+      {
+        "name": "Vanda",
+        "age": 15,
+        "role": "Praktikantka",
+        "bio": "Pátý tábor. Studuje kadeřnictví, hraje florbal.",
+        "photo": "vanda"
+      },
+      {
+        "name": "David",
+        "age": 16,
+        "role": "Praktikant",
+        "bio": "Studuje fotografii. Hudba, tanec a hasičský sport.",
+        "photo": "david"
+      }
+    ]
+  },
+  "contacts": {
+    "people": [
+      {
+        "name": "Tomáš Planer",
+        "role": "komunikace s rodiči",
+        "phone": "730 931 714",
+        "email": "tomas.planer@gmail.com"
+      },
+      {
+        "name": "Jan Cejnek",
+        "role": "hlavní vedoucí",
+        "phone": "704 092 367",
+        "email": "honzacejndisek@gmail.com"
+      }
+    ],
+    "duringCamp": "Telefony vedoucích jsou na táboře k zastižení hlavně večer. V naléhavém případě volejte Janu Cejnkovi."
+  },
+  "years": [
+    {
+      "year": 2026,
+      "theme": "Cesta kolem světa za 80 dní",
+      "start": "2026-08-08",
+      "end": "2026-08-15",
+      "place": "fara v Cizkrajově"
+    },
+    {
+      "year": 2025,
+      "theme": "Western a kovbojové",
+      "start": "2025-08-09",
+      "end": "2025-08-16",
+      "place": "horská chata Olšanka ve Velkém Vrbně",
+      "album": "https://eu.zonerama.com/FarnostKurim/Album/13713597",
+      "cover": true
+    },
+    {
+      "year": 2024,
+      "theme": "Asterix a Obelix",
+      "start": "2024-08-10",
+      "end": "2024-08-17",
+      "place": "skautská základna v Čachnově",
+      "album": "https://eu.zonerama.com/FarnostKurim/Album/11898112",
+      "cover": true
+    },
+    {
+      "year": 2023,
+      "theme": "Pán prstenů",
+      "start": "2023-08-12",
+      "end": "2023-08-19",
+      "place": "skautská základna v Čachnově",
+      "album": "https://eu.zonerama.com/FarnostKurim/Album/10239838",
+      "cover": true
+    },
+    {
+      "year": 2022,
+      "theme": "Sherlock Holmes",
+      "start": "2022-08-13",
+      "end": "2022-08-20",
+      "place": "skautský dům v Hostinném",
+      "album": "https://eu.zonerama.com/FarnostKurim/Album/8801519",
+      "cover": true
+    },
+    {
+      "year": 2021,
+      "theme": "Jumanji",
+      "start": "2021-08-14",
+      "end": "2021-08-21",
+      "place": "fara v Pačlavicích",
+      "album": "https://eu.zonerama.com/FarnostKurim/Album/7550569",
+      "cover": true
+    },
+    {
+      "year": 2020,
+      "theme": "Řečtí bohové",
+      "start": "2020-08-15",
+      "end": "2020-08-22",
+      "place": "Staré Hutě",
+      "album": "https://eu.zonerama.com/FarnostKurim/Album/6515817",
+      "cover": true
+    },
+    {
+      "year": 2019,
+      "theme": "Piráti z Ostrova",
+      "start": "2019-08-15",
+      "end": "2019-08-21",
+      "place": "fara v Ostrově u Macochy",
+      "album": "https://eu.zonerama.com/FarnostKurim/Album/5571364",
+      "cover": true
+    }
+  ]
+}

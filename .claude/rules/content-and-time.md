@@ -133,13 +133,14 @@ build-time next mass.
   group pages in `groupPages` order. "Příští setkání" (`nextMeeting.calendarTitle`) is the next entry of the parish
   calendars whose title contains that text (`src/lib/activities/meetings.ts`): read at build time for eight weeks
   and re-read in the browser like the other calendars; hidden when there is none.
-- Tábor (`content/camp.ts`, types in `types/camp.ts`, design §29): O táboru, Vedoucí, Kontakt and Ročníky under
+- Tábor (`content/camp.json`, types in `types/camp.ts`, design §29): O táboru, Vedoucí, Kontakt and Ročníky under
   `/farni_tabor/`, with the shared header and sub-navigation (`CampPageHeading`). The texts, the team, the contacts
   and the years come from the old site's pages. `nextCamp` is the "Tábor <year> – připravujeme" panel: add `start`/`end`
   once the dates are known and `href` once the year has its page. The team (`campTeam`, first names only, many are
   minors) is grouped by `role` (`teamGroups()` in `src/lib/camp/team.ts`); a photo is published only with consent;
   the photos share one lightbox at `#foto-N`, in page order. Each year of `campYears` (newest first) links its
-  Zonerama album, with a cover photo the parish chose; a year without an album yet shows a tent on its tint.
+  Zonerama album, with a cover photo the parish chose; a year without an album yet shows a tent on its tint. The file
+  stores a member's photo as its slug and a year's cover as `true` (`teamPhoto()`, `yearCover()` in `src/lib/camp/photos.ts`).
 - Betlémy (`content/nativity.ts`, types in `types/nativity.ts`, design §30): one page at `/betlemy/` (the old
   Rozcestník, Výstava and Putování redirect to it). `nativitySeasons` (newest first) holds one record per exhibition; a
   season takes over on 1. 11. of its year (`currentSeason()`) and its opening days decide the state, before, during or

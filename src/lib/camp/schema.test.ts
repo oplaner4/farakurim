@@ -1,0 +1,77 @@
+import { describe, expect, it } from "vitest";
+import camp from "@/content/camp.json";
+import { problemPaths } from "@/test/content-checks";
+import { campFileSchema } from "./schema";
+
+const copy = () => structuredClone(camp);
+const paths = (file: unknown) => problemPaths(campFileSchema.safeParse(file));
+
+describe("campFileSchema", () => {
+  it("accepts the camp's file", () => {
+    expect(paths(camp)).toEqual([]);
+  });
+
+  it("refuses an unknown key and a blank bio", () => {
+    const file = copy();
+    file.team.members[0].bio = " ";
+    expect(paths({ ...file, x: 1 })).toEqual(["team.members.0.bio", ""]);
+  });
+
+  it("refuses years out of newest-first order, and a year listed twice", () => {
+    const file = copy();
+    [file.years[0], file.years[1]] = [file.years[1], file.years[0]];
+    expect(paths(file)).toEqual(["years.1"]);
+    const twice = copy();
+    twice.years.splice(1, 0, twice.years[0]);
+    expect(paths(twice)).toEqual(["years.1"]);
+  });
+
+  it("refuses a year that ends before it starts, or starts in another year", () => {
+    const file = copy();
+    file.years[1].end = "2025-01-01";
+    file.years[2].start = "2023-08-01";
+    expect(paths(file)).toEqual(["years.1", "years.2"]);
+  });
+
+  it("refuses an album outside the parish's Zonerama profile, and a cover marker that is not true", () => {
+    const file = copy();
+    file.years[1].album = "https://www.zonerama.com/Other/Album/1";
+    file.years[2].cover = false as never;
+    expect(paths(file)).toEqual(["years.1.album", "years.2.cover"]);
+  });
+
+  it("refuses a role outside the camp's six", () => {
+    const file = copy();
+    file.team.members[0].role = "Kuchař";
+    expect(paths(file)).toEqual(["team.members.0.role"]);
+  });
+
+  it("refuses a member listed twice and a member's surname", () => {
+    const file = copy();
+    file.team.members[1].name = "Bára Nováková";
+    file.team.members.push(file.team.members[0]);
+    expect(paths(file)).toEqual(["team.members.1.name", `team.members.${file.team.members.length - 1}`]);
+  });
+
+  it("refuses a next camp that is not after the last year listed, or with only one of its dates", () => {
+    const file = copy();
+    file.next.year = file.years[0].year;
+    expect(paths(file)).toEqual(["next.year"]);
+    const half = copy();
+    half.next = { ...half.next, start: `${half.next.year}-08-01` } as never;
+    expect(paths(half)).toEqual(["next"]);
+  });
+
+  it("refuses a quote of someone already quoted, and a contact without a phone or an e-mail", () => {
+    const file = copy();
+    file.quotes.push(file.quotes[0]);
+    delete (file.contacts.people[0] as { phone?: string }).phone;
+    expect(paths(file)).toEqual([`quotes.${file.quotes.length - 1}`, "contacts.people.0.phone"]);
+  });
+
+  it("refuses a hero photo outside the uploads", () => {
+    const file = copy();
+    file.hero.src = "https://example.com/tabor.webp";
+    expect(paths(file)).toEqual(["hero.src"]);
+  });
+});

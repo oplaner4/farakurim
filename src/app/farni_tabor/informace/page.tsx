@@ -7,7 +7,7 @@ import { CampQuotes } from "@/components/camp/CampQuotes";
 import { NextCampPanel } from "@/components/camp/NextCampPanel";
 import { PageShell } from "@/components/layout/PageShell";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { campHero, campQuotes, nextCamp } from "@/content/camp";
+import { campHero, campQuotes, nextCamp } from "@/content/loaders/camp";
 import { links } from "@/content/site";
 
 const lead = "Týden her, dobrodružství, přátelství a společné modlitby pro děti a mladé z farnosti.";

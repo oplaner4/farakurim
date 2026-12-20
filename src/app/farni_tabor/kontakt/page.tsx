@@ -4,7 +4,7 @@ import { CampPageHeading } from "@/components/camp/CampPageHeading";
 import { PageShell } from "@/components/layout/PageShell";
 import { LinkCard } from "@/components/ui/LinkCard";
 import { NoticeIcon } from "@/components/ui/icons/status-icons";
-import { campContacts } from "@/content/camp";
+import { campContacts } from "@/content/loaders/camp";
 import { links } from "@/content/site";
 
 const lead = "S jakýmkoli dotazem nebo žádostí k táboru se prosím obracejte pouze na tyto kontaktní osoby.";

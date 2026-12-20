@@ -3,7 +3,7 @@ import { CampPageHeading } from "@/components/camp/CampPageHeading";
 import { YearCard } from "@/components/camp/YearCard";
 import { PageShell } from "@/components/layout/PageShell";
 import { ExternalLinkIcon } from "@/components/ui/icons/navigation-icons";
-import { campYears } from "@/content/camp";
+import { campYears } from "@/content/loaders/camp";
 import { links } from "@/content/site";
 
 const first = campYears[campYears.length - 1].year;

@@ -1,4 +1,4 @@
-import type { campHero } from "@/content/camp";
+import type { campHero } from "@/content/loaders/camp";
 
 /**
  * The wide photo of O táboru (design/DESIGN.md §29.2, 1): 220 / 320 / 400 px tall, a green shard top-left and an
