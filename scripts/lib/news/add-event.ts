@@ -3,9 +3,9 @@
 // Prague, and a pinned record takes the pin from every other one (movePin()). The record's rules are newsEventSchema's
 // (src/lib/news/schema.ts).
 
-import { monthFile, readMonths } from "@/content/news";
+import { monthFile, readMonths } from "@/content/loaders/news";
 import type { NewsEvent } from "@/content/types/news";
-import { venues } from "@/content/venues";
+import { venues } from "@/content/loaders/venues";
 import { newsEventSchema } from "@/lib/news/schema";
 import { parseOrThrow } from "@/lib/shared/parse";
 import { pragueDate } from "@/lib/shared/prague";

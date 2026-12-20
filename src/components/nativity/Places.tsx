@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import type { NativityPlace, NativitySeason } from "@/content/types/nativity";
-import { venues } from "@/content/venues";
+import { venues } from "@/content/loaders/venues";
 import { venueMapHref } from "@/lib/shared/links";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PinIcon } from "@/components/ui/icons/contact-icons";

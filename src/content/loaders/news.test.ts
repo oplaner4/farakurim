@@ -5,10 +5,10 @@ import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { venueProblems } from "@/lib/venues/checks";
 import { duplicates, isSorted } from "@/test/content-checks";
-import { venues } from "../venues";
-import { events, monthFile, monthFiles, readEvents, readMonth } from "./index";
+import { venues } from "./venues";
+import { events, monthFile, monthFiles, readEvents, readMonth } from "./news";
 
-const newsDir = dirname(fileURLToPath(import.meta.url));
+const newsDir = fileURLToPath(new URL("../news", import.meta.url));
 
 describe("Aktuality (news/)", () => {
   // The rules of one record (dates, times, uploads, links, unknown fields) are the schema's: the loader checks every
@@ -61,11 +61,10 @@ describe("Aktuality (news/)", () => {
     expect(isSorted(list, (a, b) => a.start <= b.start)).toBe(true);
   });
 
-  it("holds nothing but the month files, the loader and this test", () => {
+  it("holds nothing but the month files", () => {
     const stray = readdirSync(newsDir, { recursive: true, encoding: "utf8" })
       .map((f) => f.replaceAll("\\", "/"))
-      .filter((f) => !/^\d{4}$/.test(f) && !/^\d{4}\/\d{2}\.json$/.test(f))
-      .filter((f) => f !== "index.ts" && f !== "news.test.ts");
+      .filter((f) => !/^\d{4}$/.test(f) && !/^\d{4}\/\d{2}\.json$/.test(f));
     expect(stray).toEqual([]);
   });
 });

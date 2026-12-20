@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parishChurches, places, regularServices } from "./masses";
-import { venues } from "./venues";
+import { venues } from "@/content/loaders/venues";
 import { positionMapHref, venueMapHref } from "@/lib/shared/links";
 import { venueLocation } from "@/lib/shared/venues";
 import { parish } from "./site";

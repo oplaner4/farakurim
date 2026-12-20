@@ -5,7 +5,7 @@ import { EditorialPanels } from "@/components/petrklic/EditorialPanels";
 import { PageViewer } from "@/components/petrklic/PageViewer";
 import { PreviousIssues } from "@/components/petrklic/PreviousIssues";
 import { PageHeading } from "@/components/ui/PageHeading";
-import { petrklicEditorial, petrklicIssues, petrklicTexts } from "@/content/petrklic";
+import { petrklicEditorial, petrklicIssues, petrklicTexts } from "@/content/loaders/petrklic";
 import { links } from "@/content/site";
 import { issueLabel } from "@/lib/petrklic/issues";
 

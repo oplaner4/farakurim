@@ -102,7 +102,7 @@ export const serviceSheetsFileSchema = z.strictObject({
   sheets: z.array(serviceSheetSchema),
 }) satisfies z.ZodType<ServiceSheetsFile>;
 
-/** The whole of src/content/schedule-exceptions.json; src/content/schedule-exceptions.ts and the scripts parse it. */
+/** The whole of src/content/schedule-exceptions.json; src/content/loaders/schedule-exceptions.ts and the scripts parse it. */
 export const scheduleExceptionsFileSchema = z.strictObject({
   exceptions: z.array(scheduleExceptionSchema),
 }) satisfies z.ZodType<ScheduleExceptionsFile>;

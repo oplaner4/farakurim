@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ARCHIVE_YEARS, ArchivePage } from "@/components/news/ArchivePage";
-import { events } from "@/content/news";
+import { events } from "@/content/loaders/news";
 import { archiveYearHref, archiveYears } from "@/lib/news/archive";
 
 // Static export: every year button has a page (the newest year's is also the default page's list, but a search

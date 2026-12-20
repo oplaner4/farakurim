@@ -1,4 +1,4 @@
-import { events } from "@/content/news";
+import { events } from "@/content/loaders/news";
 import { links } from "@/content/site";
 import { BUILD_TIME } from "@/lib/shared/build-time";
 import { fileType, formatTimes } from "@/lib/shared/czech";

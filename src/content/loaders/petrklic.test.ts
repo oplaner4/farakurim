@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import * as z from "zod";
 import { petrklicFileSchema, petrklicRecordSchema } from "@/lib/petrklic/schema";
 import { petrklicIssues } from "./petrklic";
-import data from "./petrklic.json";
+import data from "@/content/petrklic.json";
 import { isUpload } from "@/lib/shared/uploads";
 
 const problems = (result: z.ZodSafeParseResult<unknown>) => (result.success ? "" : z.prettifyError(result.error));

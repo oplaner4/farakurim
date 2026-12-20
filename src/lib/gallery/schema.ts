@@ -3,7 +3,7 @@ import type { Album, GalleryFile } from "@/content/types/gallery";
 import { ALBUM_PHOTO, albumPhoto } from "@/lib/gallery/albums";
 import { kebabIdSchema } from "@/lib/shared/schema";
 
-// The rules of the Fotogalerie albums, in one place: src/content/gallery.ts checks src/content/gallery.json with them
+// The rules of the Fotogalerie albums, in one place: src/content/loaders/gallery.ts checks src/content/gallery.json with them
 // when the site loads it, and scripts/lib/gallery/add-album.ts checks a new album and the file before it writes. How many albums
 // the site keeps (MAX_ALBUMS) is the content test's rule and the script's, not the loader's.
 

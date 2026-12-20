@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { readEvents, readMonth } from "@/content/news";
+import { readEvents, readMonth } from "@/content/loaders/news";
 import { addEvent } from "../news/add-event";
 import { type EventFile, type EventOptions, labelSuffix, stageEvent, withAttachment } from "./event";
 import { POSTER_WIDTH } from "../images";

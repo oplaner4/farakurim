@@ -10,7 +10,7 @@ import { extname, join } from "node:path";
 import { format } from "date-fns";
 import type { DNSResolver } from "mailauth";
 import { simpleParser } from "mailparser";
-import { readEvents } from "@/content/news";
+import { readEvents } from "@/content/loaders/news";
 import { inPrague, pragueDate } from "@/lib/shared/prague";
 import { slug } from "@/lib/shared/slug";
 import { parseCommandLine, requiredEnv } from "../command";

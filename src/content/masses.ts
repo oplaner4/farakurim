@@ -2,7 +2,7 @@ import type { ParishChapel, ParishChurch } from "@/content/types/contacts";
 import type { Intentions, Place, PlaceId, RegularService } from "@/content/types/services";
 import type { YearlyBreak } from "@/content/types/shared";
 import type { VenueId } from "@/content/types/venues";
-import { venues } from "./venues";
+import { venues } from "@/content/loaders/venues";
 
 // The parish's churches and its regular weekly schedule. Edit here when the schedule changes; the current service sheets
 // (`content/service-sheets.json`) override it day by day.

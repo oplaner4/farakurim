@@ -35,7 +35,7 @@ build-time next mass.
 
 - All content lives in `src/content/` (hand-edited data only; build-time fetches and values derived from content live in `src/server/`, `structure.md`), typed by `src/content/types/` (one file per domain, `structure.md`). Components and `src/lib`
   only depend on those types, so a real API or CMS can replace the files later without touching the UI.
-- A `<domain>.test.ts` beside each content file (`news/news.test.ts` for the events, shared checks in
+- A `<domain>.test.ts` beside each loader (`loaders/news.test.ts` for the events, shared checks in
   `src/test/content-checks.ts`) checks the data itself (valid dates and times, unique IDs, order, `UPLOADS_PATH` links); extend it when a content type gains a rule a typo could break.
 - Content is added and changed with the content skills (CLAUDE.md "Managing content"); its uploaded files are linked root-relative (under `UPLOADS_PATH` in `src/lib/shared/uploads.ts`, absolute only where a URL leaves the page, e.g.
   JSON-LD), never committed.
@@ -51,7 +51,7 @@ build-time next mass.
 
 ## Events
 
-- The events are JSON month files (`news/<year>/<MM>.json`) that `news/index.ts` reads and checks with
+- The events are JSON month files (`news/<year>/<MM>.json`) that `content/loaders/news.ts` reads and checks with
   `newsEventSchema` on import.
 - A cancelled or postponed event keeps its record with a `change` (design §11.9, never a tag), a series' dropped
   meetings are `cancelledMeetings`; the cards, the detail page, the archive, the `.ics` (`STATUS:CANCELLED`) and the
@@ -79,7 +79,7 @@ build-time next mass.
   the title otherwise. First-Friday/Saturday variants use `rule: "first-in-month"` (and `"not-first-in-month"` for
   what they replace). Exceptions (`scheduleExceptions()`) **replace the whole day's services**, titled ones included;
   never hard-code those variants in logic.
-- Service sheets (`content/service-sheets.json`, design §14.5–14.7): one `ServiceSheet` per week (a week, or two weeks around holidays; `isOneWeek()` switches the labels), loaded and checked by `server/service-sheets.ts` (`serviceSheetsFileSchema`), added in advance by `pnpm stage-content sheet`. The later changes (`content/schedule-exceptions.json`, loaded and checked by `content/schedule-exceptions.ts` as `laterExceptions`, added with `pnpm add-exception`) are the changes announced for days no sheet covers: after the last sheet, or in a week the parish published no service sheet for. A sheet has `days[].rows[]` and
+- Service sheets (`content/service-sheets.json`, design §14.5–14.7): one `ServiceSheet` per week (a week, or two weeks around holidays; `isOneWeek()` switches the labels), loaded and checked by `server/service-sheets.ts` (`serviceSheetsFileSchema`), added in advance by `pnpm stage-content sheet`. The later changes (`content/schedule-exceptions.json`, loaded and checked by `content/loaders/schedule-exceptions.ts` as `laterExceptions`, added with `pnpm add-exception`) are the changes announced for days no sheet covers: after the last sheet, or in a week the parish published no service sheet for. A sheet has `days[].rows[]` and
   `announcements[]`. For every date of every sheet's period (the newer sheet wins the Sunday two sheets share; a date the sheet does not list, as a two-week sheet leaves out its days without services, has none) the `mass` and `service` rows (adoration,
   "Velikonoční obřady"; never "Pohřeb" or "Křest dětí") are the day's only services (`sheetExceptions()`), never
   combined with `regularServices`; on the days no sheet covers the regular schedule applies, except on
@@ -106,12 +106,12 @@ build-time next mass.
 
 ## Petrklíč and Fotogalerie
 
-- Petrklíč (`content/petrklic.json`, loaded and checked by `content/petrklic.ts` with `petrklicFileSchema` from
+- Petrklíč (`content/petrklic.json`, loaded and checked by `content/loaders/petrklic.ts` with `petrklicFileSchema` from
   `src/lib/petrklic/schema.ts`): one record per issue (`year`, `number`, `note`, `rev`, `pageCount`), newest
   first, added by `pnpm stage-content petrklic` (`parish-create-petrklic`); the id (`issueId()`), the URLs (`toIssue()`)
   and the volume are computed (`volumeOf()`), as is each issue's uploaded folder with its PDF, cover and viewer pages
   (`issueFolder()`, a new one per `rev`).
-- Fotogalerie (`content/gallery.json`, loaded and checked by `content/gallery.ts` with `galleryFileSchema` from
+- Fotogalerie (`content/gallery.json`, loaded and checked by `content/loaders/gallery.ts` with `galleryFileSchema` from
   `src/lib/gallery/schema.ts`, added by `pnpm add-album`): Zonerama albums, newest first, at most `MAX_ALBUMS`,
   with `photoCount` and optional uploaded `photos` (`albumPhoto()`, `albumSrcSet()`). An album without `photos` shows `photoCount` designed placeholders in the strips and the homepage
   carousel; alt texts are computed (`photoAlt()` in `src/lib/gallery/albums.ts`). A photo opens the

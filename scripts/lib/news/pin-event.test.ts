@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { readEvents } from "@/content/news";
+import { readEvents } from "@/content/loaders/news";
 import type { NewsEvent } from "@/content/types/news";
 import { newsEvent } from "@/test/fixtures";
 import { assertPinnable, parseCommand, pinEvent, pinLines } from "./pin-event";

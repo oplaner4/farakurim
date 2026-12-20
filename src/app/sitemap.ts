@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { ARCHIVE_YEARS } from "@/components/news/ArchivePage";
 import { groupPages } from "@/content/groups";
-import { events } from "@/content/news";
+import { events } from "@/content/loaders/news";
 import { links, SITE_URL } from "@/content/site";
 import { archiveYears, archiveYearHref } from "@/lib/news/archive";
 import { eventHref } from "@/lib/news/events";

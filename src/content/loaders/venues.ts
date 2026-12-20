@@ -1,7 +1,7 @@
 import type { Venue, VenueId } from "@/content/types/venues";
 import { venueFileSchema } from "@/lib/venues/schema";
 import { parseOrThrow } from "@/lib/shared/parse";
-import data from "./venues.json";
+import data from "@/content/venues.json";
 
 // The venues (src/content/venues.json, written by `pnpm venue`): the buildings the services, Kontakty, Betlémy, the
 // Bohoslužby calendar and events refer to by id. Checked on import, so a broken file fails the build naming the field.

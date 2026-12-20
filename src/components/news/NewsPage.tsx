@@ -1,4 +1,4 @@
-import { events } from "@/content/news";
+import { events } from "@/content/loaders/news";
 import { BUILD_TIME } from "@/lib/shared/build-time";
 import { featuredEvent, type NewsFilter } from "@/lib/news/events";
 import { eventEnd } from "@/lib/news/timing";

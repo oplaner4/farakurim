@@ -3,7 +3,7 @@ import * as z from "zod";
 import { MAX_ALBUMS } from "@/lib/gallery/albums";
 import { albumSchema, galleryFileSchema } from "@/lib/gallery/schema";
 import { albums } from "./gallery";
-import data from "./gallery.json";
+import data from "@/content/gallery.json";
 
 const problems = (result: z.ZodSafeParseResult<unknown>) => (result.success ? "" : z.prettifyError(result.error));
 

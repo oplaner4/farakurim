@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { places } from "@/content/masses";
-import { venues } from "@/content/venues";
+import { venues } from "@/content/loaders/venues";
 import type { RegularService, ScheduleException, ServiceSheetRecord } from "@/content/types/services";
 import type { SheetRow } from "@/content/types/services";
 import {

@@ -14,20 +14,21 @@ routes), `chronicle` (Kronika farnosti), `activities` (Seznam aktivit, Výuka n�
 `activities.ts`, `religious-education.ts` and `groups.ts`, types in `types/activities.ts`), `camp` (Tábor; content in
 `camp.ts`), `nativity` (Betlémy; content in `nativity.ts`), `parish` (Pastorační
 rada, Kněží – rodáci and Synoda; content in `parish-council.ts`, `native-priests.ts` and `synod.ts`), `venues` (the
-buildings services, contacts, nativity and events refer to; content in `venues.json` loaded by `venues.ts`, its schema
+buildings services, contacts, nativity and events refer to; content in `venues.json` loaded by `loaders/venues.ts`, its schema
 and the checks the content tests share in `lib/venues/`, the matching the scripts use in `scripts/lib/venues/`, type in
 `types/venues.ts`), `home`, `layout`
 (header, footer and their parts) and `shared` (`ui` in components) for what several domains use.
 
-| Folder                         | Holds                                                                                 |
-| ------------------------------ | ------------------------------------------------------------------------------------- |
-| `src/components/<group>/`      | React components, one per block                                                       |
-| `src/hooks/`                   | Every React hook, one `use-<name>.ts` each (`hooks.md`)                               |
-| `src/lib/<group>/<topic>.ts`   | Pure logic with its `<topic>.test.ts` beside it; no React, no content imports         |
-| `src/content/<domain>.ts`      | The content (hand-edited data only): the boundary an API could replace                |
-| `src/server/<domain>.ts`       | Server-only build-time code that combines content with `lib`: fetches, derived values |
-| `src/content/types/<group>.ts` | The content types of one domain; `shared.ts` holds `IsoDate`, `ClockTime`, `Weekday`  |
-| `src/test/`                    | What several site tests share: fixtures, checks, fetch answers and the test setup     |
+| Folder                            | Holds                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------- |
+| `src/components/<group>/`         | React components, one per block                                                       |
+| `src/hooks/`                      | Every React hook, one `use-<name>.ts` each (`hooks.md`)                               |
+| `src/lib/<group>/<topic>.ts`      | Pure logic with its `<topic>.test.ts` beside it; no React, no content imports         |
+| `src/content/<domain>.json`       | The content (hand-edited data only): the boundary an API could replace                |
+| `src/content/loaders/<domain>.ts` | Reads a JSON content file, checks it with its schema, exports it typed                |
+| `src/server/<domain>.ts`          | Server-only build-time code that combines content with `lib`: fetches, derived values |
+| `src/content/types/<group>.ts`    | The content types of one domain; `shared.ts` holds `IsoDate`, `ClockTime`, `Weekday`  |
+| `src/test/`                       | What several site tests share: fixtures, checks, fetch answers and the test setup     |
 
 - **`src/lib`** files are named after their topic inside the group, not after the group: `lib/news/events.ts`,
   `lib/news/timing.ts`, `lib/news/archive.ts`, `lib/news/ics.ts`, `lib/services/masses.ts`,

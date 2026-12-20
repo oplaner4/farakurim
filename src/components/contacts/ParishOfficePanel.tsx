@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import { contacts, parish } from "@/content/site";
-import { venues } from "@/content/venues";
+import { venues } from "@/content/loaders/venues";
 import { telHref, venueMapHref } from "@/lib/shared/links";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { MailIcon, PhoneIcon } from "@/components/ui/icons/contact-icons";

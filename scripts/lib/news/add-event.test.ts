@@ -1,7 +1,7 @@
 import { cpSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
-import { readEvents, readMonth } from "@/content/news";
+import { readEvents, readMonth } from "@/content/loaders/news";
 import type { NewsEvent } from "@/content/types/news";
 import { newsEvent } from "@/test/fixtures";
 import { addEvent, insertRecord, parseCommand, targetLine, venueLines } from "./add-event";

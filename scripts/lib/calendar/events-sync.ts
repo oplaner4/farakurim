@@ -1,7 +1,7 @@
 import { parishCalendars } from "@/content/site";
 import type { NewsEvent } from "@/content/types/news";
-import { readEvents } from "@/content/news";
-import { venues } from "@/content/venues";
+import { readEvents } from "@/content/loaders/news";
+import { venues } from "@/content/loaders/venues";
 import { pragueDate } from "@/lib/shared/prague";
 import { errorMessage } from "../command";
 import { NEWS_DIR } from "../content-files";

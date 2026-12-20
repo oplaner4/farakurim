@@ -2,7 +2,7 @@ import type { PetrklicIssue } from "@/content/types/petrklic";
 import { pageImages, toIssue } from "@/lib/petrklic/issues";
 import { petrklicFileSchema } from "@/lib/petrklic/schema";
 import { parseOrThrow } from "@/lib/shared/parse";
-import data from "./petrklic.json";
+import data from "@/content/petrklic.json";
 
 // The Petrklíč issues (src/content/petrklic.json, added by `pnpm stage-content petrklic`, parish-create-petrklic skill):
 // the old site's archive (farakurim.cz/petrklic/archiv) and the new issues, newest first. Each issue is an uploaded folder

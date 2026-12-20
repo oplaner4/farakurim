@@ -12,7 +12,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { addDays } from "date-fns";
-import { readEvents } from "@/content/news";
+import { readEvents } from "@/content/loaders/news";
 import type { IsoDate } from "@/content/types/shared";
 import { inPrague, pragueDate, pragueDateTime } from "@/lib/shared/prague";
 import { sheetPdfFile } from "@/lib/services/service-sheet";

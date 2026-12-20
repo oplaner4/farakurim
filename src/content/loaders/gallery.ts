@@ -1,7 +1,7 @@
 import type { Album } from "@/content/types/gallery";
 import { galleryFileSchema } from "@/lib/gallery/schema";
 import { parseOrThrow } from "@/lib/shared/parse";
-import data from "./gallery.json";
+import data from "@/content/gallery.json";
 
 // The Fotogalerie albums (src/content/gallery.json, written by `pnpm add-album`, parish-create-album skill):
 // Zonerama albums, newest first, the photos linked from Zonerama. Checked on import, so a broken file fails the build

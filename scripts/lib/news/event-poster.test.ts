@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { readEvents } from "@/content/news";
+import { readEvents } from "@/content/loaders/news";
 import { POSTER_WIDTH } from "../images";
 import { stageEvent } from "../stage/event";
 import { useStageFixture } from "../test-helpers/content";

@@ -7,7 +7,7 @@ import { pragueDate } from "@/lib/shared/prague";
 import { eventHref } from "@/lib/news/events";
 import { eventEnd } from "@/lib/news/timing";
 import { places, regularServices } from "@/content/masses";
-import { events } from "@/content/news";
+import { events } from "@/content/loaders/news";
 import { GOOGLE_CALENDAR_API_KEY, parishCalendars, SITE_URL } from "@/content/site";
 import type { CalendarEntry } from "@/content/types/calendar";
 import { currentExceptions } from "./services";

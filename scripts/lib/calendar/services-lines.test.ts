@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { places } from "@/content/masses";
-import { venues } from "@/content/venues";
+import { venues } from "@/content/loaders/venues";
 import { venueLocation } from "@/lib/shared/venues";
 import type { PlaceId } from "@/content/types/services";
 import type { GoogleEvent } from "@/lib/calendar/google-calendar";

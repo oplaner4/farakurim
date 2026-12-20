@@ -5,7 +5,7 @@
 
 import { readdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { monthFile, readMonths } from "@/content/news";
+import { monthFile, readMonths } from "@/content/loaders/news";
 import type { NewsEvent } from "@/content/types/news";
 import { newsEventSchema } from "@/lib/news/schema";
 import { parseOrThrow } from "@/lib/shared/parse";

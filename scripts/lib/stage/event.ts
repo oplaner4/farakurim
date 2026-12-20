@@ -12,7 +12,7 @@
 
 import { statSync } from "node:fs";
 import { extname } from "node:path";
-import { readEvents } from "@/content/news";
+import { readEvents } from "@/content/loaders/news";
 import type { EventAttachment, EventLink, NewsEvent } from "@/content/types/news";
 import { slug } from "@/lib/shared/slug";
 import { POSTER_SUFFIX, posterHref } from "@/lib/news/posters";

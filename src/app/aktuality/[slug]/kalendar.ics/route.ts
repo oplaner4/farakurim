@@ -1,6 +1,6 @@
-import { events } from "@/content/news";
+import { events } from "@/content/loaders/news";
 import { SITE_URL } from "@/content/site";
-import { venues } from "@/content/venues";
+import { venues } from "@/content/loaders/venues";
 import { eventCalendar } from "@/lib/news/ics";
 import { eventHref, findEventById } from "@/lib/news/events";
 

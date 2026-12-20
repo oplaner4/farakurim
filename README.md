@@ -131,6 +131,7 @@ src/components/      One component per block, by domain group (news/, services/,
 src/hooks/           Every React hook, one use-<name>.ts each
 src/lib/<group>/     Pure logic with unit tests, by the same groups plus shared/ (Prague time, Czech grammar, links)
 src/content/         Content, one file per domain (hand-edited data only); news/ holds the events (one JSON file per month)
+src/content/loaders/ The code that reads each JSON content file and checks it with its schema
 src/content/types/   The content types, one file per domain
 src/server/          Server-only build-time code: Google Calendar, the vira.cz verse, the schedule exceptions, the seasons
 public/              Static assets, plus .htaccess (404 page, caching, redirects of moved URLs) and biblicky-citat.php

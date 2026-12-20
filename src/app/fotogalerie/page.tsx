@@ -3,7 +3,7 @@ import { AlbumStrip } from "@/components/gallery/AlbumStrip";
 import { ZoneramaPanel } from "@/components/gallery/ZoneramaPanel";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { PageHeading } from "@/components/ui/PageHeading";
-import { albums } from "@/content/gallery";
+import { albums } from "@/content/loaders/gallery";
 import { links } from "@/content/site";
 import { MAX_ALBUMS } from "@/lib/gallery/albums";
 

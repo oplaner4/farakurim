@@ -2,7 +2,7 @@ import { clsx } from "clsx";
 import { parishChurches } from "@/content/masses";
 import { links } from "@/content/site";
 import type { ParishChurch } from "@/content/types/contacts";
-import { venues } from "@/content/venues";
+import { venues } from "@/content/loaders/venues";
 import { NEW_TAB, venueMapHref } from "@/lib/shared/links";
 import { ArrowRightIcon, ExternalLinkIcon } from "@/components/ui/icons/navigation-icons";
 import { ContactCard } from "./ContactCard";

@@ -4,7 +4,7 @@ import { at, event } from "@/test/fixtures";
 import { googlePage } from "@/test/fetch";
 
 // Fixed records and no sheets, so the entries do not change with the content.
-vi.mock("@/content/news", () => ({
+vi.mock("@/content/loaders/news", () => ({
   events: [
     event("hody", "2026-10-18", undefined, { startTime: "10:00" }),
     event("tabor", "2026-07-20", "2026-07-26"),

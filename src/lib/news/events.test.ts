@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { events as allEvents } from "@/content/news";
+import { events as allEvents } from "@/content/loaders/news";
 import {
   currentNews,
   eventCalendarHref,

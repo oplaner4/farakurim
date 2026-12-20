@@ -1,5 +1,5 @@
 import { places, regularServices } from "@/content/masses";
-import { venues } from "@/content/venues";
+import { venues } from "@/content/loaders/venues";
 import { parishCalendars } from "@/content/site";
 import { pragueDate } from "@/lib/shared/prague";
 import { errorMessage } from "../command";

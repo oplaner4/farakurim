@@ -1,6 +1,6 @@
-import { events } from "@/content/news";
+import { events } from "@/content/loaders/news";
 import { links, SITE_URL } from "@/content/site";
-import { venues } from "@/content/venues";
+import { venues } from "@/content/loaders/venues";
 import type { NewsEvent } from "@/content/types/news";
 import { BUILD_TIME } from "@/lib/shared/build-time";
 import { eventDateBlock, formatTimes } from "@/lib/shared/czech";

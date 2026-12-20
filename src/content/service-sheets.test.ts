@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { sheetOrderProblems } from "@/lib/services/service-sheet";
-import { events } from "@/content/news";
+import { events } from "@/content/loaders/news";
 import { serviceSheets } from "@/server/service-sheets";
 
 // The rules of the file itself (every day of a sheet's period, times, places, the PDF link, unknown fields) are

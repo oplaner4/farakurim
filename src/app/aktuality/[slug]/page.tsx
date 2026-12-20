@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EventDetail } from "@/components/news/EventDetail";
 import { NewsPage } from "@/components/news/NewsPage";
-import { events } from "@/content/news";
+import { events } from "@/content/loaders/news";
 import { links, parish, siteOpenGraph } from "@/content/site";
 import {
   eventHref,

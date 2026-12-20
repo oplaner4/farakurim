@@ -1,4 +1,4 @@
-import { GALLERY_URL } from "@/content/gallery";
+import { GALLERY_URL } from "@/content/loaders/gallery";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ExternalLinkIcon } from "@/components/ui/icons/navigation-icons";
 

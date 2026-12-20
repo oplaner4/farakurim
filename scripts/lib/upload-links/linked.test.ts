@@ -2,7 +2,7 @@ import { globSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { albums } from "@/content/gallery";
+import { albums } from "@/content/loaders/gallery";
 import { ALBUM_PHOTO_WIDTHS } from "@/lib/gallery/albums";
 import { serviceSheetsFileSchema } from "@/lib/services/schema";
 import { toSheet } from "@/lib/services/service-sheet";
@@ -87,7 +87,7 @@ describe("linkedUploads (the repo's content)", async () => {
 
   it("walks every content module except the tests and the types", () => {
     const modules = contentModules(ROOT);
-    expect(modules).toContain("news/index.ts");
+    expect(modules).toContain("loaders/news.ts");
     expect(modules.some((m) => m.endsWith(".test.ts") || m.startsWith("types/"))).toBe(false);
     expect(Object.keys(CONTENT_READERS).every((m) => modules.includes(m))).toBe(true);
   });

@@ -5,7 +5,7 @@
 
 import { existsSync } from "node:fs";
 import { extname, join, relative, sep } from "node:path";
-import { readEvents } from "@/content/news";
+import { readEvents } from "@/content/loaders/news";
 import type { EventAttachment, NewsEvent } from "@/content/types/news";
 import { isPosterOf, posterOf } from "@/lib/news/posters";
 import { IMAGE_EXTENSIONS, UPLOADS_PATH } from "@/lib/shared/uploads";

@@ -1,6 +1,6 @@
 import "server-only";
 import { places } from "@/content/masses";
-import { laterExceptions } from "@/content/schedule-exceptions";
+import { laterExceptions } from "@/content/loaders/schedule-exceptions";
 import { serviceSheets } from "@/server/service-sheets";
 import { scheduleExceptions } from "@/lib/services/service-sheet";
 import type { PlaceId } from "@/content/types/services";

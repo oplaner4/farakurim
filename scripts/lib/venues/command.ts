@@ -1,5 +1,5 @@
 import { writeFileSync } from "node:fs";
-import { readMonths } from "@/content/news";
+import { readMonths } from "@/content/loaders/news";
 import type { NewsEvent } from "@/content/types/news";
 import type { Venue } from "@/content/types/venues";
 import { actionVerb, parseCommandLine, readJsonRecord } from "../command";

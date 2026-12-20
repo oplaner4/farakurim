@@ -32,7 +32,7 @@ export const UPLOAD_LINK = new RegExp(
  * (relative to src/content/). Any other exported function throws: export the data it returns instead.
  */
 export const CONTENT_READERS: Record<string, string[]> = {
-  "news/index.ts": ["monthFiles", "monthFile", "readMonth", "readMonths", "readEvents"],
+  "loaders/news.ts": ["monthFiles", "monthFile", "readMonth", "readMonths", "readEvents"],
 };
 
 /**

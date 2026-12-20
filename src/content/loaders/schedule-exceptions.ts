@@ -1,7 +1,7 @@
 import type { ScheduleException } from "@/content/types/services";
 import { scheduleExceptionsFileSchema } from "@/lib/services/schema";
 import { parseOrThrow } from "@/lib/shared/parse";
-import data from "./schedule-exceptions.json";
+import data from "@/content/schedule-exceptions.json";
 
 // The changes the parish announces for days no service sheet covers, after the last one or in a week without one
 // (src/content/schedule-exceptions.json, added by `pnpm add-exception`, parish-manage-exceptions skill), so the

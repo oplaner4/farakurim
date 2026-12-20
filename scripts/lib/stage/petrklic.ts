@@ -9,7 +9,7 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, extname, join } from "node:path";
-import { readEvents } from "@/content/news";
+import { readEvents } from "@/content/loaders/news";
 import type { PetrklicRecord } from "@/content/types/petrklic";
 import { issueFiles, issueId, issueLabel, issuePath } from "@/lib/petrklic/issues";
 import { pragueDate } from "@/lib/shared/prague";

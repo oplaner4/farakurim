@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as prettier from "prettier";
-import { readEvents } from "@/content/news";
+import { readEvents } from "@/content/loaders/news";
 import type { NewsEvent } from "@/content/types/news";
 import { UPLOADS_DIR } from "./uploads";
 

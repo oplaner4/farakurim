@@ -5,7 +5,7 @@ import { clockSchema, kebabIdSchema, uploadSchema } from "@/lib/shared/schema";
 import { slug } from "@/lib/shared/slug";
 import { eventMeetings } from "./timing";
 
-// The rules of one event record, in one place: src/content/news/index.ts checks every month file with them on
+// The rules of one event record, in one place: src/content/loaders/news.ts checks every month file with them on
 // import (a broken file fails the tests, the build and the scripts), and scripts/lib/news/add-event.ts checks a new record
 // before the parish-create-event skill stages its files. The rules across records (unique IDs, one pinned
 // event, the month files' order) stay in news.test.ts.

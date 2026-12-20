@@ -2,7 +2,7 @@
 // movePin() is the only code that changes `pinned`, so pinning a record unpins every other one. An event that has
 // ended cannot be pinned (featuredEvent() would skip it).
 
-import { readMonths } from "@/content/news";
+import { readMonths } from "@/content/loaders/news";
 import type { IsoDate } from "@/content/types/shared";
 import type { NewsEvent } from "@/content/types/news";
 import { eventEnd, isCancelled } from "@/lib/news/timing";

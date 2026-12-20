@@ -3,7 +3,7 @@ import { ChronicleEras } from "@/components/chronicle/ChronicleEras";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { chronicle } from "@/content/chronicle";
-import { events } from "@/content/news";
+import { events } from "@/content/loaders/news";
 import { links } from "@/content/site";
 import { eventHref } from "@/lib/news/events";
 

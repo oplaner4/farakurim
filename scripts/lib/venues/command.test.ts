@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { readMonth } from "@/content/news";
+import { readMonth } from "@/content/loaders/news";
 import { newsEvent } from "@/test/fixtures";
 import { assignVenues, findLines, parseCommand } from "./command";
 import { useNewsFixture } from "../test-helpers/content";

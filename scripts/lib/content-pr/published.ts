@@ -5,7 +5,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { decodeHTML } from "entities";
-import { readEvents } from "@/content/news";
+import { readEvents } from "@/content/loaders/news";
 import type { NewsEvent } from "@/content/types/news";
 import type { Announcement, ServiceSheetRecord } from "@/content/types/services";
 import type { Venue } from "@/content/types/venues";

@@ -5,8 +5,8 @@ import { syncEvents } from "./events-sync";
 import { accessToken, applyChange } from "./write";
 
 vi.mock("./write", () => ({ accessToken: vi.fn(), applyChange: vi.fn() }));
-vi.mock("@/content/news", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/content/news")>()),
+vi.mock("@/content/loaders/news", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/content/loaders/news")>()),
   readEvents: () => [
     { id: "a", title: "Alfa", start: "2099-01-05", text: "Text." },
     { id: "b", title: "Beta", start: "2099-01-06", text: "Text." },
