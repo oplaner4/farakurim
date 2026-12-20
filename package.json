@@ -1,6 +1,6 @@
 {
   "name": "web",
-  "version": "1.54.7",
+  "version": "1.54.8",
   "private": true,
   "license": "MIT",
   "scripts": {
