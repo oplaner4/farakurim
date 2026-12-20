@@ -16,13 +16,23 @@ const record = (year: number, number: number, fields: Partial<PetrklicRecord> = 
 describe("addPetrklic on a temp petrklic.json", () => {
   const dir = freshTempDir("petrklic");
   let file: string;
-  const save = (issues: PetrklicRecord[]) => writeFileSync(file, `${JSON.stringify({ issues }, null, 2)}\n`);
+  const head = {
+    texts: { lead: "Zpravodaj farnosti.", current: "Nejnovější číslo.", home: "Nové číslo." },
+    editorial: { email: "petrklic@example.com", editors: ["Jana", "Eva"], coverDesign: "Pája" },
+  };
+  const save = (issues: PetrklicRecord[]) => writeFileSync(file, `${JSON.stringify({ ...head, issues }, null, 2)}\n`);
   const raw = () => readFileSync(file, "utf8");
   const ids = () => readPetrklic(file).issues.map(issueId);
 
   beforeEach(() => {
     file = join(dir(), "petrklic.json");
     save([record(2026, 1), record(2025, 4), record(2025, 3)]);
+  });
+
+  it("keeps the file's texts and editorial as they were", () => {
+    addPetrklic(file, record(2026, 2));
+    const { texts, editorial } = readPetrklic(file);
+    expect({ texts, editorial }).toEqual(head);
   });
 
   it("puts the next issue first, as the current one", () => {

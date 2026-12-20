@@ -41,7 +41,8 @@ export function addPetrklic(
 ): AddPetrklicResult {
   const record = parseOrThrow(petrklicRecordSchema, input, "the issue");
   const id = issueId(record);
-  let { issues } = readPetrklic(file);
+  const stored = readPetrklic(file);
+  let { issues } = stored;
   if (from !== undefined) {
     if (from === id)
       throw refusal(`the issue keeps its id ${id}`, next("leave out --from: it is for a new year, number or note"));
@@ -59,7 +60,7 @@ export function addPetrklic(
     const before = issues.findIndex((issue) => !isNewerIssue(issue, record));
     list = before === -1 ? [...issues, record] : issues.toSpliced(before, 0, record);
   }
-  if (!check) writeContentFile(file, { issues: list } satisfies PetrklicFile);
+  if (!check) writeContentFile(file, { ...stored, issues: list } satisfies PetrklicFile);
   return {
     record,
     id,

@@ -35,7 +35,23 @@ describe("petrklicRecordSchema", () => {
 });
 
 describe("petrklicFileSchema", () => {
-  const issues = (...list: PetrklicRecord[]) => ({ issues: list });
+  const head = {
+    texts: { lead: "Zpravodaj farnosti.", current: "Nejnovější číslo.", home: "Nové číslo." },
+    editorial: { email: "petrklic@example.com", editors: ["Jana"], coverDesign: "Pája" },
+  };
+  const issues = (...list: PetrklicRecord[]) => ({ ...head, issues: list });
+
+  it("refuses a file without its texts or its editorial, and an editorial without editors", () => {
+    const { texts, ...noTexts } = issues(record());
+    const { editorial, ...noEditorial } = issues(record());
+    expect(problemPaths(petrklicFileSchema.safeParse(noTexts))).toEqual(["texts"]);
+    expect(problemPaths(petrklicFileSchema.safeParse(noEditorial))).toEqual(["editorial"]);
+    const noEditors = { ...issues(record()), editorial: { ...editorial, editors: [] } };
+    expect(problemPaths(petrklicFileSchema.safeParse(noEditors))).toEqual(["editorial.editors"]);
+    expect(problemPaths(petrklicFileSchema.safeParse({ ...issues(record()), texts: { ...texts, home: " " } }))).toEqual(
+      ["texts.home"],
+    );
+  });
 
   it("accepts issues newest first, two parts of one issue too", () => {
     expect(petrklicFileSchema.safeParse(issues(record({ number: 2 }), record())).success).toBe(true);

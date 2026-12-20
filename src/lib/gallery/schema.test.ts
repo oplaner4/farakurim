@@ -71,6 +71,8 @@ describe("albumSchema", () => {
   });
 });
 
+const PROFILE = "https://www.zonerama.com/FarnostKurim/425053";
+
 describe("galleryFileSchema", () => {
   const second = album({
     id: "medovy-den-2026",
@@ -78,23 +80,38 @@ describe("galleryFileSchema", () => {
     href: "https://www.zonerama.com/FarnostKurim/Album/2",
   });
 
+  it("refuses a file without the profile's address, and an address that is not the parish's profile", () => {
+    expect(problemPaths(galleryFileSchema.safeParse({ albums: [album()] }))).toEqual(["profileUrl"]);
+    const other = { profileUrl: "https://www.zonerama.com/Other/425053", albums: [album()] };
+    expect(problemPaths(galleryFileSchema.safeParse(other))).toEqual(["profileUrl"]);
+  });
+
   it("accepts albums newest first, two on the same day too", () => {
-    expect(galleryFileSchema.safeParse({ albums: [album(), second] }).success).toBe(true);
-    expect(galleryFileSchema.safeParse({ albums: [album(), { ...second, date: album().date }] }).success).toBe(true);
+    expect(galleryFileSchema.safeParse({ profileUrl: PROFILE, albums: [album(), second] }).success).toBe(true);
+    expect(
+      galleryFileSchema.safeParse({ profileUrl: PROFILE, albums: [album(), { ...second, date: album().date }] })
+        .success,
+    ).toBe(true);
   });
 
   it("refuses albums out of order", () => {
-    expect(problemPaths(galleryFileSchema.safeParse({ albums: [second, album()] }))).toEqual(["albums.1.date"]);
+    expect(problemPaths(galleryFileSchema.safeParse({ profileUrl: PROFILE, albums: [second, album()] }))).toEqual([
+      "albums.1.date",
+    ]);
   });
 
   it("refuses a duplicate id", () => {
     const dup = album({ date: second.date, href: second.href });
-    expect(problemPaths(galleryFileSchema.safeParse({ albums: [album(), dup] }))).toEqual(["albums.1.id"]);
+    expect(problemPaths(galleryFileSchema.safeParse({ profileUrl: PROFILE, albums: [album(), dup] }))).toEqual([
+      "albums.1.id",
+    ]);
   });
 
   it("refuses the same album twice, also once as eu. and once as www.", () => {
     const same = { ...second, href: "https://eu.zonerama.com/FarnostKurim/Album/16000001" };
-    expect(problemPaths(galleryFileSchema.safeParse({ albums: [album(), same] }))).toEqual(["albums.1.href"]);
+    expect(problemPaths(galleryFileSchema.safeParse({ profileUrl: PROFILE, albums: [album(), same] }))).toEqual([
+      "albums.1.href",
+    ]);
   });
 });
 

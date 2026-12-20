@@ -24,7 +24,15 @@ export type PetrklicIssue = {
  */
 export type PetrklicRecord = Pick<PetrklicIssue, "year" | "number" | "note" | "rev" | "pageCount">;
 
-/** src/content/petrklic.json: the issues, newest first; the first is the current issue. */
+/** The copy of the Petrklíč pages and the homepage card. */
+export type PetrklicTexts = { lead: string; current: string; home: string };
+
+/** "Redakce" (§17.1 (5)–(6)): where to write, who edits it and who designed the cover. */
+export type PetrklicEditorial = { email: string; editors: string[]; coverDesign: string };
+
+/** src/content/petrklic.json: the texts, the editorial and the issues, newest first; the first is the current issue. */
 export type PetrklicFile = {
+  texts: PetrklicTexts;
+  editorial: PetrklicEditorial;
   issues: PetrklicRecord[];
 };

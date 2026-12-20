@@ -35,7 +35,9 @@ export type Album = PhotoSet & {
   href: string;
 };
 
-/** src/content/gallery.json: the albums the site keeps, newest first. */
+/** src/content/gallery.json: the parish's Zonerama profile and the albums the site keeps, newest first. */
 export type GalleryFile = {
+  /** The parish's profile on Zonerama, with the older albums. */
+  profileUrl: string;
   albums: Album[];
 };

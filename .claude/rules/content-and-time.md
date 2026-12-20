@@ -107,12 +107,12 @@ build-time next mass.
 ## Petrklíč and Fotogalerie
 
 - Petrklíč (`content/petrklic.json`, loaded and checked by `content/loaders/petrklic.ts` with `petrklicFileSchema` from
-  `src/lib/petrklic/schema.ts`): one record per issue (`year`, `number`, `note`, `rev`, `pageCount`), newest
+  `src/lib/petrklic/schema.ts`): the pages' `texts`, the `editorial` (Redakce) and one record per issue (`year`, `number`, `note`, `rev`, `pageCount`), newest
   first, added by `pnpm stage-content petrklic` (`parish-create-petrklic`); the id (`issueId()`), the URLs (`toIssue()`)
   and the volume are computed (`volumeOf()`), as is each issue's uploaded folder with its PDF, cover and viewer pages
   (`issueFolder()`, a new one per `rev`).
 - Fotogalerie (`content/gallery.json`, loaded and checked by `content/loaders/gallery.ts` with `galleryFileSchema` from
-  `src/lib/gallery/schema.ts`, added by `pnpm add-album`): Zonerama albums, newest first, at most `MAX_ALBUMS`,
+  `src/lib/gallery/schema.ts`, added by `pnpm add-album`): the parish's Zonerama `profileUrl` and its albums, newest first, at most `MAX_ALBUMS`,
   with `photoCount` and optional uploaded `photos` (`albumPhoto()`, `albumSrcSet()`). An album without `photos` shows `photoCount` designed placeholders in the strips and the homepage
   carousel; alt texts are computed (`photoAlt()` in `src/lib/gallery/albums.ts`). A photo opens the
   lightbox (DESIGN.md §21) at `#album-<id>-foto-N`.

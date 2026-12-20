@@ -24,8 +24,14 @@ export const petrklicRecordSchema = z.strictObject({
   pageCount: count,
 }) satisfies z.ZodType<PetrklicRecord>;
 
+const text = z.string().trim().min(1);
+
+const textsSchema = z.strictObject({ lead: text, current: text, home: text });
+
+const editorialSchema = z.strictObject({ email: z.email(), editors: z.array(text).min(1), coverDesign: text });
+
 export const petrklicFileSchema = z
-  .strictObject({ issues: z.array(petrklicRecordSchema) })
+  .strictObject({ texts: textsSchema, editorial: editorialSchema, issues: z.array(petrklicRecordSchema) })
   .superRefine(({ issues }, ctx) => {
     issues.forEach((issue, i) => {
       const id = issueId(issue);

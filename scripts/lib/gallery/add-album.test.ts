@@ -177,18 +177,28 @@ const stored = (n: number, fields: Partial<Album> = {}): Album => ({
   photos: [albumPhoto(fields.id ?? `album-${n}-2026`, 1)],
   ...fields,
 });
+/** The parish's Zonerama profile, as gallery.json holds it. */
+const PROFILE = "https://www.zonerama.com/FarnostKurim/425053";
+
 /** A full gallery: albums MAX_ALBUMS … 1, newest first. */
 const FULL = Array.from({ length: MAX_ALBUMS }, (_, i) => stored(MAX_ALBUMS - i));
 
 describe("addAlbum on a temp gallery.json", () => {
   const dir = freshTempDir("gallery");
   let file: string;
-  const save = (albums: Album[]) => writeFileSync(file, `${JSON.stringify({ albums }, null, 2)}\n`);
+  const save = (albums: Album[]) =>
+    writeFileSync(file, `${JSON.stringify({ profileUrl: PROFILE, albums }, null, 2)}\n`);
   const raw = () => readFileSync(file, "utf8");
   const idsInFile = () => readGallery(file).albums.map((a) => a.id);
 
   beforeEach(() => {
     file = join(dir(), "gallery.json");
+  });
+
+  it("keeps the profile's address as it was", () => {
+    save([stored(2), stored(1)]);
+    addAlbum(file, stored(3));
+    expect(readGallery(file).profileUrl).toBe(PROFILE);
   });
 
   it("inserts newest first, a same-day album before the older one", () => {
@@ -385,7 +395,7 @@ describe("runAlbum on a temp gallery.json, uploads/ and zip", () => {
   beforeEach(async () => {
     galleryFile = join(tempDir(), "gallery.json");
     uploadsDir = join(tempDir(), "uploads");
-    writeFileSync(galleryFile, JSON.stringify({ albums: [stored(1)] }));
+    writeFileSync(galleryFile, JSON.stringify({ profileUrl: PROFILE, albums: [stored(1)] }));
     Object.assign(answers, { page: 200, head: 404 });
     fetchMock.mockClear();
     makeZip({ "a.jpg": await jpeg(1500), "b.jpg": await jpeg(1500), "c.jpg": await jpeg(1500) });

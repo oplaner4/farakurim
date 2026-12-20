@@ -155,7 +155,8 @@ export type AddAlbumResult = {
  */
 export function addAlbum(galleryFile: string, input: unknown, { check = false } = {}): AddAlbumResult {
   const album = parseOrThrow(albumSchema, input, "the album");
-  const { albums } = readGallery(galleryFile);
+  const stored = readGallery(galleryFile);
+  const { albums } = stored;
   // The album first: added again, its proposed id is the stored one, and "pass another id" would mislead.
   if (albums.some((a) => albumNumber(a.href) === albumNumber(album.href))) {
     throw new Error(`the album ${album.href} is already added`);
@@ -172,7 +173,7 @@ export function addAlbum(galleryFile: string, input: unknown, { check = false } 
     );
   }
   const removed = all.slice(MAX_ALBUMS).map(({ id, date }) => ({ id, date }));
-  if (!check) writeContentFile(galleryFile, { albums: kept } satisfies GalleryFile);
+  if (!check) writeContentFile(galleryFile, { ...stored, albums: kept } satisfies GalleryFile);
   return { album, position: kept.indexOf(album) + 1, removed, written: check ? [] : [galleryFile] };
 }
 

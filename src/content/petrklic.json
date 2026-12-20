@@ -1,4 +1,14 @@
 {
+  "texts": {
+    "lead": "Zpravodaj Římskokatolické farnosti Kuřim. Vychází čtyřikrát ročně.",
+    "current": "Nejnovější číslo zpravodaje k prohlédnutí a ke stažení.",
+    "home": "Nové číslo zpravodaje naší farnosti. Čtěte online nebo si ho stáhněte."
+  },
+  "editorial": {
+    "email": "petrklic.kurim@gmail.com",
+    "editors": ["Jana Kolaříková", "Dáša Montagová", "Eva Ryšavá", "Jaroslav Filka", "Martin Strašák"],
+    "coverDesign": "Pája Polášková"
+  },
   "issues": [
     {
       "year": 2026,

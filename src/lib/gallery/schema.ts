@@ -50,21 +50,28 @@ export const albumSchema = z
     });
   }) satisfies z.ZodType<Album>;
 
-export const galleryFileSchema = z.strictObject({ albums: z.array(albumSchema) }).superRefine(({ albums }, ctx) => {
-  albums.forEach((album, i) => {
-    const earlier = albums.slice(0, i);
-    if (earlier.some((a) => a.id === album.id)) {
-      ctx.addIssue({ code: "custom", path: ["albums", i, "id"], message: `${album.id} is already taken` });
-    }
-    if (earlier.some((a) => albumNumber(a.href) === albumNumber(album.href))) {
-      ctx.addIssue({ code: "custom", path: ["albums", i, "href"], message: "this album is already in the list" });
-    }
-    if (i > 0 && album.date > albums[i - 1].date) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["albums", i, "date"],
-        message: `must not be after the album before it (${albums[i - 1].date}): newest first`,
-      });
-    }
-  });
-}) satisfies z.ZodType<GalleryFile>;
+/** The parish's profile on Zonerama: https://www.zonerama.com/FarnostKurim/<n>. */
+const profileUrlSchema = z
+  .string()
+  .regex(/^https:\/\/www\.zonerama\.com\/FarnostKurim\/\d+$/, "must be the parish's Zonerama profile");
+
+export const galleryFileSchema = z
+  .strictObject({ profileUrl: profileUrlSchema, albums: z.array(albumSchema) })
+  .superRefine(({ albums }, ctx) => {
+    albums.forEach((album, i) => {
+      const earlier = albums.slice(0, i);
+      if (earlier.some((a) => a.id === album.id)) {
+        ctx.addIssue({ code: "custom", path: ["albums", i, "id"], message: `${album.id} is already taken` });
+      }
+      if (earlier.some((a) => albumNumber(a.href) === albumNumber(album.href))) {
+        ctx.addIssue({ code: "custom", path: ["albums", i, "href"], message: "this album is already in the list" });
+      }
+      if (i > 0 && album.date > albums[i - 1].date) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["albums", i, "date"],
+          message: `must not be after the album before it (${albums[i - 1].date}): newest first`,
+        });
+      }
+    });
+  }) satisfies z.ZodType<GalleryFile>;

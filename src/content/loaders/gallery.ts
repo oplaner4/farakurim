@@ -3,14 +3,14 @@ import { galleryFileSchema } from "@/lib/gallery/schema";
 import { parseOrThrow } from "@/lib/shared/parse";
 import data from "@/content/gallery.json";
 
-// The Fotogalerie albums (src/content/gallery.json, written by `pnpm add-album`, parish-create-album skill):
+// The Zonerama profile and the Fotogalerie albums (src/content/gallery.json, written by `pnpm add-album`, parish-create-album skill):
 // Zonerama albums, newest first, the photos linked from Zonerama. Checked on import, so a broken file fails the build
 // naming the field.
 
-/** The parish's profile on Zonerama, with the older albums. */
-export const GALLERY_URL = "https://www.zonerama.com/FarnostKurim/425053";
-
 const parsed = parseOrThrow(galleryFileSchema, data, "src/content/gallery.json");
+
+/** The parish's profile on Zonerama, with the older albums. */
+export const GALLERY_URL = parsed.profileUrl;
 
 /** Newest first. */
 export const albums: Album[] = parsed.albums;
