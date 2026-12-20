@@ -1,5 +1,5 @@
 import "server-only";
-import { nativitySeasons } from "@/content/nativity";
+import { nativitySeasons } from "@/content/loaders/nativity";
 import { currentSeason } from "@/lib/nativity/season";
 import { BUILD_TIME } from "@/lib/shared/build-time";
 import { pragueDate } from "@/lib/shared/prague";

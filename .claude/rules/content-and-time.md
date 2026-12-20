@@ -141,7 +141,7 @@ build-time next mass.
   the photos share one lightbox at `#foto-N`, in page order. Each year of `campYears` (newest first) links its
   Zonerama album, with a cover photo the parish chose; a year without an album yet shows a tent on its tint. The file
   stores a member's photo as its slug and a year's cover as `true` (`teamPhoto()`, `yearCover()` in `src/lib/camp/photos.ts`).
-- Betlémy (`content/nativity.ts`, types in `types/nativity.ts`, design §30): one page at `/betlemy/` (the old
+- Betlémy (`content/nativity.json`, types in `types/nativity.ts`, design §30): one page at `/betlemy/` (the old
   Rozcestník, Výstava and Putování redirect to it). `nativitySeasons` (newest first) holds one record per exhibition; a
   season takes over on 1. 11. of its year (`currentSeason()`) and its opening days decide the state, before, during or
   after the exhibition (`exhibitionState()`), which orders the blocks, and the status panel (`statusPanel()` in
@@ -156,7 +156,9 @@ build-time next mass.
   `contest` lists its `candidates` by ballot number ("č. 1", as at the exhibition); after the exhibition its `results`
   name the podium by those numbers. `videos` are Instagram reels stored as clean reel URLs (`isReelUrl()`, a public
   account): nothing loads from Instagram until a poster opens the video lightbox at `#video-N`, which embeds
-  `…/reel/<id>/embed` (named on the privacy page). Add the next season before 1. 11.
+  `…/reel/<id>/embed` (named on the privacy page). Add the next season before 1. 11. The file stores a photo by its
+  name in `betlemy/<year>/` (`"novinka"`, with its `alt` where the page shows one) and the album photos as their count;
+  the loader builds the paths (`seasonPhoto()`, `seasonPhotos()` in `src/lib/nativity/photos.ts`).
 - The seasonal main-menu item (design §4.1a): Petrklíč's place shows Betlémy from 1. 11. to the exhibition's last day
   and Tábor from 1. 3. to `nextCamp.end` (none while the end is unset), computed from the content by
   `server/seasonal-nav.ts` (`seasonalPeriods()`) and picked in the browser by `SeasonalNavItem`.

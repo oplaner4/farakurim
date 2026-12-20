@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { NativityPage } from "@/components/nativity/NativityPage";
-import { nativityAlbums, oldSiteContestResults } from "@/content/nativity";
+import { nativityAlbums, oldSiteContestResults } from "@/content/loaders/nativity";
 import { links } from "@/content/site";
 import { BUILD_TIME } from "@/lib/shared/build-time";
 import { shownNativitySeasons } from "@/server/nativity";

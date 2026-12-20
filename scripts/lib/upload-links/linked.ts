@@ -47,6 +47,8 @@ export const LINK_BUILDERS: Record<string, string> = {
   "src/lib/services/service-sheet.ts": "the sheets' PDFs are computed by toSheet() here",
   "src/lib/activities/photos.ts": "the group photos are in the exported groupPages (loaders/groups.ts)",
   "src/lib/camp/photos.ts": "the team's photos and the years' covers are in the exported campTeam and campYears",
+  "src/lib/nativity/photos.ts": "the seasons' photos are in the exported nativitySeasons",
+  "src/lib/nativity/schema.ts": "checks the video posters' folder, builds none",
 };
 
 /** Adds every upload link in `value` (strings, arrays, objects, Maps and Sets, however nested) to `into`. */

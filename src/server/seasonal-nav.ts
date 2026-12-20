@@ -1,6 +1,6 @@
 import "server-only";
 import { nextCamp } from "@/content/loaders/camp";
-import { nativitySeasons } from "@/content/nativity";
+import { nativitySeasons } from "@/content/loaders/nativity";
 import { seasonalNav } from "@/content/site";
 import { seasonalPeriods } from "@/lib/layout/seasonal-nav";
 

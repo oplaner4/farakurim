@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { places } from "@/content/masses";
 import { readEvents } from "@/content/loaders/news";
-import { nativitySeasons } from "@/content/nativity";
+import { nativitySeasons } from "@/content/loaders/nativity";
 import { contacts } from "@/content/site";
 import type { Venue, VenueId } from "@/content/types/venues";
 import { parseOrThrow } from "@/lib/shared/parse";

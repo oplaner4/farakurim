@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parishChurches, places } from "@/content/masses";
-import { nativitySeasons } from "@/content/nativity";
+import { nativitySeasons } from "@/content/loaders/nativity";
 import { contacts } from "@/content/site";
 import { venueList, venues } from "./venues";
 
