@@ -165,11 +165,11 @@ build-time next mass.
 
 ## Parish pages
 
-- Finanční podpora (`content/support.ts`, design §22): the projects of the year with budget, grants, gifts and
+- Finanční podpora (`content/support.json`, design §22): the projects of the year with budget, grants, gifts and
   the optional work done (whole Kč, valid on `asOf`), the regular gifts (VS 1111) and the Fond PULS years (`null` =
   not known yet). Progress, the IBAN and the QR Platba string are computed in `src/lib/support/payment.ts`; the QR
   is drawn at build time by `PaymentQr` (a Server Component), so `qrcode` never reaches the browser.
-- Starší projekty (`content/support-archive.ts`, design §28): the yearly accounts of the finished projects, newest
+- Starší projekty (`content/support-archive.json`, design §28): the yearly accounts of the finished projects, newest
   year first, `null` where a value was not recorded ("—"); the totals and the "Dokončeno · 2019–2025" span are
   computed (`src/lib/support/past-projects.ts`).
 - Kronika (`content/chronicle.ts`, design §26): eras of entries with a `year` and, for a span, `until` (1766–1772

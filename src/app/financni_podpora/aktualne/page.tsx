@@ -6,7 +6,7 @@ import { WaysToGive } from "@/components/support/WaysToGive";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { links } from "@/content/site";
-import { support } from "@/content/support";
+import { support } from "@/content/loaders/support";
 import { formatNumericDate } from "@/lib/shared/czech";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 

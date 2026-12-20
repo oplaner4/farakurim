@@ -4,7 +4,7 @@ import { PastProjectCard } from "@/components/support/PastProjectCard";
 import { ArrowLeftIcon } from "@/components/ui/icons/navigation-icons";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { links } from "@/content/site";
-import { pastProjects } from "@/content/support-archive";
+import { pastProjects } from "@/content/loaders/support-archive";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 
 const lead = "Vyúčtování dokončených a dřívějších oprav podle let. Děkujeme všem dárcům a poskytovatelům dotací.";

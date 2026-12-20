@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pastProjects } from "@/content/support-archive";
+import { pastProjects } from "@/content/loaders/support-archive";
 import type { PastProjectYear } from "@/content/types/support";
 import { formatAmount, projectTotals, yearSpan } from "./past-projects";
 
