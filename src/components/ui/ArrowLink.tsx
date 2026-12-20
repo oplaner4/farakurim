@@ -19,7 +19,7 @@ const arrowLink = cva("inline-flex items-center font-bold", {
       default: "min-h-11",
       /* 15px text, 16px icon. */
       small: "min-h-11 text-15",
-      /* 15px text, no 44px target: the desktop-only link at the foot of the next-mass card. */
+      /* 15px text with an 18px icon and no 44px target of its own: the next-mass card sets it per size. */
       compact: "text-15",
     },
   },

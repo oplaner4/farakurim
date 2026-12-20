@@ -81,19 +81,28 @@ export function NextMass({ renderedAt, exceptions, sheets, showCountdown = true 
           <p className="order-2 text-ink-2">Aktuální bohoslužby najdete v pořadu bohoslužeb.</p>
         )}
 
-        {/* On desktop the PDF button lives in the header. */}
+        {/* From tablet up the PDF button lives in the header ("Ohlášky"). */}
         {sheet && (
           <>
-            <ButtonLink href={sheet.pdfUrl} className="order-5 lg:hidden">
+            <ButtonLink href={sheet.pdfUrl} className="order-5 md:hidden">
               <FileDownloadIcon />
               Pořad bohoslužeb (PDF)
             </ButtonLink>
-            <p className="order-6 -mt-2 text-center text-13 text-muted lg:hidden">
+            <p className="order-6 -mt-2 text-center text-13 text-muted md:hidden">
               Ohlášky {isOneWeek(sheet) && "na týden "}
               {formatDateRange(sheet.validFrom, sheet.validTo)}
             </p>
           </>
         )}
+
+        {/* Mobile: centred under the PDF button; tablet: ends the left column; desktop: ends the card. */}
+        <ArrowLink
+          href={links.services}
+          size="compact"
+          className="order-7 min-h-11 self-center md:self-start lg:mt-auto lg:min-h-0"
+        >
+          Pravidelné bohoslužby a ohlášky
+        </ArrowLink>
       </div>
 
       <div className="contents md:flex md:flex-col md:gap-5 md:pt-11 lg:contents">
@@ -145,10 +154,6 @@ export function NextMass({ renderedAt, exceptions, sheets, showCountdown = true 
             </ul>
           </div>
         )}
-
-        <ArrowLink href={links.services} size="compact" className="order-7 mt-auto max-lg:hidden">
-          Pravidelné bohoslužby a ohlášky
-        </ArrowLink>
       </div>
     </section>
   );
