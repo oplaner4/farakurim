@@ -1,6 +1,6 @@
 # Hand-edited content as JSON data: design
 
-Status: draft. The hand-edited pages of `src/content/` become JSON files checked by a schema on load, as events,
+Status: implemented (2026-12-20). The hand-edited pages of `src/content/` become JSON files checked by a schema on load, as events,
 service sheets, albums, Petrklíč issues, venues and schedule exceptions already are. No plan yet. Date: 2026-12-20.
 
 ## Intent

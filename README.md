@@ -130,7 +130,7 @@ src/styles/          globals.css (Tailwind theme tokens), utilities.css, lightbo
 src/components/      One component per block, by domain group (news/, services/, gallery/, parish/, …), ui/ shared
 src/hooks/           Every React hook, one use-<name>.ts each
 src/lib/<group>/     Pure logic with unit tests, by the same groups plus shared/ (Prague time, Czech grammar, links)
-src/content/         Content, one file per domain (hand-edited data only); news/ holds the events (one JSON file per month)
+src/content/         Content (hand-edited data only): one JSON file per domain, news/ the events (one JSON file per month); site.ts, masses.ts and bible-quote.ts stay TypeScript
 src/content/loaders/ The code that reads each JSON content file and checks it with its schema
 src/content/types/   The content types, one file per domain
 src/server/          Server-only build-time code: Google Calendar, the vira.cz verse, the schedule exceptions, the seasons

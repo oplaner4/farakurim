@@ -31,5 +31,5 @@ export type NativePriest = {
   html?: string;
 };
 
-/** A file of the Synoda page, uploaded under UPLOADS_PATH (synoda/). */
+/** A file of the Synoda page, uploaded to synoda/. */
 export type SynodFile = { label: string; href: string };
