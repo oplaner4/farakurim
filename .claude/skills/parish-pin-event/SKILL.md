@@ -38,7 +38,7 @@ Wait for the user's yes or corrections to these before pinning anything.
 pnpm pin-event <id>   # or --none
 ```
 
-It writes the changed month files, formats them and runs the news tests (`pnpm test src/content/news`). A failing
+It writes the changed month files, formats them and runs the news tests (`pnpm test src/content/loaders/news.test.ts`). A failing
 test stops it: fix the cause, do not edit `pinned` around it.
 
 ## 4. Publish

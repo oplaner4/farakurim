@@ -1,7 +1,15 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { contentRestorePoint, NEWS_DIR, newsIds, withContentRestore } from "./content-files";
+import {
+  CONTENT_TESTS,
+  contentRestorePoint,
+  formatAndTest,
+  NEWS_DIR,
+  newsIds,
+  ROOT,
+  withContentRestore,
+} from "./content-files";
 import { freshTempDir } from "./test-helpers/files";
 
 describe("newsIds", () => {
@@ -73,5 +81,20 @@ describe("withContentRestore", () => {
     const succeeding = withContentRestore(() => writeFileSync(added, "added"), { content, uploads });
     await succeeding(undefined);
     expect(existsSync(added)).toBe(true);
+  });
+});
+
+describe("the content tests the commands run", () => {
+  it("are files that exist", () => {
+    const missing = Object.values(CONTENT_TESTS)
+      .flat()
+      .filter((path) => !existsSync(join(ROOT, path)));
+    expect(missing).toEqual([]);
+  });
+
+  it("are refused when one names no file, before anything is formatted or run", async () => {
+    await expect(formatAndTest([], ["src/content/loaders/news.test.ts", "src/content/nope.test.ts"])).rejects.toThrow(
+      "src/content/nope.test.ts",
+    );
   });
 });

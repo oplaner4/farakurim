@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import * as z from "zod";
 import { readJsonRecord } from "../command";
-import { formatAndTest, SERVICE_SHEETS_TESTS } from "../content-files";
+import { CONTENT_TESTS, formatAndTest, SERVICE_SHEETS_TESTS } from "../content-files";
 import { stageEvent } from "./event";
 import { defaultEnv, MAX_MB, type StageEnv } from "./core";
 import { stagePetrklic } from "./petrklic";
@@ -135,7 +135,7 @@ export async function runStage(env: StageEnv, argv: string[]): Promise<StageResu
       check,
     });
     const files = result.written.map((f) => join(env.newsDir, f));
-    return { ...result, format: files.length > 0 ? { files, tests: "src/content/news" } : undefined };
+    return { ...result, format: files.length > 0 ? { files, tests: CONTENT_TESTS.news } : undefined };
   }
   if (command.startsWith("sheet")) return runSheetCommand(env, command, args[0], values, record, check);
   // --from names a sheet's first day for `stage sheet` and an issue's old id here.
@@ -153,7 +153,7 @@ export async function runStage(env: StageEnv, argv: string[]): Promise<StageResu
     draftEvent: values["draft-event"],
     check,
   });
-  return { lines, format: written.length > 0 ? { files: written, tests: "src/content/petrklic.test.ts" } : undefined };
+  return { lines, format: written.length > 0 ? { files: written, tests: CONTENT_TESTS.petrklic } : undefined };
 }
 
 /** Stages from the command line `args` and prints the lines; then formats and tests the files. */

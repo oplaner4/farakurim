@@ -18,7 +18,7 @@ import { slug } from "@/lib/shared/slug";
 import { readJsonFile } from "@/lib/shared/json-file";
 import { parseOrThrow } from "@/lib/shared/parse";
 import { actionVerb, parseCommandLine } from "../command";
-import { formatAndTest, GALLERY_FILE, writeContentFile } from "../content-files";
+import { CONTENT_TESTS, formatAndTest, GALLERY_FILE, writeContentFile } from "../content-files";
 import { defaultUploadsEnv, UPLOADS_DIR, type UploadsEnv } from "../uploads";
 import { next, refusal, tell } from "../output";
 import { assertFreeOnServer, stageAlbumPhotos } from "./album-photos";
@@ -281,5 +281,5 @@ export async function runAlbum(
 export async function execute(command: Command) {
   const { output, written } = await runAlbum(command, defaultUploadsEnv(), GALLERY_FILE);
   console.log(output);
-  if (written.length > 0) await formatAndTest(written, "src/content/gallery.test.ts");
+  if (written.length > 0) await formatAndTest(written, CONTENT_TESTS.gallery);
 }

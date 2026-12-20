@@ -17,8 +17,18 @@ export const GALLERY_FILE = join(ROOT, "src/content/gallery.json");
 export const VENUES_FILE = join(ROOT, "src/content/venues.json");
 export const PETRKLIC_FILE = join(ROOT, "src/content/petrklic.json");
 export const EXCEPTIONS_FILE = join(ROOT, "src/content/schedule-exceptions.json");
+/** The content tests the commands run after writing a content file, by what they check (paths from the repo root). */
+export const CONTENT_TESTS = {
+  news: ["src/content/loaders/news.test.ts"],
+  petrklic: ["src/content/loaders/petrklic.test.ts"],
+  gallery: ["src/content/loaders/gallery.test.ts"],
+  venues: ["src/content/loaders/venues.test.ts"],
+  masses: ["src/content/masses.test.ts"],
+  /** The service sheets and the changes announced for later, which a sheet prunes. */
+  serviceSheets: ["src/content/service-sheets.test.ts", "src/content/loaders/schedule-exceptions.test.ts"],
+};
 /** The tests of the service sheets and the changes announced for later, which a sheet prunes. */
-export const SERVICE_SHEETS_TESTS = ["src/content/service-sheets.test.ts", "src/content/schedule-exceptions.test.ts"];
+export const SERVICE_SHEETS_TESTS = CONTENT_TESTS.serviceSheets;
 
 /** Writes `data` to `file` as JSON in the content files' form (2 spaces, a final newline); Prettier formats it later. */
 export const writeContentFile = (file: string, data: unknown) =>
@@ -47,7 +57,7 @@ export async function formatAndTestNews(written: string[]) {
   if (written.length > 0)
     await formatAndTest(
       written.map((f) => join(NEWS_DIR, f)),
-      "src/content/news",
+      CONTENT_TESTS.news,
     );
 }
 
@@ -56,6 +66,9 @@ export async function formatAndTestNews(written: string[]) {
  * to start pnpm on Windows). Throws when a test fails.
  */
 export async function formatAndTest(files: string[], tests: string | string[]) {
+  // vitest passes when one of several paths matches nothing, and fails on a single one: refuse both before writing.
+  const missing = [tests].flat().filter((path) => !existsSync(join(ROOT, path)));
+  if (missing.length > 0) throw new Error(`no such content test: ${missing.join(", ")}`);
   await formatFiles(files);
   const vitest = join(ROOT, "node_modules/vitest/vitest.mjs");
   execFileSync(process.execPath, [vitest, "run", ...[tests].flat()], { cwd: ROOT, stdio: "inherit" });

@@ -3,7 +3,7 @@ import { readMonths } from "@/content/loaders/news";
 import type { NewsEvent } from "@/content/types/news";
 import type { Venue } from "@/content/types/venues";
 import { actionVerb, parseCommandLine, readJsonRecord } from "../command";
-import { formatAndTest, formatAndTestNews, NEWS_DIR, VENUES_FILE, writeMonth } from "../content-files";
+import { CONTENT_TESTS, formatAndTest, formatAndTestNews, NEWS_DIR, VENUES_FILE, writeMonth } from "../content-files";
 import { tell } from "../output";
 import { addAlias, addVenue, readVenues, type AddOptions } from "./add";
 import { candidatesLines, lookupResults, type LookupRequest } from "./lookup";
@@ -185,7 +185,7 @@ export async function execute(command: VenueCommand) {
     const { sub: _, file, ...options } = command;
     const lines = await addVenue(VENUES_FILE, readJsonRecord(file), { ...options, key: mapyKey() });
     console.log(lines.join("\n"));
-    if (!command.check) await formatAndTest([VENUES_FILE], ["src/content/venues.test.ts", "src/content/news"]);
+    if (!command.check) await formatAndTest([VENUES_FILE], [...CONTENT_TESTS.venues, ...CONTENT_TESTS.news]);
   } else if (command.sub === "set") {
     const { id, file, pick, name, check } = command;
     const input = file === undefined ? undefined : readJsonRecord(file);
@@ -193,12 +193,12 @@ export async function execute(command: VenueCommand) {
     const lines = await setVenue(VENUES_FILE, id, { name, input, pick, check, key: mapyKey(), use });
     console.log(lines.join("\n"));
     if (!check) {
-      const tests = ["src/content/venues.test.ts", "src/content/masses.test.ts", "src/content/news"];
+      const tests = [...CONTENT_TESTS.venues, ...CONTENT_TESTS.masses, ...CONTENT_TESTS.news];
       await formatAndTest([VENUES_FILE], tests);
     }
   } else if (command.sub === "alias") {
     console.log(addAlias(VENUES_FILE, command.id, command.text, { check: command.check }).join("\n"));
-    if (!command.check) await formatAndTest([VENUES_FILE], ["src/content/venues.test.ts"]);
+    if (!command.check) await formatAndTest([VENUES_FILE], CONTENT_TESTS.venues);
   } else {
     const { lines, written } = assignVenues(NEWS_DIR, readVenues(VENUES_FILE), { check: command.check });
     console.log(lines.length > 0 ? lines.join("\n") : "Nothing to set");
