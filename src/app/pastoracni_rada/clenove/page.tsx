@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { CouncilMembers } from "@/components/parish/CouncilMembers";
 import { PageHeading } from "@/components/ui/PageHeading";
-import { councilMeetings, parishCouncil } from "@/content/parish-council";
+import { councilMeetings, parishCouncil } from "@/content/loaders/parish-council";
 import { links } from "@/content/site";
 import { formatLongDate } from "@/lib/shared/czech";
 import { ArrowLink } from "@/components/ui/ArrowLink";

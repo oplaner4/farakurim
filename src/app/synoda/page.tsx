@@ -6,7 +6,7 @@ import { ExternalLinkIcon } from "@/components/ui/icons/navigation-icons";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { links } from "@/content/site";
-import { synodFiles } from "@/content/synod";
+import { synodFiles } from "@/content/loaders/synod";
 import { externalLinkAttrs, NEW_TAB } from "@/lib/shared/links";
 
 const lead = "Synodální proces katolické církve „Synoda o synodalitě“ a jeho diecézní fáze v naší farnosti.";

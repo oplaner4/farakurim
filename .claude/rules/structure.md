@@ -13,7 +13,7 @@ podpora and Starší projekty), `links` (Odkazy; content in `web-links.ts`, as `
 routes), `chronicle` (Kronika farnosti), `activities` (Seznam aktivit, Výuka náboženství and the group pages; content in
 `activities.ts`, `religious-education.ts` and `groups.ts`, types in `types/activities.ts`), `camp` (Tábor; content in
 `camp.ts`), `nativity` (Betlémy; content in `nativity.ts`), `parish` (Pastorační
-rada, Kněží – rodáci and Synoda; content in `parish-council.ts`, `native-priests.ts` and `synod.ts`), `venues` (the
+rada, Kněží – rodáci and Synoda; content in `parish-council.json`, `native-priests.json` and `synod.json`, schema in `lib/parish/schema.ts`), `venues` (the
 buildings services, contacts, nativity and events refer to; content in `venues.json` loaded by `loaders/venues.ts`, its schema
 and the checks the content tests share in `lib/venues/`, the matching the scripts use in `scripts/lib/venues/`, type in
 `types/venues.ts`), `home`, `layout`

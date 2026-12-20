@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { CouncilMeetingReport, meetingAnchor } from "@/components/parish/CouncilMeetingReport";
 import { PageHeading } from "@/components/ui/PageHeading";
-import { councilMeetings } from "@/content/parish-council";
+import { councilMeetings } from "@/content/loaders/parish-council";
 import { links } from "@/content/site";
 import { formatNumericDate } from "@/lib/shared/czech";
 

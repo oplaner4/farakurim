@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { NativePriestCard } from "@/components/parish/NativePriestCard";
 import { PageHeading } from "@/components/ui/PageHeading";
-import { nativePriests } from "@/content/native-priests";
+import { nativePriests } from "@/content/loaders/native-priests";
 import { links } from "@/content/site";
 
 const lead = "Kněží, kteří se narodili v kuřimské farnosti, od 19. století po současnost.";

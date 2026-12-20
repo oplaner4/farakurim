@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { nativePriests } from "./native-priests";
-import { duplicates, localHrefs } from "@/test/content-checks";
+import { localHrefs } from "@/test/content-checks";
 import { isUpload } from "@/lib/shared/uploads";
 
-describe("Kněží – rodáci (native-priests.ts)", () => {
-  it("names each priest once and links files under /uploads/", () => {
-    expect(duplicates(nativePriests.map((p) => p.name))).toEqual([]);
+// Each priest named once is the schema's rule (src/lib/parish/schema.ts).
+
+describe("Kněží – rodáci (native-priests.json)", () => {
+  it("links files under /uploads/", () => {
     const hrefs = nativePriests.flatMap((p) => localHrefs(p.html ?? ""));
     expect(hrefs.filter((href) => !isUpload(href))).toEqual([]);
   });
