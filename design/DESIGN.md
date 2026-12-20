@@ -183,9 +183,10 @@ Mockup: `mockups/komponenty/sezonni-menu.dc.html`. The fifth main-menu item (bet
 
 ### 4.3 Next mass ("Nejbližší mše svatá"), the most important block
 - A white card. **Mobile/tablet:** overlaps the carousel (negative top margin −44 / −72). **Desktop:** sits beside the carousel (flex-wrap row: carousel `flex: 999 1 560px`, card `flex: 1 1 380px`).
-- Content: eyebrow, day line ("Zítra · neděle 4. 10."), **huge time** in blue, place plus church with a pin icon, a **countdown** (3 tiles: days / hours / minutes, Czech plurals), a "Následující bohoslužby" list (next 2), the primary button **"Pořad bohoslužeb (PDF)"**, and the caption "Ohlášky na týden …".
-- Tablet: two columns inside the card (time and button left, countdown and list right).
-- Desktop: the PDF button lives in the header; the card ends with the link "Pravidelné bohoslužby a ohlášky →".
+- Content: eyebrow, day line ("Zítra · neděle 4. 10."), **huge time** in blue, place plus church with a pin icon, a **countdown** (3 tiles: days / hours / minutes, Czech plurals), a "Následující bohoslužby" list (next 2), and a way to the Bohoslužby page.
+- Mobile: the primary button **"Pořad bohoslužeb (PDF)"**, the caption "Ohlášky na týden …", and under it the centred link **"Pravidelné bohoslužby a ohlášky →"** (to `/porad_bohosluzeb`, 44 px tap target).
+- Tablet: two columns inside the card (time and the link left, countdown and list right). The PDF lives in the header ("Ohlášky" button), so the card has no PDF button; it has the link "Pravidelné bohoslužby a ohlášky →" as on desktop.
+- Desktop: the PDF button lives in the header; the card ends with the link "Pravidelné bohoslužby a ohlášky →". Every size thus links the card to the Bohoslužby page.
 - The countdown can be switched off (it's an optional feature).
 
 ### 4.3a "Tento týden" week calendar (blue)
