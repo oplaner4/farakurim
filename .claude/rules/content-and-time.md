@@ -172,7 +172,7 @@ build-time next mass.
 - Starší projekty (`content/support-archive.json`, design §28): the yearly accounts of the finished projects, newest
   year first, `null` where a value was not recorded ("—"); the totals and the "Dokončeno · 2019–2025" span are
   computed (`src/lib/support/past-projects.ts`).
-- Kronika (`content/chronicle.ts`, design §26): eras of entries with a `year` and, for a span, `until` (1766–1772
+- Kronika (`content/chronicle.json`, design §26): eras of entries with a `year` and, for a span, `until` (1766–1772
   is `year: 1766, until: 1772`) and the old chronicle's wording; `milestone` highlights an entry. The timeline sorts
   them (`byYear()`) and writes the years (`formatYears()`).
 - Pastorační rada (`content/parish-council.json`, no mockup): the term, the members (names only, as the council
@@ -180,7 +180,7 @@ build-time next mass.
   `/zapisy/`, each report at `#zasedani-<date>`). Kněží – rodáci (`content/native-priests.json`): the old page's
   wording, in its order. Synoda and Dotazníky – GDPR are fixed texts in their pages; Synoda's uploaded files are
   `content/synod.json`, as every `UPLOADS_PATH` link lives in the content (`pnpm uploads linked` lists them from there).
-- Odkazy (`content/web-links.ts`, design §23): link groups with a colour; "Obce farnosti" reuses `parish.villages`
+- Odkazy (`content/web-links.json`, design §23): link groups with a colour; "Obce farnosti" reuses `parish.villages`
   (also the footer), and the card's domain is computed (`displayDomain()`).
 
 ## Uploads no script stages

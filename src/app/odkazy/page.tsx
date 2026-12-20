@@ -4,7 +4,7 @@ import { LinkGroupSection } from "@/components/links/LinkGroupSection";
 import { ExternalLinkIcon } from "@/components/ui/icons/navigation-icons";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { links } from "@/content/site";
-import { linkGroups } from "@/content/web-links";
+import { linkGroups } from "@/content/loaders/web-links";
 
 const lead = "Užitečné stránky církve, katolických médií a obcí naší farnosti.";
 

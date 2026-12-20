@@ -9,7 +9,7 @@ paths:
 
 `src/` is split by **kind** first, then by the same **domain groups** everywhere:
 `news`, `services` (Pořad bohoslužeb, masses), `contacts`, `calendar`, `petrklic`, `gallery`, `support` (Finanční
-podpora and Starší projekty), `links` (Odkazy; content in `web-links.ts`, as `links` in `site.ts` are the site's own
+podpora and Starší projekty), `links` (Odkazy; content in `web-links.json`, as `links` in `site.ts` are the site's own
 routes), `chronicle` (Kronika farnosti), `activities` (Seznam aktivit, Výuka náboženství and the group pages; content in
 `activities.json`, `religious-education.json` and `groups.json`, schema in `lib/activities/schema.ts`, types in
 `types/activities.ts`), `camp` (Tábor; content in
