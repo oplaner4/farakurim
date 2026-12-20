@@ -4,7 +4,7 @@ import { SchoolTimetable } from "@/components/activities/SchoolTimetable";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { religiousEducation } from "@/content/religious-education";
+import { religiousEducation } from "@/content/loaders/religious-education";
 import { links } from "@/content/site";
 
 const lead =

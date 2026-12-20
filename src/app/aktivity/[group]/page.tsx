@@ -4,7 +4,7 @@ import { GroupPageView } from "@/components/activities/GroupPageView";
 import { NextMeeting } from "@/components/activities/NextMeeting";
 import { PageShell } from "@/components/layout/PageShell";
 import { loadCalendarEntries } from "@/server/calendar";
-import { groupPages } from "@/content/groups";
+import { groupPages } from "@/content/loaders/groups";
 import { isMeeting, meetingRange } from "@/lib/activities/meetings";
 import { BUILD_TIME } from "@/lib/shared/build-time";
 import { pragueDate } from "@/lib/shared/prague";

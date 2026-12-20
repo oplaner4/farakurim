@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activityGroups } from "@/content/activities";
+import { activityGroups } from "@/content/loaders/activities";
 import type { ActivityGroup } from "@/content/types/activities";
 import { activityCount, ALL_GROUPS, filterActivities, matchesActivity, seeksHelp } from "./search";
 

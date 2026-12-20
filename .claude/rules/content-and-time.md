@@ -119,14 +119,16 @@ build-time next mass.
 
 ## Activities, Tábor and Betlémy
 
-- Seznam aktivit (`content/activities.ts`, §25): groups of activities with names-only contacts (GDPR); "hledáme" in
-  `contacts` marks an activity looking for help (`seeksHelp()`), `href` links its own page. Výuka náboženství
-  (`content/religious-education.ts`, §24): the school year, one timetable per school, the form and rules and the
+- Seznam aktivit (`content/activities.json`, §25): groups of activities with names-only contacts (GDPR); "hledáme" in
+  `contacts` marks an activity looking for help (`seeksHelp()`), `href` links its own page, stored as its key in
+  `links` (`"schola"`) and resolved by the loader. Výuka náboženství
+  (`content/religious-education.json`, §24): the school year, one timetable per school, the form and rules and the
   contact; update it each September.
-- Group pages (`content/groups.ts`, §27, §27.1): one `GroupPage` per group (Schola, Chrámový sbor, Společenství
+- Group pages (`content/groups.json`, §27, §27.1): one `GroupPage` per group (Schola, Chrámový sbor, Společenství
   mládeže, Katecheze pro děti), served at `/aktivity/<id>/` by `src/app/aktivity/[group]/` like its breadcrumb
   (`public/.htaccess` redirects the old URLs), every block optional; texts the old pages lacked are drafts from the
-  design that each group should confirm. The hero and the photos share one lightbox at `#foto-N` (the hero is
+  design that each group should confirm. The file stores `href` as a key of `links`, `photos` as how many are
+  uploaded (`groupPhotos()`) and the office's address as `{ "office": true }`; the loader resolves them. The hero and the photos share one lightbox at `#foto-N` (the hero is
   `#foto-1`, `groupPhotoSet()`). Videos play from youtube-nocookie.com only after a click. "Další skupiny" lists the other
   group pages in `groupPages` order. "Příští setkání" (`nextMeeting.calendarTitle`) is the next entry of the parish
   calendars whose title contains that text (`src/lib/activities/meetings.ts`): read at build time for eight weeks

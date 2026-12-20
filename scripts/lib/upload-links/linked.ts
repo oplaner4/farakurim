@@ -45,6 +45,7 @@ export const LINK_BUILDERS: Record<string, string> = {
   "src/lib/gallery/albums.ts": "album photos are stored in gallery.json; their srcset widths are added",
   "src/lib/petrklic/issues.ts": "the issues' URLs are in the exported petrklicIssues",
   "src/lib/services/service-sheet.ts": "the sheets' PDFs are computed by toSheet() here",
+  "src/lib/activities/photos.ts": "the group photos are in the exported groupPages (loaders/groups.ts)",
 };
 
 /** Adds every upload link in `value` (strings, arrays, objects, Maps and Sets, however nested) to `into`. */

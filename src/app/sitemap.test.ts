@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ARCHIVE_YEARS } from "@/components/news/ArchivePage";
-import { groupPages } from "@/content/groups";
+import { groupPages } from "@/content/loaders/groups";
 import { events } from "@/content/loaders/news";
 import { links, SITE_URL } from "@/content/site";
 import { archiveYearHref, archiveYears } from "@/lib/news/archive";

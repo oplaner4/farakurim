@@ -11,7 +11,8 @@ paths:
 `news`, `services` (Pořad bohoslužeb, masses), `contacts`, `calendar`, `petrklic`, `gallery`, `support` (Finanční
 podpora and Starší projekty), `links` (Odkazy; content in `web-links.ts`, as `links` in `site.ts` are the site's own
 routes), `chronicle` (Kronika farnosti), `activities` (Seznam aktivit, Výuka náboženství and the group pages; content in
-`activities.ts`, `religious-education.ts` and `groups.ts`, types in `types/activities.ts`), `camp` (Tábor; content in
+`activities.json`, `religious-education.json` and `groups.json`, schema in `lib/activities/schema.ts`, types in
+`types/activities.ts`), `camp` (Tábor; content in
 `camp.ts`), `nativity` (Betlémy; content in `nativity.ts`), `parish` (Pastorační
 rada, Kněží – rodáci and Synoda; content in `parish-council.json`, `native-priests.json` and `synod.json`, schema in `lib/parish/schema.ts`), `venues` (the
 buildings services, contacts, nativity and events refer to; content in `venues.json` loaded by `loaders/venues.ts`, its schema

@@ -1,6 +1,6 @@
 import * as z from "zod";
 import type { CouncilMeeting, NativePriest, ParishCouncil, SynodFile } from "@/content/types/parish";
-import { uploadSchema } from "@/lib/shared/schema";
+import { refuseRepeats, uploadSchema } from "@/lib/shared/schema";
 
 // The rules of the parish pages' content (Pastorační rada, Kněží – rodáci, Synoda), in one place: the loaders in
 // src/content/loaders/ check src/content/parish-council.json, native-priests.json and synod.json with them when the
@@ -9,16 +9,6 @@ import { uploadSchema } from "@/lib/shared/schema";
 const text = z.string().trim().min(1);
 /** An HTML text kept exactly as written (its whitespace is part of the page), with something in it. */
 const html = z.string().refine((value) => value.trim() !== "", "must not be empty");
-
-/** Adds an issue at `path` + the index of each item whose key an earlier item already has. */
-function refuseRepeats<T>(items: T[], key: (item: T) => string, path: PropertyKey[], ctx: z.RefinementCtx) {
-  items.forEach((item, i) => {
-    const value = key(item);
-    if (items.slice(0, i).some((other) => key(other) === value)) {
-      ctx.addIssue({ code: "custom", path: [...path, i], message: `${value} is listed twice` });
-    }
-  });
-}
 
 const parishCouncilSchema = z
   .strictObject({

@@ -17,3 +17,13 @@ export const uploadSchema = z.string().regex(UPLOAD, `must be a ${UPLOADS_PATH}â
 
 /** A stored rev of a corrected upload (revSuffix()): 2 or more, left out for the first PDF. */
 export const revSchema = z.int().min(2, "must be 2 or more (the first PDF has no rev)").optional();
+
+/** Adds an issue at `path` + the index of each item whose key an earlier item already has ("â€¦ is listed twice"). */
+export function refuseRepeats<T>(items: T[], key: (item: T) => string, path: PropertyKey[], ctx: z.RefinementCtx) {
+  items.forEach((item, i) => {
+    const value = key(item);
+    if (items.slice(0, i).some((other) => key(other) === value)) {
+      ctx.addIssue({ code: "custom", path: [...path, i], message: `${value} is listed twice` });
+    }
+  });
+}

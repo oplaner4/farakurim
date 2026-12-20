@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupPages } from "./groups";
+import { groupPages } from "@/content/loaders/groups";
 import { contacts, links, navGroups } from "./site";
 import { clockMinutes } from "@/lib/shared/clock";
 import { isClock, isMonthDay } from "@/test/content-checks";
