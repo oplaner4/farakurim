@@ -2,6 +2,7 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { freshTempDir, testGit } from "../test-helpers/files";
+import { changeEntry, changeReport } from "../test-helpers/reports";
 import {
   changesProblem,
   commitMessage,
@@ -179,6 +180,33 @@ describe("changesProblem", () => {
     );
     expect(changesProblem(eventsReport(), { kind: "events", added, changed: [] })).toContain(
       "the change adds the event hody-2026, which the report does not give as created",
+    );
+  });
+});
+
+describe("changesProblem for a change", () => {
+  const touched = (...files: string[]): ContentChanges => ({ kind: "change", files });
+  const report = changeReport([changeEntry("parish-council.json", "Zápis"), changeEntry("web-links.json", "Odkaz")]);
+
+  it("accepts a report whose files are exactly the change's, two entries in one file too", () => {
+    expect(changesProblem(report, touched("parish-council.json", "web-links.json"), true)).toBeUndefined();
+    const twice = changeReport([changeEntry("camp.json", "Termín"), changeEntry("camp.json", "Cena")]);
+    expect(changesProblem(twice, touched("camp.json"), true)).toBeUndefined();
+  });
+
+  it("refuses a file the change touches that the report does not give, and the reverse", () => {
+    expect(changesProblem(report, touched("camp.json", "parish-council.json", "web-links.json"), true)).toBe(
+      "The report does not match the change (the change touches camp.json, which the report does not give): not applied.",
+    );
+    expect(changesProblem(report, touched("web-links.json"), true)).toBe(
+      "The report does not match the change (the report gives a change in parish-council.json, which the change does not touch): not applied.",
+    );
+  });
+
+  it("refuses a report without changes when the patch changes something", () => {
+    expect(changesProblem(changeReport([]), touched(), false)).toBeUndefined();
+    expect(changesProblem(changeReport([]), touched(), true)).toBe(
+      "The report creates nothing, but the change is not empty: not applied.",
     );
   });
 });

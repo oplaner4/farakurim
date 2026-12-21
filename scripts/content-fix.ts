@@ -12,8 +12,8 @@
 // `failed`, or prints `ok` and writes nothing.
 //
 // Usage: pnpm content-fix next --pr <n> --out <dir>
-//        pnpm content-fix artifacts --pr <n> --kind <sheet|events>
-//        pnpm content-fix apply --pr <n> --kind <sheet|events> --order <file> <dir>
+//        pnpm content-fix artifacts --pr <n> --kind <sheet|events|change>
+//        pnpm content-fix apply --pr <n> --kind <sheet|events|change> --order <file> <dir>
 //        pnpm content-fix check-log --sha <sha> --out <file>
 import { runCommand } from "./lib/command";
 import { execute, parseCommand } from "./lib/content-fix/command";

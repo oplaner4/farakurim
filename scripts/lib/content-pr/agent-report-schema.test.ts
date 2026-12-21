@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { issuesOf, newQuestion, reportQuestion } from "../test-helpers/reports";
+import { changeEntry, issuesOf, newQuestion, reportQuestion } from "../test-helpers/reports";
 import { parseAgentReport } from "./agent-report-schema";
 
 const DATES_19 = { validFrom: "2026-10-19", validTo: "2026-10-25" };
@@ -73,6 +73,39 @@ describe("the agent's sheet run report", () => {
       "week.questions.0.status: a new question is open: leave it out",
     ]);
     expect(sheetIssues(run({ questions: [] }, { questions: [reportQuestion("q2", false)] }))).toEqual([
+      "questions.0.id: set by the script for a new question: leave it out",
+      "questions.0.status: a new question is open: leave it out",
+    ]);
+  });
+});
+
+describe("the agent's change report", () => {
+  const entry = {
+    ...changeEntry("web-links.json", "Biskupství"),
+    questions: [newQuestion(reportQuestion("q1", true))],
+  };
+  const report = (fields: object = {}) => ({
+    changes: [entry],
+    refused: [{ request: "Plakát", reason: "an event" }],
+    questions: [],
+    ignoredAttachments: [],
+    ...fields,
+  });
+
+  it("takes the changes, refusals, new questions and ignored attachments", () => {
+    expect(parseAgentReport("change", report())).toEqual({ kind: "change", report: report() });
+  });
+
+  it("refuses the kind, a question's id, an unknown file and a missing origin", () => {
+    const { origin: _, ...noOrigin } = entry;
+    const value = report({
+      changes: [{ ...entry, file: "venues.json" }, noOrigin],
+      questions: [reportQuestion("q2", false)],
+    });
+    expect(issuesOf(() => parseAgentReport("change", { ...value, kind: "change" }))).toEqual([
+      "kind: set by the script: leave it out",
+      "changes.0.file: venues.json is not a file a change may touch",
+      "changes.1.origin: Invalid input: expected string, received undefined",
       "questions.0.id: set by the script for a new question: leave it out",
       "questions.0.status: a new question is open: leave it out",
     ]);

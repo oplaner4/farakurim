@@ -1,11 +1,13 @@
 // Renders the JSON report of a content PR as the Markdown the PR body shows, with what the content publishes
 // (published.ts): one section per published week (oldest first, a correction marked in its heading) or event, then,
 // for events, the new venues and aliases, the items not published with why, the report-level questions and, for
-// events, the dropped attachments.
+// events, the dropped attachments. A change report shows one section per file it changes, then the requests not
+// carried out, the report-level questions and the ignored attachments.
 
+import { CHANGE_FILES } from "../change-content/files";
 import { NOTHING_PUBLISHED, type Published } from "./published";
 import { isPublished, itemLabel, outcomeText } from "./report";
-import type { EventEntry, EventOutcome, Question, Report, WeekEntry, WeekOutcome } from "./report-schema";
+import type { ChangeReport, EventEntry, EventOutcome, Question, Report, WeekEntry, WeekOutcome } from "./report-schema";
 
 function questionLine({ id, blocking, status, where, text, proposal, answer }: Question): string {
   const parts = [`- **${id}** (${blocking ? "blocking" : "non-blocking"}, ${status}) ${where}: ${text}`];
@@ -46,8 +48,43 @@ const unpublishedSection = (items: Unpublished[]): string =>
     ]),
   ].join("\n");
 
+const questionsSection = (questions: Question[]) => ["## Questions", ...questions.map(questionLine)].join("\n");
+
+/** A file's heading: its name with a capital, then the file: `The links (`web-links.json`)`. */
+function fileHeading(file: string): string {
+  const name = CHANGE_FILES[file]?.name ?? file;
+  return `## ${name.charAt(0).toUpperCase()}${name.slice(1)} (\`${file}\`)`;
+}
+
+/** The change report: a section per file (in the report's order), each change with its questions below it. */
+function renderChange(report: ChangeReport): string {
+  const files = [...new Set(report.changes.map((entry) => entry.file))];
+  const sections = files.map((file) =>
+    [
+      fileHeading(file),
+      ...report.changes
+        .filter((entry) => entry.file === file)
+        .flatMap(({ where, summary, origin, questions }) => [
+          `- **${where}**: ${summary} (${origin})`,
+          ...questions.map((question) => `  ${questionLine(question)}`),
+        ]),
+    ].join("\n"),
+  );
+  if (report.refused.length > 0) {
+    sections.push(
+      ["## Not changed", ...report.refused.map(({ request, reason }) => `- ${request}: ${reason}`)].join("\n"),
+    );
+  }
+  if (report.questions.length > 0) sections.push(questionsSection(report.questions));
+  if (report.ignoredAttachments.length > 0) {
+    sections.push(["## Ignored attachments", ...report.ignoredAttachments.map((line) => `- ${line}`)].join("\n"));
+  }
+  return sections.join("\n\n");
+}
+
 /** The report as Markdown, with what the content publishes (`published`: nothing for a body without the content). */
 export function renderReport(report: Report, published: Published = NOTHING_PUBLISHED): string {
+  if (report.kind === "change") return renderChange(report);
   const sections: string[] = [];
   const unpublished: Unpublished[] = [];
   if (report.kind === "sheet") {
@@ -67,7 +104,7 @@ export function renderReport(report: Report, published: Published = NOTHING_PUBL
     if (published.venues.length > 0) sections.push(["## New venues and aliases", ...published.venues].join("\n"));
   }
   if (unpublished.length > 0) sections.push(unpublishedSection(unpublished));
-  if (report.questions.length > 0) sections.push(["## Questions", ...report.questions.map(questionLine)].join("\n"));
+  if (report.questions.length > 0) sections.push(questionsSection(report.questions));
   if (report.kind === "events" && report.droppedAttachments.length > 0) {
     sections.push(["## Dropped attachments", ...report.droppedAttachments.map((line) => `- ${line}`)].join("\n"));
   }

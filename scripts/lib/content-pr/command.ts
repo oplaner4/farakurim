@@ -22,16 +22,16 @@ import { parseReport, ReportError } from "./report-schema";
 import { storedReportOf } from "./stored";
 import { runStateFromEnv, summarize } from "./summary";
 
-const USAGE = `Usage: pnpm content-pr check --kind <sheet|events>
+const USAGE = `Usage: pnpm content-pr check --kind <sheet|events|change>
                              [--run [--previous <report.json> | --known <known.json> --corrections <words.json>]]
                              [--fix <fix.json> --original <report.json>] <report.json>
        pnpm content-pr stored --pr <n>
-       pnpm content-pr branch --kind <sheet|events> [--date <date>] --outputs <file>
-       pnpm content-pr apply --kind <sheet|events> --base <ref> --out <dir> [--outputs <file>]
+       pnpm content-pr branch --kind <sheet|events|change> [--date <date>] --outputs <file>
+       pnpm content-pr apply --kind <sheet|events|change> --base <ref> --out <dir> [--outputs <file>]
                              [--run [--previous <report.json> | --known <known.json> --corrections <words.json>]]
                              [--fix <fix.json> --original <report.json>] <report.json> <content.patch>
-       pnpm content-pr body --kind <sheet|events> --base <ref> --run-url <url> [--calendar <file>] [--fix] <report.json>
-       pnpm content-pr summary --kind <sheet|events> <report.json>
+       pnpm content-pr body --kind <sheet|events|change> --base <ref> --run-url <url> [--calendar <file>] [--fix] <report.json>
+       pnpm content-pr summary --kind <sheet|events|change> <report.json>
        pnpm content-pr newer-week`;
 
 export type Command =

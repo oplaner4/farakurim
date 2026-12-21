@@ -12,8 +12,8 @@ import { unansweredRequests } from "./comments";
 import { fixReader } from "./github";
 
 const USAGE = `Usage: pnpm content-fix next --pr <n> --out <dir>
-       pnpm content-fix artifacts --pr <n> --kind <sheet|events>
-       pnpm content-fix apply --pr <n> --kind <sheet|events> --order <file> <dir>
+       pnpm content-fix artifacts --pr <n> --kind <sheet|events|change>
+       pnpm content-fix apply --pr <n> --kind <sheet|events|change> --order <file> <dir>
        pnpm content-fix check-log --sha <sha> --out <file>`;
 
 export type Command =

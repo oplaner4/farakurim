@@ -1,4 +1,4 @@
-// The schema of the stored JSON reports of the content PRs: the service sheet report and the events report (what
+// The schema of the stored JSON reports of the content PRs: the service sheet, events and change reports (what
 // the agent of a mail run writes is agent-report-schema.ts's, completed into these by agent-report.ts), and a comment
 // fix's result. Every parse function checks a value against its schema and throws a ReportError listing each issue as
 // `<dotted path>: <message>`.
@@ -8,6 +8,7 @@
 // run with "close the PR and send the sheet or event again".
 
 import { z } from "zod";
+import { CHANGE_FILES } from "../change-content/files";
 import { MARKER_START } from "../content-fix/comments";
 import type { Kind } from "../content-release/plan";
 
@@ -143,6 +144,33 @@ const eventsReportSchema = z
   })
   .superRefine((report, ctx) => checkUniqueQuestionIds(report, report.events, ctx));
 
+/** A content file a change may touch: a key of CHANGE_FILES ("parish-council.json"). */
+export const changeFile = z.string().refine((file) => Object.hasOwn(CHANGE_FILES, file), {
+  error: (issue) => `${String(issue.input)} is not a file a change may touch`,
+});
+
+/** One change of a change mail: its file, the record or section (`where`), a one-line summary and its origin. */
+export const changeEntrySchema = z.strictObject({
+  file: changeFile,
+  where: text,
+  summary: text,
+  origin: text,
+  questions: z.array(questionSchema),
+});
+
+/** A request of the mail the agent did not carry out, and why. */
+export const refusedRequestSchema = z.strictObject({ request: text, reason: text });
+
+const changeReportSchema = z
+  .strictObject({
+    kind: z.literal("change"),
+    changes: z.array(changeEntrySchema),
+    refused: z.array(refusedRequestSchema),
+    questions: z.array(questionSchema),
+    ignoredAttachments: z.array(text),
+  })
+  .superRefine((report, ctx) => checkUniqueQuestionIds(report, report.changes, ctx));
+
 const fixResultSchema = z.strictObject({
   outcome: z.enum(["changed", "unchanged"]),
   fixMessage: text,
@@ -160,7 +188,9 @@ export type SheetRunReport = { week: WeekEntry; questions: Question[]; questionU
 export type EventOutcome = z.infer<typeof eventOutcomeSchema>;
 export type EventEntry = z.infer<typeof eventEntrySchema>;
 export type EventsReport = z.infer<typeof eventsReportSchema>;
-export type Report = SheetReport | EventsReport;
+export type ChangeEntry = z.infer<typeof changeEntrySchema>;
+export type ChangeReport = z.infer<typeof changeReportSchema>;
+export type Report = SheetReport | EventsReport | ChangeReport;
 export type FixResult = z.infer<typeof fixResultSchema>;
 
 export function parseWith<T>(schema: z.ZodType<T>, value: unknown): T {
@@ -171,8 +201,16 @@ export function parseWith<T>(schema: z.ZodType<T>, value: unknown): T {
 
 export const parseSheetReport = (value: unknown): SheetReport => parseWith(sheetReportSchema, value);
 export const parseEventsReport = (value: unknown): EventsReport => parseWith(eventsReportSchema, value);
+export const parseChangeReport = (value: unknown): ChangeReport => parseWith(changeReportSchema, value);
 export const parseFixResult = (value: unknown): FixResult => parseWith(fixResultSchema, value);
 
 export function parseReport(kind: Kind, value: unknown): Report {
-  return kind === "sheet" ? parseSheetReport(value) : parseEventsReport(value);
+  switch (kind) {
+    case "sheet":
+      return parseSheetReport(value);
+    case "events":
+      return parseEventsReport(value);
+    case "change":
+      return parseChangeReport(value);
+  }
 }

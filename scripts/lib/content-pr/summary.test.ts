@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { changeEntry, changeReport } from "../test-helpers/reports";
 import type { Report } from "./report-schema";
 import { runStateFromEnv, summarize, type RunState } from "./summary";
 
@@ -156,6 +157,56 @@ describe("summarize", () => {
     const dkim = summarize("events", done({ handled: false, knownDkim: "kuřim.cz" }), undefined);
     expect(text(dkim)).toContain("Mail from kuřim.cz failed the DKIM check");
     expect(dkim.error).toBeDefined();
+  });
+});
+
+describe("summarize a change", () => {
+  const refusals = [
+    { request: "Plakát na pouť", reason: "an event" },
+    { request: "Nová budova", reason: "a venue" },
+  ];
+  const report = changeReport(
+    [
+      changeEntry("web-links.json", "Biskupství"),
+      changeEntry("parish-council.json", "Zápis"),
+      changeEntry("web-links.json", "Charita"),
+    ],
+    { refused: refusals },
+  );
+
+  it("lists the files with their number of changes and the refusals' count, never their text", () => {
+    const result = summarize("change", done(), report);
+    expect(result.lines).toEqual([
+      "## Content change",
+      "",
+      "- 2026-11-08 09:12: sheet (newest)",
+      "",
+      "PR opened: https://github.com/o/r/pull/7",
+      "",
+      "- the links (`web-links.json`): 2 changes",
+      "- the parish council (`parish-council.json`): 1 change",
+      "- 2 requests refused",
+    ]);
+    expect(text(result)).not.toContain("Plakát");
+    expect(result.error).toBeUndefined();
+    expect(summarize("change", done({ job: "failure" }), report).lines[4]).toBe(
+      "The change job failed after the agent's run (see the log): the mail stays unread for the next run.",
+    );
+  });
+
+  it("fails an accepted mail that changed nothing", () => {
+    const refused = summarize("change", done({ changed: false }), changeReport([], { refused: refusals.slice(1) }));
+    expect(refused.lines.slice(4)).toEqual([
+      "Nothing changed by the mail (every request refused, or none in it): refused, no PR.",
+      "",
+      "- 1 request refused",
+    ]);
+    expect(refused.error).toMatch(/^A mail changed nothing/);
+  });
+
+  it("fails a change run for incomplete mail or a known sender's failed DKIM", () => {
+    expect(summarize("change", done({ handled: false, incomplete: 1 }), undefined).error).toBeDefined();
+    expect(summarize("change", done({ handled: false, knownDkim: "kuřim.cz" }), undefined).error).toBeDefined();
   });
 });
 

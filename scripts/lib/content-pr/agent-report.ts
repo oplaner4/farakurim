@@ -5,6 +5,7 @@
 import type { Week } from "../services/sheet-week";
 import type { SheetResult } from "../stage/sheet-result-schema";
 import type {
+  AgentChange,
   AgentEvent,
   AgentEvents,
   AgentQuestion,
@@ -15,8 +16,10 @@ import type {
 import type { ContentChanges } from "./changes";
 import { mergeSheetReport } from "./merge";
 import {
+  parseChangeReport,
   parseEventsReport,
   ReportError,
+  type ChangeReport,
   type EventEntry,
   type EventsReport,
   type Question,
@@ -63,6 +66,18 @@ function completeEvents(report: AgentEvents): EventsReport {
     events,
     questions: completeQuestions(report.questions, nextId),
     droppedAttachments: report.droppedAttachments,
+  });
+}
+
+/** The change report: the questions numbered from q1 in the body's order, the changes' first. */
+function completeChange(report: AgentChange): ChangeReport {
+  const nextId = idsAfter(0);
+  return parseChangeReport({
+    kind: "change",
+    changes: report.changes.map((entry) => ({ ...entry, questions: completeQuestions(entry.questions, nextId) })),
+    refused: report.refused,
+    questions: completeQuestions(report.questions, nextId),
+    ignoredAttachments: report.ignoredAttachments,
   });
 }
 
@@ -156,11 +171,12 @@ export type SheetRunFacts = {
 };
 
 /**
- * The stored report the agent's report makes: an events report on its own, a sheet run's with its week from `facts`
+ * The stored report the agent's report makes: an events or change report on its own, a sheet run's with its week from `facts`
  * (weekOf), merged into the PR's report. Throws a ReportError when the report does not fit them.
  */
 export function completeAgentReport(agent: AgentReport, facts: SheetRunFacts = {}): Report {
   if (agent.kind === "events") return completeEvents(agent.report);
+  if (agent.kind === "change") return completeChange(agent.report);
   const { changes, result, previous } = facts;
   return mergeSheetReport(previous, completeSheetRun(agent.run, changes, result, previous));
 }

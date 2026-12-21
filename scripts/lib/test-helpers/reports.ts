@@ -3,7 +3,13 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ReportError, type Question, type WeekEntry } from "../content-pr/report-schema";
+import {
+  ReportError,
+  type ChangeEntry,
+  type ChangeReport,
+  type Question,
+  type WeekEntry,
+} from "../content-pr/report-schema";
 import type { SheetResult } from "../stage/sheet-result-schema";
 import { testGit } from "./files";
 
@@ -29,6 +35,25 @@ export const sheetReport = (weeks: WeekEntry[], questions: Question[] = []) => (
   kind: "sheet" as const,
   weeks,
   questions,
+});
+
+/** A change report's entry in `file`, at `where`, with its questions. */
+export const changeEntry = (file: string, where: string, questions: Question[] = []): ChangeEntry => ({
+  file,
+  where,
+  summary: `${where} changed`,
+  origin: "mail text",
+  questions,
+});
+
+/** A full change report of `changes`, with the other fields empty unless `extra` gives them. */
+export const changeReport = (changes: ChangeEntry[], extra: Partial<ChangeReport> = {}): ChangeReport => ({
+  kind: "change",
+  changes,
+  refused: [],
+  questions: [],
+  ignoredAttachments: [],
+  ...extra,
 });
 
 /** A question as the agent writes a new one: without its id and status, which the script sets. */

@@ -1,7 +1,8 @@
-// The job summary of a mail workflow (service sheet, events): what the mail was, what became of it, and whether the
-// maintainer must act without a PR to look at, which fails the job so GitHub tells them. It holds dates, kinds, weeks,
-// event titles and the scripts' messages only, never a mail's text.
+// The job summary of a mail workflow (service sheet, events, change): what the mail was, what became of it, and whether
+// the maintainer must act without a PR to look at, which fails the job so GitHub tells them. It holds dates, kinds,
+// weeks, event titles, content file names, counts and the scripts' messages only, never a mail's text.
 
+import { CHANGE_FILES } from "../change-content/files";
 import type { Env } from "../command";
 import type { Kind } from "../content-release/plan";
 import { newerWeekFromEnv, newerWeekNote, type NewerWeek } from "./newer-week";
@@ -37,7 +38,7 @@ export type RunState = {
   newerWeek?: NewerWeek;
   /** Sheet only: whether the checkout's service sheets hold that newest week. */
   newerWeekStaged?: boolean;
-  /** Events only: the accepted senders' mail with nothing to read, and the known senders that failed DKIM. */
+  /** Events and change: the accepted senders' mail with nothing to read, and the known senders that failed DKIM. */
   incomplete?: number;
   knownDkim?: string;
 };
@@ -45,10 +46,21 @@ export type RunState = {
 const WORDS = {
   sheet: { title: "Service sheet", source: "sheet", job: "sheet job" },
   events: { title: "Events", source: "mail", job: "event job" },
-} as const satisfies Record<Exclude<Kind, "change">, unknown>;
+  change: { title: "Content change", source: "mail", job: "change job" },
+} as const satisfies Record<Kind, unknown>;
 
-/** The line saying what became of the sheet or mail, and whether it was refused (events: nothing new). */
-function outcomeLine(kind: keyof typeof WORDS, state: RunState): { line: string; refused: boolean } {
+/** What a run that changed nothing says, and whether that refused the mail (events, change: nothing new). */
+const NOTHING = {
+  sheet: { line: "Nothing changed: no PR.", refused: false },
+  events: { line: "Nothing new in the mail (every event refused, or no event in it): refused, no PR.", refused: true },
+  change: {
+    line: "Nothing changed by the mail (every request refused, or none in it): refused, no PR.",
+    refused: true,
+  },
+} as const satisfies Record<Kind, { line: string; refused: boolean }>;
+
+/** The line saying what became of the sheet or mail, and whether it was refused (events, change: nothing new). */
+function outcomeLine(kind: Kind, state: RunState): { line: string; refused: boolean } {
   const { source, job } = WORDS[kind];
   const retried = `the ${source} stays unread for the next run`;
   if (state.agent !== "success") {
@@ -60,11 +72,7 @@ function outcomeLine(kind: keyof typeof WORDS, state: RunState): { line: string;
   if (state.apply !== "success") {
     return { line: `The change or the report was not accepted (see the log): ${retried}.`, refused: false };
   }
-  if (state.changed === false) {
-    return kind === "sheet"
-      ? { line: "Nothing changed: no PR.", refused: false }
-      : { line: "Nothing new in the mail (every event refused, or no event in it): refused, no PR.", refused: true };
-  }
+  if (state.changed === false) return NOTHING[kind];
   if (state.pr === "success") return { line: `PR ${state.prAction ?? "opened"}: ${state.prUrl ?? ""}`, refused: false };
   return { line: `The commit or PR failed (see the log): ${retried}.`, refused: false };
 }
@@ -124,10 +132,24 @@ function eventNotes(state: RunState): { lines: string[]; attention: boolean } {
   return { lines, attention: Boolean(state.incomplete || state.knownDkim) };
 }
 
+/** A change report's lines: per file its name and number of changes, then the refusals' count (never their text). */
+function changeLines(report: Report | undefined): string[] {
+  if (report?.kind !== "change") return [];
+  const counts = new Map<string, number>();
+  for (const { file } of report.changes) counts.set(file, (counts.get(file) ?? 0) + 1);
+  const plural = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
+  const lines = [...counts].map(
+    ([file, n]) => `- ${CHANGE_FILES[file]?.name ?? file} (\`${file}\`): ${plural(n, "change")}`,
+  );
+  if (report.refused.length > 0) lines.push(`- ${plural(report.refused.length, "request")} refused`);
+  return lines;
+}
+
 const ERRORS = {
   sheet: "A week was refused or left out, a document error occurred or a parish message had no single DOCX.",
   events: "A mail added nothing, had nothing to read, or failed the DKIM check of a known sender.",
-} as const satisfies Record<Exclude<Kind, "change">, string>;
+  change: "A mail changed nothing, had nothing to read, or failed the DKIM check of a known sender.",
+} as const satisfies Record<Kind, string>;
 
 /**
  * The summary of a run of `kind` from its `state` and the agent's `report` (undefined without one): its markdown lines, and
@@ -140,7 +162,6 @@ export function summarize(
   report: Report | undefined,
   { today, eventTitle }: { today?: string; eventTitle?: EventTitle } = {},
 ): { lines: string[]; error?: string } {
-  if (kind === "change") throw new Error("change reports: not implemented yet");
   const lines = [`## ${WORDS[kind].title}`, ""];
   if (!state.fetched) lines.push("The mail could not be read.");
   else if (state.mail.length === 0) lines.push("No new mail.");
@@ -155,6 +176,10 @@ export function summarize(
       // The PR shows the events it adds: with one, only the refused ones are left to list.
       const outcomes = outcomeLines(report, { failed: state.pr === "success", eventTitle });
       if (outcomes.length) lines.push("", ...outcomes.map((line) => `- ${line}`));
+    }
+    if (kind === "change") {
+      const changes = changeLines(report);
+      if (changes.length) lines.push("", ...changes);
     }
   }
   const notes = kind === "sheet" ? sheetNotes(state, report, today) : eventNotes(state);

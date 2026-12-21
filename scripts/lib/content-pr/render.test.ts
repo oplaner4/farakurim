@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { changeEntry, changeReport, reportQuestion } from "../test-helpers/reports";
 import type { Published } from "./published";
 import { renderReport } from "./render";
 import type { EventsReport, SheetReport, WeekEntry } from "./report-schema";
@@ -132,6 +133,41 @@ describe("renderReport", () => {
         "## Dropped attachments",
         "- a.pdf",
         "- b.png",
+      ].join("\n"),
+    );
+  });
+
+  it("renders a change's files in the report's order, then what was not changed, the questions and the attachments", () => {
+    const report = changeReport(
+      [
+        { ...changeEntry("web-links.json", "Biskupství"), summary: "nový odkaz", origin: "text mailu" },
+        changeEntry("parish-council.json", "Zápis z 12. 11.", [reportQuestion("q1", true)]),
+        { ...changeEntry("web-links.json", "Charita"), summary: "nový popis", origin: "příloha 1" },
+      ],
+      {
+        refused: [{ request: "Nový plakát", reason: "an event: send it to the events address" }],
+        questions: [reportQuestion("q2", false)],
+        ignoredAttachments: ["logo.png"],
+      },
+    );
+    expect(renderReport(report)).toBe(
+      [
+        "## The links (`web-links.json`)",
+        "- **Biskupství**: nový odkaz (text mailu)",
+        "- **Charita**: nový popis (příloha 1)",
+        "",
+        "## The parish council (`parish-council.json`)",
+        "- **Zápis z 12. 11.**: Zápis z 12. 11. changed (mail text)",
+        "  - **q1** (blocking, open) Po 19. 10.: 8:00 or 8:30?",
+        "",
+        "## Not changed",
+        "- Nový plakát: an event: send it to the events address",
+        "",
+        "## Questions",
+        "- **q2** (non-blocking, open) Po 19. 10.: 8:00 or 8:30?",
+        "",
+        "## Ignored attachments",
+        "- logo.png",
       ].join("\n"),
     );
   });

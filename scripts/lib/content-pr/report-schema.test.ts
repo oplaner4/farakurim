@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { issuesOf } from "../test-helpers/reports";
+import { changeEntry, changeReport, issuesOf, reportQuestion } from "../test-helpers/reports";
 import { ReportError, parseEventsReport, parseFixResult, parseReport, parseSheetReport } from "./report-schema";
 
 const question = { id: "q1", blocking: false, status: "open", where: "week 1", text: "Why?" };
@@ -100,5 +100,39 @@ describe("report schema", () => {
     const issues = issuesOf(() => parseFixResult(fix));
     expect(issues).toHaveLength(1);
     expect(issues[0]).toMatch(/^reply:/);
+  });
+});
+
+describe("the change report", () => {
+  const full = changeReport(
+    [
+      changeEntry("parish-council.json", "Zápis z 12. 11.", [reportQuestion("q1", true)]),
+      changeEntry("web-links.json", "Biskupství"),
+    ],
+    {
+      refused: [{ request: "Nový plakát na pouť", reason: "an event: send it to the events address" }],
+      questions: [reportQuestion("q2", false)],
+      ignoredAttachments: ["logo.png"],
+    },
+  );
+
+  it("parses a full report", () => {
+    expect(parseReport("change", full)).toEqual(full);
+  });
+
+  it("refuses an unknown file, a missing origin and a repeated question id", () => {
+    const { origin: _, ...noOrigin } = changeEntry("camp.json", "Termín");
+    const issues = issuesOf(() =>
+      parseReport("change", {
+        ...full,
+        changes: [changeEntry("venues.json", "Kostel"), noOrigin],
+      }),
+    );
+    expect(issues).toEqual([
+      "changes.0.file: venues.json is not a file a change may touch",
+      "changes.1.origin: Invalid input: expected string, received undefined",
+    ]);
+    const repeated = { ...full, changes: [changeEntry("camp.json", "Termín", [reportQuestion("q2", true)])] };
+    expect(issuesOf(() => parseReport("change", repeated))).toEqual(["questions: question id q2 is used twice"]);
   });
 });

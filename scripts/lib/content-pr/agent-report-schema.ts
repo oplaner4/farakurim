@@ -1,4 +1,4 @@
-// The schema of the report the agent of a mail run writes (a service sheet's week, an event mail): only what reading
+// The schema of the report the agent of a mail run writes (a service sheet's week, an event mail, a change mail): only what reading
 // the mail gives. What the change shows (the report's kind, a published item's outcome, a published week's dates, the
 // ids and status of new questions) is the scripts' (agent-report.ts), so a value the agent writes anyway is an issue
 // and the two never disagree.
@@ -6,12 +6,14 @@
 import { z } from "zod";
 import type { Kind } from "../content-release/plan";
 import {
+  changeEntrySchema,
   eventId,
   eventOutcomeSchema,
   isoDate,
   parseWith,
   questionSchema,
   questionUpdateSchema,
+  refusedRequestSchema,
   text,
 } from "./report-schema";
 
@@ -103,13 +105,30 @@ const agentEventsSchema = z.strictObject({
 });
 export type AgentEvents = z.infer<typeof agentEventsSchema>;
 
+/** A change mail's report: the stored one without its kind, its questions new. */
+const agentChangeSchema = z.strictObject({
+  kind: noKind,
+  changes: z.array(changeEntrySchema.extend({ questions: z.array(newQuestionSchema) })),
+  refused: z.array(refusedRequestSchema),
+  questions: z.array(newQuestionSchema),
+  ignoredAttachments: z.array(text),
+});
+export type AgentChange = z.infer<typeof agentChangeSchema>;
+
 /** The agent's report of a mail run, checked against its schema. */
-export type AgentReport = { kind: "sheet"; run: AgentSheetRun } | { kind: "events"; report: AgentEvents };
+export type AgentReport =
+  | { kind: "sheet"; run: AgentSheetRun }
+  | { kind: "events"; report: AgentEvents }
+  | { kind: "change"; report: AgentChange };
 
 /** Checks the agent's report `value` of `kind`; throws a ReportError listing each issue. */
 export function parseAgentReport(kind: Kind, value: unknown): AgentReport {
-  if (kind === "change") throw new Error("change reports: not implemented yet");
-  return kind === "sheet"
-    ? { kind, run: parseWith(agentSheetRunSchema, value) }
-    : { kind, report: parseWith(agentEventsSchema, value) };
+  switch (kind) {
+    case "sheet":
+      return { kind, run: parseWith(agentSheetRunSchema, value) };
+    case "events":
+      return { kind, report: parseWith(agentEventsSchema, value) };
+    case "change":
+      return { kind, report: parseWith(agentChangeSchema, value) };
+  }
 }

@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { freshTempDir } from "../test-helpers/files";
 import {
+  changeEntry,
+  changeReport,
   fixResult,
   reportQuestion,
   reportWeek,
@@ -104,6 +106,16 @@ describe("report files", () => {
         expect(() => readReport({ kind: "sheet", report, run: true, previous, stageResult })).toThrow(RESEND);
       }
       expect(RESEND).toBe("The PR's report is missing or unreadable: close the PR and send the sheet or event again.");
+    });
+  });
+
+  describe("a change report", () => {
+    it("reads a stored one, and completes the agent's of a run", () => {
+      const stored = changeReport([changeEntry("camp.json", "Termín")]);
+      expect(readReport({ kind: "change", report: json("stored.json", stored), run: false })(dir())).toEqual(stored);
+      const { kind: _, ...agent } = stored;
+      expect(readReport({ kind: "change", report: json("agent.json", agent), run: true })(dir())).toEqual(stored);
+      expect(summaryReport("change", json("summary.json", agent))).toEqual(stored);
     });
   });
 

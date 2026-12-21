@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { reportQuestion, reportWeek } from "../test-helpers/reports";
+import { changeEntry, changeReport, reportQuestion, reportWeek } from "../test-helpers/reports";
 import type { ContentChanges } from "./changes";
 import { fixReportIssues } from "./fix-report";
 import type { EventEntry, EventsReport, Question, SheetReport } from "./report-schema";
@@ -103,6 +103,44 @@ describe("fixReportIssues", () => {
     ]);
     expect(fixReportIssues(events(), events([CONCERT]), CONCERT_CHANGED)).toEqual([
       "events: a fix may not add or drop an event",
+    ]);
+  });
+});
+
+describe("fixReportIssues for a change", () => {
+  const COUNCIL = changeEntry("parish-council.json", "Zápis", [reportQuestion("q1", true)]);
+  const before = changeReport([COUNCIL], {
+    refused: [{ request: "Plakát", reason: "an event" }],
+    questions: [reportQuestion("q2", false)],
+    ignoredAttachments: ["logo.png"],
+  });
+  const FIXED: ContentChanges = { kind: "change", files: ["parish-council.json", "web-links.json"] };
+
+  it("accepts a resolved question, a changed entry and an added one", () => {
+    const answered = { ...COUNCIL, summary: "jiné datum", questions: [resolved(COUNCIL.questions[0]!, "12. 11.")] };
+    const after = { ...before, changes: [answered, changeEntry("web-links.json", "Odkaz")] };
+    expect(fixReportIssues(before, after, FIXED)).toEqual([]);
+  });
+
+  it("accepts a removed entry without questions, and refuses one that drops a question", () => {
+    const withLink = { ...before, changes: [COUNCIL, changeEntry("web-links.json", "Odkaz")] };
+    expect(fixReportIssues(withLink, before, FIXED)).toEqual([]);
+    expect(fixReportIssues(before, { ...before, changes: [] }, FIXED)).toEqual([
+      "changes: a fix may not add, drop or reorder questions",
+    ]);
+  });
+
+  it("refuses a changed refusal, ignored attachment or entry question", () => {
+    const after = {
+      ...before,
+      changes: [{ ...COUNCIL, questions: [{ ...COUNCIL.questions[0]!, blocking: false }] }],
+      refused: [],
+      ignoredAttachments: [],
+    };
+    expect(fixReportIssues(before, after, FIXED)).toEqual([
+      "refused: may not change",
+      "ignoredAttachments: may not change",
+      "changes.0.questions.0.blocking: may not change",
     ]);
   });
 });

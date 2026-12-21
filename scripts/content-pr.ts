@@ -58,22 +58,22 @@
 // whether it is likely the week meant. Once per left-out week: a comment with its marker stays the only one. It
 // writes with GH_TOKEN for GITHUB_REPOSITORY.
 //
-// Usage: pnpm content-pr check --kind <sheet|events>
+// Usage: pnpm content-pr check --kind <sheet|events|change>
 //                              [--run [--previous <report.json> | --known <known.json> --corrections <words.json>]]
 //                              [--fix <fix.json> --original <report.json>] <report.json>
 //        pnpm --silent content-pr stored --pr <n>
-//        pnpm --silent content-pr branch --kind <sheet|events> [--date <date>] --outputs <file>
-//        pnpm --silent content-pr apply --kind <sheet|events> --base <ref> --out <dir> [--outputs <file>]
+//        pnpm --silent content-pr branch --kind <sheet|events|change> [--date <date>] --outputs <file>
+//        pnpm --silent content-pr apply --kind <sheet|events|change> --base <ref> --out <dir> [--outputs <file>]
 //                                       [--run [--previous <report.json> | --known <known.json>
 //                                       --corrections <words.json>]]
 //                                       [--fix <fix.json> --original <report.json>]
 //                                       <report.json> <content.patch>
-//        pnpm --silent content-pr body --kind <sheet|events> --base <ref> --run-url <url> [--calendar <file>] [--fix]
+//        pnpm --silent content-pr body --kind <sheet|events|change> --base <ref> --run-url <url> [--calendar <file>] [--fix]
 //                                      <report.json>
-//        pnpm --silent content-pr summary --kind <sheet|events> <report.json>
+//        pnpm --silent content-pr summary --kind <sheet|events|change> <report.json>
 //        pnpm --silent content-pr newer-week
 //
-// Options: --kind      the content of the PR: sheet (service sheets) or events
+// Options: --kind      the content of the PR: sheet (service sheets), events or change (other content files)
 //          --run       the report is the agent's of a mail run, a sheet's merged into --previous
 //          --previous  the PR's stored report, as `stored` finds it (with --run, sheet only)
 //          --known     the known events, as `pnpm event-mail known` writes them (with --run, events only; required)

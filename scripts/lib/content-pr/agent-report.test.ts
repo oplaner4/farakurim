@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  changeEntry,
+  changeReport,
   issuesOf,
   newQuestion,
   reportQuestion,
@@ -144,5 +146,31 @@ describe("the agent's sheet run report", () => {
     expect(issuesOf(() => sheet(run, { result: drafted, changes: sheetChanges([]) }))).toEqual([
       "week: the week was drafted, but not staged with `--record`",
     ]);
+  });
+});
+
+describe("the agent's change report", () => {
+  it("numbers the questions from q1, the changes' first, and opens them", () => {
+    const asking = newQuestion(reportQuestion("q9", true));
+    const agent = (entry: ReturnType<typeof changeEntry>) => ({ ...entry, questions: [asking] });
+    const value = {
+      changes: [agent(changeEntry("parish-council.json", "Zápis")), agent(changeEntry("web-links.json", "Odkaz"))],
+      refused: [{ request: "Plakát", reason: "an event" }],
+      questions: [asking],
+      ignoredAttachments: ["logo.png"],
+    };
+    expect(completeAgentReport(parseAgentReport("change", value))).toEqual(
+      changeReport(
+        [
+          changeEntry("parish-council.json", "Zápis", [reportQuestion("q1", true)]),
+          changeEntry("web-links.json", "Odkaz", [reportQuestion("q2", true)]),
+        ],
+        {
+          refused: [{ request: "Plakát", reason: "an event" }],
+          questions: [reportQuestion("q3", true)],
+          ignoredAttachments: ["logo.png"],
+        },
+      ),
+    );
   });
 });

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { changeEntry, changeReport } from "../test-helpers/reports";
 import type { EventsReport, Question, SheetReport } from "./report-schema";
 import { allQuestions, isDraft, itemLabel, openBlockingIds, outcomeLines, outcomeText } from "./report";
 
@@ -46,6 +47,13 @@ describe("allQuestions", () => {
     expect(allQuestions(sheet()).map((q) => q.id)).toEqual(["q1", "q2", "q3"]);
     expect(allQuestions(events()).map((q) => q.id)).toEqual(["q1", "q2"]);
   });
+
+  it("counts a change's report-level and entry questions", () => {
+    const report = changeReport([changeEntry("camp.json", "Termín", [question("q2"), question("q3")])], {
+      questions: [question("q1")],
+    });
+    expect(allQuestions(report).map((q) => q.id)).toEqual(["q1", "q2", "q3"]);
+  });
 });
 
 describe("isDraft", () => {
@@ -57,6 +65,12 @@ describe("isDraft", () => {
     const note = sheet({ questions: [question("q1")], weeks: [] });
     expect(isDraft(note)).toBe(false);
     expect(openBlockingIds(events())).toEqual(["q1"]);
+  });
+
+  it("is a draft with an open blocking question of a change's entry", () => {
+    const entry = (blocking: boolean) => changeEntry("camp.json", "Termín", [question("q1", { blocking })]);
+    expect(openBlockingIds(changeReport([entry(true)]))).toEqual(["q1"]);
+    expect(isDraft(changeReport([entry(false)]))).toBe(false);
   });
 });
 

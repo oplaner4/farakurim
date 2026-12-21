@@ -8,7 +8,7 @@ import { isDeepStrictEqual } from "node:util";
 import { changeNames } from "../change-content/files";
 import type { Kind } from "../content-release/plan";
 import { git } from "../git";
-import type { Report, SheetReport, EventsReport } from "./report-schema";
+import type { ChangeReport, Report, SheetReport, EventsReport } from "./report-schema";
 import type { Week } from "../services/sheet-week";
 import { formatWeeks } from "./weeks";
 
@@ -129,20 +129,49 @@ function eventsProblem(report: EventsReport, changes: ContentChanges): string | 
   return missing && `the change adds the event ${missing.id}, which the report does not give as created`;
 }
 
-/** Whether the report publishes anything: a `created` or `corrected` week, or a `created` event. */
-const publishesSomething = (report: Report): boolean =>
-  report.kind === "sheet"
-    ? publishedWeeks(report).length > 0
-    : report.events.some((event) => event.outcome.kind === "created");
+/** Why the change report's files are not exactly the files the change touches, if they are not. */
+function changeProblem(report: ChangeReport, changes: ContentChanges): string | undefined {
+  if (changes.kind !== "change") return undefined;
+  const given = new Set(report.changes.map((entry) => entry.file));
+  const missing = changes.files.find((file) => !given.has(file));
+  if (missing) return `the change touches ${missing}, which the report does not give`;
+  const untouched = [...given].find((file) => !changes.files.includes(file));
+  return untouched && `the report gives a change in ${untouched}, which the change does not touch`;
+}
+
+/** Why the report does not match `changes`, by its kind, if it does not. */
+function kindProblem(report: Report, changes: ContentChanges): string | undefined {
+  switch (report.kind) {
+    case "sheet":
+      return sheetProblem(report, changes);
+    case "events":
+      return eventsProblem(report, changes);
+    case "change":
+      return changeProblem(report, changes);
+  }
+}
+
+/** Whether the report publishes anything: a `created` or `corrected` week, a `created` event, or a change. */
+function publishesSomething(report: Report): boolean {
+  switch (report.kind) {
+    case "sheet":
+      return publishedWeeks(report).length > 0;
+    case "events":
+      return report.events.some((event) => event.outcome.kind === "created");
+    case "change":
+      return report.changes.length > 0;
+  }
+}
 
 /**
  * Why the report does not match `changes` (the whole PR against the merge base), if it does not: every week the PR
  * adds or changes is a `created` or `corrected` entry with the same dates, and the reverse; the events the PR adds are
- * the `created` ones by id, each titled as its record. With `patched` (the patch changes something), the report must
- * also publish something: a change only to other files (a venue, another content file) has no report entry of its own.
+ * the `created` ones by id, each titled as its record; the files a change PR touches are the files its entries give,
+ * both ways. With `patched` (the patch changes something), the report must also publish something: a change only to
+ * other files (a venue, another content file) has no report entry of its own.
  */
 export function changesProblem(report: Report, changes: ContentChanges, patched = false): string | undefined {
-  const problem = report.kind === "sheet" ? sheetProblem(report, changes) : eventsProblem(report, changes);
+  const problem = kindProblem(report, changes);
   if (problem) return `The report does not match the change (${problem}): not applied.`;
   if (patched && !publishesSomething(report))
     return "The report creates nothing, but the change is not empty: not applied.";
