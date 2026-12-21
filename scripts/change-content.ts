@@ -5,7 +5,7 @@
 // Usage: pnpm change-content get <file> <folder>
 //        pnpm change-content put <file> <copy> [--check]
 // <file> is a name under src/content/ (parish-council.json) or that path, and must be one a change may touch.
-// get copies it to <folder>/<name>. put checks the copy with the file's schema, refuses one that changes what is
+// get copies it to <folder>/<name>, an existing folder outside the checkout (links followed). put checks the copy with the file's schema, refuses one that changes what is
 // frozen (the Petrklíč issues, the gallery beyond album titles) or nothing, and prints what changed; --check stops
 // there. Otherwise it writes and formats the file, runs its content tests and refuses a copy that makes the site
 // link an uploaded file it did not link before. A failure puts the content back as it was.

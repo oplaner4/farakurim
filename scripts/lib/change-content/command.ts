@@ -1,9 +1,9 @@
 // pnpm change-content: moves an edited copy of a content file into the checkout. The agent that edits the copy has no
-// write access to the checkout, so `put` is the gate: it writes only a file of CHANGE_FILES, only a copy its schema
+// write access to the checkout, so `put` is the gate (`get` refuses to write into it): it writes only a file of CHANGE_FILES, only a copy its schema
 // accepts, and takes the change back when the tests fail or the site would link a file it does not link yet.
 
-import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { isAbsolute, join, relative } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import type * as z from "zod";
 import { parseCommandLine, readJsonRecord } from "../command";
@@ -63,6 +63,23 @@ function schemaProblems(schema: z.ZodType, copy: unknown): string[] {
     : parsed.error.issues.map((issue) => `${issue.path.join(".") || "(file)"}: ${issue.message}`);
 }
 
+/** Whether `path` (an existing one, its links followed) lies in the checkout `root`. */
+function inCheckout(root: string, path: string): boolean {
+  const rel = relative(realpathSync(root), realpathSync(path));
+  return !rel.startsWith("..") && !isAbsolute(rel);
+}
+
+/**
+ * Refuses a `get` into the checkout: only `put` writes there. The folder and a copy already in it are judged with
+ * their links followed, so neither leads into it.
+ */
+function refuseInCheckout(root: string, folder: string, target: string): void {
+  if (!existsSync(folder)) throw refusal(`${folder} does not exist: give an existing folder outside the checkout`);
+  if (inCheckout(root, folder) || (existsSync(target) && inCheckout(root, target))) {
+    throw refusal(`${folder} is inside the checkout: give a folder outside it`);
+  }
+}
+
 const DEFAULT_DEPS: Deps = { root: ROOT, links: linkedUploadsOf, test: (file, tests) => formatAndTest([file], tests) };
 
 /** Copies the checkout's file to the folder (`get`), or checks the copy and writes it over the file (`put`). */
@@ -71,6 +88,7 @@ export async function execute(command: ChangeContentCommand, deps: Deps = DEFAUL
   const path = join(deps.root, PREFIX, name);
   if (command.action === "get") {
     const target = join(command.folder, name);
+    refuseInCheckout(deps.root, command.folder, target);
     copyFileSync(path, target);
     console.log(`Copied ${name} to ${target}`);
     return;

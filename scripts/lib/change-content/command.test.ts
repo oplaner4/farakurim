@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
@@ -92,6 +92,24 @@ describe("get", () => {
 
   it("lists the files a change may touch", async () => {
     await expect(execute({ action: "get", file: "venues.json", folder }, deps)).rejects.toThrow("parish-council.json");
+  });
+
+  it("refuses a folder inside the checkout, also through a symlink, and a copy that links into it", async () => {
+    const inside = join(root, "src");
+    for (const target of [root, inside]) {
+      await expect(execute({ action: "get", file: "web-links.json", folder: target }, deps)).rejects.toThrow(
+        `${target} is inside the checkout: give a folder outside it`,
+      );
+    }
+    const link = join(folder, "link");
+    symlinkSync(inside, link);
+    await expect(execute({ action: "get", file: "web-links.json", folder: link }, deps)).rejects.toThrow(
+      "is inside the checkout",
+    );
+    symlinkSync(content("web-links.json"), join(folder, "web-links.json"));
+    await expect(execute({ action: "get", file: "web-links.json", folder }, deps)).rejects.toThrow(
+      "is inside the checkout",
+    );
   });
 
   it("refuses a file changed with its own command", async () => {
