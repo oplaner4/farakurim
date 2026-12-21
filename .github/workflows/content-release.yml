@@ -1,5 +1,7 @@
 # Releases the site when a content PR is merged (docs/content-pipelines.md "Content release"): the maintainer's squash merge of
-# a `service-sheet/*` PR (opened by service-sheet.yml) or an `events/*` PR (the events pipeline) is the yes to publish.
+# a `service-sheet/*` PR (opened by service-sheet.yml), an `events/*` PR (the events pipeline) or a `content-change/*` PR
+# (content-change.yml) is the yes to publish. A content change PR brings no files, only edits to src/content/, so there
+# is nothing to download for it; the check of the uploaded-file links a PR adds still holds.
 # It runs on `pull_request_target: closed`, so a push to main (the maintainer's own content, `pnpm release`) never
 # starts it, and every other closed PR only makes a skipped run. Not `pull_request`: an environment's deployment branch
 # rule is matched against GITHUB_REF, which is refs/pull/N/merge for a pull request run, while a pull_request_target run
