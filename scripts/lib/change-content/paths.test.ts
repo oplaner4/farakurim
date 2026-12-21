@@ -21,6 +21,19 @@ describe("changedPaths", () => {
     ]);
   });
 
+  it("names an item added at the top as one path, not the items after it", () => {
+    const meetings = [{ date: "2026-10-22" }, { date: "2026-02-02" }, { date: "2025-08-26" }];
+    expect(changedPaths({ meetings }, { meetings: [{ date: "2026-11-26" }, ...meetings] })).toEqual(["meetings[0]"]);
+  });
+
+  it("names an item removed from the middle as one path, by its place before", () => {
+    expect(changedPaths({ list: ["a", "b", "c", "d"] }, { list: ["a", "c", "d"] })).toEqual(["list[1]"]);
+  });
+
+  it("names an item added and a neighbour changed in the same list", () => {
+    expect(changedPaths({ list: ["a", "b", "z"] }, { list: ["a", "new", "B", "z"] })).toEqual(["list[1]", "list[2]"]);
+  });
+
   it("names a removed item, not its leaves", () => {
     expect(changedPaths({ members: [{ n: 1 }, { n: 2 }] }, { members: [{ n: 1 }] })).toEqual(["members[1]"]);
   });
