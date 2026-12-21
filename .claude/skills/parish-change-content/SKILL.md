@@ -43,9 +43,9 @@ No other file changes: not `service-sheets.json`, `venues.json`, `src/content/ne
 ### 1. Find the record or section
 
 Read the file the request means (`src/content/<file>`) and find the record, entry or field it names: the meeting of
-that date, the link of that name, the teacher of that school. Read the page the table names when the request names a
-page, not a file. A request that matches no record, or two equally well, is not guessed (the run's section says what
-to do).
+that date, the link of that name, the teacher of that school. When the request names a page, not a file, find the
+file the table maps that page to and read it; never open the site (an unattended run has no network). A request
+that matches no record, or two equally well, is not guessed (the run's section says what to do).
 
 A schedule exception (a mass that changes on a day no service sheet covers) is not changed here: follow
 **`parish-manage-exceptions`**.
@@ -113,8 +113,9 @@ Each refusal prints as `change-content: <reason>`:
   money matters or other private matters the published reports would not hold stay out, however the attachment
   holds them.
 - **HTML** only in the `html` fields (the meeting reports, a native priest's text), with `p`, `ul`, `ol`, `li`, `a`,
-  `strong`, `em` and `br`; `href` is the only attribute, and it is an `https://` address or a site path (`/odkazy/`).
-  No `class`, `style`, script or comment: the schema refuses them. Every other field is plain text: no markup at all.
+  `strong`, `em` and `br`; `href` is the only attribute, and it is an `https://` address or a site path written
+  plainly (`/odkazy/`, `/uploads/…`: no `./`, `../`, `%` escape or `https://farakurim.cz/uploads/…`). No `class`,
+  `style`, script or comment: the schema refuses them. Every other field is plain text: no markup at all.
 - **People as the records name them:** the activities' contacts and the council's members by name only, the camp
   team by first name only; no phone number, address or photo of a person the records do not already publish.
 - **No new files:** a link to an uploaded file (`/uploads/…`) the site does not link yet is refused by `put`.
