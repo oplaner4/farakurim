@@ -38,6 +38,17 @@ describe("the GitHub setup", () => {
     expect(settings.filter((setting) => !reads(setting).every((read) => used.has(read)))).toEqual([]);
   });
 
+  it("holds the content change mailbox and its federation rule, deployed from main, without reviewers", () => {
+    const change = ENVIRONMENTS.find((env) => env.name === "content-change-publish");
+    expect(change).toMatchObject({ noReviewers: true, deployFrom: [{ type: "branch", sample: "main" }] });
+    expect(change?.settings.map((setting) => setting.name)).toEqual([
+      "IMAP_HOST",
+      "IMAP_USER",
+      "IMAP_PASSWORD",
+      "ANTHROPIC_FEDERATION_RULE_ID",
+    ]);
+  });
+
   it("names exactly the environments the workflows run in", () => {
     expect(ENVIRONMENTS.map((env) => env.name).sort()).toEqual([...environments].sort());
   });

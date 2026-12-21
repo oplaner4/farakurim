@@ -123,6 +123,7 @@ export const ENVIRONMENTS: EnvironmentSpec[] = [
   },
   { name: "service-sheet-publish", noReviewers: true, deployFrom: [MAIN], settings: [...mailbox, federationRule] },
   { name: "events-publish", noReviewers: true, deployFrom: [MAIN], settings: [...mailbox, mapyKey, federationRule] },
+  { name: "content-change-publish", noReviewers: true, deployFrom: [MAIN], settings: [...mailbox, federationRule] },
   { name: "content-fix", noReviewers: true, deployFrom: [MAIN], settings: [mapyKey, federationRule] },
 ];
 

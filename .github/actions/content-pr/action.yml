@@ -1,10 +1,12 @@
 # Commits a mail workflow's change to the content as the GitHub App's bot and opens (or updates) its PR: the App token,
 # the commit, the staged files as the artifact `content-uploads-<sha>`, the PR's final JSON report as
-# `content-report-<sha>`, the push and the PR. Used by service-sheet.yml and events.yml after `pnpm content-pr apply`
-# applied the change; any failed step fails the action, so the workflow leaves its mail unread for the next run.
+# `content-report-<sha>`, the push and the PR. Used by service-sheet.yml, events.yml and content-change.yml after
+# `pnpm content-pr apply` applied the change; any failed step fails the action, so the workflow leaves its mail unread
+# for the next run.
 #
 # - The commit holds only `paths` (the staged files are in the staging folder, which git ignores), without hooks (the
 #   message is checked already).
+# - Without `uploads` (a content change stages no files) no `content-uploads-<sha>` is uploaded.
 # - The artifacts are uploaded before the push, so no pushed commit lacks its staged files or its report (the next mail
 #   run and a comment fix read it back with `pnpm content-pr stored`): a failed upload pushes nothing.
 # - Never a force-push: a branch moved since the workflow read it rejects the push, and the mail is retried.
@@ -32,8 +34,9 @@ inputs:
     description: The commit message, also the PR title
     required: true
   uploads:
-    description: The folder of the staged files to upload as `content-uploads-<sha>`
-    required: true
+    description: The folder of the staged files to upload as `content-uploads-<sha>`; empty uploads none
+    required: false
+    default: ""
   branch:
     description: The branch to push
     required: true
@@ -98,6 +101,7 @@ runs:
         echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: inputs.uploads != ''
       with:
         name: content-uploads-${{ steps.commit.outputs.sha }}
         path: ${{ inputs.uploads }}

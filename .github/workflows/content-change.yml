@@ -1,0 +1,321 @@
+# Opens a pull request with the text changes of one e-mail (docs/content-pipelines.md). On each run it reads the unseen
+# mail of the change-request mailbox over IMAP (`pnpm change-mail fetch`) and handles the oldest change mail: one from
+# CHANGE_SENDERS (scripts/lib/mail/senders.ts) with its provider's DKIM signature, holding a subject and a text or a
+# readable attachment. Strangers are filed in `Odmítnuto` silently.
+# Two jobs, so that no step holding a secret runs code from a workspace the agent has touched:
+# - `change` fetches the mail and lets the agent (workload identity federation, no API key) run
+#   parish-change-content unattended on it: it carries out each request on the content files in scope with
+#   `pnpm change-content get`/`put` (a schedule exception with `pnpm add-exception`), refuses the rest, and writes a
+#   JSON report (`report.json`), checked with `pnpm content-pr check`. The agent's file tools may write only in
+#   $RUNNER_TEMP/change (the checkout is denied); only `pnpm change-content put` and `pnpm add-exception` write
+#   src/content/. The job hands on the report and the whole change to src/content/ (new files included) as a patch as
+#   a one-day artifact. The mail itself never leaves this job, and is deleted at the end.
+# - `publish` starts from a fresh checkout, applies the patch only if it touches nothing but the files in scope (a
+#   file out of scope refuses the whole change) and the site links no upload it does not link already, checks the
+#   report against the whole PR (`pnpm content-pr apply`: every changed file has a report entry and every entry's
+#   file was changed), then commits as the GitHub App's bot and opens a new content-change/ PR, its body rendered from
+#   the report, a draft while the report has a blocking question. It neither tests nor builds: check.yml does that on
+#   every commit the App pushes, and a red check is fixed with a `/fix` comment (content-fix-run.yml) or a commit. It
+#   has no id-token, so it cannot act as the agent. It uploads the report as `content-report-<sha>` (which a comment
+#   fix reads back) before it pushes the commit, so no pushed commit lacks it; a change stages no files.
+# The maintainer's squash merge releases the site (content-release.yml). One PR per mail: a later mail never changes
+# it. The run fails, so GitHub tells the maintainer, when an accepted sender's mail changed nothing (every request
+# refused, or neither a subject and a text nor a readable attachment), when a known sender's DKIM check failed, or on a
+# technical failure (the mail stays unread and a later run retries it); no e-mail is sent. The mail is filed
+# (Zpracováno, Odmítnuto) only once its outcome is done. While accepted mail remains, `next` dispatches the workflow
+# again, up to 5 runs per start, so each mail's PR starts from the main of its own run. Both jobs run in the
+# environment `content-change-publish` (the IMAP login and the federation rule `ANTHROPIC_FEDERATION_RULE_ID`, which
+# matches it; only `change` has an id-token). The App key is the repository secret CONTENT_APP_PRIVATE_KEY, shared
+# with the other content workflows. The runner image and the actions are pinned (actions by commit SHA).
+
+name: Content change
+
+on:
+  # The hosting's cron dispatches it on its schedule (docs/hosting.md "Starting the workflows on time"): GitHub's own
+  # schedule starts runs 4 to 8 hours late. `next` dispatches it again while accepted mail remains.
+  workflow_dispatch:
+    inputs:
+      chain:
+        description: The run's place in a chain started by the cron (at most 5)
+        default: "1"
+
+# One run at a time; a run started meanwhile waits, so two runs never read the same mail.
+concurrency:
+  group: content-change
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  change:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50 # The agent's step has 30 of them
+    environment: content-change-publish
+    permissions:
+      contents: read
+      id-token: write # The agent's workload identity federation
+    # The outcome comes from the fetch step, which ran before the agent's: it is not read back from files the agent
+    # could have changed.
+    outputs:
+      fetched: ${{ steps.fetch.outputs.fetched }}
+      mail: ${{ steps.fetch.outputs.mail }}
+      rejected: ${{ steps.fetch.outputs.rejected }}
+      incomplete: ${{ steps.fetch.outputs.incomplete }}
+      known_dkim: ${{ steps.fetch.outputs.known_dkim }}
+      remaining: ${{ steps.fetch.outputs.remaining }}
+      summary: ${{ steps.fetch.outputs.summary }}
+      branch: ${{ steps.branch.outputs.branch }}
+      base: ${{ steps.branch.outputs.base }}
+      agent: ${{ steps.agent.outcome }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0 # the names taken by the content-change/ branches
+          persist-credentials: false # nothing here pushes
+
+      - uses: ./.github/actions/setup
+
+      # The outcome is one JSON document on stdout (--silent keeps pnpm's banner out of it); it holds uids, dates, kinds
+      # and known senders, never message text. The mail lands in $RUNNER_TEMP/change/mail, mail.json in $RUNNER_TEMP/run
+      # (the artifact's folder, outside the agent's reach).
+      - name: Fetch the mail
+        id: fetch
+        env:
+          IMAP_HOST: ${{ vars.IMAP_HOST }}
+          IMAP_USER: ${{ secrets.IMAP_USER }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/change" "$RUNNER_TEMP/run"
+          mail="$RUNNER_TEMP/run/mail.json"
+          pnpm --silent change-mail fetch --out "$RUNNER_TEMP/change/mail" > "$mail"
+          jq -r '
+            "mail=\(.mailUid // "")",
+            "date=\(.date // "")",
+            "rejected=\(.rejected | map(tostring) | join(","))",
+            "incomplete=\(.incomplete | length)",
+            "known_dkim=\(.knownDkim | join(", "))",
+            "remaining=\(.remaining)",
+            "summary=\(.summary | tojson)"
+          ' "$mail" >> "$GITHUB_OUTPUT"
+          echo "fetched=true" >> "$GITHUB_OUTPUT"
+
+      # The agent reads a PDF attachment with `pdftotext`.
+      - name: Install poppler
+        if: steps.fetch.outputs.mail != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+
+      # A new branch from main for each mail, named after its date (Prague time); a branch of the same name (an open or
+      # closed PR's) gets a suffix. `pnpm content-pr branch` writes branch and base to the step's outputs.
+      - name: Name the branch
+        id: branch
+        if: steps.fetch.outputs.mail != ''
+        env:
+          MAIL_DATE: ${{ steps.fetch.outputs.date }}
+        run: pnpm --silent content-pr branch --kind change --date "$MAIL_DATE" --outputs "$GITHUB_OUTPUT"
+
+      # The prompt holds no content rules: they live in the skill. What the agent may do: .github/actions/agent.
+      - name: Run parish-change-content
+        id: agent
+        if: steps.fetch.outputs.mail != ''
+        timeout-minutes: 30
+        uses: oplaner4/farakurim/.github/actions/agent@main # from main, not the checkout: see the action
+        with:
+          workdir: ${{ runner.temp }}/change
+          commands: |
+            pnpm change-content get:*
+            pnpm change-content put:*
+            pnpm add-exception:*
+            pnpm content-pr check:*
+          federation-rule-id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          organization-id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          service-account-id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          workspace-id: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          prompt: |
+            A sender mailed a change of the site's content to the change-request mailbox. The message:
+            ${{ runner.temp }}/change/mail (subject.txt, body.txt as its text, ignored.txt, attachments/). Run
+            parish-change-content unattended (its "Unattended run" section). The report file is
+            ${{ runner.temp }}/change/report.json and the scratchpad is ${{ runner.temp }}/change. Run
+            `pnpm content-pr check --kind change --run ${{ runner.temp }}/change/report.json`
+            until it passes. The skill holds all the run needs: don't read README.md, docs/ or design/.
+
+      # What `publish` needs, never the mail: the report and the whole change to src/content/ against the branch base
+      # (new files included), so `apply` sees and refuses a file out of scope.
+      - name: Collect the outcome
+        if: always() && steps.fetch.outputs.mail != ''
+        env:
+          BRANCH: ${{ steps.branch.outputs.branch }}
+        run: |
+          run="$RUNNER_TEMP/run"
+          printf '%s\n' "$BRANCH" > "$run/branch"
+          if [ -f "$RUNNER_TEMP/change/report.json" ]; then cp "$RUNNER_TEMP/change/report.json" "$run/report.json"; fi
+          git add --intent-to-add -- src/content
+          git diff --binary HEAD -- src/content > "$run/content.patch"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.fetch.outputs.fetched == 'true'
+        with:
+          name: content-change-run-${{ github.run_id }}
+          path: ${{ runner.temp }}/run/
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Delete the mail
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/change"
+
+  publish:
+    needs: change
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: content-change-publish
+    permissions:
+      contents: read # the push and the PR use the App token
+    outputs:
+      filed: ${{ steps.file.outputs.filed }}
+    steps:
+      # Missing when `change` failed before handing on: this job then only reports, and files nothing.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        id: download
+        continue-on-error: true
+        with:
+          name: content-change-run-${{ github.run_id }}
+          path: ${{ runner.temp }}/run/
+
+      # A fresh checkout of the commit the agent's change is based on: nothing from `change`'s workspace runs here. Also
+      # when the download failed, for the summary.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.change.outputs.base || 'main' }}
+          fetch-depth: 0 # origin/main and the PR's merge base with it
+          persist-credentials: false # only the push step gets a token
+
+      # The install `apply` needs: it runs `pnpm uploads linked` in this checkout.
+      - uses: ./.github/actions/setup
+
+      # `pnpm content-pr apply` applies the patch to the working tree only if it touches nothing but the files in
+      # scope and links no upload the site does not link already, and checks the report against the whole PR (from
+      # its merge base with origin/main): the changed files are exactly the report's `changes` files (without a
+      # change, every request refused, and the mail is refused); otherwise it fails and nothing is applied or filed.
+      # It writes the final report to $RUNNER_TEMP/out/report.json, names the commit after the changed files, and an
+      # open blocking question makes a draft; it writes changed, draft, message and fix to the step's outputs. When the
+      # change touches the schedule exceptions, the PR body ends with the Bohoslužby lines that need a person (as
+      # deploy.yml warns on them), since the merge releases.
+      - name: Apply the change
+        id: changes
+        if: steps.download.outcome == 'success' && needs.change.result == 'success' && needs.change.outputs.mail != ''
+        env:
+          BRANCH: ${{ needs.change.outputs.branch }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          NEXT_PUBLIC_GOOGLE_CALENDAR_API_KEY: ${{ vars.GOOGLE_CALENDAR_API_KEY }}
+        run: |
+          run="$RUNNER_TEMP/run"
+          out="$RUNNER_TEMP/out"
+          if ! result=$(pnpm --silent content-pr apply --kind change --run --base origin/main --out "$out" \
+            --outputs "$GITHUB_OUTPUT" "$run/report.json" "$run/content.patch"); then
+            echo "::error::The report or the change was not accepted (see above): the mail stays unread."
+            exit 1
+          fi
+          if [ "$(jq -r .changed <<< "$result")" != true ]; then exit 0; fi
+          git checkout -B "$BRANCH"
+          if ! git diff --quiet HEAD -- src/content/schedule-exceptions.json; then
+            pnpm --silent calendar-sync --calendar services --problems > "$run/calendar.txt" 2> /dev/null || true
+          fi
+          pnpm --silent content-pr body --kind change --base origin/main --run-url "$RUN_URL" \
+            --calendar "$run/calendar.txt" "$out/report.json" > "$run/pr-body.md"
+
+      # Commits, uploads the report, pushes and opens the PR (.github/actions/content-pr).
+      - name: Open the PR
+        id: pr
+        if: steps.changes.outputs.changed == 'true'
+        uses: ./.github/actions/content-pr
+        with:
+          client-id: ${{ vars.CONTENT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CONTENT_APP_PRIVATE_KEY }}
+          paths: src/content
+          message: ${{ steps.changes.outputs.message }}
+          branch: ${{ needs.change.outputs.branch }}
+          draft: ${{ steps.changes.outputs.draft }}
+          body-file: ${{ runner.temp }}/run/pr-body.md
+          report-file: ${{ runner.temp }}/out/report.json
+          reviewers: ${{ vars.CONTENT_REVIEWERS }}
+          labels: content-change
+
+      # Only once the outcome is done (PR opened, or the mail refused) and only when `change` succeeded; otherwise the
+      # change mail stays unseen for the next run. The rejected mail is filed whenever `change` handed on its outcome.
+      - name: File the mail
+        id: file
+        if: always() && steps.download.outcome == 'success'
+        env:
+          IMAP_HOST: ${{ vars.IMAP_HOST }}
+          IMAP_USER: ${{ secrets.IMAP_USER }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+          CHANGE_OK: ${{ needs.change.result == 'success' && steps.changes.outcome == 'success' }}
+          CHANGED: ${{ steps.changes.outputs.changed }}
+          PR_OUTCOME: ${{ steps.pr.outcome }}
+          MAIL: ${{ needs.change.outputs.mail }}
+          REJECTED: ${{ needs.change.outputs.rejected }}
+        run: |
+          processed="" rejected="$REJECTED"
+          if [ -n "$MAIL" ] && [ "$CHANGE_OK" = true ]; then
+            if [ "$CHANGED" = false ]; then
+              rejected=$(printf '%s\n' "$REJECTED" "$MAIL" | grep -v '^$' | paste -sd,)
+            elif [ "$PR_OUTCOME" = success ]; then
+              processed="$MAIL"
+            fi
+          fi
+          if [ -n "$processed$rejected" ]; then
+            pnpm --silent change-mail file --processed="$processed" --rejected="$rejected"
+          else
+            echo "No mail to file."
+          fi
+          # The change mail is done, so the next one may follow.
+          if [ -z "$MAIL" ] || [ -n "$processed" ] || [ "$rejected" != "$REJECTED" ]; then
+            echo "filed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # `pnpm content-pr summary`: dates, kinds, known senders, the changed files and the outcomes only, never the
+      # e-mail's text. Fails the job when something needs the maintainer without a PR: a refused mail, an incomplete
+      # mail, a known sender's failed DKIM. It reads the final report, or the agent's when `apply` wrote none.
+      - name: Summary
+        if: always()
+        env:
+          FETCHED: ${{ needs.change.outputs.fetched }}
+          SUMMARY: ${{ needs.change.outputs.summary }}
+          HANDLED: ${{ needs.change.outputs.mail }}
+          JOB_RESULT: ${{ needs.change.result }}
+          AGENT: ${{ needs.change.outputs.agent }}
+          DOWNLOAD: ${{ steps.download.outcome }}
+          APPLY: ${{ steps.changes.outcome }}
+          CHANGED: ${{ steps.changes.outputs.changed }}
+          PR_OUTCOME: ${{ steps.pr.outcome }}
+          PR_ACTION: ${{ steps.pr.outputs.action }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          INCOMPLETE: ${{ needs.change.outputs.incomplete }}
+          KNOWN_DKIM: ${{ needs.change.outputs.known_dkim }}
+        run: |
+          report="$RUNNER_TEMP/out/report.json"
+          if [ ! -f "$report" ]; then report="$RUNNER_TEMP/run/report.json"; fi
+          pnpm --silent content-pr summary --kind change "$report" >> "$GITHUB_STEP_SUMMARY"
+
+  # One mail per run: while accepted mail remains and the mail of this run is filed, the next run takes the next one
+  # (at most 5 runs per start of the cron). GITHUB_TOKEN may dispatch a workflow.
+  next:
+    needs: [change, publish]
+    if: >-
+      always() && needs.publish.outputs.filed == 'true' && needs.change.outputs.remaining != ''
+      && needs.change.outputs.remaining != '0' && fromJSON(inputs.chain) < 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write # dispatch this workflow
+    steps:
+      - name: Dispatch the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ inputs.chain }}
+        run: gh workflow run content-change.yml --repo "$GITHUB_REPOSITORY" --ref main -f chain=$((CHAIN + 1))
