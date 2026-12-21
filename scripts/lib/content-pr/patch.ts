@@ -95,15 +95,18 @@ export function applyContentPatch(
   links: (cwd: string) => string[] = linkedUploadsOf,
 ) {
   const { pattern, name } = CONTENT_FILES[kind];
-  // --numstat lists each path once, a rename as `old => new`, which matches no pattern.
+  // --numstat lists each path once, a rename or a copy by its new path only: --summary names those, and the source
+  // of either could be any file, so a rename or a copy is refused outright (no content run renames or copies a file).
   const paths = git(cwd, "apply", "--numstat", patch)
     .split("\n")
     .filter(Boolean)
     .map((line) => line.split("\t").slice(2).join("\t"));
   const summary = git(cwd, "apply", "--summary", patch);
   const symlink = / mode 120000/.test(summary);
-  const createsOrDeletes = kind === "change" && /^ (create|delete) mode /m.test(summary);
-  if (paths.length === 0 || symlink || createsOrDeletes || paths.some((path) => !pattern.test(path))) {
+  const renamesOrCopies = /^ (rename|copy) /m.test(summary);
+  // A change PR only edits the text of files that exist: it creates, deletes and re-modes none.
+  const notAnEdit = kind === "change" && /^ (create mode|delete mode|mode change) /m.test(summary);
+  if (paths.length === 0 || symlink || renamesOrCopies || notAnEdit || paths.some((path) => !pattern.test(path))) {
     throw new Error(`The change touches more than ${name}: not applied.`);
   }
   if (kind === "change") return applyChange(cwd, patch, paths, links);

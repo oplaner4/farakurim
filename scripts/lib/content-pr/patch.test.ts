@@ -37,6 +37,36 @@ describe("applyContentPatch", () => {
     return patch;
   }
 
+  /** A hand-written patch (a rename, a copy or a mode change `git diff` gives only with options), outside the repo. */
+  function writtenPatch(...lines: string[]): string {
+    const patch = join(dir(), "written.patch");
+    writeFileSync(patch, `${lines.join("\n")}\n`);
+    return patch;
+  }
+  const renameOrCopy = (how: "rename" | "copy", from: string, to: string) =>
+    writtenPatch(`diff --git a/${from} b/${to}`, "similarity index 100%", `${how} from ${from}`, `${how} to ${to}`);
+
+  it("refuses a sheet patch that renames site.ts to a content JSON file", () => {
+    writeFileSync(join(repo, "src/content/site.ts"), "export {};\n");
+    testGit(repo, "add", "-A");
+    testGit(repo, "commit", "-q", "-m", "site");
+    const patch = renameOrCopy("rename", "src/content/site.ts", "src/content/x.json");
+    expect(() => applyContentPatch(repo, "sheet", patch)).toThrow(
+      "The change touches more than src/content/*.json: not applied.",
+    );
+    expect(existsSync(join(repo, "src/content/site.ts"))).toBe(true);
+    expect(existsSync(join(repo, "src/content/x.json"))).toBe(false);
+  });
+
+  it("refuses an events patch that renames the service sheets to a news month file", () => {
+    const patch = renameOrCopy("rename", "src/content/service-sheets.json", "src/content/news/2027/01.json");
+    expect(() => applyContentPatch(repo, "events", patch)).toThrow(
+      "The change touches more than the news month files and the venue list: not applied.",
+    );
+    expect(existsSync(sheets())).toBe(true);
+    expect(existsSync(join(repo, "src/content/news/2027/01.json"))).toBe(false);
+  });
+
   it("applies a sheet change to src/content/*.json", () => {
     const patch = patchOf(() => writeFileSync(sheets(), '{"sheets":[]}\n'));
     applyContentPatch(repo, "sheet", patch);
@@ -143,6 +173,27 @@ describe("applyContentPatch", () => {
       expect(() => applyContentPatch(repo, "change", patch, sameLinks)).toThrow("not applied");
       expect(existsSync(content("synod.json"))).toBe(true);
       expect(existsSync(content("groups.json"))).toBe(false);
+    });
+
+    it.each(["rename", "copy"] as const)("refuses a %s from site.ts to a file a change mail may change", (how) => {
+      const patch = renameOrCopy(how, "src/content/site.ts", "src/content/groups.json");
+      expect(() => applyContentPatch(repo, "change", patch, sameLinks)).toThrow(
+        "The change touches more than the content files a change may touch: not applied.",
+      );
+      expect(existsSync(content("site.ts"))).toBe(true);
+      expect(existsSync(content("groups.json"))).toBe(false);
+    });
+
+    it("refuses a mode change of a file a change mail may change", () => {
+      const patch = writtenPatch(
+        "diff --git a/src/content/synod.json b/src/content/synod.json",
+        "old mode 100644",
+        "new mode 100755",
+      );
+      expect(() => applyContentPatch(repo, "change", patch, sameLinks)).toThrow(
+        "The change touches more than the content files a change may touch: not applied.",
+      );
+      expect(testGit(repo, "status", "--porcelain")).toBe("");
     });
 
     it.runIf(canSymlink)("refuses a symlink under the name of a file a change mail may change", () => {
