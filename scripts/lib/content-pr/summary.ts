@@ -45,10 +45,10 @@ export type RunState = {
 const WORDS = {
   sheet: { title: "Service sheet", source: "sheet", job: "sheet job" },
   events: { title: "Events", source: "mail", job: "event job" },
-} as const satisfies Record<Kind, unknown>;
+} as const satisfies Record<Exclude<Kind, "change">, unknown>;
 
 /** The line saying what became of the sheet or mail, and whether it was refused (events: nothing new). */
-function outcomeLine(kind: Kind, state: RunState): { line: string; refused: boolean } {
+function outcomeLine(kind: keyof typeof WORDS, state: RunState): { line: string; refused: boolean } {
   const { source, job } = WORDS[kind];
   const retried = `the ${source} stays unread for the next run`;
   if (state.agent !== "success") {
@@ -127,7 +127,7 @@ function eventNotes(state: RunState): { lines: string[]; attention: boolean } {
 const ERRORS = {
   sheet: "A week was refused or left out, a document error occurred or a parish message had no single DOCX.",
   events: "A mail added nothing, had nothing to read, or failed the DKIM check of a known sender.",
-} as const satisfies Record<Kind, string>;
+} as const satisfies Record<Exclude<Kind, "change">, string>;
 
 /**
  * The summary of a run of `kind` from its `state` and the agent's `report` (undefined without one): its markdown lines, and
@@ -140,6 +140,7 @@ export function summarize(
   report: Report | undefined,
   { today, eventTitle }: { today?: string; eventTitle?: EventTitle } = {},
 ): { lines: string[]; error?: string } {
+  if (kind === "change") throw new Error("change reports: not implemented yet");
   const lines = [`## ${WORDS[kind].title}`, ""];
   if (!state.fetched) lines.push("The mail could not be read.");
   else if (state.mail.length === 0) lines.push("No new mail.");

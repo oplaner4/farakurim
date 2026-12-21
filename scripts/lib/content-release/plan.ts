@@ -9,11 +9,15 @@ import { SHEETS_FOLDER } from "@/lib/services/service-sheet";
 import { EVENTS_FOLDER } from "../stage/event";
 import type { CommitPull, GitHubReader, UnreleasedCommit } from "./sources";
 
-/** The kinds of content PR: the branch prefix, the only folder under uploads/ its artifacts may write. */
+/**
+ * The kinds of content PR: the branch prefix, the only folder under uploads/ its artifacts may write (none for a
+ * change PR, which uploads nothing).
+ */
 export const KINDS = {
   sheet: { prefix: "service-sheet/", folder: SHEETS_FOLDER },
   events: { prefix: "events/", folder: EVENTS_FOLDER },
-} as const satisfies Record<string, { prefix: string; folder: string }>;
+  change: { prefix: "content-change/", folder: null },
+} as const satisfies Record<string, { prefix: string; folder: string | null }>;
 
 export type Kind = keyof typeof KINDS;
 

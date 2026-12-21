@@ -107,7 +107,9 @@ export type AgentEvents = z.infer<typeof agentEventsSchema>;
 export type AgentReport = { kind: "sheet"; run: AgentSheetRun } | { kind: "events"; report: AgentEvents };
 
 /** Checks the agent's report `value` of `kind`; throws a ReportError listing each issue. */
-export const parseAgentReport = (kind: Kind, value: unknown): AgentReport =>
-  kind === "sheet"
+export function parseAgentReport(kind: Kind, value: unknown): AgentReport {
+  if (kind === "change") throw new Error("change reports: not implemented yet");
+  return kind === "sheet"
     ? { kind, run: parseWith(agentSheetRunSchema, value) }
     : { kind, report: parseWith(agentEventsSchema, value) };
+}

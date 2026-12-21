@@ -20,7 +20,7 @@ describe("applyArtifacts", () => {
     number,
     sha: `s${number}`,
     kind,
-    branch: kind === "sheet" ? "service-sheet/x" : "events/x",
+    branch: { sheet: "service-sheet/x", events: "events/x", change: "content-change/x" }[kind],
     mergedAt: "2026-10-22T10:00:00Z",
     artifacts: names.map((name, i) => ({ name, runId: number * 100 + i })),
   });
@@ -60,6 +60,11 @@ describe("applyArtifacts", () => {
       "another kind's folder in an events PR",
       () => (file("content-uploads-b1/porady_bohosluzeb/x.pdf"), release(pull(12, "events", ["content-uploads-b1"]))),
       "porady_bohosluzeb/x.pdf",
+    ],
+    [
+      "any file in a change PR",
+      () => (file("content-uploads-c1/aktuality/x.pdf"), release(pull(13, "change", ["content-uploads-c1"]))),
+      "a change PR may not upload",
     ],
     [
       "a file the site cannot link",

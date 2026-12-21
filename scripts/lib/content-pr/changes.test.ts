@@ -91,6 +91,22 @@ describe("contentChanges", () => {
     });
   });
 
+  it("lists the content files a change touches against a base, sorted", () => {
+    const cwd = repo(
+      { "src/content/synod.json": { files: [] }, "src/content/camp.json": { text: "" } },
+      {
+        "src/content/synod.json": { files: ["x"] },
+        "src/content/camp.json": { text: "" },
+        "src/content/groups.json": { groups: [] },
+        "README.md": "y",
+      },
+    );
+    expect(contentChanges(cwd, "change", "HEAD")).toEqual({ kind: "change", files: ["groups.json", "synod.json"] });
+    rmSync(join(cwd, "src/content/groups.json"));
+    testGit(cwd, "checkout", "-q", "--", ".");
+    expect(contentChanges(cwd, "change", "HEAD")).toEqual({ kind: "change", files: [] });
+  });
+
   it("finds the merge base of HEAD and a ref", () => {
     const cwd = repo({}, {});
     const first = testGit(cwd, "rev-parse", "HEAD").trim();
@@ -201,6 +217,19 @@ describe("commitMessage", () => {
     expect(commitMessage(r, { kind: "events", added: two, changed: [] })).toBe("feat(content): add 2 events");
     expect(commitMessage(r, { kind: "events", added: [], changed: one })).toBeUndefined();
   });
+
+  it("names the files a change touches", () => {
+    const r = sheetReport();
+    const change = (...files: string[]) => ({ kind: "change", files }) satisfies ContentChanges;
+    expect(commitMessage(r, change("parish-council.json"))).toBe("fix(content): update the parish council");
+    expect(commitMessage(r, change("groups.json", "parish-council.json"))).toBe(
+      "fix(content): update the group pages and the parish council",
+    );
+    expect(commitMessage(r, change("camp.json", "groups.json", "synod.json"))).toBe(
+      "fix(content): update 3 content files",
+    );
+    expect(commitMessage(r, change())).toBeUndefined();
+  });
 });
 
 describe("fixCommitMessage", () => {
@@ -221,5 +250,16 @@ describe("fixCommitMessage", () => {
     );
     expect(fixCommitMessage(sheetChanges([]))).toBeUndefined();
     expect(fixCommitMessage({ kind: "events", added: [], changed: [] })).toBeUndefined();
+  });
+
+  it("names the files a change's fix touches", () => {
+    expect(fixCommitMessage({ kind: "change", files: ["web-links.json"] })).toBe("fix(content): update the links");
+    expect(fixCommitMessage({ kind: "change", files: ["groups.json", "parish-council.json"] })).toBe(
+      "fix(content): update the group pages and the parish council",
+    );
+    expect(fixCommitMessage({ kind: "change", files: ["camp.json", "groups.json", "synod.json"] })).toBe(
+      "fix(content): update 3 content files",
+    );
+    expect(fixCommitMessage({ kind: "change", files: [] })).toBeUndefined();
   });
 });

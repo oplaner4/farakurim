@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
 import { canSymlink, freshTempDir, testGit } from "../test-helpers/files";
@@ -90,6 +90,114 @@ describe("applyContentPatch", () => {
   it.runIf(canSymlink)("refuses a symlink, even under a content file's name", () => {
     const patch = patchOf(() => symlinkSync("/etc/passwd", join(repo, "src/content/link.json")));
     expect(() => applyContentPatch(repo, "sheet", patch)).toThrow("not applied");
+  });
+
+  describe("for a change", () => {
+    const content = (name: string) => join(repo, "src/content", name);
+    const council = () => content("parish-council.json");
+    const issue = { year: 2026, number: 1, note: "" };
+    /** Links that never change: the injected `links` of a change that adds none. */
+    const sameLinks = () => ["/uploads/a.pdf"];
+
+    beforeEach(() => {
+      writeFileSync(council(), '{"members":[]}\n');
+      writeFileSync(content("synod.json"), '{"files":[]}\n');
+      writeFileSync(content("camp.json"), '{"text":""}\n');
+      writeFileSync(content("petrklic.json"), `${JSON.stringify({ intro: "", issues: [issue] })}\n`);
+      writeFileSync(content("news/2026/01.json"), "[]\n");
+      writeFileSync(content("site.ts"), "export {};\n");
+      testGit(repo, "add", "-A");
+      testGit(repo, "commit", "-q", "-m", "change files");
+    });
+
+    it("applies a change to a file a change mail may change", () => {
+      const patch = patchOf(() => writeFileSync(council(), '{"members":["Jan"]}\n'));
+      applyContentPatch(repo, "change", patch, sameLinks);
+      expect(readFileSync(council(), "utf8")).toBe('{"members":["Jan"]}\n');
+    });
+
+    it.each([
+      ["the venue list", "src/content/venues.json"],
+      ["the service sheets", "src/content/service-sheets.json"],
+      ["a news month file", "src/content/news/2026/01.json"],
+      ["site.ts", "src/content/site.ts"],
+      ["package.json", "package.json"],
+    ])("applies nothing when it also touches %s", (_, path) => {
+      const patch = patchOf(() => {
+        writeFileSync(council(), '{"members":["Jan"]}\n');
+        writeFileSync(join(repo, path), "changed\n");
+      });
+      expect(() => applyContentPatch(repo, "change", patch, sameLinks)).toThrow(
+        "The change touches more than the content files a change may touch: not applied.",
+      );
+      expect(readFileSync(council(), "utf8")).toBe('{"members":[]}\n');
+    });
+
+    it.each<[string, () => void]>([
+      ["creates a file", () => writeFileSync(content("new.json"), "{}\n")],
+      ["creates a file a change mail may change", () => writeFileSync(content("groups.json"), "{}\n")],
+      ["deletes a file", () => rmSync(content("synod.json"))],
+      ["renames a file", () => renameSync(content("synod.json"), content("camp.json"))],
+    ])("refuses a patch that %s", (_, edit) => {
+      const patch = patchOf(edit);
+      expect(() => applyContentPatch(repo, "change", patch, sameLinks)).toThrow("not applied");
+      expect(existsSync(content("synod.json"))).toBe(true);
+      expect(existsSync(content("groups.json"))).toBe(false);
+    });
+
+    it.runIf(canSymlink)("refuses a symlink under the name of a file a change mail may change", () => {
+      const patch = patchOf(() => {
+        rmSync(content("synod.json"));
+        symlinkSync("/etc/passwd", content("synod.json"));
+      });
+      expect(() => applyContentPatch(repo, "change", patch, sameLinks)).toThrow("not applied");
+      expect(readFileSync(content("synod.json"), "utf8")).toBe('{"files":[]}\n');
+    });
+
+    it("reverses a change that links a new uploaded file", () => {
+      const patch = patchOf(() => writeFileSync(council(), '{"members":["Jan"]}\n'));
+      let calls = 0;
+      const links = () => (calls++ === 0 ? ["/uploads/a.pdf"] : ["/uploads/a.pdf", "/uploads/b.pdf"]);
+      expect(() => applyContentPatch(repo, "change", patch, links)).toThrow(
+        "The change is refused (links /uploads/b.pdf, which the site does not link yet): not applied.",
+      );
+      expect(readFileSync(council(), "utf8")).toBe('{"members":[]}\n');
+    });
+
+    it("reverses a change after which the content does not load", () => {
+      const patch = patchOf(() => writeFileSync(council(), '{"members":1}\n'));
+      let calls = 0;
+      const links = () => {
+        if (calls++ === 0) return ["/uploads/a.pdf"];
+        throw new Error("parish-council.json: members: expected array");
+      };
+      expect(() => applyContentPatch(repo, "change", patch, links)).toThrow(
+        "The change is refused (the content does not load: parish-council.json: members: expected array): not applied.",
+      );
+      expect(readFileSync(council(), "utf8")).toBe('{"members":[]}\n');
+    });
+
+    it("reverses a change to a Petrklíč issue", () => {
+      const before = readFileSync(content("petrklic.json"), "utf8");
+      const patch = patchOf(() =>
+        writeFileSync(
+          content("petrklic.json"),
+          `${JSON.stringify({ intro: "", issues: [{ ...issue, note: "x" }] })}\n`,
+        ),
+      );
+      expect(() => applyContentPatch(repo, "change", patch, sameLinks)).toThrow(
+        "The change is refused (it changes the Petrklíč issues, which a change mail may not (parish-correct-petrklic)): not applied.",
+      );
+      expect(readFileSync(content("petrklic.json"), "utf8")).toBe(before);
+    });
+
+    it("applies a change to the Petrklíč texts around the issues", () => {
+      const patch = patchOf(() =>
+        writeFileSync(content("petrklic.json"), `${JSON.stringify({ intro: "Nový", issues: [issue] })}\n`),
+      );
+      applyContentPatch(repo, "change", patch, sameLinks);
+      expect(readFileSync(content("petrklic.json"), "utf8")).toContain("Nový");
+    });
   });
 });
 

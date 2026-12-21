@@ -26,4 +26,21 @@ describe("pullBody", () => {
     expect(body).toContain("The staged files are in the artifact");
     expect(pullBody({ kind: "events", report: "## Pouť", runUrl, calendar: "\n" })).not.toContain("Události");
   });
+
+  it("ends a change with its footer and the Bohoslužby lines", () => {
+    const body = pullBody({ kind: "change", report: "## Tábor", runUrl, calendar: "ask: Mše\n" });
+    expect(body).toContain(
+      "## Bohoslužby\n\nNeeds a person in Bohoslužby before the merge (an `ask:` event stays out of the calendar until then):",
+    );
+    expect(body).not.toContain("Události");
+    expect(body).toContain("Opened by the content changes workflow (`content-change.yml`).");
+    expect(body).not.toContain("artifact");
+    expect(body.endsWith(`\nThis run: ${runUrl}\n`)).toBe(true);
+    const fix = pullBody({ kind: "change", report: "## Tábor", runUrl, fix: true });
+    expect(
+      fix.endsWith(
+        `\nComment \`/fix …\` in this conversation to correct it (\`content-fix-run.yml\`).\nLast correction: ${runUrl}\n`,
+      ),
+    ).toBe(true);
+  });
 });

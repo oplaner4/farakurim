@@ -42,7 +42,8 @@ on:
 concurrency:
   group: >-
     ${{ github.event.pull_request.merged && (startsWith(github.event.pull_request.head.ref, 'service-sheet/')
-    || startsWith(github.event.pull_request.head.ref, 'events/'))
+    || startsWith(github.event.pull_request.head.ref, 'events/')
+    || startsWith(github.event.pull_request.head.ref, 'content-change/'))
     && 'content-release' || format('content-release-{0}', github.run_id) }}
   cancel-in-progress: false
 
@@ -58,7 +59,8 @@ jobs:
     # A merged content PR of this repo only; a fork can name its branch the same.
     if: >-
       github.event.pull_request.merged && (startsWith(github.event.pull_request.head.ref, 'service-sheet/')
-      || startsWith(github.event.pull_request.head.ref, 'events/'))
+      || startsWith(github.event.pull_request.head.ref, 'events/')
+      || startsWith(github.event.pull_request.head.ref, 'content-change/'))
       && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 10

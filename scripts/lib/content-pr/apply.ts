@@ -26,6 +26,7 @@ import { readFix, readReport, type ReportInput } from "./report-files";
 const DEFAULT_MESSAGES = {
   sheet: "feat(content): update the service sheets",
   events: "feat(content): add events",
+  change: "fix(content): update the site's texts",
 } as const satisfies Record<Kind, string>;
 const DEFAULT_FIX_MESSAGE = "fix(content): apply a comment correction";
 

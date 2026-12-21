@@ -1,10 +1,11 @@
 // What a content PR changed, read from the working tree against a base commit: the weeks a sheet PR added or changed,
-// the events an events PR added or changed. Checked against the exact dates and record ids the JSON report gives, and
-// named in the commit messages, so neither rests on the agent's word alone.
+// the events an events PR added or changed, the content files a change PR changed. Checked against the exact dates and
+// record ids the JSON report gives, and named in the commit messages, so neither rests on the agent's word alone.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import { changeNames } from "../change-content/files";
 import type { Kind } from "../content-release/plan";
 import { git } from "../git";
 import type { Report, SheetReport, EventsReport } from "./report-schema";
@@ -12,13 +13,17 @@ import type { Week } from "../services/sheet-week";
 import { formatWeeks } from "./weeks";
 
 const SHEETS = "src/content/service-sheets.json";
+const CONTENT = "src/content/";
 const NEWS = "src/content/news";
 const MONTH_FILE = /^src\/content\/news\/\d{4}\/\d{2}\.json$/;
 
 export type NewsRecord = { id: string; title: string };
 
 export type ContentChanges =
-  { kind: "sheet"; added: Week[]; changed: Week[] } | { kind: "events"; added: NewsRecord[]; changed: NewsRecord[] };
+  | { kind: "sheet"; added: Week[]; changed: Week[] }
+  | { kind: "events"; added: NewsRecord[]; changed: NewsRecord[] }
+  /** The file names under src/content/ ("parish-council.json"), sorted. */
+  | { kind: "change"; files: string[] };
 
 /** The merge base of HEAD and `ref`: where the PR's branch left it. */
 export const mergeBase = (cwd: string, ref: string): string => git(cwd, "merge-base", "HEAD", ref).trim();
@@ -50,8 +55,15 @@ function changedPaths(cwd: string, base: string, dir: string): string[] {
   return [...new Set(listed.filter(Boolean))];
 }
 
-/** What the content of `kind` in the working tree adds or changes against `base`. A removed record is not listed. */
+/**
+ * What the content of `kind` in the working tree adds or changes against `base`. A removed record is not listed; for a
+ * change, every file under src/content/ that differs is.
+ */
 export function contentChanges(cwd: string, kind: Kind, base: string): ContentChanges {
+  if (kind === "change") {
+    const files = changedPaths(cwd, base, CONTENT).map((path) => path.slice(CONTENT.length));
+    return { kind, files: files.sort() };
+  }
   if (kind === "sheet") {
     const before = new Map(sheetsOf(atBase(cwd, base, SHEETS)).map((sheet) => [sheet.validFrom, sheet]));
     const added: Week[] = [];
@@ -142,11 +154,16 @@ const eventsSubject = (events: NewsRecord[]) =>
 
 const sheetsNoun = (weeks: Week[]) => (weeks.length === 1 ? "service sheet" : "service sheets");
 
+/** A change's commit message: the files it touches. Undefined without files. */
+const changeMessage = (files: string[]) =>
+  files.length ? `fix(content): update ${changeNames(files.map((file) => CONTENT + file))}` : undefined;
+
 /**
  * The commit message of the PR: a sheet PR names every week the report publishes (`feat` when the PR adds one), an
  * events PR the event it adds or their number. Undefined when nothing is published.
  */
 export function commitMessage(report: Report, changes: ContentChanges): string | undefined {
+  if (changes.kind === "change") return changeMessage(changes.files);
   if (changes.kind === "events") {
     return changes.added.length ? `feat(content): add ${eventsSubject(changes.added)}` : undefined;
   }
@@ -159,6 +176,7 @@ export function commitMessage(report: Report, changes: ContentChanges): string |
 
 /** The commit message of a fix, from the changes of the fix alone (against HEAD). Undefined without changes. */
 export function fixCommitMessage(changes: ContentChanges): string | undefined {
+  if (changes.kind === "change") return changeMessage(changes.files);
   if (changes.kind === "events") {
     const events = [...changes.added, ...changes.changed];
     return events.length ? `fix(content): correct ${eventsSubject(events)}` : undefined;

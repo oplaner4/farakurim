@@ -1,15 +1,23 @@
 // Applies the change the agent made to the content (a `git diff --binary` patch) to a fresh checkout, only when it
 // touches nothing but the content files of its kind: a patch from a workspace the agent touched never reaches a script,
-// a workflow or a hook. A change to the venue list may only add venues and aliases.
+// a workflow or a hook. A change to the venue list may only add venues and aliases. A change PR may only edit the files
+// a change mail may change: it creates and deletes none, links no new uploaded file, and leaves their frozen parts alone.
 
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { venueFileSchema } from "@/lib/venues/schema";
+import { CHANGE_FILES } from "../change-content/files";
+import { frozenProblem } from "../change-content/frozen";
+import { linkedUploadsOf, linksProblem } from "../change-content/links";
 import type { Kind } from "../content-release/plan";
+import { errorMessage } from "../command";
 import { git } from "../git";
 import { venueListChangeProblem } from "../venues/changes";
 
 const VENUES = "src/content/venues.json";
+const CONTENT = "src/content/";
+
+const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** The files a content PR of each kind may change. */
 export const CONTENT_FILES = {
@@ -17,6 +25,10 @@ export const CONTENT_FILES = {
   events: {
     pattern: /^src\/content\/(news\/\d{4}\/\d{2}|venues)\.json$/,
     name: "the news month files and the venue list",
+  },
+  change: {
+    pattern: new RegExp(`^src/content/(${Object.keys(CHANGE_FILES).map(escaped).join("|")})$`),
+    name: "the content files a change may touch",
   },
 } as const satisfies Record<Kind, { pattern: RegExp; name: string }>;
 
@@ -39,22 +51,62 @@ function venueProblem(cwd: string, before: ReturnType<typeof venuesAtHead>): str
   return venueListChangeProblem(before, parsed.data.venues);
 }
 
+/** Why the change files `paths` in `cwd` may not stand against HEAD: a frozen part changed, if so. */
+function frozenPartProblem(cwd: string, paths: string[]): string | undefined {
+  for (const path of paths) {
+    const before: unknown = JSON.parse(git(cwd, "show", `HEAD:${path}`));
+    const after: unknown = JSON.parse(readFileSync(join(cwd, path), "utf8"));
+    const problem = frozenProblem(path.slice(CONTENT.length), before, after);
+    if (problem) return problem;
+  }
+  return undefined;
+}
+
+/**
+ * Applies a change PR's checked `patch` (`paths`) in `cwd`, then reverses it and throws when the content no longer
+ * loads, links an uploaded file it did not link before (`links`), or changes a frozen part of a file.
+ */
+function applyChange(cwd: string, patch: string, paths: string[], links: (cwd: string) => string[]) {
+  const before = links(cwd);
+  git(cwd, "apply", patch);
+  // The links rule first: it loads every content file, so a file that is not JSON is named there.
+  let problem = linksProblem(cwd, before, links);
+  try {
+    problem ??= frozenPartProblem(cwd, paths);
+  } catch (error) {
+    problem = `a file is not JSON (${errorMessage(error)})`;
+  }
+  if (problem) {
+    git(cwd, "apply", "--reverse", patch);
+    throw new Error(`The change is refused (${problem}): not applied.`);
+  }
+}
+
 /**
  * Applies `patch` to the checkout `cwd` after checking that every path it touches is a content file of `kind` and that
- * it makes no symlink, and, when it touches the venue list, that it only adds venues and aliases. Throws, applying
- * nothing, otherwise.
+ * it makes no symlink, and, when it touches the venue list, that it only adds venues and aliases. A change PR's patch
+ * may also create or delete no file, and is reversed when it breaks a rule of `applyChange` (with `links`, the
+ * uploads the site links). Throws, leaving the checkout as it was, otherwise.
  */
-export function applyContentPatch(cwd: string, kind: Kind, patch: string) {
+export function applyContentPatch(
+  cwd: string,
+  kind: Kind,
+  patch: string,
+  links: (cwd: string) => string[] = linkedUploadsOf,
+) {
   const { pattern, name } = CONTENT_FILES[kind];
   // --numstat lists each path once, a rename as `old => new`, which matches no pattern.
   const paths = git(cwd, "apply", "--numstat", patch)
     .split("\n")
     .filter(Boolean)
     .map((line) => line.split("\t").slice(2).join("\t"));
-  const symlink = / mode 120000/.test(git(cwd, "apply", "--summary", patch));
-  if (paths.length === 0 || symlink || paths.some((path) => !pattern.test(path))) {
+  const summary = git(cwd, "apply", "--summary", patch);
+  const symlink = / mode 120000/.test(summary);
+  const createsOrDeletes = kind === "change" && /^ (create|delete) mode /m.test(summary);
+  if (paths.length === 0 || symlink || createsOrDeletes || paths.some((path) => !pattern.test(path))) {
     throw new Error(`The change touches more than ${name}: not applied.`);
   }
+  if (kind === "change") return applyChange(cwd, patch, paths, links);
   const venues = paths.includes(VENUES) ? venuesAtHead(cwd) : undefined;
   git(cwd, "apply", patch);
   if (!venues) return;

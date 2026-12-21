@@ -179,6 +179,13 @@ describe("planRelease", () => {
     expect(plan).toMatchObject({ action: "release", pulls: [{ number: 12, sha: "b", artifacts: [{ runId: 201 }] }] });
   });
 
+  it("releases a merged change PR, with no stop for a commit pushed by hand", async () => {
+    const pulls = { c: [sheetPull(13, "c", "2026-12-21T10:00:00Z", { branch: "content-change/2026-12-21" })] };
+    const github = fakeGitHub(pulls, { 13: ["c1", "m1b2c3d4e5"] }, []);
+    const plan = await planRelease({ repo, commits: [commit("c", "fix(content): update the links")], github });
+    expect(plan).toMatchObject({ action: "release", pulls: [{ number: 13, sha: "c", kind: "change", artifacts: [] }] });
+  });
+
   it("treats a bot commit with only a fork's artifact as having none", async () => {
     const github = fakeGitHub(twoPulls, { 11: ["a1b2c3d4e5"] }, [artifact("a1b2c3d4e5", 999, { trusted: false })]);
     const plan = await planRelease({ repo, commits: [commit("a")], github });

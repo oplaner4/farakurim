@@ -30,6 +30,8 @@ function artifactCopies(pull: ContentPull, name: string, from: string): { src: s
   const { folder } = KINDS[pull.kind];
   const dir = join(from, name);
   return filesIn(dir).map((path) => {
+    if (folder === null)
+      throw new Error(`PR #${pull.number}: ${name} holds ${path}, but a ${pull.kind} PR may not upload`);
     // A legacy artifact holds the sheet PDFs flat.
     const rel = legacy ? `${folder}${path}` : path;
     const allowed =
