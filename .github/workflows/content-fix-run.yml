@@ -1,35 +1,35 @@
-# Fixes a content PR (a `service-sheet/*` or `events/*` PR of this repo) from the `/fix` comments in its
-# conversation (docs/content-pipelines.md "Fixing content PRs with comments"). content-fix.yml dispatches it on main for each
-# picked-up comment; one run per PR at a time (a newer pending run replaces an older one), and each run answers the
-# PR's oldest unanswered comment: one from a commenter with write access that no bot reply names by its marker
+# Fixes a content PR (a `service-sheet/*`, `events/*` or `content-change/*` PR of this repo) from the `/fix` comments in
+# its conversation (docs/content-pipelines.md "Fixing content PRs with comments"). content-fix.yml dispatches it on main
+# for each picked-up comment; one run per PR at a time (a newer pending run replaces an older one), and each run answers
+# the PR's oldest unanswered comment: one from a commenter with write access that no bot reply names by its marker
 # (`<!-- content-fix: <comment id> -->`). So no comment is lost when a pending run is cancelled, and a comment is
 # answered once, success, refusal and failure alike (a failed comment is written again, never retried).
 # Two jobs per comment, so that no step holding a secret runs code from a workspace the agent has touched:
 # - `fix` reads the PR (`pnpm content-fix next`: open, kind, head and the comment, from main's code before anything
 #   else) and, for a request, downloads the PR's JSON report (`pnpm content-pr stored`: the `content-report-<sha>`
-#   artifact of its newest commit that has one; none, or one the schema refuses, and the reply says to close the PR
-#   and send the sheet or event again), the PR's staged files (the `content-uploads-<sha>` artifacts of its commits,
-#   applied in commit order into the staging folder), the failed `check` run's log and, for events, the known events.
-#   It then checks out the PR's head and lets the agent (workload identity federation, no API key) run
-#   the kind's correction skill as a comment run: the comment, the PR's report and the check's log are its only input,
-#   the rest of the thread never reaches it. It corrects the report (`report.json`) in place and writes the fix result
-#   (`fix.json`: the outcome, the fix's commit message and the reply), checked with `pnpm content-pr check`. The
-#   agent's file tools may write only in $RUNNER_TEMP/fix (the checkout is denied); only the stage and replace scripts
-#   write src/content/ and the staging folder. The job hands on the report, the fix result, the change to src/content/
-#   as a patch, the staged files that are new or changed, and the known events as a one-day artifact. Its token is
-#   read-only and it has no App key.
+#   artifact of its newest commit that has one; none, or one the schema refuses, and the reply says to close the PR and
+#   send the sheet, event or change again), the PR's staged files (the `content-uploads-<sha>` artifacts of its commits,
+#   applied in commit order into the staging folder; none for a change PR, which stages nothing), the failed `check`
+#   run's log and, for events, the known events. It then checks out the PR's head and lets the agent (workload identity
+#   federation, no API key) run the kind's correction skill as a comment run: the comment, the PR's report and the
+#   check's log are its only input, the rest of the thread never reaches it. It corrects the report (`report.json`) in
+#   place and writes the fix result (`fix.json`: the outcome, the fix's commit message and the reply), checked with
+#   `pnpm content-pr check`. The agent's file tools may write only in $RUNNER_TEMP/fix (the checkout is denied); only
+#   the stage, replace and change scripts write src/content/ and the staging folder. The job hands on the report, the
+#   fix result, the change to src/content/ as a patch, the staged files that are new or changed, and the known events as
+#   a one-day artifact. Its token is read-only and it has no App key.
 # - `publish` starts from a fresh checkout of the head `fix` read before the agent ran, so the code it runs is the PR's
-#   own, never the agent's workspace. `pnpm content-pr apply` checks the fix result's outcome against the patch,
-#   applies the patch only if it touches nothing but the kind's files, and checks the report against the whole PR; it
-#   then refuses an id an open events PR holds, reads the PR again (merged, closed or moved since `fix` read it:
-#   nothing is pushed), commits as the GitHub App's bot, uploads the changed staged files as `content-uploads-<sha>`
-#   (so the content release finds them) and the report as `content-report-<sha>` (so the next run reads it back) and
-#   only then pushes without force (a branch moved meanwhile rejects it), so no pushed commit lacks its files or its
-#   report. Without a change, the report is uploaded again for the head (the newest run wins). It updates the PR's body
-#   and title from the report and turns it back into a draft on a blocking question. It neither tests nor builds:
-#   check.yml does that on the pushed commit. It has no id-token, so it cannot act as the agent. It always replies to
-#   the comment (the fix result's reply as `apply` checked it, or the failure with the run's link, never the comment's),
-#   with the marker.
+#   own, never the agent's workspace. `pnpm content-pr apply` checks the fix result's outcome against the patch, applies
+#   the patch only if it touches nothing but the kind's files, and checks the report against the whole PR; it then
+#   refuses an id an open events PR holds, reads the PR again (merged, closed or moved since `fix` read it: nothing is
+#   pushed), commits as the GitHub App's bot, uploads the changed staged files as `content-uploads-<sha>` (so the
+#   content release finds them; never for a change PR) and the report as `content-report-<sha>` (so the next run reads
+#   it back) and only then pushes without force (a branch moved meanwhile rejects it), so no pushed commit lacks its
+#   files or its report. Without a change, the report is uploaded again for the head (the newest run wins). It updates
+#   the PR's body and title from the report and turns it back into a draft on a blocking question. It neither tests nor
+#   builds: check.yml does that on the pushed commit. It has no id-token, so it cannot act as the agent. It always
+#   replies to the comment (the fix result's reply as `apply` checked it, or the failure with the run's link, never the
+#   comment's), with the marker.
 # While unanswered comments remain and the reply was posted, `next` dispatches the workflow again, up to 10 runs per
 # start (a reply that failed would leave its comment unanswered, to be applied again by every next run). Both jobs run
 # in the environment `content-fix` (the federation rule `ANTHROPIC_FEDERATION_RULE_ID`, which matches it; only `fix`
@@ -121,6 +121,10 @@ jobs:
               skill=parish-correct-service-sheet label="service sheets"
               commands="pnpm replace-sheet:*"
               ;;
+            change)
+              skill=parish-change-content label="content changes"
+              commands=$'pnpm change-content get:*\npnpm change-content put:*\npnpm add-exception:*'
+              ;;
           esac
           commands+=$'\npnpm content-pr check:*'
           {
@@ -134,7 +138,7 @@ jobs:
 
       # From main's code, before the head is checked out: the PR's report, checked with main's schema, for the agent
       # to correct in place. None (an expired artifact, a PR from before the JSON reports) or one the schema refuses
-      # fails the run, and the reply says to close the PR and send the sheet or event again.
+      # fails the run, and the reply says to close the PR and send the sheet, event or change again.
       - name: Download the PR's report
         id: report
         if: steps.next.outputs.comment != ''
@@ -152,8 +156,8 @@ jobs:
           if [ ! -f "$stored/report.json" ] \
             || ! pnpm --silent content-pr check --kind "$KIND" "$stored/report.json"; then
             echo "missing=true" >> "$GITHUB_OUTPUT"
-            echo "::error::The PR's report is missing or unreadable: close the PR and send the sheet or" \
-              "event again."
+            echo "::error::The PR's report is missing or unreadable: close the PR and send the" \
+              "$([ "$KIND" = change ] && echo "change" || echo "sheet or event") again."
             exit 1
           fi
           cp "$stored/report.json" "$RUNNER_TEMP/fix/report.json"
@@ -162,7 +166,8 @@ jobs:
 
       # From main's code, before the head is checked out: the staged files land in the staging folder, which git
       # ignores, so the checkout keeps them. `apply` checks each file lies in the kind's folder, as the release does;
-      # an expired artifact fails the step, and the reply says so.
+      # an expired artifact fails the step, and the reply says so. A change PR has no artifact: `artifacts` lists
+      # none and `apply` copies nothing.
       - name: Download the staged files
         id: artifacts
         if: steps.next.outputs.comment != ''
@@ -217,15 +222,16 @@ jobs:
 
       # The prompt holds no content rules and never the comment: they live in .claude/content-pr/comment-run.md (the
       # contract and the kind's section, which the correction skill's "Comment run" points to) and in comment.md. What
-      # the agent may do: .github/actions/agent, with the kind's stage and replace scripts.
+      # the agent may do: .github/actions/agent, with the kind's stage, replace and change scripts.
       - name: Run the correction skill
         id: agent
         if: steps.next.outputs.comment != ''
         timeout-minutes: 30
         uses: oplaner4/farakurim/.github/actions/agent@main # from main, not the checkout: see the action
-        # The venue lookups' key; a comment run may add a venue or an alias, which the PR's review confirms.
+        # The venue lookups' key; a comment run may add a venue or an alias, which the PR's review confirms. A change
+        # run looks up no venue, so it gets none.
         env:
-          MAPY_API_KEY: ${{ secrets.MAPY_API_KEY }}
+          MAPY_API_KEY: ${{ steps.next.outputs.kind != 'change' && secrets.MAPY_API_KEY || '' }}
         with:
           workdir: ${{ runner.temp }}/fix
           commands: ${{ steps.next.outputs.commands }}
@@ -302,14 +308,17 @@ jobs:
 
       # `pnpm content-pr apply` reads the corrected report and the fix result (whose outcome must agree with the
       # patch), applies the patch only if it touches nothing but the kind's files (sheets: src/content/*.json; events:
-      # the news month files and the venue list, which only gains venues and aliases), checks that the report differs
+      # the news month files and the venue list, which only gains venues and aliases; changes: the content files in
+      # the change's scope), checks that the report differs
       # from the PR's original one only where a fix may change it and checks the report against the whole PR (from its merge base with origin/main, fetched here); otherwise it fails and nothing is applied. It
       # writes the report to $RUNNER_TEMP/publish/report.json and the checked reply (never holding a reply's marker) to
       # $RUNNER_TEMP/publish/reply.md (the only text of the agent's the reply posts), and writes changed, draft,
       # message and fix to the step's outputs: `message` the PR's title and `fix` the fix's commit message, both
       # accepted by commitlint (`fix` also one `fix(content): ` line; a default otherwise, with a warning naming why). No id the change adds may be held by an open events PR (this PR's own events are on its
       # head already). The PR body (`pnpm content-pr body`) ends with the Události lines that need a person for events,
-      # as events.yml builds them, and the footer.
+      # as events.yml builds them, or the Bohoslužby lines for a change PR whose change (the PR's and the fix's)
+      # touches the schedule exceptions, as content-change.yml builds them, and the footer. A change PR uploads no
+      # staged files.
       - name: Apply the change
         id: apply
         if: steps.download.outcome == 'success' && needs.fix.result == 'success'
@@ -333,11 +342,17 @@ jobs:
             pnpm --silent event-mail check-ids "$run/known.json"
           fi
           uploads=false
-          if [ "$changed" = true ] && [ -n "$(find "$run/$UPLOADS" -type f 2> /dev/null)" ]; then uploads=true; fi
+          if [ "$changed" = true ] && [ "$KIND" != change ] \
+            && [ -n "$(find "$run/$UPLOADS" -type f 2> /dev/null)" ]; then
+            uploads=true
+          fi
           echo "uploads=$uploads" >> "$GITHUB_OUTPUT"
           : > "$out/calendar.txt"
           if [ "$KIND" = events ]; then
             pnpm --silent calendar-sync --calendar events --problems > "$out/calendar.txt" 2> /dev/null || true
+          elif [ "$KIND" = change ] \
+            && ! git diff --quiet "$(git merge-base origin/main HEAD)" -- src/content/schedule-exceptions.json; then
+            pnpm --silent calendar-sync --calendar services --problems > "$out/calendar.txt" 2> /dev/null || true
           fi
           pnpm --silent content-pr body --kind "$KIND" --base origin/main --fix --run-url "$RUN_URL" --calendar "$out/calendar.txt" \
             "$out/report.json" > "$out/pr-body.md"
@@ -466,6 +481,7 @@ jobs:
           COMMENT: ${{ needs.fix.outputs.comment }}
           ARTIFACTS: ${{ needs.fix.outputs.artifacts }}
           REPORT_MISSING: ${{ needs.fix.outputs.report_missing }}
+          KIND: ${{ needs.fix.outputs.kind }}
           MOVED: ${{ steps.commit.outputs.moved || steps.push.outputs.moved }}
           UPLOADS_OUTCOME: ${{ steps.uploads.outcome }}
           REPORT_OUTCOME: ${{ steps.report.outcome }}
@@ -498,8 +514,8 @@ jobs:
             echo "The fix failed: its report could not be uploaded, so nothing was pushed: $RUN_URL" > "$reply"
           elif [ "$REPORT_MISSING" = true ]; then
             outcome="the PR's report is missing or unreadable"
-            echo "The PR's report is missing or unreadable: close the PR and send the sheet or event again." \
-              "Run: $RUN_URL" > "$reply"
+            echo "The PR's report is missing or unreadable: close the PR and send the" \
+              "$([ "$KIND" = change ] && echo "change" || echo "sheet or event") again. Run: $RUN_URL" > "$reply"
           elif [ "$ARTIFACTS" = failure ]; then
             outcome="the staged files could not be downloaded"
             echo "The fix failed: the PR's staged files could not be downloaded (an expired artifact means the PR" \

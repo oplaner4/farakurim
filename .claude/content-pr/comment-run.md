@@ -1,9 +1,9 @@
 # Comment run on a content PR
 
-What every comment run shares: a maintainer's `/fix` comment on an events or service sheets PR, answered in CI
-(`content-fix-run.yml`). A local run never reads this file. "The run" and "The report" say how every comment run works
-and what it writes; "Events" and "Service sheets" say, for each kind, which correction steps apply, what a comment may
-change and what is out of bounds.
+What every comment run shares: a maintainer's `/fix` comment on an events, service sheets or content changes PR,
+answered in CI (`content-fix-run.yml`). A local run never reads this file. "The run" and "The report" say how every
+comment run works and what it writes; "Events", "Service sheets" and "Content changes" say, for each kind, which steps
+apply, what a comment may change and what is out of bounds.
 
 ## The run
 
@@ -49,6 +49,17 @@ The steps of `parish-correct-service-sheet` apply, and these:
 - **Out of bounds:** a replaced sheet PDF or DOCX (a comment cannot add a file), a week the PR does not hold, anything
   else. Instead: push a commit, run `parish-correct-service-sheet` locally with the file, or correct it after the merge.
 
+## Content changes
+
+The steps of `parish-change-content` apply, and these:
+
+- **Allowed:** correct a change the PR holds, or another record of a file in scope when the comment asks for it, with
+  `pnpm change-content get` and `pnpm change-content put` (steps 2 to 5; a schedule exception with
+  `pnpm add-exception`, as `parish-manage-exceptions` says).
+- **Out of bounds:** an event, a service sheet, a venue, a file (a comment cannot add one), a file out of scope (the
+  skill's "What is refused" table), anything else. Instead: send a new mail to the right mailbox, push a commit, or
+  run the skill of its kind locally.
+
 ## The report
 
 Two JSON files, both English with site content quoted in Czech, that `pnpm content-pr check` validates (below;
@@ -57,12 +68,13 @@ strict: an unknown field is an error).
 - **`report.json`**: the PR's full report (the input file), corrected **in place**. Change only what the table allows;
   every other field, entry and question stays exactly as it is, and the check refuses any other difference:
 
-  | Where             | May change                                                                           | Stays as it is                                                                         |
-  | ----------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-  | a question        | an `open` one the comment answers: `"status": "resolved"` and the answer in `answer` | `id`, `blocking`, `where`, `text`, `proposal`, a `resolved` one; none added or removed |
-  | an event (events) | only when this run changed its record: `origin`                                      | `outcome`, a refused event's `title`, the events and their order                       |
-  | a week (sheet)    | nothing                                                                              | `validFrom`, `validTo`, `outcome`, `senderNote`, the weeks                             |
-  | the report        | nothing but its questions, as above                                                  | `kind`, `droppedAttachments`                                                           |
+  | Where              | May change                                                                              | Stays as it is                                                                                  |
+  | ------------------ | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+  | a question         | an `open` one the comment answers: `"status": "resolved"` and the answer in `answer`    | `id`, `blocking`, `where`, `text`, `proposal`, a `resolved` one; none added or removed          |
+  | an event (events)  | only when this run changed its record: `origin`                                         | `outcome`, a refused event's `title`, the events and their order                                |
+  | a week (sheet)     | nothing                                                                                 | `validFrom`, `validTo`, `outcome`, `senderNote`, the weeks                                      |
+  | a change (changes) | `where`, `summary`, `origin`; an entry added or removed with the files this run changed | an entry's questions, in order (a removed entry may hold none); `refused`, `ignoredAttachments` |
+  | the report         | nothing but its questions, as above                                                     | `kind`, `droppedAttachments`                                                                    |
 
   The script derives the PR's draft state from the open blocking questions and names its commit, so a doubt the
   comment leaves open goes in the reply, never in a new question.

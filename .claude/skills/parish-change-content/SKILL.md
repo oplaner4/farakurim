@@ -12,7 +12,8 @@ the copy against the file's schema and its rules and writes it back.
 
 Two kinds of run follow this skill: a **local run** with the user, and an **unattended run** in CI
 (`content-change.yml`) that reads a mail from an accepted sender and opens a pull request. The steps are the same; the
-last two sections say how each run ends.
+"Local run" and "Unattended run" sections say how each run ends, and "Comment run" how a `/fix` comment on that pull
+request is answered.
 
 ## The files in scope
 
@@ -247,6 +248,12 @@ The report is the JSON file the prompt names (`report.json`), English with site 
 
 Run the check the prompt gives (`pnpm content-pr check --kind change --run <report>`) until it prints
 `The report is valid.`; otherwise it prints each issue as `<path>: <message>`: fix the report and run it again.
+
+## Comment run
+
+Only when the prompt says the run is a **comment run** on a content changes PR: read
+[`comment-run.md`](../../content-pr/comment-run.md) (the run, the report and "Content changes") and follow it on top of
+the steps above. A local run never needs it.
 
 ## Common mistakes
 

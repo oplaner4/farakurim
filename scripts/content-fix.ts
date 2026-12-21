@@ -1,9 +1,9 @@
-// pnpm content-fix: the steps of the content-fix workflow, which fixes a content PR (service sheet, events) from a
-// `/fix` comment on it. Only that workflow runs it. The subcommands that read the GitHub API take the repository
-// and the token from GITHUB_REPOSITORY and GH_TOKEN.
+// pnpm content-fix: the steps of the content-fix workflow, which fixes a content PR (service sheet, events, content
+// change) from a `/fix` comment on it. Only that workflow runs it. The subcommands that read the GitHub API take the
+// repository and the token from GITHUB_REPOSITORY and GH_TOKEN.
 //
-// `next` prints `{ open, kind, head, branch, comment, remaining }` for the PR: `kind` is `sheet` or `events` (null for
-// another branch or a fork), `comment` the id of the oldest request no reply answers yet (null for none) and
+// `next` prints `{ open, kind, head, branch, comment, remaining }` for the PR: `kind` is `sheet`, `events` or `change`
+// (null for another branch or a fork), `comment` the id of the oldest request no reply answers yet (null for none) and
 // `remaining` the requests after it. Only a commenter with write access asks. For a request it writes
 // `<dir>/comment.md` (the comment). `artifacts` prints `<run id> <name>` for each artifact of the PR's commits, oldest first, and fails on an
 // expired one. `apply` copies the downloaded artifacts (each in `<dir>/<name>/`) into uploads/, checked as

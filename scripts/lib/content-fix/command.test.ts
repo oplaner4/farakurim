@@ -98,6 +98,16 @@ describe("next", () => {
     await run(["next", "--pr", "7", "--out", out], routes([], "write", other));
     expect(logs.map((line) => JSON.parse(line).kind)).toEqual([null, null]);
   });
+
+  it("gives each kind from its branch's prefix", async () => {
+    for (const ref of ["service-sheet/2026-10-26", "events/2026-10-26", "content-change/2026-12-21-a1b2"]) {
+      await run(
+        ["next", "--pr", "7", "--out", out],
+        routes([], "write", pullBody({ head: { sha: "a", ref, repo: { full_name: repo } } })),
+      );
+    }
+    expect(logs.map((line) => JSON.parse(line).kind)).toEqual(["sheet", "events", "change"]);
+  });
 });
 
 describe("artifacts", () => {
@@ -125,6 +135,15 @@ describe("artifacts", () => {
     await expect(run(["artifacts", "--pr", "7", "--kind", "events"], routes(true))).rejects.toThrow(
       "PR #7 has an expired artifact: recreate the PR",
     );
+  });
+
+  it("lists none for a change PR, whose commits upload nothing", async () => {
+    const empty = {
+      "/pulls/8/commits?per_page=100": [{ sha: "c3", author: { type: "Bot" } }],
+      "/actions/artifacts?name=content-uploads-c3&per_page=100": { artifacts: [] },
+    };
+    await run(["artifacts", "--pr", "8", "--kind", "change"], empty);
+    expect(logs).toEqual([]);
   });
 });
 
@@ -161,11 +180,11 @@ describe("apply", () => {
     mkdirSync(join(dir, name, dirname(file)), { recursive: true });
     writeFileSync(join(dir, name, file), content);
   };
-  const apply = (dir: string, order: string, uploads: string) => {
+  const apply = (dir: string, order: string, uploads: string, kind = "events") => {
     const orderFile = join(out, "order.txt");
     writeFileSync(orderFile, order);
     return execute(
-      parseCommand(["apply", "--pr", "7", "--kind", "events", "--order", orderFile, dir]),
+      parseCommand(["apply", "--pr", "7", "--kind", kind, "--order", orderFile, dir]),
       fakeFetch({}),
       uploads,
     );
@@ -193,13 +212,28 @@ describe("apply", () => {
     stage(dir, "content-uploads-abc", "other/x.pdf", "x");
     await expect(apply(dir, "1 content-uploads-abc\n", join(out, "uploads"))).rejects.toThrow(/may not upload/);
   });
+
+  it("copies nothing for a change PR's empty list, and refuses an artifact it would hold", async () => {
+    const dir = join(out, "downloaded");
+    const uploads = join(out, "uploads");
+    mkdirSync(dir, { recursive: true });
+    await apply(dir, "", uploads, "change");
+    expect(logs).toEqual([]);
+    expect(existsSync(uploads)).toBe(false);
+    stage(dir, "content-uploads-abc", "aktuality/x.pdf", "x");
+    await expect(apply(dir, "1 content-uploads-abc\n", uploads, "change")).rejects.toThrow(
+      /a change PR may not upload/,
+    );
+  });
 });
 
 describe("parseCommand", () => {
   it("refuses wrong arguments", () => {
     expect(() => parseCommand([])).toThrow(/Usage/);
     expect(() => parseCommand(["next", "--pr", "x", "--out", "o"])).toThrow(/PR number/);
-    expect(() => parseCommand(["artifacts", "--pr", "1", "--kind", "album"])).toThrow(/--kind/);
+    expect(() => parseCommand(["artifacts", "--pr", "1", "--kind", "album"])).toThrow(
+      "--kind is not sheet or events or change",
+    );
     expect(() => parseCommand(["report", "claude.md", "--out", "o"])).toThrow(/Usage:/);
   });
 });
