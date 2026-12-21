@@ -258,7 +258,7 @@ Behaviour:
 - [ ] **Step 4: Run** — PASS. Then by hand in the repo: `pnpm change-content get web-links.json <scratchpad>`, edit
       one description in the copy, `pnpm change-content put web-links.json <scratchpad>/web-links.json --check`
       prints `Changed: groups`; run it without `--check`, see `Updated web-links.json`, then `git checkout
-  src/content/web-links.json`.
+src/content/web-links.json`.
 - [ ] **Step 5: Scripts check, commit** `feat(scripts): add the change-content command`.
 
 ### Task 5: The `change` kind: the patch guard and what a change holds
