@@ -6,6 +6,8 @@ import { ROOT } from "./content-files";
 import { pinLines, unpinnedLines } from "./news/pin-event";
 import { replaceLines } from "./news/replace-event";
 import { findLines } from "./venues/command";
+import { changedLine } from "./changes";
+import { changedPaths } from "./change-content/paths";
 
 // The parish skills act on the lines the scripts print: the tagged ones (tell:, ask:, next:, state:, scripts/lib/output.ts)
 // and a few result lines. A quote is the line with "…" or a <placeholder> where the line varies; it holds while some
@@ -84,10 +86,36 @@ const resultQuotes: { quote: string; skills: string[]; lines: () => string[] }[]
       "parish-correct-event/SKILL.md",
       "parish-cancel-event/SKILL.md",
       "parish-correct-service-sheet/SKILL.md",
-      "parish-change-content/SKILL.md",
       "../content-pr/comment-run.md",
     ],
     lines: () => replaceLines({ record: event, changed: ["start"] }, true),
+  },
+  {
+    quote: "Changed: <path>, <path>",
+    skills: ["parish-change-content/SKILL.md"],
+    lines: () => [changedLine(changedPaths({ a: [1, 2] }, { a: [3, 4] }))],
+  },
+  {
+    quote: "Changed: groups[0].links[2].description",
+    skills: ["parish-change-content/SKILL.md"],
+    lines: () => {
+      const links = [{ description: "a" }, { description: "b" }, { description: "c" }];
+      return [
+        changedLine(
+          changedPaths({ groups: [{ links }] }, { groups: [{ links: links.with(2, { description: "x" }) }] }),
+        ),
+      ];
+    },
+  },
+  {
+    quote: "Changed: meetings[0]",
+    skills: ["parish-change-content/SKILL.md"],
+    lines: () => [changedLine(changedPaths({ meetings: [{ d: 1 }] }, { meetings: [{ d: 2 }, { d: 1 }] }))],
+  },
+  {
+    quote: "and <n> more",
+    skills: ["parish-change-content/SKILL.md"],
+    lines: () => changedPaths({ a: Array(12).fill(0) }, { a: Array(12).fill(1) }),
   },
   // pnpm change-content's result lines and refusals, from its source.
   ...[
