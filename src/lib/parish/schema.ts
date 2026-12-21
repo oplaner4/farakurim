@@ -1,5 +1,6 @@
 import * as z from "zod";
 import type { CouncilMeeting, NativePriest, ParishCouncil, SynodFile } from "@/content/types/parish";
+import { htmlSchema } from "@/lib/shared/html";
 import { refuseRepeats, uploadSchema } from "@/lib/shared/schema";
 
 // The rules of the parish pages' content (Pastorační rada, Kněží – rodáci, Synoda), in one place: the loaders in
@@ -7,8 +8,6 @@ import { refuseRepeats, uploadSchema } from "@/lib/shared/schema";
 // site loads them. Whether a report's or a biography's links lead to staged uploads is the content tests' rule.
 
 const text = z.string().trim().min(1);
-/** An HTML text kept exactly as written (its whitespace is part of the page), with something in it. */
-const html = z.string().refine((value) => value.trim() !== "", "must not be empty");
 
 const parishCouncilSchema = z
   .strictObject({
@@ -23,7 +22,10 @@ const parishCouncilSchema = z
     }
   }) satisfies z.ZodType<ParishCouncil>;
 
-const councilMeetingSchema = z.strictObject({ date: z.iso.date(), html }) satisfies z.ZodType<CouncilMeeting>;
+const councilMeetingSchema = z.strictObject({
+  date: z.iso.date(),
+  html: htmlSchema,
+}) satisfies z.ZodType<CouncilMeeting>;
 
 export const parishCouncilFileSchema = z
   .strictObject({ council: parishCouncilSchema, meetings: z.array(councilMeetingSchema) })
@@ -45,7 +47,7 @@ const nativePriestSchema = z.strictObject({
   ordained: text.optional(),
   died: text.optional(),
   note: text.optional(),
-  html: html.optional(),
+  html: htmlSchema.optional(),
 }) satisfies z.ZodType<NativePriest>;
 
 export const nativePriestsFileSchema = z

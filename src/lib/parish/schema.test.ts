@@ -24,6 +24,12 @@ describe("parishCouncilFileSchema", () => {
     expect(problemPaths(parishCouncilFileSchema.safeParse(file))).toEqual(["council.email", "meetings.0.html"]);
   });
 
+  it("refuses a report with markup outside the allowed list", () => {
+    const file = copy(council);
+    file.meetings[0].html = "<p>Zápis.</p><script>alert(1)</script>";
+    expect(problemPaths(parishCouncilFileSchema.safeParse(file))).toEqual(["meetings.0.html"]);
+  });
+
   it("refuses a term that ends before it starts", () => {
     const file = copy(council);
     file.council.term = { from: "2028-11-01", to: "2023-11-01" };

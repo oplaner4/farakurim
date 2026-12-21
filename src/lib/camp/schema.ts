@@ -1,6 +1,7 @@
 import * as z from "zod";
 import type { CampQuote, NextCamp } from "@/content/types/camp";
 import { contactPersonSchema } from "@/lib/activities/schema";
+import { isAllowedHref } from "@/lib/shared/html";
 import { refuseRepeats, uploadSchema } from "@/lib/shared/schema";
 
 // The rules of the camp pages (Tábor), in one place: src/content/loaders/camp.ts checks src/content/camp.json with
@@ -22,7 +23,7 @@ const nextCampSchema = z
     start: z.iso.date().optional(),
     end: z.iso.date().optional(),
     applications: text,
-    href: text.optional(),
+    href: z.string().refine(isAllowedHref, "must be an https:// address or a site path").optional(),
   })
   .superRefine((next, ctx) => {
     if (Boolean(next.start) !== Boolean(next.end)) {

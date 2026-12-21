@@ -17,6 +17,12 @@ describe("campFileSchema", () => {
     expect(paths({ ...file, x: 1 })).toEqual(["team.members.0.bio", ""]);
   });
 
+  it("refuses a next camp link that is not https or a site path", () => {
+    const file = copy();
+    (file.next as { href?: string }).href = "javascript:alert(1)";
+    expect(paths(file)).toEqual(["next.href"]);
+  });
+
   it("refuses years out of newest-first order, and a year listed twice", () => {
     const file = copy();
     [file.years[0], file.years[1]] = [file.years[1], file.years[0]];
