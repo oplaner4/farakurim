@@ -61,15 +61,15 @@ maintainer. The pipeline turns it into a short review of a diff.
 The agent may change only the JSON files of one list, `CHANGE_FILES` (`scripts/lib/change-content/files.ts`): each
 file with its schema and the English name of what it holds (for the skill, the commit message and the PR body).
 
-| In scope                                                                                           | Holds                                             |
-| -------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `parish-council.json`, `native-priests.json`, `synod.json`                                         | the council and its meeting reports, the priests  |
-| `activities.json`, `groups.json`, `religious-education.json`                                       | the groups and their pages, religious education   |
-| `camp.json`, `nativity.json`                                                                       | the camp, the nativity exhibition                 |
-| `support.json`, `support-archive.json`                                                             | the support pages                                 |
-| `web-links.json`, `chronicle.json`                                                                 | Odkazy, the chronicle                             |
-| `schedule-exceptions.json`                                                                         | the schedule exceptions (through their command)   |
-| `petrklic.json` (`texts` and `editorial` only), `gallery.json` (the albums' titles and texts only) | what the uploaded-files rule below leaves to them |
+| In scope                                                                                 | Holds                                             |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `parish-council.json`, `native-priests.json`, `synod.json`                               | the council and its meeting reports, the priests  |
+| `activities.json`, `groups.json`, `religious-education.json`                             | the groups and their pages, religious education   |
+| `camp.json`, `nativity.json`                                                             | the camp, the nativity exhibition                 |
+| `support.json`, `support-archive.json`                                                   | the support pages                                 |
+| `web-links.json`, `chronicle.json`                                                       | Odkazy, the chronicle                             |
+| `schedule-exceptions.json`                                                               | the schedule exceptions (through their command)   |
+| `petrklic.json` (`texts` and `editorial` only), `gallery.json` (the albums' titles only) | what the uploaded-files rule below leaves to them |
 
 Never: `service-sheets.json`, `venues.json`, `news/`, any `.ts` file (the loaders, the types, the tests, `site.ts`,
 `masses.ts`), and anything outside `src/content/`. A test lists every `src/content/*.json` as in scope or as left

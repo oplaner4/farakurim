@@ -20,7 +20,8 @@ folder) live in `scripts/deploy.sh`, the private folder of the cron scripts in `
 
 GitHub creates scheduled runs hours late (4 to 8 hours seen), while a run started through the API
 (`workflow_dispatch`) gets a runner within seconds. So crons on the server start the scheduled workflows:
-`service-sheet.php` the service sheet, `events.php` the events mailbox, `content-change.php` the content change mailbox, `deploy.php` the refresh with `refresh=due`.
+`service-sheet.php` the service sheet, `events.php` the events mailbox, `content-change.php` the content change
+mailbox, `deploy.php` the refresh with `refresh=due`.
 Their schedules are set only in the hosting's administration and may change; nothing in the repository depends on
 them. The workflows have no GitHub schedule: when a cron fails (see the log below), its workflows do not run until its
 next run or until started by hand.

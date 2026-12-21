@@ -223,8 +223,8 @@ unread mail and:
    published;
 2. lets the agent run `parish-change-content` unattended ("Unattended run"). It copies a file of the list into its
    scratch folder (`pnpm change-content get`), edits the copy and puts it back (`pnpm change-content put`, run with
-   `--check` first, which lists what would change by JSON path). A schedule exception goes through `pnpm
-add-exception`. One mail may ask for several changes: they become one PR. It refuses what is out of scope, and asks
+   `--check` first, which lists what would change by JSON path). A schedule exception goes through
+   `pnpm add-exception`. One mail may ask for several changes: they become one PR. It refuses what is out of scope, and asks
    a **blocking question** when the request is clear but a fact is missing or two readings are possible;
 3. checks the JSON report against the change and applies it only if the guard below holds (`pnpm content-pr apply`),
    then commits it as the GitHub App's bot (no test or build: [`check.yml`](github-setup.md#checks-on-content-prs)
@@ -242,7 +242,7 @@ While accepted mail remains, the run starts the next one, up to 5 runs per start
 **What a mail may change:** the JSON files in `CHANGE_FILES` (`scripts/lib/change-content/files.ts`, with what each
 holds; a test keeps the skill in line with it): the parish council and its meeting reports, the native priests, the
 synod, the activities, groups and religious education pages, the camp, the nativity exhibition, the support pages,
-Odkazy, the chronicle, the schedule exceptions, the Petrklíč texts and editorial board, and the titles and texts of the
+Odkazy, the chronicle, the schedule exceptions, the Petrklíč texts and editorial board, and the titles of the
 gallery's albums. A test lists every `src/content/*.json` as in scope or left out, so a new file fails it until someone
 decides.
 
