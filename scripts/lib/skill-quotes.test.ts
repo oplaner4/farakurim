@@ -84,10 +84,27 @@ const resultQuotes: { quote: string; skills: string[]; lines: () => string[] }[]
       "parish-correct-event/SKILL.md",
       "parish-cancel-event/SKILL.md",
       "parish-correct-service-sheet/SKILL.md",
+      "parish-change-content/SKILL.md",
       "../content-pr/comment-run.md",
     ],
     lines: () => replaceLines({ record: event, changed: ["start"] }, true),
   },
+  // pnpm change-content's result lines and refusals, from its source.
+  ...[
+    "Copied <file> to <path>",
+    "Updated <file>",
+    "<file> is not a file a change may touch",
+    "<file> is not valid",
+    "<file> is refused: ",
+    "it changes the Petrklíč issues, which a change mail may not (parish-correct-petrklic)",
+    "it changes the gallery beyond the albums' titles",
+    "Nothing changed in <file>",
+    "links …, which the site does not link yet",
+  ].map((quote) => ({
+    quote,
+    skills: ["parish-change-content/SKILL.md"],
+    lines: () => source.split("\n").map((line) => line.replace(/\$\{[^}]+\}/g, "…")),
+  })),
 ];
 
 describe("the script lines the skills quote", () => {

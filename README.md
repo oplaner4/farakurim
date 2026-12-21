@@ -166,6 +166,7 @@ Content lives in `src/content/` and is added with the Claude Code project skills
 | `parish-create-album`          | A Zonerama album (its zip downloaded or given)                                                |
 | `parish-create-petrklic`       | A Petrklíč newsletter PDF                                                                     |
 | `parish-correct-petrklic`      | A corrected Petrklíč PDF or issue record                                                      |
+| `parish-change-content`        | A changed text of another page (parish council, links, camp, …), not a file                   |
 
 Each finishes with `parish-publish-content`, which commits and releases with `parish-release`.
 

@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ROOT } from "../content-files";
@@ -25,6 +25,20 @@ describe("CHANGE_FILES", () => {
   it("changes the schedule exceptions through its command only", () => {
     expect(CHANGE_FILES["schedule-exceptions.json"]?.command).toBe("pnpm add-exception");
     expect(Object.values(CHANGE_FILES).filter((f) => f.command)).toHaveLength(1);
+  });
+});
+
+describe("the parish-change-content skill", () => {
+  const skill = readFileSync(join(ROOT, ".claude/skills/parish-change-content/SKILL.md"), "utf8");
+  /** The files of its table of files in scope: the rows that start with a file name. */
+  const tabled = [...skill.matchAll(/^\| `([\w-]+\.json)`/gm)].map((m) => m[1]);
+
+  it("names every file in scope in its table, and only those", () => {
+    expect([...tabled].sort()).toEqual(Object.keys(CHANGE_FILES).sort());
+  });
+
+  it("lists no left-out file as changeable", () => {
+    expect(tabled.filter((file) => LEFT_OUT.includes(file))).toEqual([]);
   });
 });
 
