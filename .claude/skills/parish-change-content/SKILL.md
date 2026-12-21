@@ -238,7 +238,7 @@ The report is the JSON file the prompt names (`report.json`), English with site 
 | `ignoredAttachments` | one line per extension in `ignored.txt` and per attachment not used, never its file name            |
 
 - **Matching:** the workflow refuses a change whose changed files and the report's `file`s differ: every file `put`
-  changed has an entry, and every entry's file was changed.
+  changed has an entry, and every entry's file was changed. The check tells you first (`changes: …`).
 - **A question:** `blocking` is `true` when its answer changes what is published, else `false` (a note); `where`
   says what it is about; `proposal` is optional. Write no `id` or `status`: the script numbers the questions and opens
   them.

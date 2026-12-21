@@ -245,7 +245,7 @@ jobs:
             comment run (its "Comment run" section). The input is ${{ runner.temp }}/fix (comment.md, report.json,
             check.md when present). Correct the PR's report ${{ runner.temp }}/fix/report.json in place and write the
             fix result to ${{ runner.temp }}/fix/fix.json, then run
-            `pnpm content-pr check --kind ${{ steps.next.outputs.kind }} --fix ${{ runner.temp }}/fix/fix.json --original ${{ runner.temp }}/run/original-report.json ${{ runner.temp }}/fix/report.json`
+            `pnpm content-pr check --kind ${{ steps.next.outputs.kind }} --fix ${{ runner.temp }}/fix/fix.json --original ${{ runner.temp }}/run/original-report.json ${{ steps.next.outputs.kind == 'change' && '--base origin/main ' || '' }}${{ runner.temp }}/fix/report.json`
             until it passes. The scratchpad is ${{ runner.temp }}/fix. Don't read README.md, docs/ or design/.
 
       # What `publish` needs, never the comment: the report and the fix result, the change to src/content/ against the

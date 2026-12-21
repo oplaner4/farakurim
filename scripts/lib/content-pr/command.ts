@@ -11,20 +11,20 @@ import { appendStepOutputs } from "../step-outputs";
 import { applyReport, type ApplyInput, type ApplyIo } from "./apply";
 import { pullBody } from "./body";
 import { branchOutputs, chooseBranch } from "./branch";
-import { mergeBase } from "./changes";
+import { changeProblem, contentChanges, mergeBase } from "./changes";
 import { commitlintIssues, fixMessageIssues } from "./commit-messages";
 import { commentFromEnv, commentWriter, isStaged, type CommentWriter } from "./newer-week";
 import { checkoutEventTitle, publishedContent } from "./published";
 import { renderReport } from "./render";
 import { checkFixReport } from "./fix-report";
 import { readFix, readReport, summaryReport, type ReportInput } from "./report-files";
-import { parseReport, ReportError } from "./report-schema";
+import { parseReport, ReportError, type Report } from "./report-schema";
 import { storedReportOf } from "./stored";
 import { runStateFromEnv, summarize } from "./summary";
 
 const USAGE = `Usage: pnpm content-pr check --kind <sheet|events|change>
                              [--run [--previous <report.json> | --known <known.json> --corrections <words.json>]]
-                             [--fix <fix.json> --original <report.json>] <report.json>
+                             [--fix <fix.json> --original <report.json>] [--base <ref>] <report.json>
        pnpm content-pr stored --pr <n>
        pnpm content-pr branch --kind <sheet|events|change> [--date <date>] --outputs <file>
        pnpm content-pr apply --kind <sheet|events|change> --base <ref> --out <dir> [--outputs <file>]
@@ -35,7 +35,7 @@ const USAGE = `Usage: pnpm content-pr check --kind <sheet|events|change>
        pnpm content-pr newer-week`;
 
 export type Command =
-  | ({ action: "check" } & ReportInput)
+  | ({ action: "check"; base?: string } & ReportInput)
   | { action: "stored"; pr: number }
   | { action: "branch"; kind: Kind; date: string; outputs: string }
   | ({ action: "apply"; outputs?: string } & ApplyInput)
@@ -66,6 +66,17 @@ function reportOptionsProblem(
   }
   if (values.fix !== undefined && run) return "--fix does not take --run";
   if ((values.fix === undefined) !== (values.original === undefined)) return "--fix and --original go together";
+  return undefined;
+}
+
+/**
+ * What is wrong with `check`'s --base, if anything: it names where a change report's files are checked from, so it
+ * takes a change run or fix, and a change fix needs it (its PR's change starts at the merge base, not at HEAD).
+ */
+function checkBaseProblem({ kind, run, fix }: ReportInput, base: string | undefined): string | undefined {
+  if (base !== undefined && kind !== "change") return "--base takes --kind change";
+  if (base !== undefined && !run && fix === undefined) return "--base takes --run or --fix";
+  if (kind === "change" && fix !== undefined && base === undefined) return "--fix with --kind change needs --base";
   return undefined;
 }
 
@@ -108,9 +119,13 @@ export function parseCommand(args: string[]): Command {
   };
   switch (action) {
     case "check": {
-      const { values, positionals } = parseCommandLine(rest, REPORT_OPTIONS, USAGE);
+      const options = { ...REPORT_OPTIONS, base: { type: "string" } } as const;
+      const { values, positionals } = parseCommandLine(rest, options, USAGE);
       takes(positionals, "the report");
-      return { action, ...reportInput(values, positionals[0]) };
+      const input = reportInput(values, positionals[0]);
+      const problem = checkBaseProblem(input, values.base);
+      if (problem) throw new Error(`${problem}\n${USAGE}`);
+      return { action, ...input, ...(values.base !== undefined && { base: needs(values.base, "base") }) };
     }
     case "newer-week": {
       const { positionals } = parseCommandLine(rest, {}, USAGE);
@@ -212,15 +227,28 @@ async function branch({ kind, date, outputs }: Extract<Command, { action: "branc
 }
 
 /**
+ * The issue of a change run's or fix's report whose files are not the files the whole change touches (as `apply`
+ * judges it: the working tree against the merge base of HEAD and `base`, HEAD by default), none for another report.
+ */
+function changeFilesIssues(command: Extract<Command, { action: "check" }>, report: Report, cwd: string): string[] {
+  if (report.kind !== "change" || (!command.run && command.fix === undefined)) return [];
+  const changes = contentChanges(cwd, "change", mergeBase(cwd, command.base ?? "HEAD"));
+  const problem = changeProblem(report, changes);
+  return problem ? [`changes: ${problem}`] : [];
+}
+
+/**
  * Reads the report as `apply` does and says it is valid; with a fix result, checks the report against the original
- * one and the agent's fix message (`fixMessageIssues`), so the agent corrects a refused message in its own run.
+ * one and the agent's fix message (`fixMessageIssues`), so the agent corrects a refused message in its own run; a
+ * change run's or fix's report files are checked against the whole change, as `apply` checks them.
  */
 async function check(command: Extract<Command, { action: "check" }>, io: Io): Promise<void> {
   const report = readReport(withStageResult(command, io.env))(io.cwd);
   const fix = readFix(command.fix);
   if (command.original !== undefined) checkFixReport(io.cwd, report, command.original);
-  const issues = fix ? await fixMessageIssues(fix.fixMessage, io.lint) : [];
-  if (issues.length) throw new ReportError(issues.map((issue) => `fixMessage: ${issue}`));
+  const issues = changeFilesIssues(command, report, io.cwd);
+  if (fix) issues.push(...(await fixMessageIssues(fix.fixMessage, io.lint)).map((issue) => `fixMessage: ${issue}`));
+  if (issues.length) throw new ReportError(issues);
   io.print("The report is valid.");
 }
 
@@ -242,7 +270,8 @@ function body(command: Extract<Command, { action: "body" }>, io: Io): void {
 
 /**
  * Runs the command. `check` reads the report as `apply` does (with `fix`, checked against the original report and the
- * working tree's change against HEAD, and the fix message checked) and says it is valid. `stored` prints the PR's newest
+ * working tree's change against HEAD, and the fix message checked; a change run's or fix's files against the whole
+ * change from the merge base with `base`) and says it is valid. `stored` prints the PR's newest
  * stored report artifact as `<runId> <name>` (nothing without one). `branch` chooses the branch of a mail run
  * (`chooseBranch`), writes it to the step outputs file `outputs` and prints it. `apply` reads the report (a sheet run's merged
  * into the previous one), checks a fix result's outcome against the patch, applies the patch (only content files of

@@ -26,7 +26,9 @@
 // comment fix's result (fix.json) beside the full report, and `--original` the PR's report the fix corrected in place: the corrected one may differ from it only where a fix may change it (an open question resolved
 // with its answer; the origin of an event whose record the working tree changes against HEAD), else each difference
 // is an issue. The fix result's `fixMessage` must be one line starting with `fix(content): ` that commitlint accepts
-// (each refused rule is an issue), so the agent corrects it in its run.
+// (each refused rule is an issue), so the agent corrects it in its run. A change run's or fix's report `file`s must be
+// the files the whole change touches, as `apply` checks them (the working tree against the merge base with `--base`,
+// HEAD by default for a run), so the agent fixes a mismatch in its run (`changes: <problem>`).
 //
 // `stored` prints `<runId> <name>` of the PR's newest stored report artifact (`content-report-<sha>` of the newest
 // commit that has one, trusted and live), or nothing; it reads the GitHub API with GH_TOKEN for GITHUB_REPOSITORY.
@@ -60,7 +62,7 @@
 //
 // Usage: pnpm content-pr check --kind <sheet|events|change>
 //                              [--run [--previous <report.json> | --known <known.json> --corrections <words.json>]]
-//                              [--fix <fix.json> --original <report.json>] <report.json>
+//                              [--fix <fix.json> --original <report.json>] [--base <ref>] <report.json>
 //        pnpm --silent content-pr stored --pr <n>
 //        pnpm --silent content-pr branch --kind <sheet|events|change> [--date <date>] --outputs <file>
 //        pnpm --silent content-pr apply --kind <sheet|events|change> --base <ref> --out <dir> [--outputs <file>]
@@ -82,7 +84,8 @@
 //          --fix       check, apply: a comment fix's result file; body: the body of a comment fix
 //          --original  check, apply: the PR's report the comment fix corrected (with --fix)
 //          --base      the ref whose merge base with HEAD the PR's facts are checked against, and the body's content
-//                      compared with (origin/main)
+//                      compared with (origin/main); check: a change report's files (with --kind change and --run,
+//                      HEAD by default, or --fix, required)
 //          --out       the folder `apply` writes the final report.json to
 //          --outputs   the step outputs file (GITHUB_OUTPUT) `branch` and `apply` write their result to
 //          --date      the mail's date, which a new branch is named after

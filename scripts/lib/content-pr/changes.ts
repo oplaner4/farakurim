@@ -130,7 +130,7 @@ function eventsProblem(report: EventsReport, changes: ContentChanges): string | 
 }
 
 /** Why the change report's files are not exactly the files the change touches, if they are not. */
-function changeProblem(report: ChangeReport, changes: ContentChanges): string | undefined {
+export function changeProblem(report: ChangeReport, changes: ContentChanges): string | undefined {
   if (changes.kind !== "change") return undefined;
   const given = new Set(report.changes.map((entry) => entry.file));
   const missing = changes.files.find((file) => !given.has(file));

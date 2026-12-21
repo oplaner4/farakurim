@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import type { Artifact, GitHubReader } from "../content-release/sources";
 import { freshTempDir, testGit } from "../test-helpers/files";
 import {
+  changeEntry,
+  changeReport,
   fixResult,
   reportQuestion,
   reportWeek,
@@ -46,6 +48,16 @@ describe("parseCommand", () => {
       run: false,
       fix: "f.json",
       original: "o.json",
+    });
+    const changeFix = ["--fix", "f.json", "--original", "o.json", "--base", "origin/main", "r.json"];
+    expect(parseCommand(["check", "--kind", "change", ...changeFix])).toEqual({
+      action: "check",
+      kind: "change",
+      report: "r.json",
+      run: false,
+      fix: "f.json",
+      original: "o.json",
+      base: "origin/main",
     });
     expect(parseCommand(["stored", "--pr", "12"])).toEqual({ action: "stored", pr: 12 });
     expect(parseCommand(["newer-week"])).toEqual({ action: "newer-week" });
@@ -143,6 +155,15 @@ describe("parseCommand", () => {
     expect(() => parseCommand(["check", "--kind", "sheet", "--fix", "f.json", "r.json"])).toThrow(
       "--fix and --original go together",
     );
+    expect(() => parseCommand(["check", "--kind", "sheet", "--base", "main", "r.json"])).toThrow(
+      "--base takes --kind change",
+    );
+    expect(() => parseCommand(["check", "--kind", "change", "--base", "main", "r.json"])).toThrow(
+      "--base takes --run or --fix",
+    );
+    expect(() =>
+      parseCommand(["check", "--kind", "change", "--fix", "f.json", "--original", "o.json", "r.json"]),
+    ).toThrow("--fix with --kind change needs --base");
     expect(() => parseCommand(["check", "--kind", "sheet", "--original", "o.json", "r.json"])).toThrow(
       "--fix and --original go together",
     );
@@ -236,6 +257,63 @@ describe("execute", () => {
         "fixMessage: must be one line",
         "fixMessage: subject-full-stop: no full stop",
       ].join("\n"),
+    );
+  });
+
+  /** A repo whose main holds src/content/camp.json and web-links.json. */
+  function changeRepo() {
+    const content = join(repo(), "src/content");
+    mkdirSync(content, { recursive: true });
+    writeFileSync(join(content, "camp.json"), '{"a":1}\n');
+    writeFileSync(join(content, "web-links.json"), "[]\n");
+    testGit(repo(), "init", "-q", "-b", "main");
+    testGit(repo(), "add", "-A");
+    testGit(repo(), "commit", "-q", "-m", "main");
+    return content;
+  }
+
+  it("checks a change run's report files against the working tree's change, new files included", async () => {
+    const content = changeRepo();
+    writeFileSync(join(content, "camp.json"), '{"a":2}\n');
+    const check = { action: "check", kind: "change", run: true } as const;
+    const agent = (...files: string[]) => {
+      const { kind: _, ...report } = changeReport(files.map((file) => changeEntry(file, "Termín")));
+      return json("agent.json", report);
+    };
+    expect((await run({ ...check, report: agent("camp.json") })).out).toEqual(["The report is valid."]);
+    await expect(run({ ...check, report: agent() })).rejects.toThrow(
+      "changes: the change touches camp.json, which the report does not give",
+    );
+    await expect(run({ ...check, report: agent("camp.json", "web-links.json") })).rejects.toThrow(
+      "changes: the report gives a change in web-links.json, which the change does not touch",
+    );
+    writeFileSync(join(content, "new.json"), "{}\n");
+    await expect(run({ ...check, report: agent("camp.json") })).rejects.toThrow(
+      "changes: the change touches new.json, which the report does not give",
+    );
+    // A stored report is checked by its schema alone.
+    const stored = json("stored.json", changeReport([]));
+    expect((await run({ action: "check", kind: "change", run: false, report: stored })).out).toEqual([
+      "The report is valid.",
+    ]);
+  });
+
+  it("checks a change fix's report files against the whole PR's change from its merge base", async () => {
+    const content = changeRepo();
+    testGit(repo(), "checkout", "-q", "-b", "content-change/2026-12-20");
+    writeFileSync(join(content, "camp.json"), '{"a":2}\n');
+    testGit(repo(), "commit", "-q", "-am", "pr");
+    writeFileSync(join(content, "web-links.json"), '["x"]\n');
+    const original = json("original.json", changeReport([changeEntry("camp.json", "Termín")]));
+    const fix = json("fix.json", fixResult("changed"));
+    const check = { action: "check", kind: "change", run: false, fix, original, base: "main" } as const;
+    const both = json(
+      "both.json",
+      changeReport([changeEntry("camp.json", "Termín"), changeEntry("web-links.json", "Odkaz")]),
+    );
+    expect((await run({ ...check, report: both })).out).toEqual(["The report is valid."]);
+    await expect(run({ ...check, report: original })).rejects.toThrow(
+      "changes: the change touches web-links.json, which the report does not give",
     );
   });
 
