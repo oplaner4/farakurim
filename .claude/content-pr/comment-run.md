@@ -68,13 +68,13 @@ strict: an unknown field is an error).
 - **`report.json`**: the PR's full report (the input file), corrected **in place**. Change only what the table allows;
   every other field, entry and question stays exactly as it is, and the check refuses any other difference:
 
-  | Where              | May change                                                                              | Stays as it is                                                                                  |
-  | ------------------ | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-  | a question         | an `open` one the comment answers: `"status": "resolved"` and the answer in `answer`    | `id`, `blocking`, `where`, `text`, `proposal`, a `resolved` one; none added or removed          |
-  | an event (events)  | only when this run changed its record: `origin`                                         | `outcome`, a refused event's `title`, the events and their order                                |
-  | a week (sheet)     | nothing                                                                                 | `validFrom`, `validTo`, `outcome`, `senderNote`, the weeks                                      |
-  | a change (changes) | `where`, `summary`, `origin`; an entry added or removed with the files this run changed | an entry's questions, in order (a removed entry may hold none); `refused`, `ignoredAttachments` |
-  | the report         | nothing but its questions, as above                                                     | `kind`, `droppedAttachments`                                                                    |
+  | Where              | May change                                                                                                           | Stays as it is                                                                                  |
+  | ------------------ | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+  | a question         | an `open` one the comment answers: `"status": "resolved"` and the answer in `answer`                                 | `id`, `blocking`, `where`, `text`, `proposal`, a `resolved` one; none added or removed          |
+  | an event (events)  | only when this run changed its record: `origin`                                                                      | `outcome`, a refused event's `title`, the events and their order                                |
+  | a week (sheet)     | nothing                                                                                                              | `validFrom`, `validTo`, `outcome`, `senderNote`, the weeks                                      |
+  | a change (changes) | `file` (one of the files this run changed), `where`, `summary`, `origin`; an entry added or removed with those files | an entry's questions, in order (a removed entry may hold none); `refused`, `ignoredAttachments` |
+  | the report         | nothing but its questions, as above                                                                                  | `kind`; per kind `droppedAttachments` (events), `refused` and `ignoredAttachments` (changes)    |
 
   The script derives the PR's draft state from the open blocking questions and names its commit, so a doubt the
   comment leaves open goes in the reply, never in a new question.

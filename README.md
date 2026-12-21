@@ -106,17 +106,19 @@ they show the build's verse. The "Zdroj: www.vira.cz" link is vira.cz's conditio
 Content tooling, used by the content skills (see [Content](#content)); each command's usage and options are in the
 header of its `scripts/<command>.ts`:
 
-| Command              | What it does                                           |
-| -------------------- | ------------------------------------------------------ |
-| `pnpm stage-content` | Stage the files of an event, service sheet or Petrklíč |
-| `pnpm add-event`     | Add an event                                           |
-| `pnpm replace-event` | Correct an event                                       |
-| `pnpm pin-event`     | Pin or unpin the "Doporučujeme" event                  |
-| `pnpm event-poster`  | Choose or remove an event's poster                     |
-| `pnpm calendar-sync` | Bring the Události and Bohoslužby calendars in line    |
-| `pnpm replace-sheet` | Correct a service sheet                                |
-| `pnpm add-exception` | Add or remove a schedule exception                     |
-| `pnpm add-album`     | Add a Zonerama album to the Fotogalerie                |
+| Command               | What it does                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------- |
+| `pnpm stage-content`  | Stage the files of an event, service sheet or Petrklíč                                |
+| `pnpm add-event`      | Add an event                                                                          |
+| `pnpm replace-event`  | Correct an event                                                                      |
+| `pnpm pin-event`      | Pin or unpin the "Doporučujeme" event                                                 |
+| `pnpm event-poster`   | Choose or remove an event's poster                                                    |
+| `pnpm calendar-sync`  | Bring the Události and Bohoslužby calendars in line                                   |
+| `pnpm replace-sheet`  | Correct a service sheet                                                               |
+| `pnpm add-exception`  | Add or remove a schedule exception                                                    |
+| `pnpm add-album`      | Add a Zonerama album to the Fotogalerie                                               |
+| `pnpm change-content` | Copy a content file out (`get`) and put its edited copy back (`put`, after the guard) |
+| `pnpm change-mail`    | Read the content change mailbox (the workflow only)                                   |
 
 Before you commit, run the full check and compare the change with the mockups: see
 [docs/conventions.md](docs/conventions.md), which also holds the language, stack, static-export and commit conventions.
@@ -178,6 +180,12 @@ New events can arrive by e-mail too: an accepted sender mails a poster (or a sub
 events mailbox, and a workflow opens one pull request per mail with its new events, which the maintainer
 reviews and merges. Corrections are refused there and made with the skills. Setup and use:
 [docs/content-pipelines.md](docs/content-pipelines.md#events-by-e-mail).
+
+Changes to the other texts (the parish council, the groups, the camp, the links, …) can arrive by e-mail as well: an
+accepted sender writes what should change to the content change mailbox, and a workflow opens one pull request per mail
+with the change, which the maintainer reviews and merges. Attachments are only read, never published, and events,
+service sheets, venues, Petrklíč issues, files and the TypeScript data are refused. Setup and use:
+[docs/content-pipelines.md](docs/content-pipelines.md#content-changes-by-e-mail).
 
 Uploaded files (posters, PDFs, photos) are not in git: they are staged in the git-ignored folder `UPLOADS_PATH` names
 (`src/lib/shared/uploads.ts`, e.g. `/uploads/`), which mirrors the one on the server, and linked root-relative;

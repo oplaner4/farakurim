@@ -1,6 +1,6 @@
 # Content changes by e-mail: design
 
-Status: draft, checked against the code on 2026-12-21 (the conversion of the hand-edited content to JSON it waited
+Status: implemented (2026-12-21) (the conversion of the hand-edited content to JSON it waited
 for is done: `2026-12-20-hand-edited-content-json-design.md`). A change to the site's texts e-mailed to a new mailbox
 becomes a `content-change/*` PR; the maintainer's squash merge releases it through the content release. Plan:
 `docs/superpowers/plans/2026-12-21-content-changes-email-pipeline.md`.

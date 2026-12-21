@@ -11,7 +11,7 @@ folder) live in `scripts/deploy.sh`, the private folder of the cron scripts in `
 - **A web server serving static files** from the web root, honouring `.htaccess` (the 404 page, caching, redirects).
 - **PHP 8 with the curl extension**: `public/biblicky-citat.php` on the web, and the cron scripts.
 - **IMAP mailboxes** for the content workflows that read e-mail ([content-pipelines.md](content-pipelines.md#service-sheet-by-e-mail)):
-  the service sheet mailbox and the events mailbox.
+  the service sheet, events and content change mailboxes.
 - **Crons that each run the scripts of their own folder on a schedule**, outside the web root, with outbound HTTPS
   to api.github.com.
 - **A private folder the web does not serve** that the cron scripts can read, for the GitHub token.
@@ -20,7 +20,7 @@ folder) live in `scripts/deploy.sh`, the private folder of the cron scripts in `
 
 GitHub creates scheduled runs hours late (4 to 8 hours seen), while a run started through the API
 (`workflow_dispatch`) gets a runner within seconds. So crons on the server start the scheduled workflows:
-`service-sheet.php` the service sheet, `events.php` the events mailbox, `deploy.php` the refresh with `refresh=due`.
+`service-sheet.php` the service sheet, `events.php` the events mailbox, `content-change.php` the content change mailbox, `deploy.php` the refresh with `refresh=due`.
 Their schedules are set only in the hosting's administration and may change; nothing in the repository depends on
 them. The workflows have no GitHub schedule: when a cron fails (see the log below), its workflows do not run until its
 next run or until started by hand.

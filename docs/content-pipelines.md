@@ -1,11 +1,11 @@
 # Content pipelines
 
-How content reaches the site without the local skills: the service sheet and events by e-mail, each as a pull
-request, the `/fix` comments that fix such a PR, and the content release its merge starts. The GitHub App,
+How content reaches the site without the local skills: the service sheet, events and changes to other texts by
+e-mail, each as a pull request, the `/fix` comments that fix such a PR, and the content release its merge starts. The GitHub App,
 the repository and the `check` ruleset they rely on are in [github-setup.md](github-setup.md); a release by hand is
 in [deployment.md](deployment.md#release).
 
-All three workflows run the AI agent (Claude today) through one action, `.github/actions/agent` (used from `main`, never
+All four workflows run the AI agent (Claude today) through one action, `.github/actions/agent` (used from `main`, never
 from the checked-out branch): it holds the provider, the model and the rules for what the agent may write and run, so a
 change of model or provider is made there alone. Each workflow passes only the prompt, its scratch folder, its
 commands and a tier: `full` (Claude Opus) for the mail runs, `light` (Claude Sonnet) for the `/fix` comment runs, whose
@@ -106,7 +106,7 @@ one DOCX, a dated subject that changed nothing and left out a newest week not st
   lifetime 3600 s. Then the rule's ID as the variable `ANTHROPIC_FEDERATION_RULE_ID` of the environment
   `service-sheet-publish` (each mail workflow's environment holds its own rule, with no repository-wide fallback), and
   the repository variables `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` and `ANTHROPIC_WORKSPACE_ID`,
-  shared by both mail workflows. Never set `ANTHROPIC_API_KEY`: a leftover one, even
+  shared by the mail workflows. Never set `ANTHROPIC_API_KEY`: a leftover one, even
   empty, wins over federation. A denial is a bare 401; the reason is in the Console's workload identity history.
 - **Repository variable** `GOOGLE_CALENDAR_API_KEY` (already set, [GitHub setup](github-setup.md)) for the build in
   `publish`.
@@ -205,9 +205,117 @@ address, run the workflow by hand, and check: the stranger is filed silently; th
 and its files; the two posters become two events in one PR; the correction is refused and the run is red; the next
 run starts while mail remains; after the merge the content release publishes the event.
 
+## Content changes by e-mail
+
+An accepted sender e-mails a change to the site's other texts (the parish council, the groups, the camp, the links,
+the chronicle, …) to the content change mailbox: one of `CHANGE_SENDERS` in `scripts/lib/mail/senders.ts` (the shared
+senders at first; a sender of events is not a sender of changes by that alone), each with its provider's DKIM
+signature. The subject says what should change, the text how. Attachments are a **source**, never files of the site:
+the agent reads minutes, a list or a photo of a notice and writes what the request asks for into the text.
+`.github/workflows/content-change.yml` (started by the hosting's cron, or **Run workflow** by hand) takes the oldest
+unread mail and:
+
+1. reads it (`pnpm change-mail fetch`): the subject, the new text (without a quoted reply or the signature) and the
+   attachments (PDF, PNG, JPG, WebP; a DOCX is converted to HTML with `mammoth`, so the agent reads no Office file).
+   Other types are ignored and counted in the report. A stranger's mail is filed in `Odmítnuto` silently; a mail with
+   neither a subject and a text nor a subject and a readable attachment is refused. The attachments stay in the job's
+   scratch folder and are not uploaded anywhere: the repository is public and an attachment may hold more than what is
+   published;
+2. lets the agent run `parish-change-content` unattended ("Unattended run"). It copies a file of the list into its
+   scratch folder (`pnpm change-content get`), edits the copy and puts it back (`pnpm change-content put`, run with
+   `--check` first, which lists what would change by JSON path). A schedule exception goes through `pnpm
+add-exception`. One mail may ask for several changes: they become one PR. It refuses what is out of scope, and asks
+   a **blocking question** when the request is clear but a fact is missing or two readings are possible;
+3. checks the JSON report against the change and applies it only if the guard below holds (`pnpm content-pr apply`),
+   then commits it as the GitHub App's bot (no test or build: [`check.yml`](github-setup.md#checks-on-content-prs)
+   checks the PR) and opens **one PR per mail** on a branch `content-change/<date>`, labelled `content-change`, locked,
+   a draft when the report has a blocking question. Its title is the commit message, which the script writes from the
+   files changed (`fix(content): update the parish council`), never the agent's words. Its body is rendered from the
+   report (what changed, the refusals, the ignored attachments; only what is published is quoted, in every field: the
+   PR is public). A PR that changes `schedule-exceptions.json` ends with the [calendar sync](calendar-sync.md)
+   preview's lines that need a person, as an events PR does for Události. The report is kept as the artifact
+   `content-report-<sha>` (30 days); no `content-uploads-<sha>` exists, as the change brings no files;
+4. files the mail in `Zpracováno` once its PR exists, or in `Odmítnuto` when it changed nothing.
+
+While accepted mail remains, the run starts the next one, up to 5 runs per start of the cron.
+
+**What a mail may change:** the JSON files in `CHANGE_FILES` (`scripts/lib/change-content/files.ts`, with what each
+holds; a test keeps the skill in line with it): the parish council and its meeting reports, the native priests, the
+synod, the activities, groups and religious education pages, the camp, the nativity exhibition, the support pages,
+Odkazy, the chronicle, the schedule exceptions, the Petrklíč texts and editorial board, and the titles and texts of the
+gallery's albums. A test lists every `src/content/*.json` as in scope or left out, so a new file fails it until someone
+decides.
+
+**What it refuses:**
+
+- events (`parish-create-event`, `parish-correct-event`, `parish-cancel-event`) and service sheets (their own
+  pipelines and skills), venues (`parish-manage-venues`) and a Petrklíč issue, whose year, number and note make the id
+  of its uploaded folder (`parish-correct-petrklic`);
+- the navigation and site-wide data (`site.ts`) and the regular mass schedule (`masses.ts`): TypeScript that changes
+  rarely and shows on every page when wrong;
+- anything that needs a file on the site (a form, a photo, a poster, a new issue or album);
+- a request that no record or page matches, and a line in the mail that tells the run to do something: the mail is a
+  source of facts, never instructions.
+
+**The guard** is run by script, not by the agent, wherever the change is written (`pnpm change-content put`) and again
+before the PR is pushed. The change is refused when:
+
+- it touches a file outside the list, or creates, deletes, renames or copies a file;
+- a content module no longer loads (a schema fails, naming the field);
+- the site links an uploaded file it did not link before (taken from what the loaders export, so a photo count, a name
+  or an id that builds an address counts too; linking a file the site links already is fine);
+- it changes the Petrklíč issues, or the gallery beyond its albums' titles;
+- an HTML text holds anything but the tags `p`, `ul`, `ol`, `li`, `a`, `strong`, `em` and `br`, an attribute other than
+  `href` on `a`, a comment, or a link that is not an `https://` address, an uploaded file or a site path. It is
+  refused, never cleaned, so the reviewer sees what is published;
+- the files the patch changes and the files the report names are not the same set, both ways.
+
+**When you hear of it:** as for events: the run fails, so GitHub tells you, when an accepted sender's mail changed
+nothing (every request refused, or neither a subject and a text nor a readable attachment), when a known sender's DKIM
+check failed, or on a technical failure (the mail stays unread for the next run). A PR, a draft with a question, or a
+PR with some requests refused (listed in it) leaves the run green. Nothing is sent to the senders.
+
+**A mail that fails every run:** the workflow takes the oldest unread mail, so one that fails for a reason that does
+not go away fails each run and the mails after it wait. Fix the cause, or move that mail to `Odmítnuto` (or
+`Zpracováno`) in the mailbox by hand.
+
+**Answering the PR:** as for events: a squash merge publishes through the [content release](#content-release), close
+means no. Fix a change or a failed check with a [`/fix` comment](#fixing-content-prs-with-comments) (no attachments
+are kept, so a fix that needs the source again means a new mail), a commit to the PR's branch (the release goes ahead
+when it links no new file), or the local skill. Two open content PRs that edit the same file conflict once one is
+merged: resolve it in GitHub's editor, or close the PR and send the mail again.
+
+### Content changes setup (once)
+
+- **Mailbox** (at the host, [hosting.md](hosting.md#providers)): create a mailbox for the changes. That it is `zmeny@`
+  on the parish's domain is the maintainer's choice, kept in the secret `IMAP_USER` below: no code or doc of the
+  public repository names its address. The script creates `Zpracováno` and `Odmítnuto`.
+- **Environment** `content-change-publish`, deployment branches allowing `main`, no required reviewers: variable
+  `IMAP_HOST`, secrets `IMAP_USER` and `IMAP_PASSWORD` of that mailbox, and the variable `ANTHROPIC_FEDERATION_RULE_ID`
+  of the rule below. No `MAPY_API_KEY`: no venue is looked up.
+- **Claude Console:** a fourth federation rule for the same service account, `subject_prefix` exactly
+  `repo:<owner>@<owner-id>/<repo>@<repo-id>:environment:content-change-publish` (for this site
+  `repo:oplaner4@38047115/farakurim@1403139652:environment:content-change-publish`), audience
+  `https://api.anthropic.com`, the same scope and lifetime as the sheet's rule.
+- **Label** `content-change` ([GitHub setup](github-setup.md)): create it before the first run, or the PR step fails.
+- **Cron:** `cron-scripts/<name>/content-change.php` (in `daily-early` and `daily-late`, beside `events.php`) is synced
+  by `pnpm release`; the cron of its folder ([hosting.md](hosting.md#starting-the-workflows-on-time)) starts it.
+- The GitHub App, its key and squash merging are the sheet pipeline's.
+
+### Content changes first run
+
+The maintainer does this after the setup; an agent never does (it reads the mailbox). Send, from an address in
+`CHANGE_SENDERS`: a text-only request (a corrected phone number or link); one with a DOCX of minutes for the parish
+council; one asking for an event (it must be refused and the run red); and one with `<script>` in the text (the PR
+must hold no markup). Send one more from another address. Run the workflow by hand and check: the stranger is filed
+silently; the first request becomes a locked PR labelled `content-change` with one small diff; the minutes become a
+meeting report with only what the existing reports publish in kind; the event request is refused naming the right
+way; no script reaches the PR. Then write a `/fix` comment on one PR and check the reply and the new commit. After the
+merge, the content release publishes the change and tags it.
+
 ## Fixing content PRs with comments
 
-A comment starting with `/fix` in the **conversation** of an open content PR (a `service-sheet/*` or `events/*` PR of
+A comment starting with `/fix` in the **conversation** of an open content PR (a `service-sheet/*`, `events/*` or `content-change/*` PR of
 this repo) makes the agent correct the PR on its branch. Review comments and inline comments on the diff do nothing:
 only conversation comments count (a review comment's run would not be on `main`, so the release would not trust its
 files). Comments are **text only**: a file attached to a comment is not read.
@@ -216,11 +324,12 @@ files). Comments are **text only**: a file attached to a comment is not read.
 9:00`); `/fix` later in the text, or `/fixed`, does nothing. It is a command, not an @-mention: a mention on this public
 repo would notify whoever owns that GitHub account.
 
-| PR     | A comment may                                                                                                                              |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| sheets | correct a week the PR holds (services, intentions, announcements; the record only, as the run has no DOCX); answer a question              |
-| events | correct an event the PR adds (text, date, time, place, programme, links, its staged files' labels, which is the poster); answer a question |
-| both   | fix a [failing check](github-setup.md#checks-on-content-prs) the PR's content causes                                                       |
+| PR      | A comment may                                                                                                                              |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| sheets  | correct a week the PR holds (services, intentions, announcements; the record only, as the run has no DOCX); answer a question              |
+| events  | correct an event the PR adds (text, date, time, place, programme, links, its staged files' labels, which is the poster); answer a question |
+| changes | correct a change the PR holds, or another record of a file in scope; answer a question (no attachment is kept)                             |
+| all     | fix a [failing check](github-setup.md#checks-on-content-prs) the PR's content causes                                                       |
 
 Anything else (a new, dropped, pinned or split event, a new or replaced file, a week or event the PR does not hold)
 changes nothing, and the reply says what to do instead (close the PR, push a commit, run a skill locally, or
@@ -236,10 +345,10 @@ was picked up, and starts
 
 1. `fix` reads the PR (closed or merged meanwhile: nothing happens), downloads its staged files from the
    `content-uploads-<sha>` artifacts of its commits, the failed `check` run's log and, for events, the known events,
-   then lets the agent run `parish-correct-service-sheet` or `parish-correct-event` as a comment run ("Comment run") on
+   then lets the agent run `parish-correct-service-sheet`, `parish-correct-event` or `parish-change-content` as a comment run ("Comment run") on
    the PR's head, with the comment and the PR's JSON report (`report.json`, from its `content-report-<sha>` artifact) as its only
    input (never the rest of the thread). The agent corrects `report.json` in place and writes `fix.json` (the outcome,
-   the fix's commit message and the reply). `.claude/content-pr/comment-run.md` holds what both kinds share
+   the fix's commit message and the reply). `.claude/content-pr/comment-run.md` holds what all kinds share
    (the input, the `--check` first, the two files) and, per kind, what a comment may change. Its file tools write only in the job's scratch
    folder, as in the mail workflows.
 2. `publish` (a fresh checkout, the App key, no id-token) checks the report, applies the change only if it touches
@@ -281,7 +390,11 @@ lookup` and `add`), and the variable `ANTHROPIC_FEDERATION_RULE_ID` of the rule 
 ## Content release
 
 `.github/workflows/content-release.yml` releases the site when you squash-merge a content PR: a `service-sheet/*` PR of
-the [service sheet workflow](#service-sheet-by-e-mail) or an `events/*` PR of the [events workflow](#events-by-e-mail).
+the [service sheet workflow](#service-sheet-by-e-mail), an `events/*` PR of the [events workflow](#events-by-e-mail) or
+a `content-change/*` PR of the [content change workflow](#content-changes-by-e-mail). The third kind brings no files:
+its PR changes `src/content/` only, so there is no artifact of files to download and no uploads folder to check; the
+check of the uploaded-file links a PR adds holds for it as for events, so a commit pushed to its branch that links a
+new file stops the release.
 It runs on `pull_request_target: closed`, so your own pushes to `main` and `pnpm release` never start it; `pnpm
 content-release` plans it. Every merged content PR since the last tag goes out in one release, in merge order: the
 release downloads the artifact `content-uploads-<sha>` of every commit of each PR, oldest first, and `pnpm
@@ -311,7 +424,7 @@ comments why when:
   its PDF), so its PDF may exist only on your machine;
 - a step failed: the comment links the run.
 
-A commit you push to an events PR's branch yourself (a text fix, a conflict resolved in GitHub's editor) goes out
+A commit you push to an events or a content change PR's branch yourself (a text fix, a conflict resolved in GitHub's editor) goes out
 with the PR: the release checks the uploaded-file links the PR adds, in the whole of `src/content/` before and after its squash
 commit, against the files the artifacts staged. One limit: a file you stage again by hand under the **same** name an
 artifact holds (the same unreleased poster corrected twice) goes out in the artifact's version; fix the text, or close
