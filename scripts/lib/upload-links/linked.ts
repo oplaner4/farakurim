@@ -42,6 +42,7 @@ export const CONTENT_READERS: Record<string, string[]> = {
 export const LINK_BUILDERS: Record<string, string> = {
   "src/lib/shared/uploads.ts": "defines UPLOADS_PATH and the link rules",
   "src/lib/shared/schema.ts": "checks links, builds none",
+  "src/lib/shared/html.ts": "checks the HTML texts' links, builds none",
   "src/lib/gallery/albums.ts": "album photos are stored in gallery.json; their srcset widths are added",
   "src/lib/petrklic/issues.ts": "the issues' URLs are in the exported petrklicIssues",
   "src/lib/services/service-sheet.ts": "the sheets' PDFs are computed by toSheet() here",
