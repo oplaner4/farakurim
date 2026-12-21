@@ -8,11 +8,12 @@ import { isDeepStrictEqual } from "node:util";
 import type * as z from "zod";
 import { parseCommandLine, readJsonRecord } from "../command";
 import { formatAndTest, formatFiles, ROOT, withContentRestore } from "../content-files";
-import { changedKeys, changedLine } from "../changes";
+import { changedLine } from "../changes";
 import { next, refusal } from "../output";
 import { UPLOADS_DIR } from "../uploads";
 import { CHANGE_FILES, type ChangeFile } from "./files";
 import { frozenProblem } from "./frozen";
+import { changedPaths } from "./paths";
 import { linkedUploadsOf, linksProblem } from "./links";
 
 export type ChangeContentCommand =
@@ -81,7 +82,7 @@ export async function execute(command: ChangeContentCommand, deps: Deps = DEFAUL
   const frozen = frozenProblem(name, before, copy);
   if (frozen) throw refusal(`${name} is refused: ${frozen}`);
   if (isDeepStrictEqual(before, copy)) throw refusal(`Nothing changed in ${name}`);
-  console.log(changedLine(changedKeys(before as object, copy as object)));
+  console.log(changedLine(changedPaths(before, copy)));
   if (command.check) return;
   const dirs = { content: join(deps.root, "src/content"), uploads: join(deps.root, UPLOADS_DIR) };
   await withContentRestore(async () => {

@@ -138,7 +138,7 @@ describe("put", () => {
     writeJson(copy(), edited());
     const before = read(content("web-links.json"));
     await put(true);
-    expect(printed()).toBe("Changed: groups");
+    expect(printed()).toBe("Changed: groups[0].links[0].description");
     expect(read(content("web-links.json"))).toBe(before);
     expect(test).not.toHaveBeenCalled();
   });
@@ -150,7 +150,7 @@ describe("put", () => {
     expect(after).toBe(`${JSON.stringify(edited(), null, 2)}\n`);
     expect(JSON.parse(after)).toEqual(edited());
     expect(test).toHaveBeenCalledWith(content("web-links.json"), ["src/content/loaders/web-links.test.ts"]);
-    expect(printed()).toBe("Changed: groups\nUpdated web-links.json");
+    expect(printed()).toBe("Changed: groups[0].links[0].description\nUpdated web-links.json");
   });
 
   it("does not run the tests for a file without any", async () => {
