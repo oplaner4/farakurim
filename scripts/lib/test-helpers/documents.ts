@@ -65,23 +65,40 @@ export const wordml = {
     `<w:tbl>${rows
       .map((cells) => `<w:tr>${cells.map((c) => (typeof c === "string" ? c : wordml.cell(c))).join("")}</w:tr>`)
       .join("")}</w:tbl>`,
+  /** An inline image (a run) of the image under relationship `id` (see docxWithBody's `images`), with `alt` text. */
+  image: (id: string, alt: string) =>
+    `<w:r><w:drawing><wp:inline><wp:docPr id="1" name="Obrázek" descr="${escapeXml(alt)}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:blipFill><a:blip r:embed="${id}"/></pic:blipFill></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`,
 };
 
-/** A DOCX whose body is `body` (WordprocessingML), with external links by relationship id. */
-export function docxWithBody(body: string, links: Record<string, string> = {}): Buffer {
+/**
+ * A DOCX whose body is `body` (WordprocessingML), with external links and PNG images (`word/media/<id>.png`) by
+ * relationship id.
+ */
+export function docxWithBody(
+  body: string,
+  links: Record<string, string> = {},
+  images: Record<string, Uint8Array> = {},
+): Buffer {
   const w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
   const r = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-  const rels = Object.entries(links)
-    .map(
+  const drawing = [
+    'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"',
+    'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"',
+    'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"',
+  ].join(" ");
+  const rels = [
+    ...Object.entries(links).map(
       ([id, url]) =>
         `<Relationship Id="${id}" Type="${r}/hyperlink" Target="${escapeXml(url)}" TargetMode="External"/>`,
-    )
-    .join("");
+    ),
+    ...Object.keys(images).map((id) => `<Relationship Id="${id}" Type="${r}/image" Target="media/${id}.png"/>`),
+  ].join("");
+  const media = Object.fromEntries(Object.entries(images).map(([id, png]) => [`word/media/${id}.png`, png]));
   const xml = (text: string) => strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>${text}`);
   return Buffer.from(
     zipSync({
       "[Content_Types].xml": xml(
-        `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`,
+        `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`,
       ),
       "_rels/.rels": xml(
         `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${r}/officeDocument" Target="word/document.xml"/></Relationships>`,
@@ -89,7 +106,10 @@ export function docxWithBody(body: string, links: Record<string, string> = {}): 
       "word/_rels/document.xml.rels": xml(
         `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels}</Relationships>`,
       ),
-      "word/document.xml": xml(`<w:document xmlns:w="${w}" xmlns:r="${r}"><w:body>${body}</w:body></w:document>`),
+      "word/document.xml": xml(
+        `<w:document xmlns:w="${w}" xmlns:r="${r}" ${drawing}><w:body>${body}</w:body></w:document>`,
+      ),
+      ...media,
     }),
   );
 }

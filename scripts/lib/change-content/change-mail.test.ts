@@ -71,6 +71,19 @@ describe("judgeChangeMail", () => {
     expect(broken).toMatchObject({ kind: "change", attachments: [], ignored: [".docx"] });
     expect((await judgeChangeMail(await mail({ files: ["rozbite.docx"] }), { resolver })).kind).toBe("incomplete");
   });
+
+  it("writes no image bytes into a DOCX's HTML and puts each block on its own line", async () => {
+    const png = new Uint8Array(20_000).fill(7);
+    const body = wordml.p("Zápis z rady") + wordml.p(wordml.image("rIdImg", "Logo farnosti")) + wordml.p("Konec");
+    const docx = { name: "Zápis.docx", content: docxWithBody(body, {}, { rIdImg: png }) };
+    const verdict = await judgeChangeMail(await mail({ files: [docx] }), { resolver });
+    if (verdict.kind !== "change") throw new Error("expected a change");
+    const html = verdict.attachments[0].content.toString();
+    expect(html).not.toContain("data:");
+    expect(html).toContain('alt="Logo farnosti"');
+    expect(html.length).toBeLessThan(1000);
+    expect(html.split("\n")).toEqual(expect.arrayContaining(["<p>Zápis z rady</p>", "<p>Konec</p>"]));
+  });
 });
 
 describe("fetchChangeMail", () => {

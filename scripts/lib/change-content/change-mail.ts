@@ -2,7 +2,7 @@
 // judges every unseen message and writes the oldest change mail's subject, text and attachments to a folder for the
 // unattended parish-change-content run; it moves nothing (the `file` action files the messages). A change mail comes
 // from one of CHANGE_SENDERS with its provider's DKIM signature and holds a subject and either a text or a readable
-// attachment. A DOCX is handed on as the HTML mammoth makes of it. The outcome carries uids, dates, kinds and the
+// attachment. A DOCX is handed on as the HTML mammoth makes of it, its images reduced to their alt text. The outcome carries uids, dates, kinds and the
 // addresses of known senders only, never a subject, a text, an attachment name or a stranger's address.
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -46,10 +46,17 @@ export type ChangeMailVerdict =
   | { kind: "incomplete"; date: Date }
   | Extract<SenderVerdict, { kind: "rejected" }>;
 
-/** The HTML of a DOCX, or undefined for a file mammoth cannot read. */
+/** Writes an image as an `<img>` with its alt text and no source: its bytes would bury the text. */
+const NO_IMAGE_BYTES = mammoth.images.imgElement(async () => ({ src: "" }));
+
+/** The closing tags that end a line of the HTML, so it reads line by line. */
+const BLOCK_END = /<\/(?:p|h[1-6]|li|ul|ol|table|tr|blockquote)>/g;
+
+/** The HTML of a DOCX (images without their bytes, one block a line), or undefined for a file mammoth cannot read. */
 async function docxHtml(buffer: Buffer): Promise<Buffer | undefined> {
   try {
-    return Buffer.from((await mammoth.convertToHtml({ buffer })).value);
+    const { value } = await mammoth.convertToHtml({ buffer }, { convertImage: NO_IMAGE_BYTES });
+    return Buffer.from(value.replace(BLOCK_END, "$&\n"));
   } catch {
     return undefined;
   }
