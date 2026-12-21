@@ -138,7 +138,7 @@ const religiousEducationSchema = z
   .strictObject({
     schoolYear: z
       .string()
-      .regex(/^\d{4}\/\d{4}$/, { message: "must be YYYY/YYYY", abort: true })
+      .regex(/^\d{4}\/\d{4}$/, { error: "must be YYYY/YYYY", abort: true })
       .refine((year) => Number(year.slice(5)) === Number(year.slice(0, 4)) + 1, "must be two following years"),
     schools: z.array(schoolSchema).min(1),
     applicationForm: uploadSchema,
