@@ -38,13 +38,31 @@ describe("htmlIssues", () => {
 });
 
 describe("isAllowedHref", () => {
-  it.each(["https://a.cz/x", "/kontakty/", "/uploads/a.pdf"])("allows %s", (href) =>
-    expect(isAllowedHref(href)).toBe(true),
-  );
+  it.each([
+    "https://a.cz/x",
+    "/kontakty/",
+    "/uploads/a.pdf",
+    "/aktuality/?rok=2025#obsah",
+    "https://farakurim.cz/kontakty/",
+    "https://a.cz/uploads/a.pdf",
+  ])("allows %s", (href) => expect(isAllowedHref(href)).toBe(true));
   it.each(["http://a.cz", "//a.cz", "/\\a.cz", " /a", "javascript:x", "https://", "mailto:a@b.cz", ""])(
     "refuses %j",
     (href) => expect(isAllowedHref(href)).toBe(false),
   );
+  // Each would dodge the rules of the uploaded files, which find a link by its exact "/uploads/" start.
+  it.each([
+    "/./uploads/a.pdf",
+    "/kontakty/../uploads/a.pdf",
+    "/Uploads/a.pdf",
+    "/uploads/a%2Epdf",
+    "/%75ploads/a.pdf",
+    "/uploads/a b.pdf",
+    "https://farakurim.cz/uploads/a.pdf",
+    "https://www.farakurim.cz/uploads/a.pdf",
+    "https://FARAKURIM.cz/Uploads/a.pdf",
+    "https://farakurim.cz/%75ploads/a.pdf",
+  ])("refuses the non-canonical or absolute upload link %j", (href) => expect(isAllowedHref(href)).toBe(false));
 });
 
 describe("htmlSchema", () => {

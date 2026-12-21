@@ -1,5 +1,7 @@
 import * as cheerio from "cheerio";
 import * as z from "zod";
+import { SITE_URL } from "@/content/site";
+import { UPLOADS_PATH } from "./uploads";
 
 // The check of the HTML texts kept in content (meeting reports, biographies). The text is parsed as an HTML5
 // fragment (cheerio.load(text, null, false), parse5: the algorithm a browser uses, so what the check sees is what
@@ -11,11 +13,38 @@ import * as z from "zod";
 
 export const ALLOWED_TAGS: readonly string[] = ["p", "ul", "ol", "li", "a", "strong", "em", "br"];
 
-/** A link a text may hold: an https:// address, or a site path (a page or an uploaded file), exactly as written. */
+/** The site's own hosts, with and without "www.". */
+const SITE_HOSTS = [new URL(SITE_URL).hostname, `www.${new URL(SITE_URL).hostname}`];
+
+/** Whether `path` reads as one under UPLOADS_PATH in another case or percent-encoded. */
+function looksLikeUploads(path: string): boolean {
+  let decoded = path;
+  try {
+    decoded = decodeURIComponent(path);
+  } catch {
+    // A malformed escape: judged as written.
+  }
+  return decoded.toLowerCase().startsWith(UPLOADS_PATH);
+}
+
+/**
+ * A link a text may hold: an https:// address that is not an uploaded file of the site's own domain, or a site path
+ * (a page or an uploaded file) written canonically: as the browser resolves it (no "./", "../" or characters it
+ * escapes), without a percent escape in the path, and in the case of UPLOADS_PATH. The uploaded-file rules find a link
+ * by its exact UPLOADS_PATH start, so no other spelling of one may get past them.
+ */
 export function isAllowedHref(href: string): boolean {
-  if (href.startsWith("https://")) return URL.canParse(href);
+  if (href.startsWith("https://")) {
+    if (!URL.canParse(href)) return false;
+    const url = new URL(href);
+    return !(SITE_HOSTS.includes(url.hostname) && looksLikeUploads(url.pathname));
+  }
   // "//host" and "/\host" are read by browsers as another site.
-  return href.startsWith("/") && !href.startsWith("//") && !href.startsWith("/\\");
+  if (!href.startsWith("/") || href.startsWith("//") || href.startsWith("/\\")) return false;
+  if (!URL.canParse(href, SITE_URL)) return false;
+  const { pathname, search, hash } = new URL(href, SITE_URL);
+  if (`${pathname}${search}${hash}` !== href || pathname.includes("%")) return false;
+  return !looksLikeUploads(pathname) || pathname.startsWith(UPLOADS_PATH);
 }
 
 type HtmlNode = { type: string; name?: string; attribs?: Record<string, string>; children?: HtmlNode[] };
