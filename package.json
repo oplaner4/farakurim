@@ -22,6 +22,7 @@
     "event-poster": "tsx scripts/event-poster.ts",
     "add-exception": "tsx scripts/add-exception.ts",
     "change-content": "tsx scripts/change-content.ts",
+    "change-mail": "tsx scripts/change-mail.ts",
     "sheet-mail": "tsx scripts/sheet-mail.ts",
     "content-fix": "tsx scripts/content-fix.ts",
     "content-pr": "tsx scripts/content-pr.ts",

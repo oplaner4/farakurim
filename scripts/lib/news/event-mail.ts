@@ -12,10 +12,10 @@ import type { DNSResolver } from "mailauth";
 import { simpleParser } from "mailparser";
 import { readEvents } from "@/content/loaders/news";
 import { inPrague, pragueDate } from "@/lib/shared/prague";
-import { slug } from "@/lib/shared/slug";
 import { parseCommandLine, requiredEnv } from "../command";
 import { NEWS_DIR } from "../content-files";
 import { MAILBOX_OPTIONS, mailboxCommand, runMailboxCommand, type MailboxCommand } from "../mail/command";
+import { attachmentFile } from "../mail/attachments";
 import type { Mailbox } from "../mail/imap";
 import { EVENT_SENDERS, judgeSender, type SenderVerdict } from "../mail/senders";
 import { mailStamp as stamp } from "../mail/stamp";
@@ -83,12 +83,6 @@ function summaryLine(verdict: EventMailVerdict, picked: boolean): string {
   return `${stamp(verdict.date)}: event${picked ? "" : " (waits for the next run)"}`;
 }
 
-/** The attachment's file name: its place in the mail, its name in ASCII, the extension it is written under. */
-function attachmentFile(index: number, name: string): string {
-  const ext = extname(name);
-  return `${String(index + 1).padStart(2, "0")}-${slug(name.slice(0, -ext.length || undefined)) || "priloha"}${ATTACHMENT_TYPES[ext.toLowerCase()]}`;
-}
-
 /**
  * Judges the unseen messages and writes the oldest event mail to `outDir`: `subject.txt`, `body.txt` and
  * `attachments/NN-<name>.<ext>`. Moves nothing: the caller files the messages with fileMessages().
@@ -117,7 +111,10 @@ export async function fetchEventMail(
     writeFileSync(join(outDir, "subject.txt"), subject);
     writeFileSync(join(outDir, "body.txt"), body);
     attachments.forEach(({ name, content }, i) =>
-      writeFileSync(join(outDir, "attachments", attachmentFile(i, name)), content),
+      writeFileSync(
+        join(outDir, "attachments", attachmentFile(i, name, ATTACHMENT_TYPES[extname(name).toLowerCase()])),
+        content,
+      ),
     );
     outcome.mailUid = picked.uid;
     outcome.date = format(inPrague(date), "yyyy-MM-dd");

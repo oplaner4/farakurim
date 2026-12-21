@@ -16,6 +16,8 @@ export const SHARED_SENDERS: Senders = {
 
 export const SHEET_SENDERS: Senders = SHARED_SENDERS;
 
+export const CHANGE_SENDERS: Senders = SHARED_SENDERS;
+
 export const EVENT_SENDERS: Senders = {
   ...SHARED_SENDERS,
   "milancisar@centrum.cz": "centrum.cz",
