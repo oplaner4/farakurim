@@ -9,8 +9,7 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { DNSResolver } from "mailauth";
 import { period } from "@/lib/services/service-sheet";
-import { parseCommandLine } from "../command";
-import { MAILBOX_OPTIONS, mailboxCommand, runMailboxCommand, type MailboxCommand } from "../mail/command";
+import { parseMailboxCommand, runMailboxCommand, type MailboxCommand } from "../mail/command";
 import type { Mailbox } from "../mail/imap";
 import { mailStamp as stamp } from "../mail/stamp";
 import { judgeMessage, pickNewest, type Verdict } from "./mailbox";
@@ -163,12 +162,7 @@ export type SheetMailCommand = MailboxCommand;
 const USAGE = "Usage: pnpm sheet-mail fetch --out <dir> | file --processed <uid,…> --rejected <uid,…>";
 
 export function parseCommand(args: string[]): SheetMailCommand {
-  const { values, positionals } = parseCommandLine(args, MAILBOX_OPTIONS, USAGE);
-  const [action, ...rest] = positionals;
-  if (rest.length) throw new Error(`unexpected argument ${rest[0]}\n${USAGE}`);
-  const command = mailboxCommand(action, values, USAGE);
-  if (!command) throw new Error(USAGE);
-  return command;
+  return parseMailboxCommand(args, USAGE);
 }
 
 /** Runs `fetch` (the outcome as one JSON document on stdout) or `file`. */

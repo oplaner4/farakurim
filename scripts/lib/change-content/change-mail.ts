@@ -5,20 +5,17 @@
 // attachment. A DOCX is handed on as the HTML mammoth makes of it, its images reduced to their alt text. The outcome carries uids, dates, kinds and the
 // addresses of known senders only, never a subject, a text, an attachment name or a stranger's address.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { format } from "date-fns";
 import type { DNSResolver } from "mailauth";
-import { simpleParser } from "mailparser";
 import mammoth from "mammoth";
 import { inPrague } from "@/lib/shared/prague";
-import { parseCommandLine } from "../command";
-import { attachmentFile } from "../mail/attachments";
-import { MAILBOX_OPTIONS, mailboxCommand, runMailboxCommand, type MailboxCommand } from "../mail/command";
+import { parseMailboxCommand, runMailboxCommand, type MailboxCommand } from "../mail/command";
 import type { Mailbox } from "../mail/imap";
-import { CHANGE_SENDERS, judgeSender, type SenderVerdict } from "../mail/senders";
+import { readSenderMail, writeMail, type MailFile } from "../mail/message";
+import { CHANGE_SENDERS, type SenderVerdict } from "../mail/senders";
 import { mailStamp as stamp } from "../mail/stamp";
-import { mailText } from "../mail/text";
 
 /** The readable attachment types, each with the extension it is written under (a DOCX is written as HTML). */
 const READABLE_TYPES: Readonly<Record<string, string>> = {
@@ -39,7 +36,7 @@ export type ChangeMailVerdict =
       subject: string;
       body: string;
       /** The readable attachments; a DOCX under the name `<name>.html` with its HTML as content. */
-      attachments: { name: string; content: Buffer }[];
+      attachments: MailFile[];
       /** The lower-case extension of every attachment not handed on (`""` for none), never a name. */
       ignored: string[];
     }
@@ -67,15 +64,12 @@ export async function judgeChangeMail(
   raw: Buffer,
   { resolver }: { resolver?: DNSResolver } = {},
 ): Promise<ChangeMailVerdict> {
-  const sender = await judgeSender(raw, CHANGE_SENDERS, { resolver });
-  if (sender.kind === "rejected") return sender;
-  const mail = await simpleParser(raw);
-  const date = mail.date ?? new Date(0);
-  const subject = (mail.subject ?? "").trim();
-  const body = mailText(mail.text ?? "");
-  const attachments: { name: string; content: Buffer }[] = [];
+  const mail = await readSenderMail(raw, CHANGE_SENDERS, { resolver });
+  if (mail.kind === "rejected") return mail;
+  const { date, subject, body } = mail;
+  const attachments: MailFile[] = [];
   const ignored: string[] = [];
-  for (const { filename = "", content } of mail.attachments) {
+  for (const { name: filename, content } of mail.files) {
     const ext = extname(filename).toLowerCase();
     if (ext === ".docx") {
       const html = await docxHtml(content);
@@ -134,17 +128,9 @@ export async function fetchChangeMail(
     summary: verdicts.map((v) => summaryLine(v.verdict, v === picked)),
   };
   if (picked?.verdict.kind === "change") {
-    const { date, subject, body, attachments, ignored } = picked.verdict;
-    mkdirSync(join(outDir, "attachments"), { recursive: true });
-    writeFileSync(join(outDir, "subject.txt"), subject);
-    writeFileSync(join(outDir, "body.txt"), body);
+    const { date, ignored } = picked.verdict;
+    writeMail(outDir, picked.verdict, READABLE_TYPES);
     writeFileSync(join(outDir, "ignored.txt"), ignored.map((ext) => `${ext}\n`).join(""));
-    attachments.forEach(({ name, content }, i) =>
-      writeFileSync(
-        join(outDir, "attachments", attachmentFile(i, name, READABLE_TYPES[extname(name).toLowerCase()])),
-        content,
-      ),
-    );
     outcome.mailUid = picked.uid;
     outcome.date = format(inPrague(date), "yyyy-MM-dd");
   }
@@ -154,12 +140,7 @@ export async function fetchChangeMail(
 const USAGE = "Usage: pnpm change-mail fetch --out <dir> | file --processed <uid,…> --rejected <uid,…>";
 
 export function parseCommand(args: string[]): MailboxCommand {
-  const { values, positionals } = parseCommandLine(args, MAILBOX_OPTIONS, USAGE);
-  const [action, ...rest] = positionals;
-  if (rest.length) throw new Error(`unexpected argument ${rest[0]}\n${USAGE}`);
-  const command = mailboxCommand(action, values, USAGE);
-  if (!command) throw new Error(USAGE);
-  return command;
+  return parseMailboxCommand(args, USAGE);
 }
 
 /** Runs `fetch` (the outcome as one JSON document on stdout) or `file`. */

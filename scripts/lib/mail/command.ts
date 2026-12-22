@@ -1,6 +1,7 @@
 // The two actions every mailbox command has: `fetch` (judge the unseen mail, print the outcome as JSON) and `file`
 // (move the handled messages to `Zpracováno` or `Odmítnuto`).
 
+import { parseCommandLine } from "../command";
 import { fileMessages, imapEnv, imapMailbox, uidList, type Mailbox } from "./imap";
 
 export type MailboxCommand =
@@ -27,6 +28,16 @@ export function mailboxCommand(
     return { action, processed: uidList(values.processed, usage), rejected: uidList(values.rejected, usage) };
   }
   return undefined;
+}
+
+/** The command line of a command with these two actions only; anything else throws with `usage`. */
+export function parseMailboxCommand(args: string[], usage: string): MailboxCommand {
+  const { values, positionals } = parseCommandLine(args, MAILBOX_OPTIONS, usage);
+  const [action, ...rest] = positionals;
+  if (rest.length) throw new Error(`unexpected argument ${rest[0]}\n${usage}`);
+  const command = mailboxCommand(action, values, usage);
+  if (!command) throw new Error(usage);
+  return command;
 }
 
 /**

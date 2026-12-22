@@ -5,21 +5,19 @@
 // else both a subject and a text. The outcome carries uids, dates, kinds and the addresses of known senders only,
 // never a subject, a text, an attachment name or a stranger's address.
 
-import { mkdirSync, writeFileSync } from "node:fs";
-import { extname, join } from "node:path";
+import { writeFileSync } from "node:fs";
+import { extname } from "node:path";
 import { format } from "date-fns";
 import type { DNSResolver } from "mailauth";
-import { simpleParser } from "mailparser";
 import { readEvents } from "@/content/loaders/news";
 import { inPrague, pragueDate } from "@/lib/shared/prague";
 import { parseCommandLine, requiredEnv } from "../command";
 import { NEWS_DIR } from "../content-files";
 import { MAILBOX_OPTIONS, mailboxCommand, runMailboxCommand, type MailboxCommand } from "../mail/command";
-import { attachmentFile } from "../mail/attachments";
 import type { Mailbox } from "../mail/imap";
-import { EVENT_SENDERS, judgeSender, type SenderVerdict } from "../mail/senders";
+import { readSenderMail, writeMail, type MailFile } from "../mail/message";
+import { EVENT_SENDERS, type SenderVerdict } from "../mail/senders";
 import { mailStamp as stamp } from "../mail/stamp";
-import { mailText } from "../mail/text";
 import { mailCorrectionWords } from "./correction-words";
 import { addedIds, knownJson, loadKnownEvents, readKnownEvents, takenIds } from "./known-events";
 
@@ -38,7 +36,7 @@ export type EventMailVerdict =
       date: Date;
       subject: string;
       body: string;
-      attachments: { name: string; content: Buffer }[];
+      attachments: MailFile[];
     }
   | { kind: "incomplete"; date: Date }
   | Extract<SenderVerdict, { kind: "rejected" }>;
@@ -48,15 +46,10 @@ export async function judgeEventMail(
   raw: Buffer,
   { resolver }: { resolver?: DNSResolver } = {},
 ): Promise<EventMailVerdict> {
-  const sender = await judgeSender(raw, EVENT_SENDERS, { resolver });
-  if (sender.kind === "rejected") return sender;
-  const mail = await simpleParser(raw);
-  const date = mail.date ?? new Date(0);
-  const subject = (mail.subject ?? "").trim();
-  const body = mailText(mail.text ?? "");
-  const attachments = mail.attachments
-    .filter((a) => extname(a.filename ?? "").toLowerCase() in ATTACHMENT_TYPES)
-    .map((a) => ({ name: a.filename ?? "", content: a.content }));
+  const mail = await readSenderMail(raw, EVENT_SENDERS, { resolver });
+  if (mail.kind === "rejected") return mail;
+  const { date, subject, body } = mail;
+  const attachments = mail.files.filter(({ name }) => extname(name).toLowerCase() in ATTACHMENT_TYPES);
   if (!attachments.length && (!subject || !body)) return { kind: "incomplete", date };
   return { kind: "event", date, subject, body, attachments };
 }
@@ -106,16 +99,8 @@ export async function fetchEventMail(
     summary: verdicts.map((v) => summaryLine(v.verdict, v === picked)),
   };
   if (picked?.verdict.kind === "event") {
-    const { date, subject, body, attachments } = picked.verdict;
-    mkdirSync(join(outDir, "attachments"), { recursive: true });
-    writeFileSync(join(outDir, "subject.txt"), subject);
-    writeFileSync(join(outDir, "body.txt"), body);
-    attachments.forEach(({ name, content }, i) =>
-      writeFileSync(
-        join(outDir, "attachments", attachmentFile(i, name, ATTACHMENT_TYPES[extname(name).toLowerCase()])),
-        content,
-      ),
-    );
+    const { date } = picked.verdict;
+    writeMail(outDir, picked.verdict, ATTACHMENT_TYPES);
     outcome.mailUid = picked.uid;
     outcome.date = format(inPrague(date), "yyyy-MM-dd");
   }
