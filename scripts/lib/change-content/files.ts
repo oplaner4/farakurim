@@ -10,7 +10,7 @@ import { webLinksFileSchema } from "@/lib/links/schema";
 import { nativityFileSchema } from "@/lib/nativity/schema";
 import { nativePriestsFileSchema, parishCouncilFileSchema, synodFileSchema } from "@/lib/parish/schema";
 import { petrklicFileSchema } from "@/lib/petrklic/schema";
-import { scheduleExceptionsFileSchema } from "@/lib/services/schema";
+import { massesFileSchema, scheduleExceptionsFileSchema } from "@/lib/services/schema";
 import { supportArchiveFileSchema, supportFileSchema } from "@/lib/support/schema";
 import { venueFileSchema } from "@/lib/venues/schema";
 import { CONTENT_TESTS } from "../content-files";
@@ -29,6 +29,11 @@ const loaderTest = (name: string) => [`src/content/loaders/${name}.test.ts`];
 
 /** By file name under src/content/: "parish-council.json". */
 export const CHANGE_FILES: Readonly<Record<string, ChangeFile>> = {
+  "masses.json": {
+    name: "the regular schedule",
+    schema: massesFileSchema,
+    tests: [...CONTENT_TESTS.masses, ...CONTENT_TESTS.serviceSheets],
+  },
   "parish-council.json": {
     name: "the parish council",
     schema: parishCouncilFileSchema,

@@ -1,7 +1,8 @@
 "use client";
 
 import { format } from "date-fns";
-import { places, regularServices } from "@/content/masses";
+import { regularServices } from "@/content/loaders/masses";
+import { places } from "@/content/masses";
 import { links } from "@/content/site";
 import type { ScheduleException, ServiceSheet } from "@/content/types/services";
 import { formatDateRange, formatWeekdayDate } from "@/lib/shared/czech";

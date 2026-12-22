@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { regularServices } from "@/content/masses";
+import { regularServices } from "@/content/loaders/masses";
 import type { Announcement, RegularService, SheetDay } from "@/content/types/services";
 import { massRow, sundayMasses } from "@/test/fixtures";
 import {

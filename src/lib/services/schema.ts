@@ -1,5 +1,7 @@
 import * as z from "zod";
 import {
+  type Intentions,
+  type RegularService,
   type ServiceSheetsFile,
   PLACE_IDS,
   type ScheduleException,
@@ -7,13 +9,14 @@ import {
   type ServiceSheetRecord,
 } from "@/content/types/services";
 import { clockMinutes } from "@/lib/shared/clock";
-import { clockSchema, revSchema } from "@/lib/shared/schema";
+import { clockSchema, revSchema, yearlyBreakSchema } from "@/lib/shared/schema";
 import { periodDates } from "./service-sheet";
 
 // The rules of the service sheets, in one place: src/server/service-sheets.ts checks src/content/service-sheets.json
 // with them when the site loads it, and scripts/lib/services/add-service-sheet.ts checks a new record and the file
 // before the parish-create-service-sheet skill stages its PDF. The rules across sheets (their order, the events an
-// announcement links) are sheetOrderProblems() and the content test's.
+// announcement links) are sheetOrderProblems() and the content test's. The regular schedule's rules (src/content/masses.json,
+// checked by src/content/loaders/masses.ts) are at the end.
 
 const date = z.iso.date();
 const text = z.string().trim().min(1);
@@ -106,3 +109,39 @@ export const serviceSheetsFileSchema = z.strictObject({
 export const scheduleExceptionsFileSchema = z.strictObject({
   exceptions: z.array(scheduleExceptionSchema),
 }) satisfies z.ZodType<ScheduleExceptionsFile>;
+
+const regularServiceSchema = z.strictObject({
+  weekday: z.int().min(0).max(6),
+  ...serviceEntrySchema.shape,
+  rule: z.enum(["every", "first-in-month", "not-first-in-month"]).optional(),
+  closed: yearlyBreakSchema.optional(),
+}) satisfies z.ZodType<RegularService>;
+
+/** A part of a sentence: the spaces around it count, so it is not trimmed. */
+const phrase = z.string().regex(/\S/, "must not be empty");
+
+const intentionsSchema = z.strictObject({
+  intro: z.strictObject({ before: phrase, emphasis: phrase, after: phrase }),
+  why: text,
+  reasons: z.array(text).min(1),
+  note: text,
+}) satisfies z.ZodType<Intentions>;
+
+/** The whole of src/content/masses.json: the regular schedule and the texts of Pořad bohoslužeb. */
+export const massesFileSchema = z.strictObject({
+  regularServices: z
+    .array(regularServiceSchema)
+    .min(1)
+    .superRefine((services, ctx) =>
+      services.forEach((service, i) => {
+        // It gives way to a first-in-month variant: without one, the first week of the month would have no service.
+        const hasVariant = services.some(
+          (s) => s.rule === "first-in-month" && s.weekday === service.weekday && s.place === service.place,
+        );
+        if (service.rule === "not-first-in-month" && !hasVariant)
+          ctx.addIssue({ code: "custom", path: [i], message: "has no first-in-month variant" });
+      }),
+    ),
+  sacraments: z.strictObject({ confession: text, baptism: text }),
+  intentions: intentionsSchema,
+});

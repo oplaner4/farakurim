@@ -9,6 +9,17 @@ import { UPLOAD, UPLOADS_PATH } from "./uploads";
 /** A content field holding a clock time ("9:30", CLOCK). */
 export const clockSchema = z.string().regex(CLOCK, "must be H:MM");
 
+/** A day that repeats every year (MonthDay): "07-01", up to the month's last day (29 February included). */
+const monthDaySchema = z
+  .string()
+  .regex(
+    /^((0[13578]|1[02])-(0[1-9]|[12]\d|3[01])|(0[469]|11)-(0[1-9]|[12]\d|30)|02-(0[1-9]|[12]\d))$/,
+    "must be MM-DD",
+  );
+
+/** A yearly break (YearlyBreak), e.g. the summer holidays; it may wrap over New Year. */
+export const yearlyBreakSchema = z.strictObject({ from: monthDaySchema, to: monthDaySchema });
+
 /** A content id: ASCII kebab-case, as slug() makes it ("pout-na-vranov-2026"). */
 export const kebabIdSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be ASCII kebab-case");
 

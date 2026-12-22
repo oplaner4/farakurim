@@ -1,8 +1,8 @@
 import type { ClockTime, IsoDate, Weekday, YearlyBreak } from "./shared";
 import type { VenueId } from "./venues";
 
-// Services (masses.ts, service-sheets.json, schedule-exceptions.json): the parish churches, the weekly schedule,
-// the service sheets and the changes announced for later.
+// Services (masses.ts, masses.json, service-sheets.json, schedule-exceptions.json): the parish churches, the weekly
+// schedule, the service sheets and the changes announced for later.
 
 /** The parish churches' places, the one list of PlaceId (the schema checks the content against it). */
 export const PLACE_IDS = ["kurim", "moravske-kninice", "jinacovice"] as const;

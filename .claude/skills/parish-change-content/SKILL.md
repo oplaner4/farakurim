@@ -17,24 +17,25 @@ pull request is answered.
 
 ## The files in scope
 
-| File                       | Holds                                                                            | Shown on                                                  |
-| -------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `parish-council.json`      | the parish council: its term, members and e-mail, and the meeting reports        | `/pastoracni_rada/clenove/`, `/pastoracni_rada/zapisy/`   |
-| `native-priests.json`      | the native priests: name, birth, ordination, death                               | `/knezi_rodaci/`                                          |
-| `synod.json`               | the synod files: labels and links of the files already uploaded                  | `/synoda/`                                                |
-| `activities.json`          | the activities: the groups of activities with their contacts                     | `/aktivity/`                                              |
-| `groups.json`              | the group pages: each group's name, note, tagline, description and contacts      | `/aktivity/<group>/`                                      |
-| `religious-education.json` | religious education: the school year, the schools and their lessons and teachers | `/vyuka_nabozenstvi/`                                     |
-| `camp.json`                | the camp: the next camp, quotes, team, contacts and past years                   | `/farni_tabor/` (informace, vedouci, kontakt, rocniky)    |
-| `nativity.json`            | the nativity exhibition: seasons and opening days, albums, old contest results   | `/betlemy/`                                               |
-| `support.json`             | the support page: this year's projects and the giving details                    | `/financni_podpora/aktualne/`                             |
-| `support-archive.json`     | the support archive: past projects                                               | `/financni_podpora/starsi/`                               |
-| `web-links.json`           | the links: groups of links with name, description and address                    | `/odkazy/`                                                |
-| `chronicle.json`           | the chronicle: eras and their entries by year                                    | `/kronika_prehled_udalosti/`                              |
-| `schedule-exceptions.json` | the schedule exceptions, only through `pnpm add-exception`                       | the next-mass countdown, the "Bohoslužby" calendar        |
-| `venues.json`              | the venues, only through `pnpm venue`                                            | the map links, the calendars' locations                   |
-| `petrklic.json`            | the Petrklíč texts and editorial board; its `issues` stay as they are            | `/petrklic/aktualni/`, the Petrklíč archive, the homepage |
-| `gallery.json`             | the gallery: only the albums' titles may change                                  | `/fotogalerie/`, the homepage                             |
+| File                       | Holds                                                                               | Shown on                                                                 |
+| -------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `masses.json`              | the regular mass schedule, and the texts on confession, baptism and mass intentions | `/porad_bohosluzeb/`, the next-mass countdown, the "Bohoslužby" calendar |
+| `parish-council.json`      | the parish council: its term, members and e-mail, and the meeting reports           | `/pastoracni_rada/clenove/`, `/pastoracni_rada/zapisy/`                  |
+| `native-priests.json`      | the native priests: name, birth, ordination, death                                  | `/knezi_rodaci/`                                                         |
+| `synod.json`               | the synod files: labels and links of the files already uploaded                     | `/synoda/`                                                               |
+| `activities.json`          | the activities: the groups of activities with their contacts                        | `/aktivity/`                                                             |
+| `groups.json`              | the group pages: each group's name, note, tagline, description and contacts         | `/aktivity/<group>/`                                                     |
+| `religious-education.json` | religious education: the school year, the schools and their lessons and teachers    | `/vyuka_nabozenstvi/`                                                    |
+| `camp.json`                | the camp: the next camp, quotes, team, contacts and past years                      | `/farni_tabor/` (informace, vedouci, kontakt, rocniky)                   |
+| `nativity.json`            | the nativity exhibition: seasons and opening days, albums, old contest results      | `/betlemy/`                                                              |
+| `support.json`             | the support page: this year's projects and the giving details                       | `/financni_podpora/aktualne/`                                            |
+| `support-archive.json`     | the support archive: past projects                                                  | `/financni_podpora/starsi/`                                              |
+| `web-links.json`           | the links: groups of links with name, description and address                       | `/odkazy/`                                                               |
+| `chronicle.json`           | the chronicle: eras and their entries by year                                       | `/kronika_prehled_udalosti/`                                             |
+| `schedule-exceptions.json` | the schedule exceptions, only through `pnpm add-exception`                          | the next-mass countdown, the "Bohoslužby" calendar                       |
+| `venues.json`              | the venues, only through `pnpm venue`                                               | the map links, the calendars' locations                                  |
+| `petrklic.json`            | the Petrklíč texts and editorial board; its `issues` stay as they are               | `/petrklic/aktualni/`, the Petrklíč archive, the homepage                |
+| `gallery.json`             | the gallery: only the albums' titles may change                                     | `/fotogalerie/`, the homepage                                            |
 
 No other file changes: not `service-sheets.json`, `src/content/news/`, nor any `.ts` file (`site.ts`, `masses.ts`,
 the loaders, the types, the tests). `put` refuses them.

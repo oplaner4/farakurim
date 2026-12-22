@@ -1,20 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { parishChurches, places, regularServices } from "./masses";
+import { regularServices } from "@/content/loaders/masses";
+import { parishChurches, places } from "./masses";
 import { venues } from "@/content/loaders/venues";
 import { positionMapHref, venueMapHref } from "@/lib/shared/links";
 import { venueLocation } from "@/lib/shared/venues";
 import { parish } from "./site";
-import { isClock, isMonthDay } from "@/test/content-checks";
 
-describe("Pravidelné bohoslužby (masses.ts)", () => {
-  it("has a valid regular schedule", () => {
-    for (const s of regularServices) {
-      expect(s.weekday, s.time).toBeGreaterThanOrEqual(0);
-      expect(s.weekday).toBeLessThanOrEqual(6);
-      expect(isClock(s.time), s.time).toBe(true);
-      expect(Object.hasOwn(places, s.place), s.place).toBe(true);
-      if (s.closed) expect(isMonthDay(s.closed.from) && isMonthDay(s.closed.to), s.time).toBe(true);
-    }
+describe("Pravidelné bohoslužby (masses.ts, masses.json)", () => {
+  // The schedule's own rules are the schema's (massesFileSchema in src/lib/services/schema.ts).
+  it("has no regular service in a place with services by agreement", () => {
+    expect(regularServices.filter((s) => places[s.place].byAgreement)).toEqual([]);
   });
 
   it("gives every place a locative and a venue with the calendar's location", () => {
@@ -25,13 +20,6 @@ describe("Pravidelné bohoslužby (masses.ts)", () => {
       "moravske-kninice": "Kostel sv. Markéty, Kuřimská, 664 34 Moravské Knínice, Česko",
       jinacovice: "Kaple sv. Máří Magdaleny, Jinačovice 46, 664 34 Jinačovice, Česko",
     });
-  });
-
-  it("only lets a not-first-in-month service give way to a first-in-month variant", () => {
-    const firstInMonth = (weekday: number, place: string) =>
-      regularServices.some((s) => s.rule === "first-in-month" && s.weekday === weekday && s.place === place);
-    const orphans = regularServices.filter((s) => s.rule === "not-first-in-month" && !firstInMonth(s.weekday, s.place));
-    expect(orphans).toEqual([]);
   });
 });
 

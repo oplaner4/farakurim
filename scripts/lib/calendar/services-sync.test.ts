@@ -10,8 +10,8 @@ vi.mock("../services/add-service-sheet", () => ({
   readServiceSheets: () => ({ sheets: [] }),
   readScheduleExceptions: () => ({ exceptions: [] }),
 }));
-vi.mock("@/content/masses", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/content/masses")>()),
+vi.mock("@/content/loaders/masses", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/content/loaders/masses")>()),
   regularServices: [{ weekday: 0, time: "8:00", place: "kurim" }],
 }));
 

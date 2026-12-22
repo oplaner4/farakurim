@@ -4,7 +4,7 @@
 // date a sheet covers is refused (the sheet is corrected instead), and so is a past one. A draft writes the record of a
 // date as it stands, to edit: its change, or else its regular services.
 
-import { regularServices } from "@/content/masses";
+import { regularServices } from "@/content/loaders/masses";
 import type { RegularService, ScheduleException, ScheduleExceptionsFile, ServiceEntry } from "@/content/types/services";
 import type { IsoDate } from "@/content/types/shared";
 import { servicesOnDate } from "@/lib/services/masses";

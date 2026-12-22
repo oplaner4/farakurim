@@ -1,10 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { clockSchema, kebabIdSchema, revSchema, uploadSchema } from "./schema";
+import { clockSchema, kebabIdSchema, revSchema, uploadSchema, yearlyBreakSchema } from "./schema";
 
 describe("clockSchema", () => {
   it("is CLOCK's rule", () => {
     expect(clockSchema.safeParse("9:30").success).toBe(true);
     expect(clockSchema.safeParse("9.30").error?.issues[0].message).toBe("must be H:MM");
+  });
+});
+
+describe("yearlyBreakSchema", () => {
+  it("takes real days of the year as MM-DD", () => {
+    for (const day of ["07-01", "08-31", "02-29", "11-30", "12-31"])
+      expect(yearlyBreakSchema.safeParse({ from: day, to: day }).success, day).toBe(true);
+    for (const day of ["7-1", "02-30", "11-31", "13-01", "00-10", "08-00"])
+      expect(yearlyBreakSchema.safeParse({ from: "07-01", to: day }).error?.issues[0].message, day).toBe(
+        "must be MM-DD",
+      );
   });
 });
 

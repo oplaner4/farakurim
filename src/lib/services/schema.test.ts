@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import * as z from "zod";
 import type { ServiceSheetRecord } from "@/content/types/services";
+import { problemPaths } from "@/test/content-checks";
 import {
+  massesFileSchema,
   serviceSheetsFileSchema,
   scheduleExceptionSchema,
   scheduleExceptionsFileSchema,
@@ -118,5 +120,61 @@ describe("scheduleExceptionSchema and serviceSheetsFileSchema", () => {
     expect(issues(serviceSheetsFileSchema, { sheets: [{ ...sheet(), validTo: "2026-10-11" }] })).toContain(
       "sheets[0].validTo",
     );
+  });
+});
+
+describe("massesFileSchema", () => {
+  const first = { weekday: 5, time: "18:15", place: "kurim", rule: "first-in-month" };
+  const other = { weekday: 5, time: "16:45", place: "kurim", rule: "not-first-in-month" };
+  const file = {
+    regularServices: [first, other] as object[],
+    sacraments: { confession: "Půl hodiny před mší.", baptism: "Druhou neděli v měsíci." },
+    intentions: {
+      intro: { before: "Úmysl si můžete nechat zapsat ", emphasis: "po mši", after: " v sakristii." },
+      why: "Mše svatá je dar.",
+      reasons: ["za zdraví"],
+      note: "Připadne-li na den pohřeb, mše se slouží dál.",
+    },
+  };
+  const withServices = (...services: object[]) => ({ ...file, regularServices: services });
+  const paths = (input: unknown) => problemPaths(massesFileSchema.safeParse(input));
+
+  it("accepts a file and keeps the spaces around the intro's bold part", () => {
+    expect(massesFileSchema.parse(file)).toEqual(file);
+    const evening = { ...first, title: "Modlitební večer", note: "mimo léto", closed: { from: "07-01", to: "08-31" } };
+    expect(massesFileSchema.parse(withServices(evening, other))).toEqual(withServices(evening, other));
+  });
+
+  it("refuses an unknown key", () => {
+    expect(massesFileSchema.safeParse({ ...file, places: {} }).success).toBe(false);
+    expect(paths(withServices({ ...first, day: "pátek" }))).toEqual(["regularServices.0"]);
+  });
+
+  it.each([
+    ["weekday", { weekday: 7 }],
+    ["time", { time: "8.00" }],
+    ["place", { place: "vranov" }],
+    ["rule", { rule: "sometimes" }],
+    ["closed.from", { closed: { from: "7-1", to: "08-31" } }],
+    ["closed.to", { closed: { from: "07-01", to: "02-30" } }],
+  ])("refuses a bad %s, naming it", (field, change) => {
+    expect(paths(withServices({ ...first, ...change }))).toEqual([`regularServices.0.${field}`]);
+  });
+
+  it("refuses a not-first-in-month service without a first-in-month one that day in that place", () => {
+    for (const variant of [
+      { ...first, weekday: 4 },
+      { ...first, place: "moravske-kninice" },
+    ]) {
+      const result = massesFileSchema.safeParse(withServices(variant, other));
+      expect(problemPaths(result)).toEqual(["regularServices.1"]);
+      expect(result.error?.issues[0].message).toBe("has no first-in-month variant");
+    }
+  });
+
+  it("refuses an empty schedule, text or list of reasons", () => {
+    expect(paths(withServices())).toEqual(["regularServices"]);
+    expect(paths({ ...file, sacraments: { ...file.sacraments, confession: " " } })).toEqual(["sacraments.confession"]);
+    expect(paths({ ...file, intentions: { ...file.intentions, reasons: [] } })).toEqual(["intentions.reasons"]);
   });
 });
