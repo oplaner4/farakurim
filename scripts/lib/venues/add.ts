@@ -9,7 +9,7 @@ import { actionVerb } from "../command";
 import { writeContentFile } from "../content-files";
 import { next, refusal, tell } from "../output";
 import { positionText } from "./lookup";
-import { distanceMetres, geocode, municipalityOf, rgeocode } from "./mapy";
+import { distanceMetres, geocode, municipalityOf, rgeocode, sameMunicipality } from "./mapy";
 
 // The venue list's file: read and checked, and a new venue or alias written into it, each checked against the list
 // and (a venue) Mapy.com first.
@@ -20,12 +20,12 @@ const ADDRESS_DISTANCE_METRES = 150;
 /** The venues of the file `file`, checked. */
 export const readVenues = (file: string): Venue[] => readJsonFile(file, venueFileSchema).venues;
 
-/** The municipality Mapy.com names at `position`; refuses another than `stated`. */
+/** The municipality Mapy.com names at `position`, as it writes it; refuses another than `stated` (letter case aside). */
 export async function municipalityAt(position: Position, stated: string | undefined, key: string): Promise<string> {
   const [here] = await rgeocode(position, key);
   const municipality = here && municipalityOf(here);
   if (!municipality) throw refusal("Mapy.com names no municipality at the position", next("check the pin"));
-  if (stated && stated !== municipality) {
+  if (stated && !sameMunicipality(stated, municipality)) {
     throw refusal(`the position lies in ${municipality}, not in ${stated}`, next("check the pin, or the municipality"));
   }
   return municipality;

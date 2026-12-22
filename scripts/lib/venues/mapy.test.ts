@@ -83,6 +83,14 @@ describe("geocode", () => {
     expect(new Headers(init?.headers).get("X-Mapy-Api-Key")).toBe("KEY");
   });
 
+  it("takes the municipality in any letter case, never without its accents", async () => {
+    answers({ items: [ceska] }, { items: [inMunicipalityItem("Sokolovna", "Česká")] });
+    const items = await geocode("sokolovna", { municipality: "česká" }, "KEY");
+    expect(items.map((i) => i.name)).toEqual(["Sokolovna"]);
+    answers({ items: [ceska] });
+    await expect(geocode("x", { municipality: "Ceska" }, "KEY")).rejects.toThrow(/no municipality Ceska/);
+  });
+
   it("refuses a name Mapy.com knows as no municipality", async () => {
     answers({ items: [inMunicipalityItem("Česká", "Brno")] });
     await expect(geocode("x", { municipality: "Česká" }, "KEY")).rejects.toThrow(/no municipality Česká/);

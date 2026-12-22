@@ -63,6 +63,13 @@ describe("add", () => {
     await expect(addVenue(file(), noPosition, { check: true, key: "KEY" })).rejects.toThrow(/position/);
   });
 
+  it("takes the stated municipality in any letter case, and writes it as Mapy.com does", async () => {
+    stubMapy("Česká");
+    const stated = { ...sokolovna, address: { ...sokolovna.address, municipality: "česká" } };
+    await addVenue(file(), stated, { check: false, key: "KEY" });
+    expect(readVenues(file()).find((v) => v.id === "ceska-sokolovna")?.address.municipality).toBe("Česká");
+  });
+
   it("refuses a position in another municipality than the address names", async () => {
     stubMapy("Kuřim");
     const stated = { ...sokolovna, address: { ...sokolovna.address, municipality: "Česká" } };

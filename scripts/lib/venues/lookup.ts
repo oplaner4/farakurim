@@ -8,6 +8,7 @@ import {
   geocode,
   gpsPosition,
   municipalityOf,
+  sameMunicipality,
   rgeocode,
   shareLinkPosition,
   type MapyItem,
@@ -54,7 +55,7 @@ async function positionResults(
     .map((v) => ({ v, metres: distanceMetres(v.position, position) }))
     .sort((a, b) => a.metres - b.metres)[0];
   const found = place && municipalityOf(place);
-  const elsewhere = Boolean(found && found !== municipality);
+  const elsewhere = Boolean(found && !sameMunicipality(found, municipality));
   const lines = [
     `position: ${positionText(position)} (${exact ? "exact" : "approximate: the shared map's centre"})`,
     `  pin: ${positionMapHref(position)}`,

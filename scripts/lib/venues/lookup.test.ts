@@ -79,6 +79,14 @@ describe("lookup", () => {
     ]);
   });
 
+  it("takes the municipality in any letter case, and writes it as Mapy.com does", async () => {
+    stubMapy("Česká");
+    const request = { ...lookup({ position: "49.2966N, 16.5264E" }), municipality: "česká" };
+    const { lines, candidates } = await lookupResults(request, VENUE_LIST, "KEY");
+    expect(lines.filter((line) => line.startsWith("tell:"))).toEqual([]);
+    expect(candidates.map((c) => c.address.municipality)).toEqual(["Česká"]);
+  });
+
   it("makes no candidate of a point in another municipality", async () => {
     stubMapy("Kuřim");
     const point = "https://mapy.com/zakladni?source=coor&id=16.5264%2C49.2966";

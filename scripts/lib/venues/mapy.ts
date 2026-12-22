@@ -45,11 +45,14 @@ const structure = (item: MapyItem, type: string) => item.regionalStructure.find(
 /** The municipality an item lies in, as Mapy.com names it. */
 export const municipalityOf = (item: MapyItem) => structure(item, "regional.municipality");
 
+/** Whether two municipality names are the same, letter case aside ("kuřim" is Kuřim); accents count. */
+export const sameMunicipality = (a: string, b: string) => a.toLocaleLowerCase("cs") === b.toLocaleLowerCase("cs");
+
 /**
- * The box of `municipality`, the one of that name nearest the parish. A name alone is no filter: Mapy.com
- * reads `locality=Česká` as all of Czechia.
+ * The box of `municipality` (letter case aside) and its name as Mapy.com writes it, the one of that name nearest
+ * the parish. A name alone is no filter: Mapy.com reads `locality=Česká` as all of Czechia.
  */
-async function municipalityBox(municipality: string, key: string): Promise<string> {
+async function municipalityBox(municipality: string, key: string): Promise<{ name: string; locality: string }> {
   const params = new URLSearchParams({
     query: municipality,
     lang: "cs",
@@ -58,11 +61,12 @@ async function municipalityBox(municipality: string, key: string): Promise<strin
     preferNear: `${PARISH.lon},${PARISH.lat}`,
   });
   const found = (await call("geocode", params, key)).find(
-    (item) => item.type === "regional.municipality" && item.name === municipality && item.bbox?.length === 4,
+    (item) =>
+      item.type === "regional.municipality" && sameMunicipality(item.name, municipality) && item.bbox?.length === 4,
   );
   if (!found?.bbox)
     throw refusal(`Mapy.com knows no municipality ${municipality}`, next("name the municipality as Mapy.com does"));
-  return `BOX(${found.bbox.join(",")})`;
+  return { name: found.name, locality: `BOX(${found.bbox.join(",")})` };
 }
 
 /**
@@ -74,10 +78,10 @@ export async function geocode(
   { municipality, types = [], limit = 10 }: { municipality: string; types?: string[]; limit?: number },
   key: string,
 ): Promise<MapyItem[]> {
-  const locality = await municipalityBox(municipality, key);
+  const { name, locality } = await municipalityBox(municipality, key);
   const params = new URLSearchParams({ query, lang: "cs", limit: String(limit), locality });
   for (const type of types) params.append("type", type);
-  return (await call("geocode", params, key)).filter((item) => municipalityOf(item) === municipality);
+  return (await call("geocode", params, key)).filter((item) => municipalityOf(item) === name);
 }
 
 /** The places at a position: its address, street, municipality and so on. */
