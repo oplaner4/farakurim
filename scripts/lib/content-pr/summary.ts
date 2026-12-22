@@ -59,8 +59,23 @@ const NOTHING = {
   },
 } as const satisfies Record<Kind, { line: string; refused: boolean }>;
 
+const plural = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
+
+/**
+ * What a change run that changed nothing says: which of the two happened, by the report's counts, and where the
+ * reasons are (the summary never holds them). Without a report, the line naming both.
+ */
+function nothingChanged(report: Report | undefined): { line: string; refused: boolean } {
+  if (report?.kind !== "change") return NOTHING.change;
+  const why = report.refused.length > 0 ? "every request refused" : "the agent found nothing to change in it";
+  return {
+    line: `Nothing changed by the mail (${why}): refused, no PR. The reasons are in \`report.json\` of the run's artifact.`,
+    refused: true,
+  };
+}
+
 /** The line saying what became of the sheet or mail, and whether it was refused (events, change: nothing new). */
-function outcomeLine(kind: Kind, state: RunState): { line: string; refused: boolean } {
+function outcomeLine(kind: Kind, state: RunState, report: Report | undefined): { line: string; refused: boolean } {
   const { source, job } = WORDS[kind];
   const retried = `the ${source} stays unread for the next run`;
   if (state.agent !== "success") {
@@ -72,7 +87,7 @@ function outcomeLine(kind: Kind, state: RunState): { line: string; refused: bool
   if (state.apply !== "success") {
     return { line: `The change or the report was not accepted (see the log): ${retried}.`, refused: false };
   }
-  if (state.changed === false) return NOTHING[kind];
+  if (state.changed === false) return kind === "change" ? nothingChanged(report) : NOTHING[kind];
   if (state.pr === "success") return { line: `PR ${state.prAction ?? "opened"}: ${state.prUrl ?? ""}`, refused: false };
   return { line: `The commit or PR failed (see the log): ${retried}.`, refused: false };
 }
@@ -132,24 +147,32 @@ function eventNotes(state: RunState): { lines: string[]; attention: boolean } {
   return { lines, attention: Boolean(state.incomplete || state.knownDkim) };
 }
 
-/** A change report's lines: per file its name and number of changes, then the refusals' count (never their text). */
+/**
+ * A change report's lines: per file its name and number of changes, then the counts of the refusals and of the
+ * agent's notes on the whole mail (never their text).
+ */
 function changeLines(report: Report | undefined): string[] {
   if (report?.kind !== "change") return [];
   const counts = new Map<string, number>();
   for (const { file } of report.changes) counts.set(file, (counts.get(file) ?? 0) + 1);
-  const plural = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
   const lines = [...counts].map(
     ([file, n]) => `- ${CHANGE_FILES[file]?.name ?? file} (\`${file}\`): ${plural(n, "change")}`,
   );
   if (report.refused.length > 0) lines.push(`- ${plural(report.refused.length, "request")} refused`);
+  if (report.questions.length > 0) lines.push(`- ${plural(report.questions.length, "note")} of the agent on the mail`);
   return lines;
 }
 
-const ERRORS = {
-  sheet: "A week was refused or left out, a document error occurred or a parish message had no single DOCX.",
-  events: "A mail added nothing, had nothing to read, or failed the DKIM check of a known sender.",
-  change: "A mail changed nothing, had nothing to read, or failed the DKIM check of a known sender.",
-} as const satisfies Record<Kind, string>;
+const SHEET_ERROR = "A week was refused or left out, a document error occurred or a parish message had no single DOCX.";
+
+/** The error of an events or change run: only what happened in it, of the three things that need the maintainer. */
+function mailError(kind: "events" | "change", state: RunState, refused: boolean): string | undefined {
+  const causes: string[] = [];
+  if (refused) causes.push(`The mail ${kind === "events" ? "added" : "changed"} nothing.`);
+  if (state.incomplete) causes.push(`${state.incomplete} mail(s) from an accepted sender had nothing to read.`);
+  if (state.knownDkim) causes.push(`Mail from ${state.knownDkim} failed the DKIM check.`);
+  return causes.length > 0 ? `${causes.join(" ")} See the job summary.` : undefined;
+}
 
 /**
  * The summary of a run of `kind` from its `state` and the agent's `report` (undefined without one): its markdown lines, and
@@ -169,7 +192,7 @@ export function summarize(
   lines.push("");
   let refused = false;
   if (state.handled) {
-    const outcome = outcomeLine(kind, state);
+    const outcome = outcomeLine(kind, state, report);
     refused = outcome.refused;
     lines.push(outcome.line);
     if (kind === "events") {
@@ -184,7 +207,8 @@ export function summarize(
   }
   const notes = kind === "sheet" ? sheetNotes(state, report, today) : eventNotes(state);
   lines.push(...notes.lines);
-  return { lines, ...((refused || notes.attention) && { error: ERRORS[kind] }) };
+  const error = kind === "sheet" ? (notes.attention ? SHEET_ERROR : undefined) : mailError(kind, state, refused);
+  return { lines, ...(error && { error }) };
 }
 
 const result = (value: string | undefined): Result =>

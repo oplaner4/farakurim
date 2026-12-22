@@ -147,7 +147,7 @@ describe("summarize", () => {
     expect(opened.error).toBeUndefined();
     const refused = summarize("events", done({ changed: false }), report(["Koncert", "refused: a duplicate"]));
     expect(refused.lines[4]).toBe("Nothing new in the mail (every event refused, or no event in it): refused, no PR.");
-    expect(refused.error).toMatch(/^A mail added nothing/);
+    expect(refused.error).toBe("The mail added nothing. See the job summary.");
   });
 
   it("fails an events run for incomplete mail or a known sender's failed DKIM", () => {
@@ -196,17 +196,43 @@ describe("summarize a change", () => {
 
   it("fails an accepted mail that changed nothing", () => {
     const refused = summarize("change", done({ changed: false }), changeReport([], { refused: refusals.slice(1) }));
+    const where = "The reasons are in `report.json` of the run's artifact.";
     expect(refused.lines.slice(4)).toEqual([
-      "Nothing changed by the mail (every request refused, or none in it): refused, no PR.",
+      `Nothing changed by the mail (every request refused): refused, no PR. ${where}`,
       "",
       "- 1 request refused",
     ]);
-    expect(refused.error).toMatch(/^A mail changed nothing/);
+    expect(refused.error).toBe("The mail changed nothing. See the job summary.");
+    expect(summarize("change", done({ changed: false }), undefined).lines[4]).toBe(
+      "Nothing changed by the mail (every request refused, or none in it): refused, no PR.",
+    );
+  });
+
+  it("says when the agent found nothing to change, with the count of its notes and never their text", () => {
+    const note = {
+      id: "Q1",
+      blocking: false,
+      status: "open" as const,
+      where: "31. 12. 2026",
+      text: "Already on the site.",
+    };
+    const result = summarize("change", done({ changed: false }), changeReport([], { questions: [note] }));
+    expect(result.lines.slice(4)).toEqual([
+      "Nothing changed by the mail (the agent found nothing to change in it): refused, no PR. " +
+        "The reasons are in `report.json` of the run's artifact.",
+      "",
+      "- 1 note of the agent on the mail",
+    ]);
+    expect(text(result)).not.toContain("Already");
   });
 
   it("fails a change run for incomplete mail or a known sender's failed DKIM", () => {
-    expect(summarize("change", done({ handled: false, incomplete: 1 }), undefined).error).toBeDefined();
-    expect(summarize("change", done({ handled: false, knownDkim: "kuřim.cz" }), undefined).error).toBeDefined();
+    expect(summarize("change", done({ handled: false, incomplete: 1 }), undefined).error).toBe(
+      "1 mail(s) from an accepted sender had nothing to read. See the job summary.",
+    );
+    expect(summarize("change", done({ handled: false, knownDkim: "kuřim.cz" }), undefined).error).toBe(
+      "Mail from kuřim.cz failed the DKIM check. See the job summary.",
+    );
   });
 });
 
