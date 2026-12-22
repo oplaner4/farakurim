@@ -1,7 +1,8 @@
 // Applies the change the agent made to the content (a `git diff --binary` patch) to a fresh checkout, only when it
 // touches nothing but the content files of its kind: a patch from a workspace the agent touched never reaches a script,
-// a workflow or a hook. A change to the venue list may only add venues and aliases. A change PR may only edit the files
-// a change mail may change: it creates and deletes none, links no new uploaded file, and leaves their frozen parts alone.
+// a workflow or a hook. An events PR's change to the venue list may only add venues and aliases. A change PR may only
+// edit the files a change mail may change: it creates and deletes none, links no new uploaded file, and leaves their
+// frozen parts alone (in the venue list it may also rename and move a venue, never remove one).
 
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";

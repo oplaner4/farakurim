@@ -34,7 +34,8 @@ and never stop the run for it.
   formatted and filled in from the attachments; never invent a fact. Without attachments, the event is the subject
   (its title) and the message's text (its text), with no poster and no warning (step 1's question is not asked).
 - **Pin:** `pinned` only when the message asks for "Doporučujeme" in so many words.
-- **Venue:** as `parish-manage-venues` section E says; a new venue or alias is written before the event is staged.
+- **Venue:** as [`parish-manage-venues/unattended.md`](../parish-manage-venues/unattended.md) says; a new venue or
+  alias is written before the event is staged.
 
 ### After step 2: refuse corrections and duplicates
 

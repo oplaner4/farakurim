@@ -87,13 +87,17 @@ const variable = (name: string, format: Format, extra: Partial<Setting> = {}): S
 });
 const secret = (name: string): Setting => ({ name, kind: "secret" });
 
-/** The repository-wide settings: the build's, the content App's and the Claude federation's shared IDs. */
+/**
+ * The repository-wide settings: the build's, the content App's, the Claude federation's shared IDs and the Mapy.com
+ * key of the agents' `pnpm venue lookup` (the events, content change and comment fix workflows share it).
+ */
 export const REPOSITORY_SETTINGS: Setting[] = [
   variable("GOOGLE_CALENDAR_API_KEY", FORMATS.googleApiKey),
   variable("MATOMO_URL", FORMATS.httpsUrl),
   variable("MATOMO_SITE_ID", FORMATS.siteId),
   variable("CONTENT_APP_CLIENT_ID", FORMATS.appClientId),
   secret("CONTENT_APP_PRIVATE_KEY"),
+  secret("MAPY_API_KEY"),
   variable("ANTHROPIC_ORGANIZATION_ID", FORMATS.organization),
   variable("ANTHROPIC_SERVICE_ACCOUNT_ID", prefixed("svac")),
   variable("ANTHROPIC_WORKSPACE_ID", prefixed("wrkspc")),
@@ -102,8 +106,6 @@ export const REPOSITORY_SETTINGS: Setting[] = [
 
 const federationRule = variable("ANTHROPIC_FEDERATION_RULE_ID", prefixed("fdrl"), { environmentOnly: true });
 const mailbox = [variable("IMAP_HOST", FORMATS.hostName), secret("IMAP_USER"), secret("IMAP_PASSWORD")];
-/** The Mapy.com key of the agents' `pnpm venue lookup`. */
-const mapyKey = secret("MAPY_API_KEY");
 
 export const ENVIRONMENTS: EnvironmentSpec[] = [
   {
@@ -122,9 +124,9 @@ export const ENVIRONMENTS: EnvironmentSpec[] = [
     ],
   },
   { name: "service-sheet-publish", noReviewers: true, deployFrom: [MAIN], settings: [...mailbox, federationRule] },
-  { name: "events-publish", noReviewers: true, deployFrom: [MAIN], settings: [...mailbox, mapyKey, federationRule] },
+  { name: "events-publish", noReviewers: true, deployFrom: [MAIN], settings: [...mailbox, federationRule] },
   { name: "content-change-publish", noReviewers: true, deployFrom: [MAIN], settings: [...mailbox, federationRule] },
-  { name: "content-fix", noReviewers: true, deployFrom: [MAIN], settings: [mapyKey, federationRule] },
+  { name: "content-fix", noReviewers: true, deployFrom: [MAIN], settings: [federationRule] },
 ];
 
 /** Names that must exist nowhere: a leftover ANTHROPIC_API_KEY, even empty, wins over the federation. */

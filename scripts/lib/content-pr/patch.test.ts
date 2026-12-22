@@ -146,8 +146,22 @@ describe("applyContentPatch", () => {
       expect(readFileSync(council(), "utf8")).toBe('{"members":["Jan"]}\n');
     });
 
+    it("applies a change that renames a venue and adds one, and none that removes a venue", () => {
+      const [kostel, fara, kaple] = VENUE_LIST;
+      const sal = venueRecord("kurim-sal", "Sál", "Kuřim");
+      const renamed = patchOf(() => writeVenues([{ ...kostel, name: "Kostel" }, fara, kaple, sal]));
+      applyContentPatch(repo, "change", renamed, sameLinks);
+      expect(readFileSync(venuesFile(), "utf8")).toContain('"Kostel"');
+      testGit(repo, "reset", "-q", "--hard");
+      const before = readFileSync(venuesFile(), "utf8");
+      const removed = patchOf(() => writeVenues([kostel, fara]));
+      expect(() => applyContentPatch(repo, "change", removed, sameLinks)).toThrow(
+        "The change is refused (it removes the venue ceska-kaple): not applied.",
+      );
+      expect(readFileSync(venuesFile(), "utf8")).toBe(before);
+    });
+
     it.each([
-      ["the venue list", "src/content/venues.json"],
       ["the service sheets", "src/content/service-sheets.json"],
       ["a news month file", "src/content/news/2026/01.json"],
       ["site.ts", "src/content/site.ts"],

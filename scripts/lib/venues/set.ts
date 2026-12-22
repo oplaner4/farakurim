@@ -34,14 +34,15 @@ export function venueUse(id: VenueId, newsDir: string): VenueUse {
   };
 }
 
-function usedByLines({ services, office, nativity, events }: VenueUse): string[] {
+/** What uses a venue, in words: "the services in Kuřim; Kontakty", or "nothing". */
+export function usedBy({ services, office, nativity, events }: VenueUse): string {
   const used = [
     ...services.map((name) => `the services in ${name}`),
     ...(office ? ["Kontakty"] : []),
     ...(nativity ? ["Betlémy"] : []),
     ...(events.length > 0 ? [`the events ${events.join(", ")}`] : []),
   ];
-  return used.length > 0 ? [`  used by: ${used.join("; ")}`] : ["  used by: nothing"];
+  return used.length > 0 ? used.join("; ") : "nothing";
 }
 
 /** What `set` changes: the name, and the candidate `pick` of `input` (a lookup file) for the address and position. */
@@ -87,7 +88,7 @@ export async function setVenue(
     ...change("address", formatAddress(old.address), formatAddress(updated.address)),
     ...change("position", positionText(old.position), positionText(updated.position)),
     ...pins,
-    ...usedByLines(use),
+    `  used by: ${usedBy(use)}`,
     ...(use.services.length > 0
       ? [tell("the name and address are every upcoming service's location in the Bohoslužby calendar")]
       : []),

@@ -186,9 +186,10 @@ editor, or close the PR and send the mail again.
 - **Mailbox** (at the host, [hosting.md](hosting.md#providers)): create a mailbox for the events (its address is the
   secret `IMAP_USER` below); the script creates `Zpracováno` and `Odmítnuto`.
 - **Environment** `events-publish`, deployment branches allowing `main`, no required reviewers: variable `IMAP_HOST`,
-  secrets `IMAP_USER` and `IMAP_PASSWORD` of that mailbox, the secret `MAPY_API_KEY` (the agent's `pnpm venue
-lookup` and `add`), and the variable `ANTHROPIC_FEDERATION_RULE_ID` of the rule below (the sheet's rule is the same variable
-  of `service-sheet-publish`).
+  secrets `IMAP_USER` and `IMAP_PASSWORD` of that mailbox, and the variable `ANTHROPIC_FEDERATION_RULE_ID` of the
+  rule below (the sheet's rule is the same variable of `service-sheet-publish`).
+- **Repository secret** `MAPY_API_KEY`: the Mapy.com key ([README](../README.md)) of the agents' `pnpm venue lookup`,
+  `add` and `set`, one for the events, content change and comment fix workflows.
 - **Claude Console:** a second federation rule for the same service account, `subject_prefix` exactly
   `repo:<owner>@<owner-id>/<repo>@<repo-id>:environment:events-publish` (for this site
   `repo:oplaner4@38047115/farakurim@1403139652:environment:events-publish`), audience `https://api.anthropic.com`,
@@ -224,15 +225,17 @@ unread mail and:
 2. lets the agent run `parish-change-content` unattended ("Unattended run"). It copies a file of the list into its
    scratch folder (`pnpm change-content get`), edits the copy and puts it back (`pnpm change-content put`, run with
    `--check` first, which lists what would change by JSON path). A schedule exception goes through
-   `pnpm add-exception`. One mail may ask for several changes: they become one PR. It refuses what is out of scope, and asks
-   a **blocking question** when the request is clear but a fact is missing or two readings are possible;
+   `pnpm add-exception`, and a venue (a new one, a new name of one, a venue renamed or moved) through `pnpm venue`, as
+   `parish-manage-venues/unattended.md` says. One mail may ask for several changes: they become one PR. It refuses
+   what is out of scope, and asks a **blocking question** when the request is clear but a fact is missing or two readings are possible;
 3. checks the JSON report against the change and applies it only if the guard below holds (`pnpm content-pr apply`),
    then commits it as the GitHub App's bot (no test or build: [`check.yml`](github-setup.md#checks-on-content-prs)
    checks the PR) and opens **one PR per mail** on a branch `content-change/<date>`, labelled `content-change`, locked,
    a draft when the report has a blocking question. Its title is the commit message, which the script writes from the
    files changed (`fix(content): update the parish council`), never the agent's words. Its body is rendered from the
    report (what changed, the refusals, the ignored attachments; only what is published is quoted, in every field: the
-   PR is public). A PR that changes `schedule-exceptions.json` ends with the [calendar sync](calendar-sync.md)
+   PR is public), followed by the venues and aliases the venue list gains and each venue renamed or moved as old → new
+   with what uses it, read from the list itself. A PR that changes `schedule-exceptions.json` ends with the [calendar sync](calendar-sync.md)
    preview's lines that need a person, as an events PR does for Události. The report is kept as the artifact
    `content-report-<sha>` (30 days); no `content-uploads-<sha>` exists, as the change brings no files;
 4. files the mail in `Zpracováno` once its PR exists, or in `Odmítnuto` when it changed nothing.
@@ -242,14 +245,14 @@ While accepted mail remains, the run starts the next one, up to 5 runs per start
 **What a mail may change:** the JSON files in `CHANGE_FILES` (`scripts/lib/change-content/files.ts`, with what each
 holds; a test keeps the skill in line with it): the parish council and its meeting reports, the native priests, the
 synod, the activities, groups and religious education pages, the camp, the nativity exhibition, the support pages,
-Odkazy, the chronicle, the schedule exceptions, the Petrklíč texts and editorial board, and the titles of the
-gallery's albums. A test lists every `src/content/*.json` as in scope or left out, so a new file fails it until someone
+Odkazy, the chronicle, the schedule exceptions, the venues (added, renamed or moved, never removed), the Petrklíč
+texts and editorial board, and the titles of the gallery's albums. A test lists every `src/content/*.json` as in scope or left out, so a new file fails it until someone
 decides.
 
 **What it refuses:**
 
 - events (`parish-create-event`, `parish-correct-event`, `parish-cancel-event`) and service sheets (their own
-  pipelines and skills), venues (`parish-manage-venues`) and a Petrklíč issue, whose year, number and note make the id
+  pipelines and skills), and a Petrklíč issue, whose year, number and note make the id
   of its uploaded folder (`parish-correct-petrklic`);
 - the navigation and site-wide data (`site.ts`) and the regular mass schedule (`masses.ts`): TypeScript that changes
   rarely and shows on every page when wrong;
@@ -265,6 +268,8 @@ before the PR is pushed. The change is refused when:
 - the site links an uploaded file it did not link before (taken from what the loaders export, so a photo count, a name
   or an id that builds an address counts too; linking a file the site links already is fine);
 - it changes the Petrklíč issues, or the gallery beyond its albums' titles;
+- it removes a venue or an alias, changes a venue's id or municipality, or changes the parish office's address
+  (Kontakty's too);
 - an HTML text holds anything but the tags `p`, `ul`, `ol`, `li`, `a`, `strong`, `em` and `br`, an attribute other than
   `href` on `a`, a comment, or a link that is not an `https://` address, an uploaded file or a site path. It is
   refused, never cleaned, so the reviewer sees what is published;
@@ -292,7 +297,7 @@ merged: resolve it in GitHub's editor, or close the PR and send the mail again.
   public repository names its address. The script creates `Zpracováno` and `Odmítnuto`.
 - **Environment** `content-change-publish`, deployment branches allowing `main`, no required reviewers: variable
   `IMAP_HOST`, secrets `IMAP_USER` and `IMAP_PASSWORD` of that mailbox, and the variable `ANTHROPIC_FEDERATION_RULE_ID`
-  of the rule below. No `MAPY_API_KEY`: no venue is looked up.
+  of the rule below.
 - **Claude Console:** a fourth federation rule for the same service account, `subject_prefix` exactly
   `repo:<owner>@<owner-id>/<repo>@<repo-id>:environment:content-change-publish` (for this site
   `repo:oplaner4@38047115/farakurim@1403139652:environment:content-change-publish`), audience
@@ -377,8 +382,9 @@ only a failure reply: correct it with a commit or locally.
 ### Comment fixes setup (once)
 
 - **Environment** `content-fix` (repository Settings → Environments), for both jobs of `content-fix-run.yml`:
-  deployment branches allowing `main`, no required reviewers, the secret `MAPY_API_KEY` (the agent's `pnpm venue
-lookup` and `add`), and the variable `ANTHROPIC_FEDERATION_RULE_ID` of the rule below. It holds no IMAP login; the App key stays the repository secret `CONTENT_APP_PRIVATE_KEY`.
+  deployment branches allowing `main`, no required reviewers, and the variable `ANTHROPIC_FEDERATION_RULE_ID` of the
+  rule below. It holds no IMAP login; the App key and the Mapy.com key stay the repository secrets
+  `CONTENT_APP_PRIVATE_KEY` and `MAPY_API_KEY`.
 - **Claude Console:** a third federation rule for the pipelines' service account, `subject_prefix` exactly
   `repo:<owner>@<owner-id>/<repo>@<repo-id>:environment:content-fix` (for this site
   `repo:oplaner4@38047115/farakurim@1403139652:environment:content-fix`), audience `https://api.anthropic.com`, the

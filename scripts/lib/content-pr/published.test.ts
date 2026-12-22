@@ -77,4 +77,25 @@ describe("publishedContent", () => {
       '- New alias "v sále" for kurim-sal',
     ]);
   });
+
+  it("lists a venue renamed or moved as old → new, with what uses it", () => {
+    const commit = base([]);
+    const [kostel, fara, kaple] = VENUE_LIST;
+    const moved = {
+      ...kaple,
+      address: { ...kaple.address, streetAddress: "Hlavní 1" },
+      position: { lat: 49.3, lon: 16.5 },
+    };
+    write("src/content/venues.json", { venues: [{ ...kostel, name: "Kostel" }, fara, moved] });
+    const usedIn = (id: string) => ({
+      services: id === "kurim-kostel" ? ["Kuřim"] : [],
+      office: false,
+      nativity: false,
+      events: [],
+    });
+    expect(publishedContent(dir(), commit, usedIn).venues).toEqual([
+      '- Changed venue kurim-kostel: name "Kostel sv. Maří Magdalény" → "Kostel" — used by: the services in Kuřim',
+      "- Changed venue ceska-kaple: address Česká, Česko → Hlavní 1, Česká, Česko; pin https://mapy.cz/zakladni?source=coor&id=16.5264%2C49.2966&x=16.5264&y=49.2966&z=17 → https://mapy.cz/zakladni?source=coor&id=16.5%2C49.3&x=16.5&y=49.3&z=17 — used by: nothing",
+    ]);
+  });
 });

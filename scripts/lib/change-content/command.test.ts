@@ -84,14 +84,14 @@ describe("get", () => {
     expect(read(join(folder, "web-links.json"))).toBe(read(content("web-links.json")));
   });
 
-  it.each(["venues.json", "site.ts", "news/2026/01.json", "../../package.json"])("refuses %s", async (file) => {
+  it.each(["service-sheets.json", "site.ts", "news/2026/01.json", "../../package.json"])("refuses %s", async (file) => {
     await expect(execute({ action: "get", file, folder }, deps)).rejects.toThrow(
       `${file} is not a file a change may touch\n`,
     );
   });
 
   it("lists the files a change may touch", async () => {
-    await expect(execute({ action: "get", file: "venues.json", folder }, deps)).rejects.toThrow("parish-council.json");
+    await expect(execute({ action: "get", file: "site.ts", folder }, deps)).rejects.toThrow("parish-council.json");
   });
 
   it("refuses a folder inside the checkout, also through a symlink, and a copy that links into it", async () => {
@@ -115,6 +115,9 @@ describe("get", () => {
   it("refuses a file changed with its own command", async () => {
     await expect(execute({ action: "get", file: "schedule-exceptions.json", folder }, deps)).rejects.toThrow(
       "schedule-exceptions.json is changed with pnpm add-exception",
+    );
+    await expect(execute({ action: "get", file: "venues.json", folder }, deps)).rejects.toThrow(
+      "venues.json is changed with pnpm venue",
     );
   });
 });

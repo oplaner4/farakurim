@@ -31,8 +31,9 @@ The steps of `parish-correct-event` apply, and these:
 - **Allowed:** correct an event the PR adds (its record in `src/content/news/`): text, date, time, place, programme,
   links, an attachment's label, and which attachment is the poster, with `pnpm replace-event` and `pnpm event-poster` as
   in step 4 (flows a and c).
-- **Venue:** a changed place takes its venue as `parish-manage-venues` section E says (a new venue or alias added before
-  the record is replaced, shown in the reply with its pin link).
+- **Venue:** a changed place takes its venue as
+  [`parish-manage-venues/unattended.md`](../skills/parish-manage-venues/unattended.md) says (a new venue or alias
+  added before the record is replaced, shown in the reply with its pin link).
 - **Out of bounds:** a new event, dropping, pinning or splitting an event, a file (a comment cannot add one), a date
   change that moves the start year (step 1), an event the PR does not hold, anything else. Instead: close the PR, push a
   commit, run `parish-create-event` or `parish-correct-event` locally, or `parish-pin-event` after the merge.
@@ -54,9 +55,11 @@ The steps of `parish-correct-service-sheet` apply, and these:
 The steps of `parish-change-content` apply, and these:
 
 - **Allowed:** correct a change the PR holds, or another record of a file in scope when the comment asks for it, with
-  `pnpm change-content get` and `pnpm change-content put` (steps 2 to 5; a schedule exception with
-  `pnpm add-exception`, as `parish-manage-exceptions` says).
-- **Out of bounds:** an event, a service sheet, a venue, a file (a comment cannot add one), a file out of scope (the
+  `pnpm change-content get` and `pnpm change-content put` (steps 2 to 5). A schedule exception goes through
+  `pnpm add-exception`, as
+  [`parish-manage-exceptions/unattended.md`](../skills/parish-manage-exceptions/unattended.md) says, and a venue
+  through `pnpm venue`, as [`parish-manage-venues/unattended.md`](../skills/parish-manage-venues/unattended.md) says.
+- **Out of bounds:** an event, a service sheet, a file (a comment cannot add one), a file out of scope (the
   skill's "What is refused" table), anything else. Instead: send a new mail to the right mailbox, push a commit, or
   run the skill of its kind locally.
 

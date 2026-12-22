@@ -123,7 +123,7 @@ jobs:
               ;;
             change)
               skill=parish-change-content label="content changes"
-              commands=$'pnpm change-content get:*\npnpm change-content put:*\npnpm add-exception:*'
+              commands=$'pnpm change-content get:*\npnpm change-content put:*\npnpm add-exception:*\npnpm venue find:*\npnpm venue lookup:*\npnpm venue add:*\npnpm venue alias:*\npnpm venue set:*'
               ;;
           esac
           commands+=$'\npnpm content-pr check:*'
@@ -228,10 +228,10 @@ jobs:
         if: steps.next.outputs.comment != ''
         timeout-minutes: 30
         uses: oplaner4/farakurim/.github/actions/agent@main # from main, not the checkout: see the action
-        # The venue lookups' key; a comment run may add a venue or an alias, which the PR's review confirms. A change
-        # run looks up no venue, so it gets none.
+        # The venue lookups' key; a comment run may add a venue or an alias (on a change PR also rename or move a venue),
+        # which the PR's review confirms. A sheet run has no venue command.
         env:
-          MAPY_API_KEY: ${{ steps.next.outputs.kind != 'change' && secrets.MAPY_API_KEY || '' }}
+          MAPY_API_KEY: ${{ secrets.MAPY_API_KEY }}
         with:
           workdir: ${{ runner.temp }}/fix
           commands: ${{ steps.next.outputs.commands }}

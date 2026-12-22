@@ -24,7 +24,7 @@ export type MapyItem = {
   zip?: string;
 };
 
-/** The key from MAPY_API_KEY (`.env.local` locally, the environment's secret in CI). */
+/** The key from MAPY_API_KEY (`.env.local` locally, the repository secret in CI). */
 export function mapyKey({ loadEnv = true } = {}): string {
   if (loadEnv) loadEnvLocal();
   const key = process.env.MAPY_API_KEY;

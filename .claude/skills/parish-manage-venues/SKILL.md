@@ -1,6 +1,6 @@
 ---
 name: parish-manage-venues
-description: Manage the venues (the buildings and their map pins) - choose an event's venue, add a venue looked up on Mapy.com, add a name of one (an alias), or change a venue - then publish. Use from parish-create-event and parish-correct-event when an event's place names a building, and whenever the user wants to add, rename, move or fix a venue ("místo", "budova", "špendlík", "adresa") or add an alias. Venues are never removed.
+description: Manage the venues (the buildings and their map pins) - choose an event's venue, add a venue looked up on Mapy.com, add a name of one (an alias), or change a venue - then publish. Use from parish-create-event and parish-correct-event when an event's place names a building, from parish-change-content when a request is about a venue, and whenever the user wants to add, rename, move or fix a venue ("místo", "budova", "špendlík", "adresa") or add an alias. Venues are never removed.
 ---
 
 # Manage venues
@@ -15,7 +15,7 @@ venues and adds aliases; never edit the list by hand. A venue is never removed, 
 | a new venue                          | B       |
 | a new name of a venue (an alias)     | C       |
 | a venue renamed, moved or fixed      | D       |
-| an event's venue in a CI run         | E       |
+| a venue in a CI run                  | E       |
 
 Each section ends with a confirmation; after the yes the venue or alias is written **before** any record that refers
 to it (the event skills refuse a `venue` not in the list). Run on its own, finish with **`parish-publish-content`**;
@@ -99,19 +99,8 @@ change.
 
 ## E. Runs nobody answers
 
-An unattended events run (`events.yml`) and a comment run on an events PR (`content-fix-run.yml`) take an event's
-venue with sections A to C, but nobody answers: the PR's review is the user's yes. The PR body lists each venue and
-alias the change adds, with its pin link, from the venue list itself; a question (or the comment run's reply) shows
-the rest.
-
-- Take a listed venue when the source names it by its name or an alias (case and word endings aside), or plainly
-  means it: then add the source's building text as its alias (section C).
-- Add a new venue (section B) only when one candidate is plainly the building: its name is the source's building, or
-  it is the address the source gives. In a comment run, a venue, an alias or a Mapy.com link the comment names is the
-  maintainer's yes.
-- Anything less certain (several candidates, none, an approximate link): leave `venue` out and write a question
-  (`blocking: false`) with the candidates and their pin links.
-- Never change a venue (section D): the PR refuses the whole change.
+Only when the prompt says the run is **unattended** or a **comment run**: read [`unattended.md`](unattended.md)
+beside this file and follow it on top of sections A to D. A local run never needs it.
 
 ## Common mistakes
 

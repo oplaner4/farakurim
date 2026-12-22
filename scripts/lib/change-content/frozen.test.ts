@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { contacts } from "@/content/site";
 import { ROOT } from "../content-files";
+import { VENUE_LIST, venueRecord } from "../test-helpers/venues";
 import { frozenProblem } from "./frozen";
 
 /** The parts of the two files the tests change. */
@@ -53,6 +55,28 @@ describe("frozenProblem of gallery.json", () => {
     expect(problem((data) => (data.albums[0].photoCount += 1))).toBe(refusal);
     expect(problem((data) => (data.profileUrl += "1"))).toBe(refusal);
     expect(problem((data) => data.albums.push({ ...data.albums[0], id: "novy" }))).toBe(refusal);
+  });
+});
+
+describe("frozenProblem of venues.json", () => {
+  const before = { venues: VENUE_LIST };
+  const [kostel, fara, kaple] = VENUE_LIST;
+
+  it("passes a venue added or renamed", () => {
+    const sal = venueRecord("kurim-sal", "Sál", "Kuřim");
+    expect(frozenProblem("venues.json", before, { venues: [...VENUE_LIST, sal] })).toBeUndefined();
+    expect(
+      frozenProblem("venues.json", before, { venues: [{ ...kostel, name: "Kostel" }, fara, kaple] }),
+    ).toBeUndefined();
+  });
+
+  it("refuses a removed venue, the parish office's address and a list that breaks its rules", () => {
+    expect(frozenProblem("venues.json", before, { venues: [kostel, fara] })).toBe("it removes the venue ceska-kaple");
+    const office = { ...fara, address: { ...fara.address, streetAddress: "Jiná 1" } };
+    expect(frozenProblem("venues.json", before, { venues: [kostel, office, kaple] })).toBe(
+      `it changes the address of ${contacts.venue}, the parish office`,
+    );
+    expect(frozenProblem("venues.json", before, { venues: [{ id: "x" }] })).toBe("the venue list breaks its rules");
   });
 });
 

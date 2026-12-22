@@ -12,6 +12,7 @@ import { nativePriestsFileSchema, parishCouncilFileSchema, synodFileSchema } fro
 import { petrklicFileSchema } from "@/lib/petrklic/schema";
 import { scheduleExceptionsFileSchema } from "@/lib/services/schema";
 import { supportArchiveFileSchema, supportFileSchema } from "@/lib/support/schema";
+import { venueFileSchema } from "@/lib/venues/schema";
 import { CONTENT_TESTS } from "../content-files";
 
 export type ChangeFile = {
@@ -21,7 +22,7 @@ export type ChangeFile = {
   /** Its content tests, from the repo root; none for a file without a loader test. */
   tests: string[];
   /** Changed through this command only, never `put`. */
-  command?: "pnpm add-exception";
+  command?: "pnpm add-exception" | "pnpm venue";
 };
 
 const loaderTest = (name: string) => [`src/content/loaders/${name}.test.ts`];
@@ -58,12 +59,18 @@ export const CHANGE_FILES: Readonly<Record<string, ChangeFile>> = {
     tests: CONTENT_TESTS.serviceSheets,
     command: "pnpm add-exception",
   },
+  "venues.json": {
+    name: "the venues",
+    schema: venueFileSchema,
+    tests: CONTENT_TESTS.venues,
+    command: "pnpm venue",
+  },
   "petrklic.json": { name: "the Petrklíč texts", schema: petrklicFileSchema, tests: loaderTest("petrklic") },
   "gallery.json": { name: "the gallery", schema: galleryFileSchema, tests: loaderTest("gallery") },
 };
 
 /** The JSON files of src/content/ no change mail may touch. */
-export const LEFT_OUT: readonly string[] = ["service-sheets.json", "venues.json"];
+export const LEFT_OUT: readonly string[] = ["service-sheets.json"];
 
 const PREFIX = "src/content/";
 

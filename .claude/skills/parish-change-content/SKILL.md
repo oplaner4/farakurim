@@ -32,11 +32,12 @@ pull request is answered.
 | `web-links.json`           | the links: groups of links with name, description and address                    | `/odkazy/`                                                |
 | `chronicle.json`           | the chronicle: eras and their entries by year                                    | `/kronika_prehled_udalosti/`                              |
 | `schedule-exceptions.json` | the schedule exceptions, only through `pnpm add-exception`                       | the next-mass countdown, the "Bohoslužby" calendar        |
+| `venues.json`              | the venues, only through `pnpm venue`                                            | the map links, the calendars' locations                   |
 | `petrklic.json`            | the Petrklíč texts and editorial board; its `issues` stay as they are            | `/petrklic/aktualni/`, the Petrklíč archive, the homepage |
 | `gallery.json`             | the gallery: only the albums' titles may change                                  | `/fotogalerie/`, the homepage                             |
 
-No other file changes: not `service-sheets.json`, `venues.json`, `src/content/news/`, nor any `.ts` file (`site.ts`,
-`masses.ts`, the loaders, the types, the tests). `put` refuses them.
+No other file changes: not `service-sheets.json`, `src/content/news/`, nor any `.ts` file (`site.ts`, `masses.ts`,
+the loaders, the types, the tests). `put` refuses them.
 
 ## Steps
 
@@ -48,7 +49,8 @@ file the table maps that page to and read it; never open the site (an unattended
 that matches no record, or two equally well, is not guessed (the run's section says what to do).
 
 A schedule exception (a mass that changes on a day no service sheet covers) is not changed here: follow
-**`parish-manage-exceptions`**.
+**`parish-manage-exceptions`**. Neither is a venue (a church or a building: a new one, its name, an alias, its
+address or pin): follow **`parish-manage-venues`**.
 
 ### 2. Copy the file
 
@@ -97,6 +99,7 @@ Each refusal prints as `change-content: <reason>`:
 | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | `<file> is not a file a change may touch`                                                                     | the request is out of scope (below)                         |
 | `schedule-exceptions.json is changed with pnpm add-exception`                                                 | `parish-manage-exceptions`                                  |
+| `venues.json is changed with pnpm venue`                                                                      | `parish-manage-venues`                                      |
 | `<file> is not valid`, then a `<path>: <message>` line per issue                                              | fix the copy at that path (an HTML issue: the markup below) |
 | `<file> is refused: it changes the Petrklíč issues, which a content change may not (parish-correct-petrklic)` | leave `issues` as they are; `parish-correct-petrklic`       |
 | `<file> is refused: it changes the gallery beyond the albums' titles`                                         | change only a `title`; a new album is `parish-create-album` |
@@ -122,11 +125,13 @@ Each refusal prints as `change-content: <reason>`:
 
 ## What is refused, and what to do instead
 
+This skill carries out none of these. A local run tells the user and follows the skill named; an unattended run only
+names it in the refusal's reason.
+
 | The request is…                                                                                                 | Instead                                                                                  |
 | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | a new event, or one already on the site changed, cancelled, pinned                                              | `parish-create-event`, `parish-correct-event`, `parish-cancel-event`, `parish-pin-event` |
 | a service sheet, its services, intentions or announcements                                                      | `parish-create-service-sheet`, `parish-correct-service-sheet`                            |
-| a venue (a church, a building, its address or pin)                                                              | `parish-manage-venues`                                                                   |
 | a Petrklíč issue (a new one, its PDF, year, number or note)                                                     | `parish-create-petrklic`, `parish-correct-petrklic`                                      |
 | a new album, or an album changed beyond its title                                                               | `parish-create-album`                                                                    |
 | anything that needs a file on the site (a form, a photo, a PDF)                                                 | the maintainer adds the file with the skill of its kind                                  |

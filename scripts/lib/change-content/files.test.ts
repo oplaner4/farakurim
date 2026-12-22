@@ -22,9 +22,10 @@ describe("CHANGE_FILES", () => {
     expect(() => readJsonFile(join(ROOT, "src/content", file), entry.schema)).not.toThrow();
   });
 
-  it("changes the schedule exceptions through its command only", () => {
+  it("changes the schedule exceptions and the venues through their commands only", () => {
     expect(CHANGE_FILES["schedule-exceptions.json"]?.command).toBe("pnpm add-exception");
-    expect(Object.values(CHANGE_FILES).filter((f) => f.command)).toHaveLength(1);
+    expect(CHANGE_FILES["venues.json"]?.command).toBe("pnpm venue");
+    expect(Object.values(CHANGE_FILES).filter((f) => f.command)).toHaveLength(2);
   });
 });
 
@@ -47,7 +48,7 @@ describe("changeFile", () => {
     expect(changeFile("src/content/parish-council.json")?.name).toBe("the parish council");
   });
 
-  it.each(["src/content/news/2026/01.json", "src/content/venues.json", "src/content/../site.ts"])(
+  it.each(["src/content/news/2026/01.json", "src/content/service-sheets.json", "src/content/../site.ts"])(
     "knows nothing of %s",
     (path) => {
       expect(changeFile(path)).toBeUndefined();

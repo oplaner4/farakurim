@@ -5,13 +5,14 @@
 # Two jobs, so that no step holding a secret runs code from a workspace the agent has touched:
 # - `change` fetches the mail and lets the agent (workload identity federation, no API key) run
 #   parish-change-content unattended on it: it carries out each request on the content files in scope with
-#   `pnpm change-content get`/`put` (a schedule exception with `pnpm add-exception`), refuses the rest, and writes a
-#   JSON report (`report.json`), checked with `pnpm content-pr check`. The agent's file tools may write only in
-#   $RUNNER_TEMP/change (the checkout is denied); only `pnpm change-content put` and `pnpm add-exception` write
-#   src/content/. The job hands on the report and the whole change to src/content/ (new files included) as a patch as
+#   `pnpm change-content get`/`put` (a schedule exception with `pnpm add-exception`, a venue with `pnpm venue`),
+#   refuses the rest, and writes a JSON report (`report.json`), checked with `pnpm content-pr check`. The agent's file
+#   tools may write only in $RUNNER_TEMP/change (the checkout is denied); only `pnpm change-content put`,
+#   `pnpm add-exception` and `pnpm venue add`/`alias`/`set` write src/content/. The job hands on the report and the whole change to src/content/ (new files included) as a patch as
 #   a one-day artifact. The mail itself never leaves this job, and is deleted at the end.
 # - `publish` starts from a fresh checkout, applies the patch only if it touches nothing but the files in scope (a
-#   file out of scope refuses the whole change) and the site links no upload it does not link already, checks the
+#   file out of scope refuses the whole change, and so does a venue removed) and the site links no upload it does not
+#   link already, checks the
 #   report against the whole PR (`pnpm content-pr apply`: every changed file has a report entry and every entry's
 #   file was changed), then commits as the GitHub App's bot and opens a new content-change/ PR, its body rendered from
 #   the report, a draft while the report has a blocking question. It neither tests nor builds: check.yml does that on
@@ -25,8 +26,9 @@
 # (Zpracováno, Odmítnuto) only once its outcome is done. While accepted mail remains, `next` dispatches the workflow
 # again, up to 5 runs per start, so each mail's PR starts from the main of its own run. Both jobs run in the
 # environment `content-change-publish` (the IMAP login and the federation rule `ANTHROPIC_FEDERATION_RULE_ID`, which
-# matches it; only `change` has an id-token). The App key is the repository secret CONTENT_APP_PRIVATE_KEY, shared
-# with the other content workflows. The runner image and the actions are pinned (actions by commit SHA).
+# matches it; only `change` has an id-token). The App key and the venue lookups' key are the repository secrets
+# CONTENT_APP_PRIVATE_KEY and MAPY_API_KEY, shared with the other content workflows. The runner image and the actions
+# are pinned (actions by commit SHA).
 
 name: Content change
 
@@ -123,12 +125,20 @@ jobs:
         if: steps.fetch.outputs.mail != ''
         timeout-minutes: 30
         uses: oplaner4/farakurim/.github/actions/agent@main # from main, not the checkout: see the action
+        # The venue lookups' key; the agent may add, rename or move a venue, which the PR's review confirms.
+        env:
+          MAPY_API_KEY: ${{ secrets.MAPY_API_KEY }}
         with:
           workdir: ${{ runner.temp }}/change
           commands: |
             pnpm change-content get:*
             pnpm change-content put:*
             pnpm add-exception:*
+            pnpm venue find:*
+            pnpm venue lookup:*
+            pnpm venue add:*
+            pnpm venue alias:*
+            pnpm venue set:*
             pnpm content-pr check:*
           federation-rule-id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           organization-id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}

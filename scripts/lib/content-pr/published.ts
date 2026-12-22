@@ -1,9 +1,11 @@
 // What a content PR publishes, read from its content against the merge base, for the PR body: a week's announcements
 // (each with its category and linked event) or, for a week already on the base, what changes in it; and the venues and
-// aliases the venue list gains. The agent's report does not hold them, so they always match the content.
+// aliases the venue list gains, with the venues it renames or moves. The agent's report does not hold them, so they
+// always match the content.
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import { decodeHTML } from "entities";
 import { readEvents } from "@/content/loaders/news";
 import type { NewsEvent } from "@/content/types/news";
@@ -14,6 +16,7 @@ import { formatAddress } from "@/lib/shared/venues";
 import { changedLine } from "../changes";
 import { sheetChanges } from "../services/sheet-changes";
 import type { Week } from "../services/sheet-week";
+import { usedBy, venueUse, type VenueUse } from "../venues/set";
 import { atBase, inCheckout } from "./changes";
 import type { EventTitle } from "./report";
 
@@ -26,7 +29,7 @@ const TEXT_LENGTH = 120;
 
 /**
  * What the PR body shows of the content: a week's lines (none for a week the content lacks), a created event's title
- * (none without its record), and the new venues.
+ * (none without its record), and the new and changed venues.
  */
 export type Published = {
   week: (week: Week) => string[];
@@ -74,16 +77,36 @@ function weekLines(
   return lines.length ? ["### Announcements", ...lines] : ["No announcements."];
 }
 
-/** The lines of the venues `after` adds to `before`: each new venue with its pin, and each new alias. */
-function venueLines(before: Venue[], after: Venue[]): string[] {
+/** What refers to a venue, by its id. */
+type UseOf = (id: Venue["id"]) => VenueUse;
+
+/** The line of the venue `old` renamed or moved to `venue`: each change as old → new, and what uses it. */
+function changedVenueLine(old: Venue, venue: Venue, usedIn: UseOf): string[] {
+  const changes = [
+    ...(old.name === venue.name ? [] : [`name "${old.name}" → "${venue.name}"`]),
+    ...(isDeepStrictEqual(old.address, venue.address)
+      ? []
+      : [`address ${formatAddress(old.address)} → ${formatAddress(venue.address)}`]),
+    ...(isDeepStrictEqual(old.position, venue.position) ? [] : [`pin ${venueMapHref(old)} → ${venueMapHref(venue)}`]),
+  ];
+  return changes.length > 0
+    ? [`- Changed venue ${venue.id}: ${changes.join("; ")} — used by: ${usedBy(usedIn(venue.id))}`]
+    : [];
+}
+
+/**
+ * The lines of what `after` adds to `before` or changes in it: each new venue with its pin, each venue renamed or
+ * moved (with what uses it, from `usedIn`), and each new alias.
+ */
+function venueLines(before: Venue[], after: Venue[], usedIn: UseOf): string[] {
   return after.flatMap((venue) => {
     const old = before.find((candidate) => candidate.id === venue.id);
     const known = new Set(old?.aliases ?? []);
-    const added = old
-      ? []
+    const line = old
+      ? changedVenueLine(old, venue, usedIn)
       : [`- New venue ${venue.id}: ${venue.name}, ${formatAddress(venue.address)} — pin: ${venueMapHref(venue)}`];
     const aliases = (venue.aliases ?? []).filter((alias) => !known.has(alias));
-    return [...added, ...aliases.map((alias) => `- New alias "${alias}" for ${venue.id}`)];
+    return [...line, ...aliases.map((alias) => `- New alias "${alias}" for ${venue.id}`)];
   });
 }
 
@@ -103,8 +126,15 @@ export function checkoutEventTitle(cwd: string): EventTitle {
   return (id) => events().get(id)?.title;
 }
 
-/** What the content in `cwd` publishes against the commit `base`. */
-export function publishedContent(cwd: string, base: string): Published {
+/**
+ * What the content in `cwd` publishes against the commit `base`; `usedIn` says what refers to a venue it changes (its
+ * events are read from `cwd`).
+ */
+export function publishedContent(
+  cwd: string,
+  base: string,
+  usedIn: UseOf = (id) => venueUse(id, join(cwd, NEWS)),
+): Published {
   const sheets = sheetsOf(inCheckout(cwd, SHEETS));
   const baseSheets = sheetsOf(atBase(cwd, base, SHEETS));
   // Read only for an announcement that links an event, or an event's title.
@@ -120,6 +150,6 @@ export function publishedContent(cwd: string, base: string): Published {
       );
     },
     eventTitle: (id) => eventsById().get(id)?.title,
-    venues: venueLines(venuesOf(atBase(cwd, base, VENUES)), venuesOf(inCheckout(cwd, VENUES))),
+    venues: venueLines(venuesOf(atBase(cwd, base, VENUES)), venuesOf(inCheckout(cwd, VENUES)), usedIn),
   };
 }

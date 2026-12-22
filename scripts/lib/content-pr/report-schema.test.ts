@@ -125,11 +125,11 @@ describe("the change report", () => {
     const issues = issuesOf(() =>
       parseReport("change", {
         ...full,
-        changes: [changeEntry("venues.json", "Kostel"), noOrigin],
+        changes: [changeEntry("service-sheets.json", "Kostel"), noOrigin],
       }),
     );
     expect(issues).toEqual([
-      "changes.0.file: venues.json is not a file a change may touch",
+      "changes.0.file: service-sheets.json is not a file a change may touch",
       "changes.1.origin: Invalid input: expected string, received undefined",
     ]);
     const repeated = { ...full, changes: [changeEntry("camp.json", "Termín", [reportQuestion("q2", true)])] };

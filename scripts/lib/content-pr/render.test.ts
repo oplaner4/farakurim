@@ -150,7 +150,8 @@ describe("renderReport", () => {
         ignoredAttachments: ["logo.png"],
       },
     );
-    expect(renderReport(report)).toBe(
+    const venues = ['- Changed venue kostel: name "Kostel" → "Chrám" — used by: nothing'];
+    expect(renderReport(report, published({}, venues))).toBe(
       [
         "## The links (`web-links.json`)",
         "- **Biskupství**: nový odkaz (text mailu)",
@@ -159,6 +160,9 @@ describe("renderReport", () => {
         "## The parish council (`parish-council.json`)",
         "- **Zápis z 12. 11.**: Zápis z 12. 11. changed (mail text)",
         "  - **q1** (blocking, open) Po 19. 10.: 8:00 or 8:30?",
+        "",
+        "## New and changed venues",
+        ...venues,
         "",
         "## Not changed",
         "- Nový plakát: an event: send it to the events address",

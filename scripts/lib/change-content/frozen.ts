@@ -1,7 +1,11 @@
 // What a content change may not change in a file that is only partly its to change: the Petrklíč issues (their PDFs
-// and notes go through parish-correct-petrklic) and, in the gallery, everything but the albums' titles.
+// and notes go through parish-correct-petrklic), in the gallery everything but the albums' titles, and in the venue
+// list a venue's id and municipality, its aliases and the parish office's address.
 
 import { isDeepStrictEqual } from "node:util";
+import { contacts } from "@/content/site";
+import { venueFileSchema } from "@/lib/venues/schema";
+import { venueListEditProblem } from "../venues/changes";
 
 type Json = Record<string, unknown> | undefined;
 const asRecord = (value: unknown): Json => (value && typeof value === "object" ? (value as Json) : undefined);
@@ -22,6 +26,11 @@ export function frozenProblem(file: string, before: unknown, after: unknown): st
     return was?.profileUrl === now?.profileUrl && isDeepStrictEqual(albums(was), albums(now))
       ? undefined
       : "it changes the gallery beyond the albums' titles";
+  }
+  if (file === "venues.json") {
+    const [old, edited] = [venueFileSchema.safeParse(before), venueFileSchema.safeParse(after)];
+    if (!old.success || !edited.success) return "the venue list breaks its rules";
+    return venueListEditProblem(old.data.venues, edited.data.venues, contacts.venue);
   }
   return undefined;
 }

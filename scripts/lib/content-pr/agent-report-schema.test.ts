@@ -99,12 +99,12 @@ describe("the agent's change report", () => {
   it("refuses the kind, a question's id, an unknown file and a missing origin", () => {
     const { origin: _, ...noOrigin } = entry;
     const value = report({
-      changes: [{ ...entry, file: "venues.json" }, noOrigin],
+      changes: [{ ...entry, file: "service-sheets.json" }, noOrigin],
       questions: [reportQuestion("q2", false)],
     });
     expect(issuesOf(() => parseAgentReport("change", { ...value, kind: "change" }))).toEqual([
       "kind: set by the script: leave it out",
-      "changes.0.file: venues.json is not a file a change may touch",
+      "changes.0.file: service-sheets.json is not a file a change may touch",
       "changes.1.origin: Invalid input: expected string, received undefined",
       "questions.0.id: set by the script for a new question: leave it out",
       "questions.0.status: a new question is open: leave it out",

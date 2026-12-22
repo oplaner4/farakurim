@@ -1,8 +1,8 @@
 // Renders the JSON report of a content PR as the Markdown the PR body shows, with what the content publishes
 // (published.ts): one section per published week (oldest first, a correction marked in its heading) or event, then,
 // for events, the new venues and aliases, the items not published with why, the report-level questions and, for
-// events, the dropped attachments. A change report shows one section per file it changes, then the requests not
-// carried out, the report-level questions and the ignored attachments.
+// events, the dropped attachments. A change report shows one section per file it changes, then the new and changed
+// venues, the requests not carried out, the report-level questions and the ignored attachments.
 
 import { CHANGE_FILES } from "../change-content/files";
 import { NOTHING_PUBLISHED, type Published } from "./published";
@@ -56,8 +56,11 @@ function fileHeading(file: string): string {
   return `## ${name.charAt(0).toUpperCase()}${name.slice(1)} (\`${file}\`)`;
 }
 
-/** The change report: a section per file (in the report's order), each change with its questions below it. */
-function renderChange(report: ChangeReport): string {
+/**
+ * The change report: a section per file (in the report's order), each change with its questions below it, then what
+ * the venue list gains or changes (`venues`).
+ */
+function renderChange(report: ChangeReport, venues: string[]): string {
   const files = [...new Set(report.changes.map((entry) => entry.file))];
   const sections = files.map((file) =>
     [
@@ -70,6 +73,7 @@ function renderChange(report: ChangeReport): string {
         ]),
     ].join("\n"),
   );
+  if (venues.length > 0) sections.push(["## New and changed venues", ...venues].join("\n"));
   if (report.refused.length > 0) {
     sections.push(
       ["## Not changed", ...report.refused.map(({ request, reason }) => `- ${request}: ${reason}`)].join("\n"),
@@ -84,7 +88,7 @@ function renderChange(report: ChangeReport): string {
 
 /** The report as Markdown, with what the content publishes (`published`: nothing for a body without the content). */
 export function renderReport(report: Report, published: Published = NOTHING_PUBLISHED): string {
-  if (report.kind === "change") return renderChange(report);
+  if (report.kind === "change") return renderChange(report, published.venues);
   const sections: string[] = [];
   const unpublished: Unpublished[] = [];
   if (report.kind === "sheet") {
