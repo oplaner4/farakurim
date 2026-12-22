@@ -124,7 +124,7 @@ const resultQuotes: { quote: string; skills: string[]; lines: () => string[] }[]
     "<file> is not a file a change may touch",
     "<file> is not valid",
     "<file> is refused: ",
-    "it changes the Petrklíč issues, which a change mail may not (parish-correct-petrklic)",
+    "it changes the Petrklíč issues, which a content change may not (parish-correct-petrklic)",
     "it changes the gallery beyond the albums' titles",
     "Nothing changed in <file>",
     "links …, which the site does not link yet",

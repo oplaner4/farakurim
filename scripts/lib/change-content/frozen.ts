@@ -1,4 +1,4 @@
-// What a change mail may not change in a file that is only partly its to change: the Petrklíč issues (their PDFs
+// What a content change may not change in a file that is only partly its to change: the Petrklíč issues (their PDFs
 // and notes go through parish-correct-petrklic) and, in the gallery, everything but the albums' titles.
 
 import { isDeepStrictEqual } from "node:util";
@@ -12,7 +12,7 @@ export function frozenProblem(file: string, before: unknown, after: unknown): st
   if (file === "petrklic.json") {
     return isDeepStrictEqual(was?.issues, now?.issues)
       ? undefined
-      : "it changes the Petrklíč issues, which a change mail may not (parish-correct-petrklic)";
+      : "it changes the Petrklíč issues, which a content change may not (parish-correct-petrklic)";
   }
   if (file === "gallery.json") {
     const albums = (record: Json) =>

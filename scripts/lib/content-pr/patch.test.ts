@@ -237,7 +237,7 @@ describe("applyContentPatch", () => {
         ),
       );
       expect(() => applyContentPatch(repo, "change", patch, sameLinks)).toThrow(
-        "The change is refused (it changes the Petrklíč issues, which a change mail may not (parish-correct-petrklic)): not applied.",
+        "The change is refused (it changes the Petrklíč issues, which a content change may not (parish-correct-petrklic)): not applied.",
       );
       expect(readFileSync(content("petrklic.json"), "utf8")).toBe(before);
     });

@@ -31,7 +31,7 @@ describe("frozenProblem of petrklic.json", () => {
   });
 
   it("refuses a changed note, a removed issue", () => {
-    const refusal = "it changes the Petrklíč issues, which a change mail may not (parish-correct-petrklic)";
+    const refusal = "it changes the Petrklíč issues, which a content change may not (parish-correct-petrklic)";
     expect(problem((data) => (data.issues[0].note = "Jiná poznámka"))).toBe(refusal);
     expect(problem((data) => data.issues.pop())).toBe(refusal);
   });
