@@ -22,8 +22,9 @@ maintainer can refuse, and the senders are trusted.
 
 ## Non-goals
 
-- No new guard for the regular schedule: a change PR already lists under "Bohoslužby" the calendar events that need
-  a person (`pnpm calendar-sync … --problems`), and the maintainer reviews the PR.
+- No new guard for the regular schedule: the maintainer reviews the PR. The "Bohoslužby" section a change PR gets
+  for `schedule-exceptions.json` (the calendar events that need a person, `pnpm calendar-sync … --problems`) is
+  shown for `masses.json` too: the two workflows' condition gains the file.
 - No change to the routes, the navigation (`links`, `mainNav`, `seasonalNav`, `navGroups`), the calendars
   (`parishCalendars`), the environment settings or `siteOpenGraph`: they stay code in `site.ts`.
 - `places`, `otherChapels` and `parishChurches` stay code in `masses.ts`: they are tied to the `PlaceId` type, the
@@ -62,8 +63,8 @@ time, a place that is a key of `places`, month-day breaks, and that a `not-first
 `first-in-month` variant of the same weekday and place.
 
 The loader `src/content/loaders/masses.ts` exports `regularServices`, `sacraments` and `intentions`. `masses.ts`
-keeps `places`, `parishChurches` and their tests. The loader takes the place ids from `masses.ts`, and `masses.ts`
-does not import the loader (no cycle).
+keeps `places`, `parishChurches` and their tests. The schema takes the place ids from `PLACE_IDS`
+(`src/content/types/services.ts`), so the loader and `masses.ts` do not import each other.
 
 ### `src/content/parish.json`
 
@@ -86,7 +87,9 @@ files. No name or type changes.
 
 ## The pipeline
 
-- `CHANGE_FILES` gets both files, with their names, pages and content tests.
+- `CHANGE_FILES` gets both files, with their names and content tests.
+- `content-change.yml` and `content-fix-run.yml` run the Bohoslužby calendar preview when `masses.json` changed, as
+  they do for `schedule-exceptions.json`.
 - `put` refuses a change of `parish.json` that adds, removes, reorders or renames a carousel slide's `file`: only
   `alt` may change, as the gallery guard allows only an album's `title`.
 - The test that lists every `src/content/*.json` as in scope or left out names both.
