@@ -10,6 +10,10 @@
 # - The artifacts are uploaded before the push, so no pushed commit lacks its staged files or its report (the next mail
 #   run and a comment fix read it back with `pnpm content-pr stored`): a failed upload pushes nothing.
 # - Never a force-push: a branch moved since the workflow read it rejects the push, and the mail is retried.
+# - A new branch (no `pr`) is rebased onto main as it is now, before the artifacts are named after the commit: when
+#   main gained a change to a workflow file while the run worked, a branch from the older main would differ from main
+#   in that file, and GitHub refuses such a push from the App (it has no `workflows` permission). A conflict fails the
+#   action. An open PR's branch is never rebased: its push only adds a commit.
 # - With `pr`, the PR is updated: its title and body, and a draft again when `draft` is true, so a new blocking question
 #   cannot be merged (otherwise the draft state stays: the maintainer marks it ready). Without it, a new PR is opened
 #   (a draft when `draft` is true) and asks the `reviewers` for a review (GitHub e-mails them).
@@ -91,13 +95,21 @@ runs:
         APP_SLUG: ${{ steps.app.outputs.app-slug }}
         PATHS: ${{ inputs.paths }}
         MESSAGE: ${{ inputs.message }}
+        PR: ${{ inputs.pr }}
       run: |
         bot="${APP_SLUG}[bot]"
         id=$(GH_TOKEN="$TOKEN" gh api "/users/$bot" --jq .id)
+        as_bot=(-c core.hooksPath=/dev/null -c user.name="$bot" -c user.email="$id+$bot@users.noreply.github.com")
         read -ra paths <<< "$PATHS"
         git add -- "${paths[@]}"
-        git -c core.hooksPath=/dev/null -c user.name="$bot" -c user.email="$id+$bot@users.noreply.github.com" \
-          commit -m "$MESSAGE"
+        git "${as_bot[@]}" commit -m "$MESSAGE"
+        if [ -z "$PR" ]; then
+          git fetch --quiet "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main
+          if ! git "${as_bot[@]}" rebase FETCH_HEAD; then
+            echo "::error::The change conflicts with what main gained during the run: the next run starts from it."
+            exit 1
+          fi
+        fi
         echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
