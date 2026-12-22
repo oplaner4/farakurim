@@ -83,3 +83,43 @@ describe("frozenProblem of venues.json", () => {
 it("never refuses another file", () => {
   expect(frozenProblem("groups.json", { a: 1 }, { a: 2 })).toBeUndefined();
 });
+
+describe("frozenProblem of parish.json", () => {
+  type Parish = {
+    contacts: Record<string, string>;
+    priest: { name: string };
+    carouselSlides: { file: string; alt: string }[];
+  };
+  const before = JSON.parse(readFileSync(join(ROOT, "src/content/parish.json"), "utf8")) as Parish;
+  const problem = (change: (data: Parish) => void) => {
+    const after = structuredClone(before);
+    change(after);
+    return frozenProblem("parish.json", before, after);
+  };
+
+  it("passes a changed phone, priest and photo description", () => {
+    expect(problem((data) => (data.contacts.phone = "700 000 000"))).toBeUndefined();
+    expect(problem((data) => (data.priest.name = "Jan Novák"))).toBeUndefined();
+    expect(problem((data) => (data.carouselSlides[0].alt = "Jiný popis"))).toBeUndefined();
+  });
+
+  it("refuses a carousel photo added, removed, renamed or moved", () => {
+    const refusal = "it changes the carousel beyond the photos' descriptions";
+    expect(problem((data) => data.carouselSlides.push({ file: "8.webp", alt: "Kostel" }))).toBe(refusal);
+    expect(problem((data) => data.carouselSlides.pop())).toBe(refusal);
+    expect(problem((data) => (data.carouselSlides[0].file = "8.webp"))).toBe(refusal);
+    expect(problem((data) => data.carouselSlides.reverse())).toBe(refusal);
+  });
+
+  it.each(["street", "postalCode", "town", "venue", "mapEmbed"])("refuses a changed %s of the office", (field) => {
+    expect(problem((data) => (data.contacts[field] = "x"))).toBe(
+      "it changes the parish office's address, which the venue list holds too",
+    );
+  });
+});
+
+describe("frozenProblem of masses.json", () => {
+  it("passes any change", () => {
+    expect(frozenProblem("masses.json", { regularServices: [1] }, { regularServices: [] })).toBeUndefined();
+  });
+});

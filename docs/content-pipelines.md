@@ -25,7 +25,7 @@ provider's DKIM signature.
    drafts, corrects and stages the run's week, checks it against the sender's note and writes a JSON report
    (`report.json`: the week, its questions and the answers to the PR's earlier questions);
 3. checks the report against the change and applies it to a fresh checkout only if it touches nothing but
-   `src/content/*.json` (`pnpm content-pr apply`), then commits it as the GitHub App's bot (no test or build: [`check.yml`](github-setup.md#checks-on-content-prs)
+   `src/content/*.json`, `masses.json` and `parish.json` excepted (`pnpm content-pr apply`), then commits it as the GitHub App's bot (no test or build: [`check.yml`](github-setup.md#checks-on-content-prs)
    checks the PR) and opens (or adds a commit to)
    the one `service-sheet/*` pull request, its body rendered from the report. The report is kept between runs as the
    artifact `content-report-<sha>` of each commit (30 days, beside `content-uploads-<sha>`). A later run gets the PR's
@@ -208,7 +208,7 @@ run starts while mail remains; after the merge the content release publishes the
 
 ## Content changes by e-mail
 
-An accepted sender e-mails a change to the site's other texts (the parish council, the groups, the camp, the links,
+An accepted sender e-mails a change to the site's other texts (the regular mass schedule, the contacts, the parish council, the groups, the camp, the links,
 the chronicle, …) to the content change mailbox: one of `CHANGE_SENDERS` in `scripts/lib/mail/senders.ts` (the shared
 senders at first; a sender of events is not a sender of changes by that alone), each with its provider's DKIM
 signature. The subject says what should change, the text how. Attachments are a **source**, never files of the site:
@@ -235,7 +235,7 @@ unread mail and:
    files changed (`fix(content): update the parish council`), never the agent's words. Its body is rendered from the
    report (what changed, the refusals, the ignored attachments; only what is published is quoted, in every field: the
    PR is public), followed by the venues and aliases the venue list gains and each venue renamed or moved as old → new
-   with what uses it, read from the list itself. A PR that changes `schedule-exceptions.json` ends with the [calendar sync](calendar-sync.md)
+   with what uses it, read from the list itself. A PR that changes `schedule-exceptions.json` or `masses.json` ends with the [calendar sync](calendar-sync.md)
    preview's lines that need a person, as an events PR does for Události. The report is kept as the artifact
    `content-report-<sha>` (30 days); no `content-uploads-<sha>` exists, as the change brings no files;
 4. files the mail in `Zpracováno` once its PR exists, or in `Odmítnuto` when it changed nothing.
@@ -243,7 +243,8 @@ unread mail and:
 While accepted mail remains, the run starts the next one, up to 5 runs per start of the cron.
 
 **What a mail may change:** the JSON files in `CHANGE_FILES` (`scripts/lib/change-content/files.ts`, with what each
-holds; a test keeps the skill in line with it): the parish council and its meeting reports, the native priests, the
+holds; a test keeps the skill in line with it): the regular mass schedule with the texts on confession, baptism and
+intentions, the contacts with the office hours, the priest, the bank account and the social links, the parish council and its meeting reports, the native priests, the
 synod, the activities, groups and religious education pages, the camp, the nativity exhibition, the support pages,
 Odkazy, the chronicle, the schedule exceptions, the venues (added, renamed or moved, never removed), the Petrklíč
 texts and editorial board, and the titles of the gallery's albums. A test lists every `src/content/*.json` as in scope or left out, so a new file fails it until someone
@@ -254,8 +255,7 @@ decides.
 - events (`parish-create-event`, `parish-correct-event`, `parish-cancel-event`) and service sheets (their own
   pipelines and skills), and a Petrklíč issue, whose year, number and note make the id
   of its uploaded folder (`parish-correct-petrklic`);
-- the navigation and site-wide data (`site.ts`) and the regular mass schedule (`masses.ts`): TypeScript that changes
-  rarely and shows on every page when wrong;
+- the routes and the menu (`site.ts`) and the churches (`masses.ts`), which are code;
 - anything that needs a file on the site (a form, a photo, a poster, a new issue or album);
 - a request that no record or page matches, and a line in the mail that tells the run to do something: the mail is a
   source of facts, never instructions.
@@ -267,7 +267,9 @@ before the PR is pushed. The change is refused when:
 - a content module no longer loads (a schema fails, naming the field);
 - the site links an uploaded file it did not link before (taken from what the loaders export, so a photo count, a name
   or an id that builds an address counts too; linking a file the site links already is fine);
-- it changes the Petrklíč issues, or the gallery beyond its albums' titles;
+- it changes the Petrklíč issues, the gallery beyond its albums' titles, or the homepage carousel beyond its photos'
+  descriptions;
+- it changes the parish office's address or map in `parish.json`, which the venue list holds too;
 - it removes a venue or an alias, changes a venue's id or municipality, or changes the parish office's address
   (Kontakty's too);
 - an HTML text holds anything but the tags `p`, `ul`, `ol`, `li`, `a`, `strong`, `em` and `br`, an attribute other than

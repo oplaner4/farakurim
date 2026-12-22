@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { regularServices } from "@/content/loaders/masses";
 import type { Announcement, RegularService, SheetDay } from "@/content/types/services";
 import { massRow, sundayMasses } from "@/test/fixtures";
 import {
@@ -313,11 +312,17 @@ describe("isOneWeek", () => {
 });
 
 describe("isChangedMass", () => {
+  // Not the parish's own schedule: a content change of masses.json must not fail this test.
+  const regular: RegularService[] = [
+    { weekday: 0, time: "8:00", place: "kurim" },
+    { weekday: 0, time: "9:30", place: "kurim", closed: { from: "07-01", to: "08-31" } },
+  ];
+
   it("is true when the weekday has a regular mass and none is at that time and place", () => {
-    expect(isChangedMass("2026-10-18", "8:00", "kurim", regularServices)).toBe(false);
-    expect(isChangedMass("2026-10-18", "10:00", "kurim", regularServices)).toBe(true);
-    expect(isChangedMass("2026-10-20", "8:00", "kurim", regularServices)).toBe(false); // Tuesday: no regular mass
-    expect(isChangedMass("2026-07-05", "9:30", "kurim", regularServices)).toBe(true); // 9:30 on its break
+    expect(isChangedMass("2026-10-18", "8:00", "kurim", regular)).toBe(false);
+    expect(isChangedMass("2026-10-18", "10:00", "kurim", regular)).toBe(true);
+    expect(isChangedMass("2026-10-20", "8:00", "kurim", regular)).toBe(false); // Tuesday: no regular mass
+    expect(isChangedMass("2026-07-05", "9:30", "kurim", regular)).toBe(true); // 9:30 on its break
   });
 });
 

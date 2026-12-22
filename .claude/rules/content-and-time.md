@@ -73,7 +73,7 @@ build-time next mass.
 
 ## Services and calendars
 
-- Schedule (`content/masses.ts`): `regularServices` is the weekly schedule, one data source for the homepage
+- Schedule (`content/masses.json`, loaded by `content/loaders/masses.ts`; the churches are `places` in `content/masses.ts`): `regularServices` is the weekly schedule, one data source for the homepage
   next mass and Pořad bohoslužeb. Rows without a `title` are masses; titled rows ("Adorace") are mass-like services.
   Both count for the homepage countdown, which says "Nejbližší mše svatá" for a mass and "Nejbližší bohoslužba" with
   the title otherwise. First-Friday/Saturday variants use `rule: "first-in-month"` (and `"not-first-in-month"` for
@@ -101,7 +101,7 @@ build-time next mass.
   work or school, Outlook.com, the public iCal feed) from `googleId` and `name` of `parishCalendars` (`src/lib/calendar/subscribe.ts`);
   the visitor's app is guessed from the device and remembered in `localStorage` (`useCalendarApp()`, named on the
   privacy page).
-- Office hours (`content/site.ts`): weekly slots with an optional yearly `closed` break; the live status is
+- Office hours (`contacts` in `content/parish.json`): weekly slots with an optional yearly `closed` break; the live status is
   `officeStatus()` in `src/lib/contacts/office-hours.ts`.
 
 ## Petrklíč and Fotogalerie

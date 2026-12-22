@@ -44,7 +44,7 @@ and the checks the content tests share in `lib/venues/`, the matching the script
   `news/posters.ts` and `news/archive.ts`) rather than letting it pass ~300 lines.
 - **`src/server`** files start with `import "server-only"` and are named after their domain: `server/calendar.ts`
   (`loadCalendarEntries()`, `linkablePages`), `server/services.ts` (`currentExceptions`), `server/bible-quote.ts`
-  (`loadBibleQuote()`), `server/seasonal-nav.ts` (the seasonal menu item). They may import content and `lib`; pages and Server Components import them, client components
+  (`loadBibleQuote()`), `server/seasonal-nav.ts` (the seasonal menu item), `server/open-graph.ts` (`siteOpenGraph`). They may import content and `lib`; pages and Server Components import them, client components
   and hooks never do. **Why:** `content` stays the data alone and `lib` stays free of it, so a value computed from
   content (or read at build time) has one home instead of being recomputed in every page.
 - **Types:** import each type from its domain file (`import type { NewsEvent } from "@/content/types/news"`).

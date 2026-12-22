@@ -351,7 +351,7 @@ jobs:
           if [ "$KIND" = events ]; then
             pnpm --silent calendar-sync --calendar events --problems > "$out/calendar.txt" 2> /dev/null || true
           elif [ "$KIND" = change ] \
-            && ! git diff --quiet "$(git merge-base origin/main HEAD)" -- src/content/schedule-exceptions.json; then
+            && ! git diff --quiet "$(git merge-base origin/main HEAD)" -- src/content/schedule-exceptions.json src/content/masses.json; then
             pnpm --silent calendar-sync --calendar services --problems > "$out/calendar.txt" 2> /dev/null || true
           fi
           pnpm --silent content-pr body --kind "$KIND" --base origin/main --fix --run-url "$RUN_URL" --calendar "$out/calendar.txt" \

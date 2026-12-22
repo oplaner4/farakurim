@@ -1,6 +1,7 @@
 // What a content change may not change in a file that is only partly its to change: the Petrklíč issues (their PDFs
-// and notes go through parish-correct-petrklic), in the gallery everything but the albums' titles, and in the venue
-// list a venue's id and municipality, its aliases and the parish office's address.
+// and notes go through parish-correct-petrklic), in the gallery everything but the albums' titles, in the parish data
+// the carousel's photos and the office's address, and in the venue list a venue's id and municipality, its aliases and
+// the parish office's address.
 
 import { isDeepStrictEqual } from "node:util";
 import { contacts } from "@/content/loaders/parish";
@@ -9,6 +10,19 @@ import { venueListEditProblem } from "../venues/changes";
 
 type Json = Record<string, unknown> | undefined;
 const asRecord = (value: unknown): Json => (value && typeof value === "object" ? (value as Json) : undefined);
+
+/** The parish office's address and its map: the venue list holds the address too, and a test keeps the two equal. */
+const OFFICE_ADDRESS = ["street", "postalCode", "town", "venue", "mapEmbed"];
+
+function parishProblem(was: Json, now: Json): string | undefined {
+  const photos = (record: Json) =>
+    Array.isArray(record?.carouselSlides) ? record.carouselSlides.map((slide) => asRecord(slide)?.file) : undefined;
+  if (!isDeepStrictEqual(photos(was), photos(now))) return "it changes the carousel beyond the photos' descriptions";
+  const [office, edited] = [asRecord(was?.contacts), asRecord(now?.contacts)];
+  return OFFICE_ADDRESS.every((field) => office?.[field] === edited?.[field])
+    ? undefined
+    : "it changes the parish office's address, which the venue list holds too";
+}
 
 /** `file` is the name under src/content/; `before` and `after` the parsed JSON. Why `after` may not stand, if so. */
 export function frozenProblem(file: string, before: unknown, after: unknown): string | undefined {
@@ -27,6 +41,7 @@ export function frozenProblem(file: string, before: unknown, after: unknown): st
       ? undefined
       : "it changes the gallery beyond the albums' titles";
   }
+  if (file === "parish.json") return parishProblem(was, now);
   if (file === "venues.json") {
     const [old, edited] = [venueFileSchema.safeParse(before), venueFileSchema.safeParse(after)];
     if (!old.success || !edited.success) return "the venue list breaks its rules";

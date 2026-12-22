@@ -1,6 +1,6 @@
 ---
 name: parish-change-content
-description: Change a text of the site that is not an event, a service sheet, a venue, a Petrklíč issue or a file - the parish council and its meeting reports, the native priests, the activities and group pages, religious education, the camp, the nativity exhibition, the support pages, the links, the chronicle, the Petrklíč texts or an album's title - then publish. Use whenever the user, or a mail of the content change pipeline, asks for a text on the site to be corrected, updated or added ("změna textu", "oprava na webu", "aktualizovat stránku", "doplnit zápis", "opravit kontakt", "změnit popis"). Events, service sheets, venues, Petrklíč issues and albums have their own skills.
+description: Change a text of the site that is not an event, a service sheet, a venue, a Petrklíč issue or a file - the regular mass schedule, the contacts and office hours, the parish council and its meeting reports, the native priests, the activities and group pages, religious education, the camp, the nativity exhibition, the support pages, the links, the chronicle, the Petrklíč texts or an album's title - then publish. Use whenever the user, or a mail of the content change pipeline, asks for a text on the site to be corrected, updated or added ("změna textu", "oprava na webu", "aktualizovat stránku", "doplnit zápis", "opravit kontakt", "změnit popis"). Events, service sheets, venues, Petrklíč issues and albums have their own skills.
 ---
 
 # Change a text of the site
@@ -17,29 +17,31 @@ pull request is answered.
 
 ## The files in scope
 
-| File                       | Holds                                                                                                                                                                                                   | Shown on                                                                 |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `masses.json`              | the regular mass schedule, and the texts on confession, baptism and mass intentions                                                                                                                     | `/porad_bohosluzeb/`, the next-mass countdown, the "Bohoslužby" calendar |
-| `parish.json`              | the parish's contacts: the address, phone, e-mail and office hours, the priest, the villages, the bank account, the social links, the webmaster; of the homepage carousel only the photos' descriptions | `/kontakty/`, the footer, the homepage, `/financni_podpora/aktualne/`    |
-| `parish-council.json`      | the parish council: its term, members and e-mail, and the meeting reports                                                                                                                               | `/pastoracni_rada/clenove/`, `/pastoracni_rada/zapisy/`                  |
-| `native-priests.json`      | the native priests: name, birth, ordination, death                                                                                                                                                      | `/knezi_rodaci/`                                                         |
-| `synod.json`               | the synod files: labels and links of the files already uploaded                                                                                                                                         | `/synoda/`                                                               |
-| `activities.json`          | the activities: the groups of activities with their contacts                                                                                                                                            | `/aktivity/`                                                             |
-| `groups.json`              | the group pages: each group's name, note, tagline, description and contacts                                                                                                                             | `/aktivity/<group>/`                                                     |
-| `religious-education.json` | religious education: the school year, the schools and their lessons and teachers                                                                                                                        | `/vyuka_nabozenstvi/`                                                    |
-| `camp.json`                | the camp: the next camp, quotes, team, contacts and past years                                                                                                                                          | `/farni_tabor/` (informace, vedouci, kontakt, rocniky)                   |
-| `nativity.json`            | the nativity exhibition: seasons and opening days, albums, old contest results                                                                                                                          | `/betlemy/`                                                              |
-| `support.json`             | the support page: this year's projects and the giving details                                                                                                                                           | `/financni_podpora/aktualne/`                                            |
-| `support-archive.json`     | the support archive: past projects                                                                                                                                                                      | `/financni_podpora/starsi/`                                              |
-| `web-links.json`           | the links: groups of links with name, description and address                                                                                                                                           | `/odkazy/`                                                               |
-| `chronicle.json`           | the chronicle: eras and their entries by year                                                                                                                                                           | `/kronika_prehled_udalosti/`                                             |
-| `schedule-exceptions.json` | the schedule exceptions, only through `pnpm add-exception`                                                                                                                                              | the next-mass countdown, the "Bohoslužby" calendar                       |
-| `venues.json`              | the venues, only through `pnpm venue`                                                                                                                                                                   | the map links, the calendars' locations                                  |
-| `petrklic.json`            | the Petrklíč texts and editorial board; its `issues` stay as they are                                                                                                                                   | `/petrklic/aktualni/`, the Petrklíč archive, the homepage                |
-| `gallery.json`             | the gallery: only the albums' titles may change                                                                                                                                                         | `/fotogalerie/`, the homepage                                            |
+| File                       | Holds                                                                            | Shown on                                                  |
+| -------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `masses.json`              | the regular mass schedule; the texts on confession, baptism and intentions       | `/porad_bohosluzeb/`, the homepage, the calendar          |
+| `parish.json`              | the contacts, office hours, priest, villages, account, social links, webmaster   | `/kontakty/`, the footer, the homepage, `/odkazy/`        |
+| `parish-council.json`      | the parish council: its term, members and e-mail, and the meeting reports        | `/pastoracni_rada/clenove/`, `/pastoracni_rada/zapisy/`   |
+| `native-priests.json`      | the native priests: name, birth, ordination, death                               | `/knezi_rodaci/`                                          |
+| `synod.json`               | the synod files: labels and links of the files already uploaded                  | `/synoda/`                                                |
+| `activities.json`          | the activities: the groups of activities with their contacts                     | `/aktivity/`                                              |
+| `groups.json`              | the group pages: each group's name, note, tagline, description and contacts      | `/aktivity/<group>/`                                      |
+| `religious-education.json` | religious education: the school year, the schools and their lessons and teachers | `/vyuka_nabozenstvi/`                                     |
+| `camp.json`                | the camp: the next camp, quotes, team, contacts and past years                   | `/farni_tabor/` (informace, vedouci, kontakt, rocniky)    |
+| `nativity.json`            | the nativity exhibition: seasons and opening days, albums, old contest results   | `/betlemy/`                                               |
+| `support.json`             | the support page: this year's projects and the giving details                    | `/financni_podpora/aktualne/`                             |
+| `support-archive.json`     | the support archive: past projects                                               | `/financni_podpora/starsi/`                               |
+| `web-links.json`           | the links: groups of links with name, description and address                    | `/odkazy/`                                                |
+| `chronicle.json`           | the chronicle: eras and their entries by year                                    | `/kronika_prehled_udalosti/`                              |
+| `schedule-exceptions.json` | the schedule exceptions, only through `pnpm add-exception`                       | the next-mass countdown, the "Bohoslužby" calendar        |
+| `venues.json`              | the venues, only through `pnpm venue`                                            | the map links, the calendars' locations                   |
+| `petrklic.json`            | the Petrklíč texts and editorial board; its `issues` stay as they are            | `/petrklic/aktualni/`, the Petrklíč archive, the homepage |
+| `gallery.json`             | the gallery: only the albums' titles may change                                  | `/fotogalerie/`, the homepage                             |
 
-No other file changes: not `service-sheets.json`, `src/content/news/`, nor any `.ts` file (`site.ts`, `masses.ts`,
-the loaders, the types, the tests). `put` refuses them.
+No other file changes: not `service-sheets.json`, `src/content/news/`, nor any `.ts` file (the routes and the
+menu in `site.ts`, the churches in `masses.ts`, the loaders, the types, the tests). `put` refuses them. In `parish.json`
+the office's address and map stay as they are, and of the homepage carousel only a photo's description (`alt`) may
+change.
 
 ## Steps
 
@@ -51,7 +53,10 @@ file the table maps that page to and read it; never open the site (an unattended
 that matches no record, or two equally well, is not guessed (the run's section says what to do).
 
 A schedule exception (a mass that changes on a day no service sheet covers) is not changed here: follow
-**`parish-manage-exceptions`**. Neither is a venue (a church or a building: a new one, its name, an alias, its
+**`parish-manage-exceptions`**. `masses.json` changes only when the request says the regular schedule changes for good
+("od září bude mše každý čtvrtek v 18:30"); when it could also mean one day or one period, ask (an unattended run: a
+blocking question). The file holds no start date and the change shows from the release on, so ask the same way when the
+new schedule starts later. Neither is a venue (a church or a building: a new one, its name, an alias, its
 address or pin): follow **`parish-manage-venues`**.
 
 ### 2. Copy the file
@@ -105,6 +110,8 @@ Each refusal prints as `change-content: <reason>`:
 | `<file> is not valid`, then a `<path>: <message>` line per issue                                              | fix the copy at that path (an HTML issue: the markup below) |
 | `<file> is refused: it changes the Petrklíč issues, which a content change may not (parish-correct-petrklic)` | leave `issues` as they are; `parish-correct-petrklic`       |
 | `<file> is refused: it changes the gallery beyond the albums' titles`                                         | change only a `title`; a new album is `parish-create-album` |
+| `<file> is refused: it changes the carousel beyond the photos' descriptions`                                  | change only an `alt`; a new photo is the maintainer's       |
+| `<file> is refused: it changes the parish office's address, which the venue list holds too`                   | the maintainer changes both files                           |
 | `Nothing changed in <file>`                                                                                   | the copy is the file: edit it, or the text is already so    |
 | `<file> links …, which the site does not link yet`, with `next: link only files the site already links`       | drop the link: a new file is not added by this skill        |
 
@@ -122,7 +129,8 @@ Each refusal prints as `change-content: <reason>`:
   plainly (`/odkazy/`, `/uploads/…`: no `./`, `../`, `%` escape or `https://farakurim.cz/uploads/…`). No `class`,
   `style`, script or comment: the schema refuses them. Every other field is plain text: no markup at all.
 - **People as the records name them:** the activities' contacts and the council's members by name only, the camp
-  team by first name only; no phone number, address or photo of a person the records do not already publish.
+  team by first name only, the priest and the webmaster with the contacts `parish.json` holds; no phone number,
+  address or photo of a person the records do not already publish.
 - **No new files:** a link to an uploaded file (`/uploads/…`) the site does not link yet is refused by `put`.
 
 ## What is refused, and what to do instead
@@ -130,15 +138,15 @@ Each refusal prints as `change-content: <reason>`:
 This skill carries out none of these. A local run tells the user and follows the skill named; an unattended run only
 names it in the refusal's reason.
 
-| The request is…                                                                                                 | Instead                                                                                  |
-| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| a new event, or one already on the site changed, cancelled, pinned                                              | `parish-create-event`, `parish-correct-event`, `parish-cancel-event`, `parish-pin-event` |
-| a service sheet, its services, intentions or announcements                                                      | `parish-create-service-sheet`, `parish-correct-service-sheet`                            |
-| a Petrklíč issue (a new one, its PDF, year, number or note)                                                     | `parish-create-petrklic`, `parish-correct-petrklic`                                      |
-| a new album, or an album changed beyond its title                                                               | `parish-create-album`                                                                    |
-| anything that needs a file on the site (a form, a photo, a PDF)                                                 | the maintainer adds the file with the skill of its kind                                  |
-| the regular mass schedule, the contacts, the priest, the menu or the homepage carousel (`masses.ts`, `site.ts`) | the maintainer changes the code; not in scope yet                                        |
-| a request no record or page matches                                                                             | the sender says where it belongs                                                         |
+| The request is…                                                                          | Instead                                                                                  |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| a new event, or one already on the site changed, cancelled, pinned                       | `parish-create-event`, `parish-correct-event`, `parish-cancel-event`, `parish-pin-event` |
+| a service sheet, its services, intentions or announcements                               | `parish-create-service-sheet`, `parish-correct-service-sheet`                            |
+| a Petrklíč issue (a new one, its PDF, year, number or note)                              | `parish-create-petrklic`, `parish-correct-petrklic`                                      |
+| a new album, or an album changed beyond its title                                        | `parish-create-album`                                                                    |
+| anything that needs a file on the site (a form, a photo, a PDF)                          | the maintainer adds the file with the skill of its kind                                  |
+| the menu, a page's address, a church or its name, a carousel photo, the office's address | the maintainer changes the code or both files                                            |
+| a request no record or page matches                                                      | the sender says where it belongs                                                         |
 
 ## Local run
 

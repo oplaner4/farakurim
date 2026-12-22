@@ -22,7 +22,11 @@ const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** The files a content PR of each kind may change. */
 export const CONTENT_FILES = {
-  sheet: { pattern: /^src\/content\/[^/]+\.json$/, name: "src/content/*.json" },
+  // Not the regular schedule nor the parish's contacts and bank account: a sheet never changes them.
+  sheet: {
+    pattern: /^src\/content\/(?!(masses|parish)\.json$)[^/]+\.json$/,
+    name: "src/content/*.json (masses.json and parish.json excepted)",
+  },
   events: {
     pattern: /^src\/content\/(news\/\d{4}\/\d{2}|venues)\.json$/,
     name: "the news month files and the venue list",

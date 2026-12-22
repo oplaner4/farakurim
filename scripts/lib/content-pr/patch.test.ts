@@ -52,7 +52,7 @@ describe("applyContentPatch", () => {
     testGit(repo, "commit", "-q", "-m", "site");
     const patch = renameOrCopy("rename", "src/content/site.ts", "src/content/x.json");
     expect(() => applyContentPatch(repo, "sheet", patch)).toThrow(
-      "The change touches more than src/content/*.json: not applied.",
+      "The change touches more than src/content/*.json (masses.json and parish.json excepted): not applied.",
     );
     expect(existsSync(join(repo, "src/content/site.ts"))).toBe(true);
     expect(existsSync(join(repo, "src/content/x.json"))).toBe(false);
@@ -71,6 +71,12 @@ describe("applyContentPatch", () => {
     const patch = patchOf(() => writeFileSync(sheets(), '{"sheets":[]}\n'));
     applyContentPatch(repo, "sheet", patch);
     expect(readFileSync(sheets(), "utf8")).toBe('{"sheets":[]}\n');
+  });
+
+  it.each(["masses.json", "parish.json"])("refuses a sheet change of %s, the parish's standing data", (file) => {
+    const patch = patchOf(() => writeFileSync(join(repo, "src/content", file), "{}\n"));
+    expect(() => applyContentPatch(repo, "sheet", patch)).toThrow("not applied");
+    expect(existsSync(join(repo, "src/content", file))).toBe(false);
   });
 
   it("applies a new news month file for events, but not for a sheet", () => {

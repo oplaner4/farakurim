@@ -232,7 +232,7 @@ jobs:
           fi
           if [ "$(jq -r .changed <<< "$result")" != true ]; then exit 0; fi
           git checkout -B "$BRANCH"
-          if ! git diff --quiet HEAD -- src/content/schedule-exceptions.json; then
+          if ! git diff --quiet HEAD -- src/content/schedule-exceptions.json src/content/masses.json; then
             pnpm --silent calendar-sync --calendar services --problems > "$run/calendar.txt" 2> /dev/null || true
           fi
           pnpm --silent content-pr body --kind change --base origin/main --run-url "$RUN_URL" \

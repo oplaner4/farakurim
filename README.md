@@ -133,7 +133,7 @@ src/styles/          globals.css (Tailwind theme tokens), utilities.css, lightbo
 src/components/      One component per block, by domain group (news/, services/, gallery/, parish/, …), ui/ shared
 src/hooks/           Every React hook, one use-<name>.ts each
 src/lib/<group>/     Pure logic with unit tests, by the same groups plus shared/ (Prague time, Czech grammar, links)
-src/content/         Content (hand-edited data only): one JSON file per domain, news/ the events (one JSON file per month); site.ts, masses.ts and bible-quote.ts stay TypeScript
+src/content/         Content (hand-edited data only): one JSON file per domain, news/ the events (one JSON file per month); site.ts (routes, menu), masses.ts (churches) and bible-quote.ts stay TypeScript
 src/content/loaders/ The code that reads each JSON content file and checks it with its schema
 src/content/types/   The content types, one file per domain
 src/server/          Server-only build-time code: Google Calendar, the vira.cz verse, the schedule exceptions, the seasons
@@ -169,7 +169,7 @@ Content lives in `src/content/` and is added with the Claude Code project skills
 | `parish-create-album`          | A Zonerama album (its zip downloaded or given)                                                |
 | `parish-create-petrklic`       | A Petrklíč newsletter PDF                                                                     |
 | `parish-correct-petrklic`      | A corrected Petrklíč PDF or issue record                                                      |
-| `parish-change-content`        | A changed text of another page (parish council, links, camp, …), not a file                   |
+| `parish-change-content`        | A changed text of another page (mass schedule, contacts, links, …), not a file                |
 
 Each finishes with `parish-publish-content`, which commits and releases with `parish-release`.
 
@@ -182,10 +182,10 @@ events mailbox, and a workflow opens one pull request per mail with its new even
 reviews and merges. Corrections are refused there and made with the skills. Setup and use:
 [docs/content-pipelines.md](docs/content-pipelines.md#events-by-e-mail).
 
-Changes to the other texts (the parish council, the groups, the camp, the links, …) can arrive by e-mail as well: an
+Changes to the other texts (the regular mass schedule, the contacts, the parish council, the groups, the camp, the links, …) can arrive by e-mail as well: an
 accepted sender writes what should change to the content change mailbox, and a workflow opens one pull request per mail
 with the change, which the maintainer reviews and merges. Attachments are only read, never published, and events,
-service sheets, venues, Petrklíč issues, files and the TypeScript data are refused. Setup and use:
+service sheets, venues, Petrklíč issues, files, the menu and the churches are refused. Setup and use:
 [docs/content-pipelines.md](docs/content-pipelines.md#content-changes-by-e-mail).
 
 Uploaded files (posters, PDFs, photos) are not in git: they are staged in the git-ignored folder `UPLOADS_PATH` names
