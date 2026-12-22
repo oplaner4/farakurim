@@ -1,5 +1,6 @@
 import { CopyButton } from "@/components/ui/CopyButton";
-import { links, parish } from "@/content/site";
+import { parish } from "@/content/loaders/parish";
+import { links } from "@/content/site";
 import { ContactCard } from "./ContactCard";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 

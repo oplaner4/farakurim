@@ -2,7 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 import { places } from "@/content/masses";
 import { readEvents } from "@/content/loaders/news";
 import { nativitySeasons } from "@/content/loaders/nativity";
-import { contacts } from "@/content/site";
+import { contacts } from "@/content/loaders/parish";
 import type { Venue, VenueId } from "@/content/types/venues";
 import { parseOrThrow } from "@/lib/shared/parse";
 import { positionMapHref } from "@/lib/shared/links";

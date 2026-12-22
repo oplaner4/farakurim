@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { contacts, links, parish } from "@/content/site";
+import { contacts, parish } from "@/content/loaders/parish";
+import { links } from "@/content/site";
 
 const lead = "Jak web farnosti zachází s údaji návštěvníků.";
 

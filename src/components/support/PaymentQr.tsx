@@ -1,5 +1,5 @@
 import { create } from "qrcode";
-import { parish } from "@/content/site";
+import { parish } from "@/content/loaders/parish";
 import { czechIban, spayd } from "@/lib/support/payment";
 
 /** Empty modules around the code: scanners need a light frame. */

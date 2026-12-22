@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeading } from "@/components/ui/PageHeading";
-import { contacts, links, parish } from "@/content/site";
+import { contacts, parish } from "@/content/loaders/parish";
+import { links } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Dotazníky – GDPR",

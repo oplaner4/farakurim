@@ -1,4 +1,5 @@
 import { events } from "@/content/loaders/news";
+import { parish } from "@/content/loaders/parish";
 import { links, SITE_URL } from "@/content/site";
 import { venues } from "@/content/loaders/venues";
 import type { NewsEvent } from "@/content/types/news";
@@ -65,7 +66,7 @@ export function EventDetail({ event }: { event: NewsEvent }) {
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLdScript(eventJsonLd(event, url, venue)) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(eventJsonLd(event, url, parish.name, venue)) }}
         />
         <Breadcrumbs
           parents={[

@@ -1,5 +1,6 @@
 import { Fragment } from "react";
-import { contacts, links, parish } from "@/content/site";
+import { contacts, parish } from "@/content/loaders/parish";
+import { links } from "@/content/site";
 import { BUILD_YEAR } from "@/lib/shared/build-time";
 import { loadBibleQuote } from "@/server/bible-quote";
 import { NEW_TAB } from "@/lib/shared/links";

@@ -1,9 +1,10 @@
 import { format } from "date-fns";
-import { contacts, parish, SITE_URL } from "@/content/site";
+import { SITE_URL } from "@/content/site";
 import type { NewsEvent } from "@/content/types/news";
 import type { IsoDate } from "@/content/types/shared";
 import type { Venue } from "@/content/types/venues";
 import { openSeason } from "@/lib/contacts/office-hours";
+import type { Contacts, Parish } from "@/lib/contacts/schema";
 import { telHref } from "./links";
 import { eventTimes } from "@/lib/news/timing";
 import { inPrague, pragueDateTime } from "./prague";
@@ -43,7 +44,8 @@ function placeJsonLd(place: string, venue?: Venue) {
   };
 }
 
-export function eventJsonLd(event: NewsEvent, url: string, venue?: Venue) {
+/** `organizer` is the parish's name. */
+export function eventJsonLd(event: NewsEvent, url: string, organizer: string, venue?: Venue) {
   const { start, end = start } = event;
   const { startTime, endTime } = end === start ? eventTimes(event) : {};
   return {
@@ -59,7 +61,7 @@ export function eventJsonLd(event: NewsEvent, url: string, venue?: Venue) {
     // Uploaded posters are root-relative; search engines need the full URL.
     ...(event.poster && { image: new URL(event.poster.src, SITE_URL).href }),
     url,
-    organizer: { "@type": "Organization", name: parish.name, url: SITE_URL },
+    organizer: { "@type": "Organization", name: organizer, url: SITE_URL },
   };
 }
 
@@ -72,7 +74,11 @@ const validSeason = ({ from, to }: { from: IsoDate; to: IsoDate }) => ({ validFr
  * hours. The shared `@id` tells search engines both pages describe the same parish. A slot with a yearly break is
  * valid only for its season around `today` (the build day), so the break is not published as open.
  */
-export function parishJsonLd(url: string, today: IsoDate) {
+export function parishJsonLd(
+  url: string,
+  today: IsoDate,
+  { parish, contacts }: { parish: Pick<Parish, "name">; contacts: Contacts },
+) {
   return {
     "@context": "https://schema.org",
     "@type": "Church",

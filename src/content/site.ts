@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import type { CalendarId } from "@/content/types/calendar";
-import type { OfficeHours } from "@/content/types/contacts";
-import type { CarouselSlide } from "@/content/types/home";
+
+// The site's routes, menus and settings. The parish's own data (contacts, priest, carousel…) is content/parish.json,
+// read by content/loaders/parish.ts; never import that here, as client components import this file.
 
 /** Public origin of the site: absolute URLs in metadata, JSON-LD and calendar files. */
 export const SITE_URL = "https://farakurim.cz";
@@ -142,80 +142,3 @@ export const GOOGLE_CALENDAR_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_CALENDAR_A
  */
 export const MATOMO_URL = process.env.NEXT_PUBLIC_MATOMO_URL || undefined;
 export const MATOMO_SITE_ID = process.env.NEXT_PUBLIC_MATOMO_SITE_ID || undefined;
-
-export const parish = {
-  name: "Římskokatolická farnost Kuřim",
-  /** The municipalities of the parish, linked to their websites in the footer and on Odkazy. */
-  villages: [
-    { name: "Kuřim", href: "https://www.kurim.cz/", description: "Oficiální stránky města Kuřimi" },
-    { name: "Moravské Knínice", href: "https://www.moravskekninice.cz/", description: "Oficiální stránky obce" },
-    { name: "Jinačovice", href: "https://www.obecjinacovice.cz/", description: "Oficiální stránky obce" },
-    { name: "Česká", href: "https://www.ceska.cz/", description: "Oficiální stránky obce" },
-  ],
-  bankAccount: "247704317/0300",
-  /** Identifikační číslo (IČ) of the parish. */
-  ico: "49461362",
-};
-
-/**
- * The card of a shared link (Facebook, WhatsApp, e-mail) on every page: the church photo of the carousel's slide 6,
- * cropped to 1200 × 630. The card's title and text fall back to the page's <title> and description. Event pages
- * spread it and show their poster instead (Next.js replaces `openGraph` as a whole).
- */
-export const siteOpenGraph = {
-  type: "website",
-  siteName: parish.name,
-  locale: "cs_CZ",
-  images: [
-    {
-      url: "/assets/img/sdileni.jpg",
-      width: 1200,
-      height: 630,
-      alt: "Kostel sv. Maří Magdalény v Kuřimi s věží a hodinami nad korunami stromů",
-    },
-  ],
-} satisfies NonNullable<Metadata["openGraph"]>;
-
-const officeHours: OfficeHours[] = [
-  { weekday: 1, from: "9:00", to: "10:00" },
-  { weekday: 4, from: "19:00", to: "20:00", note: "mimo letní prázdniny", closed: { from: "07-01", to: "08-31" } },
-];
-
-export const contacts = {
-  street: "Křížkovského 55/5",
-  postalCode: "664 34",
-  town: "Kuřim",
-  /** The fara: the parish office's map link. */
-  venue: "kurim-fara" as const,
-  /** Mapy.com embed of the parish office (the share link mapy.com/s/lamepuvozu, resolved to Czech). */
-  mapEmbed: "https://mapy.com/cs/turisticka?l=0&source=addr&id=11101983&x=16.5264040&y=49.2965974&z=17&frame=1",
-  /** The priest's mobile, the parish's only phone. */
-  phone: "723 661 146",
-  email: "fara.kurim@seznam.cz",
-  officeHours,
-  officeHoursOther: "jindy dle domluvy",
-};
-
-export const priest = {
-  name: "PhDr. ThLic. Ing. Jaroslav Filka",
-  role: "duchovní správce farnosti",
-};
-
-export const socialLinks = [
-  { label: "Facebook", href: "https://www.facebook.com/groups/803449889670805" },
-  { label: "Instagram", href: "https://www.instagram.com/farnost_kurim/" },
-  { label: "Linktree", href: "https://linktr.ee/FarnostKurim" },
-] as const;
-
-/** "Náměty a chyby na webu" (Kontakty). */
-export const webmaster = { name: "Ondřej Planer", email: "oplaner4@gmail.com" };
-
-export const carouselSlides: CarouselSlide[] = [
-  { file: "1.webp", alt: "Kostel sv. Maří Magdalény v Kuřimi s věží a schodištěm v zeleni" },
-  { file: "2.webp", alt: "Bílý kostel sv. Markéty v Moravských Knínicích" },
-  { file: "3.webp", alt: "Presbytář kuřimského kostela nad kvetoucími šeříky" },
-  { file: "4.webp", alt: "Boční vchod kostela sv. Maří Magdalény v jarní zeleni" },
-  { file: "5.webp", alt: "Kuřimský kostel s kamenným křížem před presbytářem" },
-  { file: "6.webp", alt: "Věž kostela sv. Maří Magdalény nad korunami stromů" },
-  { file: "7.webp", alt: "Kaplička u kamenné zdi pod kostelem, nad ní kvetoucí šeřík" },
-];

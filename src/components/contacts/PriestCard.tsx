@@ -1,4 +1,4 @@
-import { contacts, priest } from "@/content/site";
+import { contacts, priest } from "@/content/loaders/parish";
 import { telHref } from "@/lib/shared/links";
 import { UserIcon } from "@/components/ui/icons/contact-icons";
 import { ContactCard } from "./ContactCard";

@@ -2,7 +2,8 @@ import { CopyButton } from "@/components/ui/CopyButton";
 import { ArrowRightIcon } from "@/components/ui/icons/navigation-icons";
 import { CashIcon, CollectionIcon, TransferIcon } from "@/components/ui/icons/support-icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { links, parish } from "@/content/site";
+import { parish } from "@/content/loaders/parish";
+import { links } from "@/content/site";
 
 const ways = [
   { icon: CashIcon, title: "Hotově", text: "na faře nebo v obálce do sbírky" },

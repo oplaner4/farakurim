@@ -2,7 +2,7 @@ import type { ChurchColor } from "./services";
 import type { ClockTime, Weekday, YearlyBreak } from "./shared";
 import type { VenueId } from "./venues";
 
-// Kontakty (masses.ts, site.ts): the churches and chapels and the office hours.
+// Kontakty (masses.ts, parish.json): the churches and chapels and the office hours.
 
 /** A church or chapel of one of the parish's villages ("Kostely a kaple" on Kontakty, design/DESIGN.md §15.1). */
 export type ParishChurch = {

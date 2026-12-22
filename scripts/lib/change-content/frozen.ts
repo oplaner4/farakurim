@@ -3,7 +3,7 @@
 // list a venue's id and municipality, its aliases and the parish office's address.
 
 import { isDeepStrictEqual } from "node:util";
-import { contacts } from "@/content/site";
+import { contacts } from "@/content/loaders/parish";
 import { venueFileSchema } from "@/lib/venues/schema";
 import { venueListEditProblem } from "../venues/changes";
 

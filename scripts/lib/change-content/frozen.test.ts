@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { contacts } from "@/content/site";
+import { contacts } from "@/content/loaders/parish";
 import { ROOT } from "../content-files";
 import { VENUE_LIST, venueRecord } from "../test-helpers/venues";
 import { frozenProblem } from "./frozen";

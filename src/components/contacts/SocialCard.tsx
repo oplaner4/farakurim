@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { socialLinks, webmaster } from "@/content/site";
+import { socialLinks, webmaster } from "@/content/loaders/parish";
 import { externalLinkAttrs } from "@/lib/shared/links";
 import { FacebookIcon, InstagramIcon } from "@/components/ui/icons/contact-icons";
 import { LinkIcon } from "@/components/ui/icons/navigation-icons";

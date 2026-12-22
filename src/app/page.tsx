@@ -11,7 +11,8 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { albums } from "@/content/loaders/gallery";
 import { events } from "@/content/loaders/news";
 import { petrklicIssues, petrklicTexts } from "@/content/loaders/petrklic";
-import { carouselSlides, links, parish, SITE_URL } from "@/content/site";
+import { carouselSlides, contacts, parish } from "@/content/loaders/parish";
+import { links, SITE_URL } from "@/content/site";
 import { BUILD_TIME } from "@/lib/shared/build-time";
 import { currentNews } from "@/lib/news/events";
 import { weekRange } from "@/lib/calendar/agenda";
@@ -66,7 +67,9 @@ export default async function HomePage() {
         </div>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLdScript(parishJsonLd(`${SITE_URL}${links.home}`, buildDay)) }}
+          dangerouslySetInnerHTML={{
+            __html: jsonLdScript(parishJsonLd(`${SITE_URL}${links.home}`, buildDay, { parish, contacts })),
+          }}
         />
       </main>
     </>

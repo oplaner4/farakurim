@@ -1,11 +1,11 @@
 import type { LinkGroup } from "@/content/types/links";
 import data from "@/content/web-links.json";
-import { parish } from "@/content/site";
+import { parish } from "./parish";
 import { webLinksFileSchema } from "@/lib/links/schema";
 import { parseOrThrow } from "@/lib/shared/parse";
 
 // Odkazy (design/DESIGN.md §23), src/content/web-links.json: the external sites the parish recommends, regrouped from
-// the old site's /odkazy. "Obce farnosti" takes its links from `parish.villages` (site.ts), as the footer lists the
+// the old site's /odkazy. "Obce farnosti" takes its links from `parish.villages` (parish.json), as the footer lists the
 // same villages. Checked on import, so a broken file fails the build naming the field.
 
 const parsed = parseOrThrow(webLinksFileSchema, data, "src/content/web-links.json");

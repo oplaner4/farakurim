@@ -4,7 +4,7 @@ import { parishChurches, places } from "./masses";
 import { venues } from "@/content/loaders/venues";
 import { positionMapHref, venueMapHref } from "@/lib/shared/links";
 import { venueLocation } from "@/lib/shared/venues";
-import { parish } from "./site";
+import { parish } from "@/content/loaders/parish";
 
 describe("Pravidelné bohoslužby (masses.ts, masses.json)", () => {
   // The schedule's own rules are the schema's (massesFileSchema in src/lib/services/schema.ts).

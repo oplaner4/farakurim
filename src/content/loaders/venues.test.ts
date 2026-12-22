@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parishChurches, places } from "@/content/masses";
 import { nativitySeasons } from "@/content/loaders/nativity";
-import { contacts } from "@/content/site";
+import { contacts } from "./parish";
 import { venueList, venues } from "./venues";
 
 describe("venues (venues.json)", () => {

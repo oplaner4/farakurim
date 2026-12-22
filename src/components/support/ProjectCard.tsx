@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import { CopyButton } from "@/components/ui/CopyButton";
-import { parish } from "@/content/site";
+import { parish } from "@/content/loaders/parish";
 import type { ChurchColor } from "@/content/types/services";
 import type { SupportProject } from "@/content/types/support";
 import { formatCzk, formatPercent } from "@/lib/shared/czech";

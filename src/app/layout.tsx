@@ -5,7 +5,9 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { MatomoTracker } from "@/components/layout/MatomoTracker";
 import { QueryProvider } from "@/components/layout/QueryProvider";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { parish, SITE_URL, siteOpenGraph } from "@/content/site";
+import { parish } from "@/content/loaders/parish";
+import { SITE_URL } from "@/content/site";
+import { siteOpenGraph } from "@/server/open-graph";
 import "@/styles/globals.css";
 
 // Farnost Sans is Oxygen with fixed caron letters (scripts/build-fonts.py); the OFL forbids the name "Oxygen" on it.

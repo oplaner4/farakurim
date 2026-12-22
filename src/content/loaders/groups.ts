@@ -1,6 +1,7 @@
 import type { GroupPage } from "@/content/types/activities";
 import data from "@/content/groups.json";
-import { contacts, links } from "@/content/site";
+import { contacts } from "./parish";
+import { links } from "@/content/site";
 import { groupPhotos } from "@/lib/activities/photos";
 import { groupsFileSchema } from "@/lib/activities/schema";
 import { parseOrThrow } from "@/lib/shared/parse";

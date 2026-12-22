@@ -1,6 +1,7 @@
 import { clsx } from "clsx";
 import type { ReactNode } from "react";
-import { contacts, links } from "@/content/site";
+import { contacts } from "@/content/loaders/parish";
+import { links } from "@/content/site";
 import { telHref } from "@/lib/shared/links";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { WEEKDAY_SHORT } from "@/lib/shared/czech";

@@ -5,6 +5,7 @@ import type * as z from "zod";
 import { activitiesFileSchema, groupsFileSchema, religiousEducationFileSchema } from "@/lib/activities/schema";
 import { campFileSchema } from "@/lib/camp/schema";
 import { chronicleFileSchema } from "@/lib/chronicle/schema";
+import { parishFileSchema } from "@/lib/contacts/schema";
 import { galleryFileSchema } from "@/lib/gallery/schema";
 import { webLinksFileSchema } from "@/lib/links/schema";
 import { nativityFileSchema } from "@/lib/nativity/schema";
@@ -33,6 +34,11 @@ export const CHANGE_FILES: Readonly<Record<string, ChangeFile>> = {
     name: "the regular schedule",
     schema: massesFileSchema,
     tests: [...CONTENT_TESTS.masses, ...CONTENT_TESTS.serviceSheets],
+  },
+  "parish.json": {
+    name: "the parish's contacts",
+    schema: parishFileSchema,
+    tests: [...["parish", "venues", "groups", "web-links"].flatMap(loaderTest), ...CONTENT_TESTS.masses],
   },
   "parish-council.json": {
     name: "the parish council",

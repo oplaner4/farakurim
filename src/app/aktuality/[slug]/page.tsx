@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { EventDetail } from "@/components/news/EventDetail";
 import { NewsPage } from "@/components/news/NewsPage";
 import { events } from "@/content/loaders/news";
-import { links, parish, siteOpenGraph } from "@/content/site";
+import { parish } from "@/content/loaders/parish";
+import { links } from "@/content/site";
+import { siteOpenGraph } from "@/server/open-graph";
 import {
   eventHref,
   eventPageTitle,

@@ -2,7 +2,7 @@ import * as z from "zod";
 import { refuseRepeats } from "@/lib/shared/schema";
 
 // The rules of Odkazy, in one place: src/content/loaders/web-links.ts checks src/content/web-links.json with them
-// when the site loads it. A group may take its links from a list of site.ts instead (`{ "from": "villages" }`: the
+// when the site loads it. A group may take its links from a list of parish.json instead (`{ "from": "villages" }`: the
 // parish's villages, also in the footer); whether a link is listed twice across those is the loader's test.
 
 const text = z.string().trim().min(1);

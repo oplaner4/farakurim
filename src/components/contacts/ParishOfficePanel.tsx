@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { contacts, parish } from "@/content/site";
+import { contacts, parish } from "@/content/loaders/parish";
 import { venues } from "@/content/loaders/venues";
 import { telHref, venueMapHref } from "@/lib/shared/links";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -41,7 +41,7 @@ export function ParishOfficePanel({ className }: { className?: string }) {
         </ButtonLink>
       </div>
       <div className="flex flex-col">
-        <OfficeMap />
+        <OfficeMap mapEmbed={contacts.mapEmbed} street={contacts.street} town={contacts.town} />
         <ArrowLink href={venueMapHref(venues[contacts.venue])}>Navigovat na Mapy.cz</ArrowLink>
       </div>
     </section>
