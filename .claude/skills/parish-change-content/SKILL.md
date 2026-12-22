@@ -55,9 +55,15 @@ that matches no record, or two equally well, is not guessed (the run's section s
 A schedule exception (a mass that changes on a day no service sheet covers) is not changed here: follow
 **`parish-manage-exceptions`**. `masses.json` changes only when the request says the regular schedule changes for good
 ("od září bude mše každý čtvrtek v 18:30"); when it could also mean one day or one period, ask (an unattended run: a
-blocking question). The file holds no start date and the change shows from the release on, so ask the same way when the
-new schedule starts later. Neither is a venue (a church or a building: a new one, its name, an alias, its
+blocking question). Neither `masses.json` nor `parish.json`
+holds a start date, and a change shows from the release on: when the request gives a later one ("od 1. září" for a mass,
+the office hours or a new priest), ask the same way whether to publish now or wait for the day. Neither is a venue (a church or a building: a new one, its name, an alias, its
 address or pin): follow **`parish-manage-venues`**.
+
+**A new priest** is more than `priest.name` in `parish.json`: `contacts.phone` and `contacts.email` are shown on the
+priest's card as the priest's own. When the request does not say whether they change, ask (an unattended run: a blocking
+question). The same person may also be named in `parish-council.json` and `religious-education.json`: name those places
+to the user (an unattended run: a question that is not blocking), and change them only when asked.
 
 ### 2. Copy the file
 
