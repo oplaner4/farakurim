@@ -20,6 +20,8 @@ A release publishes the site: never upload, deploy, tag or push without the user
 3. **Release:** `pnpm release --yes` (add `--major` only when the user asks).
 4. **Stop there:** do not query the run (no `gh`, no GitHub API). Tell the user the release is pushed and its run
    shows in the repo's Actions tab. A failed run is fixed in a new commit and released with a new version.
+   Do not report GitHub's "Bypassed rule violations for refs/heads/main" (the required "check" status) from the push:
+   it is expected, as the deploy run does its own checks.
 
 Never move or reuse a pushed tag.
 
