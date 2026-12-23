@@ -1,4 +1,5 @@
 import type { AlbumPhoto } from "./gallery";
+import type { YoutubeVideo } from "./shared";
 
 // Seznam aktivit (activities.ts, design/DESIGN.md §25).
 
@@ -69,16 +70,6 @@ export type ReligiousEducation = {
 
 // The group pages (groups.ts, design/DESIGN.md §27): Schola, Chrámový sbor, Společenství mládeže, Katecheze.
 
-/** A YouTube video, played from youtube-nocookie.com only after a click. */
-export type GroupVideo = {
-  youtubeId: string;
-  title: string;
-  /** Length in seconds. */
-  seconds: number;
-  /** The thumbnail, an uploaded file so the page loads nothing from YouTube before a click. */
-  thumbnail: string;
-};
-
 /** A group of the parish, listed under "Další skupiny" and in its own page's breadcrumb. */
 export type GroupLink = {
   id: string;
@@ -126,7 +117,7 @@ export type GroupPage = GroupLink & {
   steps?: { title: string; text: string }[];
   /** Uploaded photos (`small` 480 px square, `large` up to 1600 px). */
   photos?: AlbumPhoto[];
-  videos?: GroupVideo[];
+  videos?: YoutubeVideo[];
   /** The group's YouTube channel. */
   channel?: { label: string; href: string };
   /**

@@ -26,6 +26,15 @@ export const kebabIdSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must 
 /** A content field linking an uploaded file (isUpload()). */
 export const uploadSchema = z.string().regex(UPLOAD, `must be a ${UPLOADS_PATH}… file`);
 
+/** A YouTube video (YoutubeVideo). */
+export const youtubeVideoSchema = z.strictObject({
+  youtubeId: z.string().regex(/^[\w-]{11}$/, "must be a YouTube video id"),
+  title: z.string().trim().min(1),
+  /** Length in seconds. */
+  seconds: z.int().positive(),
+  thumbnail: uploadSchema,
+});
+
 /** A stored rev of a corrected upload (revSuffix()): 2 or more, left out for the first PDF. */
 export const revSchema = z.int().min(2, "must be 2 or more (the first PDF has no rev)").optional();
 

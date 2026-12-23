@@ -1,7 +1,7 @@
 import * as z from "zod";
 import type { NativityAlbum } from "@/content/types/nativity";
 import { clockMinutes } from "@/lib/shared/clock";
-import { clockSchema, kebabIdSchema, refuseRepeats, uploadSchema } from "@/lib/shared/schema";
+import { clockSchema, kebabIdSchema, refuseRepeats, uploadSchema, youtubeVideoSchema } from "@/lib/shared/schema";
 import { UPLOADS_PATH } from "@/lib/shared/uploads";
 import { isReelUrl } from "./videos";
 
@@ -123,6 +123,7 @@ const seasonSchema = z
       .optional(),
     exhibitorsTotal: text.optional(),
     highlights: z.array(z.strictObject({ title: text, text, count: text.optional() })),
+    report: youtubeVideoSchema.optional(),
     videos: z
       .array(videoSchema)
       .superRefine((videos, ctx) => refuseRepeats(videos, (v) => v.url, [], ctx))
@@ -158,6 +159,9 @@ const seasonSchema = z
     });
     if (visits.some((visit, i) => i > 0 && visit.date <= visits[i - 1].date)) {
       issue(["schoolVisits"], "must be in date order");
+    }
+    if (season.report && !season.report.thumbnail.startsWith(`${UPLOADS_PATH}betlemy/${year}/`)) {
+      issue(["report", "thumbnail"], `must be uploaded to betlemy/${year}/`);
     }
     // A video's poster is the season's own still.
     (season.videos ?? []).forEach((video, i) => {

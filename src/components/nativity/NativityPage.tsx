@@ -88,7 +88,7 @@ export function NativityPage({ seasons, albums, oldSiteResults, renderedAt }: Pr
     doba: <OpeningHours season={season} today={today} />,
     kde: <Places season={season} />,
     co: <WhatToSee season={season} />,
-    videa: season.videos && <Videos videos={season.videos} />,
+    videa: (season.report || season.videos) && <Videos report={season.report} videos={season.videos} />,
     soutez: season.contest && <Contest contest={season.contest} after={after} />,
     figurka: <SharedScene scene={season.sharedScene} />,
     putovani: season.walk && <Walk walk={season.walk} />,

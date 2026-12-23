@@ -14,9 +14,9 @@ import { GroupHero } from "./GroupHero";
 import { GroupInfoBox } from "./GroupInfoBox";
 import { PageLightbox } from "@/components/gallery/PageLightbox";
 import { GroupPhotos } from "./GroupPhotos";
-import { VideoCard } from "./VideoCard";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { LinkCard } from "@/components/ui/LinkCard";
+import { YoutubePlayer } from "@/components/ui/YoutubePlayer";
 
 const card = clsx("rounded-18 bg-surface p-4 text-ink no-underline hover:bg-line hover:text-ink");
 
@@ -112,7 +112,10 @@ export function GroupPageView({ group, groups, nextMeeting }: Props) {
           <SectionHeading id="videa" title="Poslechněte si nás" color="green" small />
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {group.videos.map((video) => (
-              <VideoCard key={video.youtubeId} video={video} />
+              <li key={video.youtubeId} className="flex flex-col gap-2">
+                <YoutubePlayer video={video} />
+                <strong className="text-16">{video.title}</strong>
+              </li>
             ))}
           </ul>
           {group.channel && (

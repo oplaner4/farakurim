@@ -1,5 +1,5 @@
 import type { AlbumPhoto } from "./gallery";
-import type { ClockTime, IsoDate } from "./shared";
+import type { ClockTime, IsoDate, YoutubeVideo } from "./shared";
 import type { VenueId } from "./venues";
 
 // Betlémy (design/DESIGN.md §30): one record per season. The exhibition's opening days decide what the page shows
@@ -154,7 +154,9 @@ export type NativitySeason = {
   exhibitorsTotal?: string;
   /** The small cards at the end of "Co uvidíte"; `count` starts the text in bold ("Kolem 30 betlémů"). */
   highlights: { title: string; text: string; count?: string }[];
-  /** "Betlémy ve videu"; the block is left out without videos. */
+  /** The TV report on the exhibition, above the reels of "Betlémy ve videu". */
+  report?: YoutubeVideo;
+  /** The reels of "Betlémy ve videu"; the block is left out without a report and reels. */
   videos?: NativityVideo[];
   /** "Soutěž o nej betlém"; the block is left out until the contest is known. */
   contest?: NativityContest;

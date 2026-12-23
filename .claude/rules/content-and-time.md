@@ -154,7 +154,8 @@ build-time next mass.
   their own words as "Celý medailonek"; leave out an exhibitor without a text yet, and publish photos of people only
   with consent); after the exhibition the same names (author first) are the pills of "Děkujeme vystavovatelům". The
   `contest` lists its `candidates` by ballot number ("č. 1", as at the exhibition); after the exhibition its `results`
-  name the podium by those numbers. `videos` are Instagram reels stored as clean reel URLs (`isReelUrl()`, a public
+  name the podium by those numbers. `report` is the TV report on YouTube above the reels, played in place from
+  youtube-nocookie.com only after a click (`YoutubePlayer`, shared with the group pages). `videos` are Instagram reels stored as clean reel URLs (`isReelUrl()`, a public
   account): nothing loads from Instagram until a poster opens the video lightbox at `#video-N`, which embeds
   `…/reel/<id>/embed` (named on the privacy page). Add the next season before 1. 11. The file stores a photo by its
   name in `betlemy/<year>/` (`"novinka"`, with its `alt` where the page shows one) and the album photos as their count;
@@ -199,4 +200,4 @@ Most uploaded files are staged by the content scripts. These are placed by hand 
   lightbox; a released plan is never replaced, so a new version gets a new name) and photos (WebP, 800 and 1600 px wide:
   `vystava`, `foto-N` and `soutez-N` (the contest candidate number N), chosen from the year's Zonerama album or sent by
   the parish, and `modlitba`, the prayer place; `novinka` and one per exhibitor named after them, `dusek`, from the
-  parish's photos; a video's 9:16 poster).
+  parish's photos; a video's 9:16 poster, the report's 16:9 thumbnail `video-<youtubeId>`).

@@ -62,8 +62,14 @@ describe("nativityFileSchema", () => {
     const file = copy();
     file.seasons[0].planUrl = "https://example.com/planek.pdf";
     file.seasons[0].videos![0].poster = "/uploads/betlemy/2019/video-1.webp";
+    file.seasons[0].report!.thumbnail = "/uploads/betlemy/2019/video.webp";
     file.seasons[0].venue = "Kostel";
-    expect(paths(file)).toEqual(["seasons.0.planUrl", "seasons.0.venue", "seasons.0.videos.0.poster"]);
+    expect(paths(file)).toEqual([
+      "seasons.0.planUrl",
+      "seasons.0.venue",
+      "seasons.0.report.thumbnail",
+      "seasons.0.videos.0.poster",
+    ]);
   });
 
   it("refuses a video that is not a clean reel URL, and one linked twice", () => {

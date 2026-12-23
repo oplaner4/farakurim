@@ -1,7 +1,7 @@
 import * as z from "zod";
 import type { ContactPerson, ReligiousEducation, SchoolTimetable } from "@/content/types/activities";
 import { links } from "@/content/site";
-import { refuseRepeats, uploadSchema } from "@/lib/shared/schema";
+import { refuseRepeats, uploadSchema, youtubeVideoSchema } from "@/lib/shared/schema";
 
 // The rules of Seznam aktivit, the group pages and Výuka náboženství, in one place: the loaders in
 // src/content/loaders/ check src/content/activities.json, groups.json and religious-education.json with them when
@@ -87,17 +87,7 @@ const groupPageSchema = z.strictObject({
     .optional(),
   /** How many photos are uploaded to skupiny/<id>/ (groupPhotos()). */
   photos: z.int().positive().optional(),
-  videos: z
-    .array(
-      z.strictObject({
-        youtubeId: z.string().regex(/^[\w-]{11}$/, "must be a YouTube video id"),
-        title: text,
-        seconds: z.int().positive(),
-        thumbnail: uploadSchema,
-      }),
-    )
-    .min(1)
-    .optional(),
+  videos: z.array(youtubeVideoSchema).min(1).optional(),
   channel: z.strictObject({ label: text, href: webUrl }).optional(),
   downloads: z
     .strictObject({
