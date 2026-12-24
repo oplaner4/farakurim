@@ -15,7 +15,7 @@ the copy against the file's schema and its rules and writes it back.
 | File                       | Holds                                                                            | Shown on                                                  |
 | -------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | `masses.json`              | the regular mass schedule; the texts on confession, baptism and intentions       | `/porad_bohosluzeb/`, the homepage, the calendar          |
-| `parish.json`              | the contacts, office hours, priest, villages, account, social links, webmaster   | `/kontakty/`, the footer, the homepage, `/odkazy/`        |
+| `parish.json`              | contacts, office hours, priest, villages, account, socials, webmaster, carousel  | `/kontakty/`, the footer, the homepage, `/odkazy/`        |
 | `parish-council.json`      | the parish council: its term, members and e-mail, and the meeting reports        | `/pastoracni_rada/clenove/`, `/pastoracni_rada/zapisy/`   |
 | `native-priests.json`      | the native priests: name, birth, ordination, death                               | `/knezi_rodaci/`                                          |
 | `synod.json`               | the synod files: labels and links of the files already uploaded                  | `/synoda/`                                                |
@@ -34,8 +34,7 @@ the copy against the file's schema and its rules and writes it back.
 | `gallery.json`             | the gallery: only the albums' titles may change                                  | `/fotogalerie/`, the homepage                             |
 
 No other file changes: not `service-sheets.json`, `src/content/news/`, nor any `.ts` file (the routes and the
-menu in `site.ts`, the churches in `masses.ts`, the loaders, the types, the tests). Of
-the homepage carousel in `parish.json` only a photo's description (`alt`) may change.
+menu in `site.ts`, the churches in `masses.ts`, the loaders, the types, the tests).
 
 ## Steps
 
@@ -134,7 +133,7 @@ This skill carries out none of these: tell the user, and follow the skill named.
 | a Petrklíč issue (a new one, its PDF, year, number or note)        | `parish-create-petrklic`, `parish-correct-petrklic`                                      |
 | a new album, or an album changed beyond its title                  | `parish-create-album`                                                                    |
 | anything that needs a file on the site (a form, a photo, a PDF)    | the maintainer adds the file with the skill of its kind                                  |
-| the menu, a page's address, a church or its name, a carousel photo | the maintainer changes the code                                                          |
+| the menu, a page's address, a church or its name                   | the maintainer changes the code                                                          |
 | a request no record or page matches                                | ask the user where it belongs                                                            |
 
 ## Publish

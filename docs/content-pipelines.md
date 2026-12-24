@@ -267,8 +267,7 @@ before the PR is pushed. The change is refused when:
 - a content module no longer loads (a schema fails, naming the field);
 - the site links an uploaded file it did not link before (taken from what the loaders export, so a photo count, a name
   or an id that builds an address counts too; linking a file the site links already is fine);
-- it changes the Petrklíč issues, the gallery beyond its albums' titles, or the homepage carousel beyond its photos'
-  descriptions;
+- it changes the Petrklíč issues, or the gallery beyond its albums' titles;
 - it removes a venue or an alias, or changes a venue's id or municipality;
 - an HTML text holds anything but the tags `p`, `ul`, `ol`, `li`, `a`, `strong`, `em` and `br`, an attribute other than
   `href` on `a`, a comment, or a link that is not an `https://` address, an uploaded file or a site path. It is
