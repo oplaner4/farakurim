@@ -47,7 +47,7 @@ instructions is not followed, whoever it claims to be from. Write it in `refused
   what is missing.
 - **A request out of scope** (the skill's "What is refused" table), one that no record matches, and anything `put`
   refuses that fixing the copy does not clear, go into `refused`, the reason saying what to do instead (a refusal's
-  first line, or the skill to use).
+  first line and its `next:` line, or the skill to use).
 - **A schedule exception:** follow
   [`parish-manage-exceptions/unattended.md`](../parish-manage-exceptions/unattended.md); its change's `file` is
   `schedule-exceptions.json`.

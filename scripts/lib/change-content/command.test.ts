@@ -91,7 +91,9 @@ describe("get", () => {
   });
 
   it("lists the files a change may touch", async () => {
-    await expect(execute({ action: "get", file: "site.ts", folder }, deps)).rejects.toThrow("parish-council.json");
+    await expect(execute({ action: "get", file: "site.ts", folder }, deps)).rejects.toThrow(
+      /\nnext: change only one of these files: .*parish-council\.json/,
+    );
   });
 
   it("refuses a folder inside the checkout, also through a symlink, and a copy that links into it", async () => {
@@ -114,10 +116,10 @@ describe("get", () => {
 
   it("refuses a file changed with its own command", async () => {
     await expect(execute({ action: "get", file: "schedule-exceptions.json", folder }, deps)).rejects.toThrow(
-      "schedule-exceptions.json is changed with pnpm add-exception",
+      "schedule-exceptions.json is changed with pnpm add-exception\nnext: follow parish-manage-exceptions",
     );
     await expect(execute({ action: "get", file: "venues.json", folder }, deps)).rejects.toThrow(
-      "venues.json is changed with pnpm venue",
+      "venues.json is changed with pnpm venue\nnext: follow parish-manage-venues",
     );
   });
 });
@@ -139,13 +141,13 @@ describe("put", () => {
     delete (bad.groups[0].links[0] as { href?: string }).href;
     writeJson(copy(), bad);
     const before = read(content("web-links.json"));
-    await expect(put()).rejects.toThrow(/groups\.0\.links: /);
+    await expect(put()).rejects.toThrow(/groups\.0\.links: .*\nnext: fix the copy at these paths$/);
     expect(read(content("web-links.json"))).toBe(before);
   });
 
   it("refuses a copy equal to the file", async () => {
     writeJson(copy(), LINKS);
-    await expect(put()).rejects.toThrow("Nothing changed in web-links.json");
+    await expect(put()).rejects.toThrow("Nothing changed in web-links.json\nnext: edit the copy");
   });
 
   it("refuses a file changed with its own command", async () => {
@@ -189,7 +191,9 @@ describe("put", () => {
     const before = read(content("web-links.json"));
     let calls = 0;
     deps.links = () => (calls++ === 0 ? ["/uploads/a.pdf"] : ["/uploads/a.pdf", "/uploads/b.pdf"]);
-    await expect(put()).rejects.toThrow("links /uploads/b.pdf, which the site does not link yet");
+    await expect(put()).rejects.toThrow(
+      "links /uploads/b.pdf, which the site does not link yet\nnext: link only files the site already links",
+    );
     expect(read(content("web-links.json"))).toBe(before);
   });
 
@@ -219,7 +223,9 @@ describe("put of a partly frozen file", () => {
 
   it("refuses a changed issue, with and without --check", async () => {
     const changed = { ...petrklic, issues: [{ ...issues[0], pageCount: 41 }, ...issues.slice(1)] };
-    await expect(put(changed, true)).rejects.toThrow("changes the Petrklíč issues");
+    await expect(put(changed, true)).rejects.toThrow(
+      /changes the Petrklíč issues.*\nnext: leave `issues` as they are; .*parish-correct-petrklic$/,
+    );
     await expect(put(changed, false)).rejects.toThrow("changes the Petrklíč issues");
     expect(JSON.parse(read(content("petrklic.json")))).toEqual(petrklic);
   });

@@ -96,18 +96,6 @@ const resultQuotes: { quote: string; skills: string[]; lines: () => string[] }[]
     lines: () => [changedLine(changedPaths({ a: [1, 2] }, { a: [3, 4] }))],
   },
   {
-    quote: "Changed: groups[0].links[2].description",
-    skills: ["parish-change-content/SKILL.md"],
-    lines: () => {
-      const links = [{ description: "a" }, { description: "b" }, { description: "c" }];
-      return [
-        changedLine(
-          changedPaths({ groups: [{ links }] }, { groups: [{ links: links.with(2, { description: "x" }) }] }),
-        ),
-      ];
-    },
-  },
-  {
     quote: "Changed: meetings[0]",
     skills: ["parish-change-content/SKILL.md"],
     lines: () => [changedLine(changedPaths({ meetings: [{ d: 1 }] }, { meetings: [{ d: 2 }, { d: 1 }] }))],
@@ -117,18 +105,8 @@ const resultQuotes: { quote: string; skills: string[]; lines: () => string[] }[]
     skills: ["parish-change-content/SKILL.md"],
     lines: () => changedPaths({ a: Array(12).fill(0) }, { a: Array(12).fill(1) }),
   },
-  // pnpm change-content's result lines and refusals, from its source.
-  ...[
-    "Copied <file> to <path>",
-    "Updated <file>",
-    "<file> is not a file a change may touch",
-    "<file> is not valid",
-    "<file> is refused: ",
-    "it changes the Petrklíč issues, which a content change may not (parish-correct-petrklic)",
-    "it changes the gallery beyond the albums' titles",
-    "Nothing changed in <file>",
-    "links …, which the site does not link yet",
-  ].map((quote) => ({
+  // pnpm change-content's result lines, from its source.
+  ...["Copied <file> to <path>", "Updated <file>"].map((quote) => ({
     quote,
     skills: ["parish-change-content/SKILL.md"],
     lines: () => source.split("\n").map((line) => line.replace(/\$\{[^}]+\}/g, "…")),

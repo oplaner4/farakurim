@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { contacts } from "@/content/loaders/parish";
 import { ROOT } from "../content-files";
 import { VENUE_LIST, venueRecord } from "../test-helpers/venues";
-import { frozenProblem } from "./frozen";
+import { frozenProblem, frozenSteps } from "./frozen";
 
 /** The parts of the two files the tests change. */
 type Data = {
@@ -77,6 +77,21 @@ describe("frozenProblem of venues.json", () => {
       `it changes the address of ${contacts.venue}, the parish office`,
     );
     expect(frozenProblem("venues.json", before, { venues: [{ id: "x" }] })).toBe("the venue list breaks its rules");
+  });
+});
+
+describe("frozenSteps", () => {
+  it.each([
+    ["it changes the Petrklíč issues, which a content change may not (parish-correct-petrklic)", "`issues`"],
+    ["it changes the gallery beyond the albums' titles", "parish-create-album"],
+    ["it changes the carousel beyond the photos' descriptions", "`alt`"],
+    ["it changes the parish office's address, which the venue list holds too", "both files"],
+  ])("says what to do when %s", (problem, step) => {
+    expect(frozenSteps(problem)).toEqual([expect.stringContaining(step)]);
+  });
+
+  it("has none for a problem without a step", () => {
+    expect(frozenSteps("the venue list breaks its rules")).toEqual([]);
   });
 });
 

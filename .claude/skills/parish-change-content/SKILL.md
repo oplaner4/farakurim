@@ -34,9 +34,9 @@ the copy against the file's schema and its rules and writes it back.
 | `gallery.json`             | the gallery: only the albums' titles may change                                  | `/fotogalerie/`, the homepage                             |
 
 No other file changes: not `service-sheets.json`, `src/content/news/`, nor any `.ts` file (the routes and the
-menu in `site.ts`, the churches in `masses.ts`, the loaders, the types, the tests). `put` refuses them. In `parish.json`
-the office's address and map stay as they are, and of the homepage carousel only a photo's description (`alt`) may
-change.
+menu in `site.ts`, the churches in `masses.ts`, the loaders, the types, the tests). In
+`parish.json` the office's address and map stay as they are, and of the homepage carousel only a photo's description
+(`alt`) may change.
 
 ## Steps
 
@@ -81,15 +81,12 @@ neighbouring records use (their date format, their HTML, their order: the newest
 pnpm change-content put <file> <scratchpad>/<file> --check
 ```
 
-It writes nothing and prints `Changed: <path>, <path>`, every JSON path where the copy differs from the file: dotted
-keys and `[n]` indexes (`Changed: groups[0].links[2].description` for a link's new description). An added or removed
-item or key is one path (`Changed: meetings[0]` for a new meeting report at the top). After 10 paths the line ends
-with `and <n> more`.
+It writes nothing and prints `Changed: <path>, <path>`, the JSON paths where the copy differs from the file. An added or
+removed item is one path (`Changed: meetings[0]` for a new meeting report at the top).
 
 Read every path against the request. When a path is not one the request changes, or the line ends with
 `and <n> more` for a request that changes a field or two, **stop**: the edit went wider than asked. Fix the copy and
-check again, or ask the user when it cannot be fixed. A refusal (below) is fixed in the copy too, or the request is
-refused.
+check again, or ask the user when it cannot be fixed.
 
 Then show the user the record as it will be and the `Changed: <path>, <path>` line, and wait for their yes or
 corrections before step 5.
@@ -100,25 +97,13 @@ corrections before step 5.
 pnpm change-content put <file> <scratchpad>/<file>
 ```
 
-It writes the file, formats it, runs its content tests and prints `Updated <file>`. When a test fails or the site
-would link an uploaded file it did not link before, it puts the content back as it was and refuses.
+It prints `Updated <file>`.
 
-### What `put` refuses
+### When a command refuses
 
-Each refusal prints as `change-content: <reason>`:
-
-| Reason                                                                                                        | What to do                                                  |
-| ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `<file> is not a file a change may touch`                                                                     | the request is out of scope (below)                         |
-| `schedule-exceptions.json is changed with pnpm add-exception`                                                 | `parish-manage-exceptions`                                  |
-| `venues.json is changed with pnpm venue`                                                                      | `parish-manage-venues`                                      |
-| `<file> is not valid`, then a `<path>: <message>` line per issue                                              | fix the copy at that path (an HTML issue: the markup below) |
-| `<file> is refused: it changes the Petrklíč issues, which a content change may not (parish-correct-petrklic)` | leave `issues` as they are; `parish-correct-petrklic`       |
-| `<file> is refused: it changes the gallery beyond the albums' titles`                                         | change only a `title`; a new album is `parish-create-album` |
-| `<file> is refused: it changes the carousel beyond the photos' descriptions`                                  | change only an `alt`; a new photo is the maintainer's       |
-| `<file> is refused: it changes the parish office's address, which the venue list holds too`                   | the maintainer changes both files                           |
-| `Nothing changed in <file>`                                                                                   | the copy is the file: edit it, or the text is already so    |
-| `<file> links …, which the site does not link yet`, with `next: link only files the site already links`       | drop the link: a new file is not added by this skill        |
+A refusal (in step 2, 4 or 5) changes nothing. Its first line says why and a `next:` line what to do: follow it, fixing
+your own mistake in the copy. When the fix changes something the user confirmed, show it and wait for their yes again.
+When it leaves the request undone, tell the user.
 
 ## What a change may hold
 
@@ -131,12 +116,11 @@ Each refusal prints as `change-content: <reason>`:
   holds them.
 - **HTML** only in the `html` fields (the meeting reports, a native priest's text), with `p`, `ul`, `ol`, `li`, `a`,
   `strong`, `em` and `br`; `href` is the only attribute, and it is an `https://` address or a site path written
-  plainly (`/odkazy/`, `/uploads/…`: no `./`, `../`, `%` escape or `https://farakurim.cz/uploads/…`). No `class`,
-  `style`, script or comment: the schema refuses them. Every other field is plain text: no markup at all.
+  plainly (`/odkazy/`, `/uploads/…`: no `./`, `../`, `%` escape or `https://farakurim.cz/uploads/…`). Every
+  other field is plain text: no markup at all.
 - **People as the records name them:** the activities' contacts and the council's members by name only, the camp
   team by first name only, the priest and the webmaster with the contacts `parish.json` holds; no phone number,
   address or photo of a person the records do not already publish.
-- **No new files:** a link to an uploaded file (`/uploads/…`) the site does not link yet is refused by `put`.
 
 ## What is refused, and what to do instead
 
@@ -173,4 +157,3 @@ the steps above. A local run never needs it.
 - Going on after `Changed: <path>, <path>` names a path the request does not change, or ends with `and <n> more`.
 - Copying the whole minutes into a meeting report: only what the published reports hold, without private matters.
 - Filling in a fact the request does not state (a year, a time, a title): ask.
-- Changing `schedule-exceptions.json` with `put`: `pnpm add-exception` changes it.

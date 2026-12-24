@@ -12,7 +12,7 @@ import { changedLine } from "../changes";
 import { next, refusal } from "../output";
 import { UPLOADS_DIR } from "../uploads";
 import { CHANGE_FILES, type ChangeFile } from "./files";
-import { frozenProblem } from "./frozen";
+import { frozenProblem, frozenSteps } from "./frozen";
 import { changedPaths } from "./paths";
 import { linkedUploadsOf, linksProblem } from "./links";
 
@@ -48,10 +48,13 @@ const PREFIX = "src/content/";
 function changeEntry(file: string): { name: string; entry: ChangeFile } {
   const name = file.startsWith(PREFIX) ? file.slice(PREFIX.length) : file;
   if (!Object.hasOwn(CHANGE_FILES, name)) {
-    throw refusal(`${file} is not a file a change may touch`, `Files: ${Object.keys(CHANGE_FILES).join(", ")}`);
+    throw refusal(
+      `${file} is not a file a change may touch`,
+      next(`change only one of these files: ${Object.keys(CHANGE_FILES).join(", ")}`),
+    );
   }
   const entry = CHANGE_FILES[name];
-  if (entry.command) throw refusal(`${name} is changed with ${entry.command}`);
+  if (entry.command) throw refusal(`${name} is changed with ${entry.command}`, next(`follow ${entry.skill}`));
   return { name, entry };
 }
 
@@ -95,11 +98,13 @@ export async function execute(command: ChangeContentCommand, deps: Deps = DEFAUL
   }
   const copy = readJsonRecord(command.copy);
   const problems = schemaProblems(entry.schema, copy);
-  if (problems.length > 0) throw refusal(`${name} is not valid`, ...problems);
+  if (problems.length > 0) throw refusal(`${name} is not valid`, ...problems, next("fix the copy at these paths"));
   const before: unknown = JSON.parse(readFileSync(path, "utf8"));
   const frozen = frozenProblem(name, before, copy);
-  if (frozen) throw refusal(`${name} is refused: ${frozen}`);
-  if (isDeepStrictEqual(before, copy)) throw refusal(`Nothing changed in ${name}`);
+  if (frozen) throw refusal(`${name} is refused: ${frozen}`, ...frozenSteps(frozen).map(next));
+  if (isDeepStrictEqual(before, copy)) {
+    throw refusal(`Nothing changed in ${name}`, next("edit the copy, unless the file already says what was asked"));
+  }
   console.log(changedLine(changedPaths(before, copy)));
   if (command.check) return;
   const dirs = { content: join(deps.root, "src/content"), uploads: join(deps.root, UPLOADS_DIR) };
@@ -109,7 +114,11 @@ export async function execute(command: ChangeContentCommand, deps: Deps = DEFAUL
     await formatFiles([path]);
     if (entry.tests.length > 0) await deps.test(path, entry.tests);
     const problem = linksProblem(deps.root, linked, deps.links);
-    if (problem) throw refusal(`${name} ${problem}`, next("link only files the site already links"));
+    if (problem)
+      throw refusal(
+        `${name} ${problem}`,
+        next("link only files the site already links: a content change adds no file"),
+      );
   }, dirs)(undefined);
   console.log(`Updated ${name}`);
 }

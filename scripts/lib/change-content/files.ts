@@ -24,6 +24,8 @@ export type ChangeFile = {
   tests: string[];
   /** Changed through this command only, never `put`. */
   command?: "pnpm add-exception" | "pnpm venue";
+  /** The skill that runs `command`. */
+  skill?: string;
 };
 
 const loaderTest = (name: string) => [`src/content/loaders/${name}.test.ts`];
@@ -69,12 +71,14 @@ export const CHANGE_FILES: Readonly<Record<string, ChangeFile>> = {
     schema: scheduleExceptionsFileSchema,
     tests: CONTENT_TESTS.serviceSheets,
     command: "pnpm add-exception",
+    skill: "parish-manage-exceptions",
   },
   "venues.json": {
     name: "the venues",
     schema: venueFileSchema,
     tests: CONTENT_TESTS.venues,
     command: "pnpm venue",
+    skill: "parish-manage-venues",
   },
   "petrklic.json": { name: "the Petrklíč texts", schema: petrklicFileSchema, tests: loaderTest("petrklic") },
   "gallery.json": { name: "the gallery", schema: galleryFileSchema, tests: loaderTest("gallery") },
