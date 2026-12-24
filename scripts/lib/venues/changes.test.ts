@@ -33,14 +33,16 @@ describe("venueListEditProblem", () => {
 
   it("accepts new venues and aliases, and a venue renamed or moved inside its municipality", () => {
     const sokolovna = venueRecord("ceska-sokolovna", "Sokolovna", "Česká");
-    const edited = [moved(kostel, "Jiná 1"), fara, { ...kaple, name: "Kaple", aliases: ["kaplička"] }, sokolovna];
-    expect(venueListEditProblem(VENUE_LIST, edited, "kurim-fara")).toBeUndefined();
-    expect(
-      venueListEditProblem(VENUE_LIST, [kostel, { ...fara, name: "Farní úřad" }, kaple], "kurim-fara"),
-    ).toBeUndefined();
+    const edited = [
+      moved(kostel, "Jiná 1"),
+      moved(fara, "Jiná 2"),
+      { ...kaple, name: "Kaple", aliases: ["kaplička"] },
+      sokolovna,
+    ];
+    expect(venueListEditProblem(VENUE_LIST, edited)).toBeUndefined();
   });
 
-  it("refuses a removed venue, another municipality, a removed alias and the parish office's address", () => {
+  it("refuses a removed venue, another municipality and a removed alias", () => {
     expect(venueListEditProblem(VENUE_LIST, [kostel, kaple])).toBe("it removes the venue kurim-fara");
     const renamedId = { ...kaple, id: "ceska-kaplicka" };
     expect(venueListEditProblem(VENUE_LIST, [kostel, fara, renamedId])).toBe("it removes the venue ceska-kaple");
@@ -50,9 +52,6 @@ describe("venueListEditProblem", () => {
     );
     expect(venueListEditProblem(VENUE_LIST, [{ ...kostel, aliases: [] }, fara, kaple])).toBe(
       'it removes the alias "kostel" of kurim-kostel',
-    );
-    expect(venueListEditProblem(VENUE_LIST, [kostel, moved(fara, "Jiná 1"), kaple], "kurim-fara")).toBe(
-      "it changes the address of kurim-fara, the parish office",
     );
   });
 });

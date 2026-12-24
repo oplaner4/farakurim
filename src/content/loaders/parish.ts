@@ -1,7 +1,9 @@
 import type { CarouselSlide } from "@/content/types/home";
 import { type Contacts, type Parish, parishFileSchema, type SocialLink } from "@/lib/contacts/schema";
+import { officeAddress } from "@/lib/contacts/office";
 import { parseOrThrow } from "@/lib/shared/parse";
 import data from "@/content/parish.json";
+import { venues } from "./venues";
 
 // The parish's site-wide data (src/content/parish.json): Kontakty, the footer, the homepage's contacts and carousel.
 // The routes, the menu and the settings are code (content/site.ts), which must not import this file: client components
@@ -17,10 +19,13 @@ const parsed = parseOrThrow(parishFileSchema, data, "src/content/parish.json");
 export const parish: Parish = parsed.parish;
 
 /**
- * The parish office: its address, `venue` (the fara: the map link), `mapEmbed` (the Mapy.com embed: the share link
- * mapy.com/s/lamepuvozu, resolved to Czech), `phone` (the priest's mobile, the parish's only phone), office hours.
+ * The parish office: `venue` (the fara) with its address and map from the venue list, `phone` (the priest's mobile, the
+ * parish's only phone), office hours.
  */
-export const contacts: Contacts = parsed.contacts;
+export const contacts: Contacts = {
+  ...parsed.contacts,
+  ...officeAddress(parsed.contacts.venue, venues[parsed.contacts.venue]),
+};
 
 export const priest = parsed.priest;
 

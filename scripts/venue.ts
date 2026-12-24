@@ -11,8 +11,8 @@
 //           texts: its municipality taken from its position (refused when another is stated), its id
 //           <municipality>-<name> as slug() makes it; warns when the address lands > 150 m away.
 //   set     changes a venue's name (--name), or its address and position to candidate --pick <n> of lookup's file,
-//           inside its municipality; its id never changes. Prints the changes and what uses the venue; refuses the
-//           parish office's address (Kontakty's too).
+//           inside its municipality; its id never changes. Prints the changes and what uses the venue; the parish
+//           office keeps a street and a postal code (the site shows them).
 //   alias   adds a confirmed text of a place to a venue, refused when another venue of the municipality has it.
 //   assign  gives every record without a venue the one its place names exactly.
 // --check prints what add, set, alias and assign would do without writing. lookup, add and set (with a candidate)

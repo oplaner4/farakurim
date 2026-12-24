@@ -43,15 +43,18 @@ describe("set", () => {
     );
   });
 
-  it("refuses to move the parish office's address, but renames it", async () => {
+  it("moves the parish office, saying where its address shows, but not to an address without a postal code", async () => {
     stubMapy("Kuřim");
     const office = { ...options, use: { ...unused, office: true } };
     const moved = { ...candidate, address: { ...candidate.address, municipality: "Kuřim" } };
-    await expect(setVenue(file(), "kurim-fara", { ...office, input: moved })).rejects.toThrow(
-      /^kurim-fara is the parish office/,
+    const lines = await setVenue(file(), "kurim-fara", { ...office, input: moved });
+    expect(lines).toContain("  address: Křížkovského 55/5, 664 34 Kuřim, Česko → Hlavní 1, 664 31 Kuřim, Česko");
+    expect(lines).toContain(
+      "tell: the address and map are the parish office's on Kontakty, in the footer and wherever the site gives it",
     );
-    expect((await setVenue(file(), "kurim-fara", { ...office, name: "Farní úřad" }))[1]).toBe(
-      "  name: Fara → Farní úřad",
+    const { postalCode: _, ...address } = moved.address;
+    await expect(setVenue(file(), "kurim-fara", { ...office, input: { ...moved, address } })).rejects.toThrow(
+      /^kurim-fara is the parish office: its address needs a street and a postal code\nnext: /,
     );
   });
 

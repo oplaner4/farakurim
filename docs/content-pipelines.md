@@ -269,9 +269,7 @@ before the PR is pushed. The change is refused when:
   or an id that builds an address counts too; linking a file the site links already is fine);
 - it changes the Petrklíč issues, the gallery beyond its albums' titles, or the homepage carousel beyond its photos'
   descriptions;
-- it changes the parish office's address or map in `parish.json`, which the venue list holds too;
-- it removes a venue or an alias, changes a venue's id or municipality, or changes the parish office's address
-  (Kontakty's too);
+- it removes a venue or an alias, or changes a venue's id or municipality;
 - an HTML text holds anything but the tags `p`, `ul`, `ol`, `li`, `a`, `strong`, `em` and `br`, an attribute other than
   `href` on `a`, a comment, or a link that is not an `https://` address, an uploaded file or a site path. It is
   refused, never cleaned, so the reviewer sees what is published;

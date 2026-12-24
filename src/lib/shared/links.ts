@@ -11,6 +11,10 @@ export const mapHref = (query: string) => `https://mapy.cz/zakladni?q=${encodeUR
 export const positionMapHref = ({ lat, lon }: Position) =>
   `https://mapy.cz/zakladni?source=coor&id=${lon}%2C${lat}&x=${lon}&y=${lat}&z=17`;
 
+/** The embedded Mapy.com map (an iframe's address, in Czech) with a pin at the position. */
+export const positionMapEmbed = ({ lat, lon }: Position) =>
+  `https://mapy.com/cs/turisticka?l=0&source=coor&id=${lon}%2C${lat}&x=${lon}&y=${lat}&z=17&frame=1`;
+
 /** A venue's map link: a pin at its position. */
 export const venueMapHref = (venue: Venue) => positionMapHref(venue.position);
 

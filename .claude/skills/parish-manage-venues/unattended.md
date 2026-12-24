@@ -30,8 +30,8 @@ gains and each venue changed as `old → new` with what uses it, from the venue 
   `pnpm venue set` with `--check`, read every line against the request, then run it without. A move takes the
   candidate that is plainly the address the request gives.
 - Anything less certain (which venue, several candidates, none, an approximate link) changes nothing: the request is
-  refused, the reason naming the candidates' pin links or what is missing. So is a change `pnpm venue set` refuses
-  (the parish office's address), the reason being its first line.
+  refused, the reason naming the candidates' pin links or what is missing. So is a change `pnpm venue set` refuses,
+  the reason being its first line.
 - A `tell:` line of `set` (a church's name and address are every upcoming service's location in the Bohoslužby
-  calendar) goes into the change's `summary` in a few words.
+  calendar; the parish office's address and map show across the site) goes into the change's `summary` in a few words.
 - Never remove a venue or an alias: the PR refuses the whole change.

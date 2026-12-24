@@ -73,10 +73,10 @@ export async function setVenue(
   }
   updated = parseOrThrow(venueSchema, updated, "the venue");
   if (isDeepStrictEqual(updated, old)) return [tell(`${id} is already so: nothing to change`)];
-  if (use.office && !isDeepStrictEqual(updated.address, old.address)) {
+  if (use.office && !(updated.address.streetAddress && updated.address.postalCode)) {
     throw refusal(
-      `${id} is the parish office: its address is Kontakty's`,
-      next("ask the maintainer: the office's address changes in Kontakty's code with it"),
+      `${id} is the parish office: its address needs a street and a postal code`,
+      next("pick a candidate that has both (pnpm venue lookup --address)"),
     );
   }
   const venues = list.map((v) => (v.id === id ? updated : v));
@@ -91,6 +91,9 @@ export async function setVenue(
     `  used by: ${usedBy(use)}`,
     ...(use.services.length > 0
       ? [tell("the name and address are every upcoming service's location in the Bohoslužby calendar")]
+      : []),
+    ...(use.office && input !== undefined
+      ? [tell("the address and map are the parish office's on Kontakty, in the footer and wherever the site gives it")]
       : []),
     ...(input !== undefined ? await addressNote(updated, key) : []),
   ];

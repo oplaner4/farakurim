@@ -66,7 +66,7 @@ build-time next mass.
   `content/venues.json`, checked on import by `lib/venues/schema.ts`. Each has an `address` in parts (`streetAddress`
   as street and number in one text, never split; `part`, `postalCode`, `municipality`, `country`), joined by
   `formatAddress()` as Mapy.com writes it, and a `position` confirmed on a pin. The services' `places`, the Kontakty
-  churches and chapels, the office (`contacts.venue`) and the nativity seasons refer to them by `VenueId`; every map
+  churches and chapels, the office (`contacts.venue`, whose address and embedded map the parish loader takes from it) and the nativity seasons refer to them by `VenueId`; every map
   link is `venueMapHref()`, a pin at the position (a text search is Mapy's guess). The calendars' location is
   `venueLocation()` (name, address). A church's is the Bohoslužby calendar's location, by which the sync finds its
   events: change it only knowingly, as the next sync rewrites the location of every upcoming service.

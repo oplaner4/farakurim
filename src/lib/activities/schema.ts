@@ -46,7 +46,7 @@ export const activitiesFileSchema = z
 /** An activity group as stored: each `href` a key of `links`. */
 export type StoredActivityGroup = z.infer<typeof activityGroupSchema>;
 
-/** The office's address (`contacts.street` in parish.json), after an optional text: "zkoušky na faře, ". */
+/** The office's address (`contacts.street`, its venue's), after an optional text: "zkoušky na faře, ". */
 // `before` keeps its trailing space ("zkoušky na faře, "): it is written right before the street.
 const officeAddressSchema = z.strictObject({
   office: z.literal(true),

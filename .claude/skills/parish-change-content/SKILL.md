@@ -34,9 +34,8 @@ the copy against the file's schema and its rules and writes it back.
 | `gallery.json`             | the gallery: only the albums' titles may change                                  | `/fotogalerie/`, the homepage                             |
 
 No other file changes: not `service-sheets.json`, `src/content/news/`, nor any `.ts` file (the routes and the
-menu in `site.ts`, the churches in `masses.ts`, the loaders, the types, the tests). In
-`parish.json` the office's address and map stay as they are, and of the homepage carousel only a photo's description
-(`alt`) may change.
+menu in `site.ts`, the churches in `masses.ts`, the loaders, the types, the tests). Of
+the homepage carousel in `parish.json` only a photo's description (`alt`) may change.
 
 ## Steps
 
@@ -54,7 +53,9 @@ nor `parish.json` holds a start date, and a change shows from the release on: wh
 ("od 1. září" for a mass, the office hours or a new priest), ask whether to publish now or wait for the day.
 
 A venue (a church or a building: a new one, its name, an alias, its address or pin) is not changed here either: follow
-**`parish-manage-venues`**.
+**`parish-manage-venues`**. So is the parish office's address, with its map: it is the address of the venue
+`contacts.venue` in `parish.json` names. When the office moves to another building, add that venue first, then change
+`contacts.venue` to its id.
 
 **A new priest** is more than `priest.name` in `parish.json`: `contacts.phone` and `contacts.email` are shown on the
 priest's card as the priest's own. When the request does not say whether they change, ask. The same person may also be
@@ -126,15 +127,15 @@ When it leaves the request undone, tell the user.
 
 This skill carries out none of these: tell the user, and follow the skill named.
 
-| The request is…                                                                          | Instead                                                                                  |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| a new event, or one already on the site changed, cancelled, pinned                       | `parish-create-event`, `parish-correct-event`, `parish-cancel-event`, `parish-pin-event` |
-| a service sheet, its services, intentions or announcements                               | `parish-create-service-sheet`, `parish-correct-service-sheet`                            |
-| a Petrklíč issue (a new one, its PDF, year, number or note)                              | `parish-create-petrklic`, `parish-correct-petrklic`                                      |
-| a new album, or an album changed beyond its title                                        | `parish-create-album`                                                                    |
-| anything that needs a file on the site (a form, a photo, a PDF)                          | the maintainer adds the file with the skill of its kind                                  |
-| the menu, a page's address, a church or its name, a carousel photo, the office's address | the maintainer changes the code or both files                                            |
-| a request no record or page matches                                                      | ask the user where it belongs                                                            |
+| The request is…                                                    | Instead                                                                                  |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| a new event, or one already on the site changed, cancelled, pinned | `parish-create-event`, `parish-correct-event`, `parish-cancel-event`, `parish-pin-event` |
+| a service sheet, its services, intentions or announcements         | `parish-create-service-sheet`, `parish-correct-service-sheet`                            |
+| a Petrklíč issue (a new one, its PDF, year, number or note)        | `parish-create-petrklic`, `parish-correct-petrklic`                                      |
+| a new album, or an album changed beyond its title                  | `parish-create-album`                                                                    |
+| anything that needs a file on the site (a form, a photo, a PDF)    | the maintainer adds the file with the skill of its kind                                  |
+| the menu, a page's address, a church or its name, a carousel photo | the maintainer changes the code                                                          |
+| a request no record or page matches                                | ask the user where it belongs                                                            |
 
 ## Publish
 

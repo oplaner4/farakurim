@@ -94,8 +94,8 @@ address and position.
    church's name and address are every upcoming service's location in the Bohoslužby calendar.
 4. After the yes, run the same `pnpm venue set` without `--check`.
 
-The parish office's (the fara's) address is Kontakty's too, so `set` refuses to change it: that is the maintainer's
-change.
+The fara's address is the parish office's: Kontakty, the footer and the other pages that give it take it, with the map,
+from the venue.
 
 ## E. Runs nobody answers
 

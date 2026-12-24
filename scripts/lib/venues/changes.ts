@@ -23,16 +23,13 @@ export function venueListChangeProblem(before: Venue[], after: Venue[]): string 
 
 /**
  * Why `after` is more than `before` with venues and aliases added and venues renamed or moved; undefined when it is
- * only that. A venue keeps its id and municipality, and the parish office (`office`) its address, which is Kontakty's.
+ * only that. A venue keeps its id and municipality.
  */
-export function venueListEditProblem(before: Venue[], after: Venue[], office?: string): string | undefined {
+export function venueListEditProblem(before: Venue[], after: Venue[]): string | undefined {
   for (const old of before) {
     const now = after.find((v) => v.id === old.id);
     if (!now) return `it removes the venue ${old.id}`;
     if (now.address.municipality !== old.address.municipality) return `it moves ${old.id} to another municipality`;
-    if (old.id === office && !isDeepStrictEqual(now.address, old.address)) {
-      return `it changes the address of ${old.id}, the parish office`;
-    }
     const kept = new Set(now.aliases ?? []);
     const dropped = (old.aliases ?? []).find((alias) => !kept.has(alias));
     if (dropped !== undefined) return `it removes the alias "${dropped}" of ${old.id}`;

@@ -12,7 +12,7 @@ describe("Stránky skupin (groups.json)", () => {
     expect(groupPages.filter((g) => g.href !== `${links.activities}${g.id}/`).map((g) => g.id)).toEqual([]);
   });
 
-  it("builds the photos from their count and the office's address from parish.json", () => {
+  it("builds the photos from their count and the office's address from its venue", () => {
     const page = (id: string) => groupPages.find((g) => g.id === id)!;
     expect(page("schola").photos).toEqual(groupPhotos("schola", 19));
     expect(page("schola").where?.address).toBe(contacts.street);

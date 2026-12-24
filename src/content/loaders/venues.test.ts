@@ -21,13 +21,4 @@ describe("venues (venues.json)", () => {
     ];
     for (const ref of refs) expect(Object.hasOwn(venues, ref), ref).toBe(true);
   });
-
-  it("gives the fara the parish office's address", () => {
-    const { streetAddress, postalCode, municipality } = venues[contacts.venue].address;
-    expect({ streetAddress, postalCode, municipality }).toEqual({
-      streetAddress: contacts.street,
-      postalCode: contacts.postalCode,
-      municipality: contacts.town,
-    });
-  });
 });

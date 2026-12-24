@@ -1,6 +1,7 @@
 import * as z from "zod";
 import type { OfficeHours } from "@/content/types/contacts";
 import type { CarouselSlide } from "@/content/types/home";
+import type { OfficeAddress } from "@/lib/contacts/office";
 import { clockMinutes } from "@/lib/shared/clock";
 import { clockSchema, kebabIdSchema, refuseRepeats, yearlyBreakSchema } from "@/lib/shared/schema";
 
@@ -32,11 +33,8 @@ const officeHoursSchema = z
   }) satisfies z.ZodType<OfficeHours>;
 
 const contactsSchema = z.strictObject({
-  street: text,
-  postalCode: z.string().regex(/^\d{3} \d{2}$/, 'must be "123 45"'),
-  town: text,
+  /** The office's building: its address and map come from the venue list. */
   venue: kebabIdSchema,
-  mapEmbed: z.string().regex(/^https:\/\/mapy\.com\/\S+$/, "must be a https://mapy.com/ address"),
   phone: z.string().regex(/^\d{3} \d{3} \d{3}$/, 'must be "123 456 789"'),
   email: z.email(),
   officeHours: z.array(officeHoursSchema),
@@ -68,5 +66,6 @@ export const parishFileSchema = z.strictObject({
 });
 
 export type Parish = z.infer<typeof parishSchema>;
-export type Contacts = z.infer<typeof contactsSchema>;
+/** The office's contacts as stored, with the address and map of its venue (`officeAddress()`). */
+export type Contacts = z.infer<typeof contactsSchema> & OfficeAddress;
 export type SocialLink = z.infer<typeof socialLinkSchema>;

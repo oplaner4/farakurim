@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { contacts } from "@/content/loaders/parish";
 import { ROOT } from "../content-files";
 import { VENUE_LIST, venueRecord } from "../test-helpers/venues";
 import { frozenProblem, frozenSteps } from "./frozen";
@@ -62,20 +61,18 @@ describe("frozenProblem of venues.json", () => {
   const before = { venues: VENUE_LIST };
   const [kostel, fara, kaple] = VENUE_LIST;
 
-  it("passes a venue added or renamed", () => {
+  it("passes a venue added, renamed or moved, the parish office too", () => {
     const sal = venueRecord("kurim-sal", "Sál", "Kuřim");
     expect(frozenProblem("venues.json", before, { venues: [...VENUE_LIST, sal] })).toBeUndefined();
     expect(
       frozenProblem("venues.json", before, { venues: [{ ...kostel, name: "Kostel" }, fara, kaple] }),
     ).toBeUndefined();
+    const office = { ...fara, address: { ...fara.address, streetAddress: "Jiná 1" } };
+    expect(frozenProblem("venues.json", before, { venues: [kostel, office, kaple] })).toBeUndefined();
   });
 
-  it("refuses a removed venue, the parish office's address and a list that breaks its rules", () => {
+  it("refuses a removed venue and a list that breaks its rules", () => {
     expect(frozenProblem("venues.json", before, { venues: [kostel, fara] })).toBe("it removes the venue ceska-kaple");
-    const office = { ...fara, address: { ...fara.address, streetAddress: "Jiná 1" } };
-    expect(frozenProblem("venues.json", before, { venues: [kostel, office, kaple] })).toBe(
-      `it changes the address of ${contacts.venue}, the parish office`,
-    );
     expect(frozenProblem("venues.json", before, { venues: [{ id: "x" }] })).toBe("the venue list breaks its rules");
   });
 });
@@ -85,7 +82,6 @@ describe("frozenSteps", () => {
     ["it changes the Petrklíč issues, which a content change may not (parish-correct-petrklic)", "`issues`"],
     ["it changes the gallery beyond the albums' titles", "parish-create-album"],
     ["it changes the carousel beyond the photos' descriptions", "`alt`"],
-    ["it changes the parish office's address, which the venue list holds too", "both files"],
   ])("says what to do when %s", (problem, step) => {
     expect(frozenSteps(problem)).toEqual([expect.stringContaining(step)]);
   });
@@ -126,10 +122,8 @@ describe("frozenProblem of parish.json", () => {
     expect(problem((data) => data.carouselSlides.reverse())).toBe(refusal);
   });
 
-  it.each(["street", "postalCode", "town", "venue", "mapEmbed"])("refuses a changed %s of the office", (field) => {
-    expect(problem((data) => (data.contacts[field] = "x"))).toBe(
-      "it changes the parish office's address, which the venue list holds too",
-    );
+  it("passes another venue of the office", () => {
+    expect(problem((data) => (data.contacts.venue = "kurim-kostel"))).toBeUndefined();
   });
 });
 

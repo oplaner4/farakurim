@@ -1,14 +1,17 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { formatAddress } from "@/lib/shared/venues";
 import { carouselSlides, contacts } from "./parish";
 import { venues } from "./venues";
 
 // The form of the values is the schema's (src/lib/contacts/schema.ts).
 
 describe("Údaje farnosti (parish.json)", () => {
-  it("names the parish office by a venue of the list", () => {
-    expect(Object.hasOwn(venues, contacts.venue), contacts.venue).toBe(true);
+  it("gives the parish office the address of its venue", () => {
+    expect(`${contacts.street}, ${contacts.postalCode} ${contacts.town}, Česko`).toBe(
+      formatAddress(venues[contacts.venue].address),
+    );
   });
 
   it("has every carousel photo in each size", () => {
