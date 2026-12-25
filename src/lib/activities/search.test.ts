@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { activityGroups } from "@/content/loaders/activities";
 import type { ActivityGroup } from "@/content/types/activities";
 import { activityCount, ALL_GROUPS, filterActivities, matchesActivity, seeksHelp } from "./search";
 
@@ -50,10 +49,6 @@ describe("filterActivities", () => {
       ["jednorazove", ["Farní den"]],
     ]);
     expect(filterActivities(groups, ALL_GROUPS, "nic takového")).toEqual([]);
-  });
-
-  it("counts the real list: 24 + 8 + 27", () => {
-    expect(activityGroups.map((g) => g.activities.length)).toEqual([24, 8, 27]);
   });
 });
 

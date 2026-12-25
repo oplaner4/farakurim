@@ -55,11 +55,14 @@ describe("on the real site", () => {
 
       const file = join(copy, "src/content/groups.json");
       const groups = JSON.parse(readFileSync(file, "utf8"));
-      groups.groups[0].photos += 1;
+      const group = groups.groups.find((g: { photos?: number }) => g.photos);
+      group.photos += 1;
       writeFileSync(file, JSON.stringify(groups, null, 2));
 
       expect(linksProblem(copy, before)).toMatch(
-        /^links \/uploads\/skupiny\/schola\/foto-20[^ ]*\.webp, .*, which the site does not link yet$/,
+        new RegExp(
+          `^links /uploads/skupiny/${group.id}/foto-${group.photos}[^ ]*\\.webp, .*, which the site does not link yet$`,
+        ),
       );
     } finally {
       rmSync(copy, { recursive: true, force: true });

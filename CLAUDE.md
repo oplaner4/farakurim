@@ -65,3 +65,4 @@ Topic rules live in `.claude/rules/` and load when you work on matching files:
 | `hooks.md`            | `use` prefix only for hooks, one `use-<name>.ts` file per hook             |
 | `links.md`            | External links open in a new tab (`src/lib/shared/links.ts` helpers)       |
 | `structure.md`        | Where code goes: components, hooks, `lib` and content types by domain      |
+| `tests.md`            | Tests never depend on what the real content says today                     |

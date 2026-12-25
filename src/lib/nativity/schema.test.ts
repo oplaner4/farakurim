@@ -1,19 +1,79 @@
 import { describe, expect, it } from "vitest";
 import nativity from "@/content/nativity.json";
 import { problemPaths } from "@/test/content-checks";
-import { nativityFileSchema } from "./schema";
+import { nativityFileSchema, type StoredNativity } from "./schema";
 
-type File = typeof nativity;
-type Season = File["seasons"][number] & Record<string, unknown>;
+// The rules are tested on a small sample, so a change of the real content never breaks them (.claude/rules/tests.md).
+const season = () => ({
+  places: [{ name: "Kostel", address: "Kuřim", notes: [], color: "blue" as const }],
+  venue: "kurim-kostel",
+  highlights: [{ title: "Betlémy dětí", text: "Vyrobily děti." }],
+});
+const scene = { since: 2024, maxHeight: "20 cm", where: "do kostela", phone: "123 456 789" };
+const candidates = [1, 2, 3].map((number) => ({ number, className: `${number}.A`, school: "ZŠ" }));
+/** The coming season with the blocks of an exhibition, and a finished one with the contest's results and photos. */
+const sample: StoredNativity = {
+  seasons: [
+    {
+      ...season(),
+      year: 2026,
+      edition: 7,
+      openingDays: [
+        { date: "2026-12-19", from: "14:00", to: "17:00" },
+        { date: "2026-12-20", from: "14:00", to: "17:00" },
+      ],
+      schoolVisits: [{ date: "2026-12-07", schools: { from: "8:15", to: "9:15" } }],
+      planUrl: "/uploads/betlemy/2026/planek.pdf",
+      exhibitors: [
+        { name: "Jan Novák", tag: "řezbář", teaser: "Vyřezává betlémy.", photo: "novak" },
+        { name: "Eva Nová", tag: "keramika", teaser: "Tvoří z hlíny." },
+      ],
+      report: {
+        youtubeId: "0ScI7829ft0",
+        title: "Reportáž",
+        seconds: 60,
+        thumbnail: "/uploads/betlemy/2026/video-0ScI7829ft0.webp",
+      },
+      videos: [
+        {
+          title: "Pozvánka",
+          url: "https://www.instagram.com/reel/AAAAAAAAAAA/",
+          poster: "/uploads/betlemy/2026/video-1.webp",
+        },
+        { title: "Druhá pozvánka", url: "https://www.instagram.com/reel/BBBBBBBBBBB/" },
+      ],
+      sharedScene: { ...scene, from: "2026-12-06", to: "2026-12-24" },
+    },
+    {
+      ...season(),
+      year: 2025,
+      edition: 6,
+      openingDays: [{ date: "2025-12-20", from: "14:00", to: "17:00" }],
+      planUrl: "/uploads/betlemy/planek.pdf",
+      contest: {
+        entrants: "třetí třídy",
+        from: "z Kuřimi",
+        candidates,
+        results: candidates.map(({ number }) => ({ number, votes: 10 - number })),
+      },
+      sharedScene: { ...scene, from: "2025-12-07", to: "2025-12-24" },
+      photo: { name: "vystava", alt: "Betlém" },
+      photos: 2,
+    },
+  ],
+  albums: [2025, 2024].map((year) => ({ year, url: `https://eu.zonerama.com/FarnostKurim/Album/${year}` })),
+  oldSiteContestResults: [2025, 2024].map((year) => ({ year, url: `https://example.org/${year}` })),
+};
 
-const copy = (): File & { seasons: Season[] } => structuredClone(nativity);
+const copy = () => structuredClone(sample);
 const paths = (file: unknown) => problemPaths(nativityFileSchema.safeParse(file));
-/** The 2025 season: the one with every block (the contest's results, the walk, the album photos). */
-const past = (file: ReturnType<typeof copy>) => file.seasons.findIndex((s) => s.year === 2025);
+/** The index of the finished season. */
+const PAST = 1;
 
 describe("nativityFileSchema", () => {
   it("accepts the nativity file", () => {
     expect(paths(nativity)).toEqual([]);
+    expect(paths(sample)).toEqual([]);
   });
 
   it("refuses an unknown key and a blank highlight", () => {
@@ -90,7 +150,7 @@ describe("nativityFileSchema", () => {
 
   it("refuses candidates out of number order, and a podium of other numbers or out of votes order", () => {
     const file = copy();
-    const i = past(file);
+    const i = PAST;
     const contest = file.seasons[i].contest!;
     [contest.candidates[0], contest.candidates[1]] = [contest.candidates[1], contest.candidates[0]];
     expect(paths(file)).toEqual([`seasons.${i}.contest.candidates`]);
@@ -105,7 +165,7 @@ describe("nativityFileSchema", () => {
 
   it("refuses an album photo count of 0 and a photo without its alt text", () => {
     const file = copy();
-    const i = past(file);
+    const i = PAST;
     file.seasons[i].photos = 0;
     file.seasons[i].photo!.alt = " ";
     expect(paths(file)).toEqual([`seasons.${i}.photo.alt`, `seasons.${i}.photos`]);

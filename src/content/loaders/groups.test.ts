@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { groupPages } from "./groups";
 import { contacts } from "./parish";
+import data from "@/content/groups.json";
 import { links } from "@/content/site";
 import { groupPhotos } from "@/lib/activities/photos";
+import type { StoredGroupPage } from "@/lib/activities/schema";
 
 // The texts, the ids and the uploaded files' paths are the schema's rules (src/lib/activities/schema.ts).
 
@@ -13,9 +15,13 @@ describe("Stránky skupin (groups.json)", () => {
   });
 
   it("builds the photos from their count and the office's address from its venue", () => {
-    const page = (id: string) => groupPages.find((g) => g.id === id)!;
-    expect(page("schola").photos).toEqual(groupPhotos("schola", 19));
-    expect(page("schola").where?.address).toBe(contacts.street);
-    expect(page("chramovy_sbor").where?.address).toBe(`zkoušky na faře, ${contacts.street}`);
+    (data.groups as StoredGroupPage[]).forEach(({ id, photos, where }, i) => {
+      const page = groupPages[i];
+      expect(page.photos, id).toEqual(photos ? groupPhotos(id, photos) : undefined);
+      const address = where?.address;
+      expect(page.where?.address, id).toBe(
+        typeof address === "object" ? `${address.before ?? ""}${contacts.street}` : address,
+      );
+    });
   });
 });

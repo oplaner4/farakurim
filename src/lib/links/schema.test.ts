@@ -3,13 +3,26 @@ import links from "@/content/web-links.json";
 import { problemPaths } from "@/test/content-checks";
 import { webLinksFileSchema } from "./schema";
 
-const copy = () => structuredClone(links);
+// The rules are tested on a small sample, so a change of the real content never breaks them (.claude/rules/tests.md).
+const sample = {
+  groups: [
+    {
+      id: "cirkev",
+      title: "Církev",
+      color: "blue",
+      links: [{ name: "Církev", description: "Stránky církve", href: "https://example.org/" }],
+    },
+    { id: "obce", title: "Obce", color: "green", links: { from: "villages" } },
+  ],
+};
+const copy = () => structuredClone(sample);
 const check = (file: unknown) => problemPaths(webLinksFileSchema.safeParse(file));
 const listed = (file: ReturnType<typeof copy>) => file.groups.findIndex((g) => Array.isArray(g.links));
 
 describe("webLinksFileSchema", () => {
   it("accepts the links' file", () => {
     expect(check(links)).toEqual([]);
+    expect(check(sample)).toEqual([]);
   });
 
   it("refuses an unknown key and a blank description", () => {

@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { pastProjects } from "@/content/loaders/support-archive";
 import type { PastProjectYear } from "@/content/types/support";
 import { formatAmount, projectTotals, yearSpan } from "./past-projects";
 
@@ -18,11 +17,6 @@ describe("projectTotals", () => {
       costs: 170,
       grants: 35,
     });
-  });
-
-  it("gives the totals of the real Moravské Knínice accounts", () => {
-    const kninice = pastProjects.find((p) => p.id === "kninice")!;
-    expect(projectTotals(kninice)).toEqual({ costs: 4626109, grants: 2825000 });
   });
 });
 

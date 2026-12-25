@@ -1,14 +1,37 @@
 import { describe, expect, it } from "vitest";
 import camp from "@/content/camp.json";
 import { problemPaths } from "@/test/content-checks";
-import { campFileSchema } from "./schema";
+import { campFileSchema, type StoredCamp } from "./schema";
 
-const copy = () => structuredClone(camp);
+// The rules are tested on a small sample, so a change of the real content never breaks them (.claude/rules/tests.md).
+const sample: StoredCamp = {
+  hero: { src: "/uploads/tabor/uvod.webp", small: "/uploads/tabor/uvod-nahled.webp", alt: "Tábor" },
+  next: { year: 2027, applications: "zveřejníme zde" },
+  quotes: [{ name: "Jakub", text: "Tábor je společenství." }],
+  team: {
+    year: 2026,
+    members: [
+      { name: "Honza", role: "Hlavní vedoucí", bio: "Jezdí od dětství.", photo: "honza" },
+      { name: "Bára", role: "Zdravotnice", bio: "Stará se o zdraví." },
+    ],
+  },
+  contacts: {
+    people: [{ name: "Jan Novák", role: "hlavní vedoucí", phone: "123 456 789", email: "jan@example.cz" }],
+    duringCamp: "Volejte večer.",
+  },
+  years: [
+    { year: 2026, start: "2026-08-08", end: "2026-08-15", place: "fara" },
+    { year: 2025, start: "2025-08-09", end: "2025-08-16", place: "chata" },
+    { year: 2024, start: "2024-08-10", end: "2024-08-17", place: "základna" },
+  ],
+};
+const copy = () => structuredClone(sample);
 const paths = (file: unknown) => problemPaths(campFileSchema.safeParse(file));
 
 describe("campFileSchema", () => {
   it("accepts the camp's file", () => {
     expect(paths(camp)).toEqual([]);
+    expect(paths(sample)).toEqual([]);
   });
 
   it("refuses an unknown key and a blank bio", () => {
@@ -19,7 +42,7 @@ describe("campFileSchema", () => {
 
   it("refuses a next camp link that is not https or a site path", () => {
     const file = copy();
-    (file.next as { href?: string }).href = "javascript:alert(1)";
+    file.next.href = "javascript:alert(1)";
     expect(paths(file)).toEqual(["next.href"]);
   });
 
@@ -48,7 +71,7 @@ describe("campFileSchema", () => {
 
   it("refuses a role outside the camp's six", () => {
     const file = copy();
-    file.team.members[0].role = "Kuchař";
+    file.team.members[0].role = "Kuchař" as never;
     expect(paths(file)).toEqual(["team.members.0.role"]);
   });
 
