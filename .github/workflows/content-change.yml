@@ -130,6 +130,7 @@ jobs:
           MAPY_API_KEY: ${{ secrets.MAPY_API_KEY }}
         with:
           workdir: ${{ runner.temp }}/change
+          tier: light # a few texts changed through checked commands, reviewed in the PR
           commands: |
             pnpm change-content get:*
             pnpm change-content put:*

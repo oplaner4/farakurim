@@ -1,8 +1,8 @@
 # Runs the AI agent unattended on a project skill, for the mail and comment workflows (service-sheet.yml, events.yml,
 # content-change.yml, content-fix-run.yml). Callers say what the run needs (the prompt, the scratch folder, the commands, the tier), never
 # the provider or the model: a change of provider or model is made here alone. The `full` tier reads a whole mail into
-# a PR (service-sheet.yml, events.yml, content-change.yml); the `light` tier makes the narrow edit a `/fix` comment asks for
-# (content-fix-run.yml), which the maintainer reviews at once. The calling job needs `id-token: write` (workload identity
+# a PR (service-sheet.yml, events.yml); the `light` tier makes a narrow edit: the texts a change mail names
+# (content-change.yml) or what a `/fix` comment asks for (content-fix-run.yml), which the maintainer reviews in the PR. The calling job needs `id-token: write` (workload identity
 # federation, no API key) and sets the step's `timeout-minutes`; the step's outcome is the run's result.
 #
 # Callers use it as `oplaner4/farakurim/.github/actions/agent@main`, never `./.github/actions/agent`: GitHub fetches it
@@ -38,7 +38,7 @@ inputs:
     required: false
     default: ""
   tier:
-    description: "`full` for a mail read into a PR, `light` for a comment's narrow edit; the model follows from it"
+    description: "`full` for a sheet or an event read from a mail, `light` for a narrow edit; the model follows from it"
     required: false
     default: full
   federation-rule-id:
