@@ -166,14 +166,9 @@
     },
     {
       "id": "jednorazove",
-      "title": "Jednorázové a roční",
+      "title": "Jednorázové",
       "color": "magenta",
       "activities": [
-        {
-          "name": "Oslavy 800 let",
-          "when": "během celého roku",
-          "contacts": "Pavel Rajmic"
-        },
         {
           "name": "Tříkrálová sbírka",
           "contacts": "Anička Drahovská"
@@ -224,7 +219,7 @@
         },
         {
           "name": "Farní tábor",
-          "contacts": "Tomáš Planer",
+          "contacts": "Michal Císař",
           "href": "campAbout"
         },
         {
