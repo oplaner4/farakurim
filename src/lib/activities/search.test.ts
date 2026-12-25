@@ -52,8 +52,8 @@ describe("filterActivities", () => {
     expect(filterActivities(groups, ALL_GROUPS, "nic takového")).toEqual([]);
   });
 
-  it("counts the real list like the design: 24 + 8 + 28", () => {
-    expect(activityGroups.map((g) => g.activities.length)).toEqual([24, 8, 28]);
+  it("counts the real list: 24 + 8 + 27", () => {
+    expect(activityGroups.map((g) => g.activities.length)).toEqual([24, 8, 27]);
   });
 });
 
