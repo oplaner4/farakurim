@@ -1,32 +1,3 @@
 {
-  "exceptions": [
-    {
-      "date": "2026-12-31",
-      "services": [
-        {
-          "time": "16:00",
-          "place": "kurim"
-        }
-      ],
-      "reason": "poslední den roku"
-    },
-    {
-      "date": "2027-01-01",
-      "services": [
-        {
-          "time": "8:00",
-          "place": "kurim"
-        },
-        {
-          "time": "9:30",
-          "place": "kurim"
-        },
-        {
-          "time": "11:00",
-          "place": "moravske-kninice"
-        }
-      ],
-      "reason": "Slavnost Matky Boží, Panny Marie"
-    }
-  ]
+  "exceptions": []
 }

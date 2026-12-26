@@ -1,175 +1,6 @@
 {
   "sheets": [
     {
-      "validFrom": "2026-12-13",
-      "validTo": "2026-12-20",
-      "days": [
-        {
-          "date": "2026-12-13",
-          "feast": "3. neděle adventní",
-          "solemnity": true,
-          "rows": [
-            {
-              "time": "8:00",
-              "place": "kurim",
-              "title": "Mše sv.",
-              "detail": "za Libora Kříže k nedožitým 70 narozeninám a za jeho rodiče",
-              "mass": true
-            },
-            {
-              "time": "9:30",
-              "place": "kurim",
-              "title": "Mše sv.",
-              "detail": "za živé a † farníky a dobrodince naší farnosti",
-              "mass": true
-            },
-            {
-              "time": "11:00",
-              "place": "moravske-kninice",
-              "title": "Mše sv.",
-              "detail": "za rodiny a mládež naší farnosti a upevnění víry",
-              "mass": true
-            }
-          ]
-        },
-        {
-          "date": "2026-12-14",
-          "feast": "sv. Jan od Kříže",
-          "solemnity": false,
-          "rows": [
-            {
-              "time": "7:00",
-              "place": "kurim",
-              "title": "Mše sv.",
-              "detail": "za Zdeňku Novotnou a manžela Františka",
-              "mass": true
-            }
-          ]
-        },
-        {
-          "date": "2026-12-15",
-          "solemnity": false,
-          "rows": [
-            {
-              "time": "6:30",
-              "place": "moravske-kninice",
-              "title": "Mše sv.",
-              "detail": "za moudrost v důležitých rozhodnutích",
-              "mass": true
-            },
-            {
-              "time": "18:00",
-              "place": "kurim",
-              "title": "Adventní koncert"
-            }
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "solemnity": false,
-          "rows": []
-        },
-        {
-          "date": "2026-12-17",
-          "solemnity": false,
-          "rows": [
-            {
-              "time": "17:30",
-              "place": "kurim",
-              "title": "Adorace a zpovídání",
-              "service": true
-            },
-            {
-              "time": "18:00",
-              "place": "kurim",
-              "title": "Mše sv.",
-              "detail": "za dar víry a zdraví pro syna Pavla a Evu a za ochranu Panny Marie",
-              "mass": true
-            }
-          ]
-        },
-        {
-          "date": "2026-12-18",
-          "solemnity": false,
-          "rows": [
-            {
-              "time": "16:45",
-              "place": "kurim",
-              "title": "Mše sv.",
-              "detail": "za 1. růži Živého růžence, všechny obětavé lidi v naší farnosti a mladé rodiny",
-              "mass": true
-            },
-            {
-              "time": "18:00",
-              "place": "moravske-kninice",
-              "title": "Mše sv.",
-              "detail": "za dar víry pro přátele, kolegy a kmotřence",
-              "mass": true
-            },
-            {
-              "time": "18:30",
-              "place": "moravske-kninice",
-              "title": "Zpovídání"
-            }
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "solemnity": false,
-          "rows": []
-        },
-        {
-          "date": "2026-12-20",
-          "feast": "4. neděle adventní",
-          "solemnity": true,
-          "rows": [
-            {
-              "time": "8:00",
-              "place": "kurim",
-              "title": "Mše sv.",
-              "detail": "za † tatínka, rodinu Janskou a Vítkovu a DO",
-              "mass": true
-            },
-            {
-              "time": "9:30",
-              "place": "kurim",
-              "title": "Mše sv.",
-              "detail": "za Boženu Dufkovu, manžela, syny a Silvestra Spousty",
-              "mass": true
-            },
-            {
-              "time": "11:00",
-              "place": "moravske-kninice",
-              "title": "Mše sv.",
-              "detail": "za Ludmilu a Tomáše Staňkovy, jejich rodiče a DO",
-              "mass": true
-            },
-            {
-              "time": "14:00",
-              "place": "kurim",
-              "title": "Zpovídání do 16 hod (více zpovědníků)"
-            }
-          ]
-        }
-      ],
-      "announcements": [
-        {
-          "category": "invitation",
-          "html": "<p><strong>Od soboty (19. 12.)</strong> začíná v Kuřimi Výstava betlémů pro veřejnost. Pozvěte svoje sousedy, spolupracovníky a známé, aby se potěšili atmosférou výstavy i zajímavými exponáty.</p>",
-          "newsId": "vystava-betlemu-2026"
-        },
-        {
-          "category": "invitation",
-          "html": "<p><strong>V sobotu 19. 12.</strong> vyjíždíme na farní pouť. Tentokrát pouť nás zavede do Lukova u Moravských Budějovic, odkud pocházel letos blahořečený Jan Bula. Kdo to byl, co záslužného vykonal, proč byl blahořečen?</p><p><strong>Tuto neděli (13. 12.)</strong> se Vám na tyto otázky pokusíme odpovědět krátkým povídáním o Janu Bulovi <strong>v kostele v Knínicích od 15:30 hod</strong>. A kdo vydrží až do konce, může se těšit na krásnou pohádku. Povídání je součástí duchovní přípravy na naši pouť.</p>",
-          "newsId": "pout-lukov-trebic-2026"
-        },
-        {
-          "category": "info",
-          "html": "<p>Po Vánocích začneme další cyklus přípravy na svátost biřmování. Setkávání biřmovanců bude 2 x měsíčně v neděli odpoledne. Přihlášky pro zájemce jsou na stolečku pod kůrem.</p>"
-        }
-      ]
-    },
-    {
       "validFrom": "2026-12-20",
       "validTo": "2026-12-27",
       "days": [
@@ -380,6 +211,191 @@
           "category": "info",
           "html": "<p>Vyšlo vánoční číslo farního zpravodaje Petrklíč. K dispozici je na stolečku pod kůrem.</p>",
           "newsId": "petrklic-2026-2"
+        }
+      ]
+    },
+    {
+      "validFrom": "2026-12-27",
+      "validTo": "2027-01-03",
+      "days": [
+        {
+          "date": "2026-12-27",
+          "feast": "Svátek Svaté rodiny",
+          "solemnity": true,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za Bohumíra Nechvátala a celou rodinu",
+              "mass": true
+            },
+            {
+              "time": "9:30",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za dar zdraví a víry pro rodinu Bezděkovu a za ochranu Panny Marie",
+              "mass": true
+            },
+            {
+              "time": "11:00",
+              "place": "moravske-kninice",
+              "title": "Mše sv.",
+              "detail": "za živou a † rodinu Zezulovu",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "feast": "svátek betlémských Mláďátek",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za duše v očistci",
+              "mass": true
+            },
+            {
+              "time": "15:00",
+              "place": "kurim",
+              "title": "Pohřeb pana Františka Mrázka"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "18:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za Marii Novotnou",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za duše v očistci",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "feast": "památka sv. Silvestra",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "15:30",
+              "place": "kurim",
+              "title": "Adorace",
+              "service": true
+            },
+            {
+              "time": "16:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "na poděkování Pánu Bohu za všechny milosti a dary v uplynulém roce",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2027-01-01",
+          "feast": "Slavnost Matky Boží Panny Marie",
+          "solemnity": true,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za † Anežku",
+              "mass": true
+            },
+            {
+              "time": "9:30",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za Valerii Petrusovu a celý rod",
+              "mass": true
+            },
+            {
+              "time": "11:00",
+              "place": "moravske-kninice",
+              "title": "Mše sv.",
+              "detail": "za Oldřicha Koláčka, manželku, sourozence a DO",
+              "mass": true
+            },
+            {
+              "time": "19:00",
+              "place": "kurim",
+              "title": "Adorační večer s Komunitou Emmanuel",
+              "service": true
+            }
+          ]
+        },
+        {
+          "date": "2027-01-02",
+          "feast": "sv. Basil Veliký a Řehoř Naziánský",
+          "solemnity": false,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za Štěpánku Fikarovu",
+              "mass": true
+            }
+          ]
+        },
+        {
+          "date": "2027-01-03",
+          "feast": "2. neděle po Narození Páně – Nejsvětější Jméno Ježíš",
+          "solemnity": true,
+          "rows": [
+            {
+              "time": "8:00",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za živé a † farníky a dobrodince naší farnosti",
+              "mass": true
+            },
+            {
+              "time": "9:30",
+              "place": "kurim",
+              "title": "Mše sv.",
+              "detail": "za Květoslavu Brychtovu",
+              "mass": true
+            },
+            {
+              "time": "11:00",
+              "place": "moravske-kninice",
+              "title": "Mše sv.",
+              "detail": "za zastupitele obce a všechny, kdo pro obec pracují",
+              "mass": true
+            }
+          ]
+        }
+      ],
+      "announcements": [
+        {
+          "category": "invitation",
+          "html": "<p>Po Vánocích začneme další cyklus přípravy na svátost biřmování. Setkávání biřmovanců bude <strong>2 x měsíčně v neděli odpoledne</strong>. Přihlášky pro zájemce jsou na stolečku pod kůrem. Odevzdejte je prosím v sakristii.</p>"
+        },
+        {
+          "category": "info",
+          "html": "<p>V lednu 2027 bude Tříkrálová sbírka. Hlavním koledovacím dnem bude <strong>sobota 9. ledna</strong>. Prosíme o pomoc s vedením skupinek, koledováním a zajištěním zázemí. Hlaste se u Aničky Drahovské.</p>"
         }
       ]
     }
