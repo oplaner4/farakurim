@@ -14,7 +14,8 @@ The mockups are design-tool templates (`<x-dc>`, `<sc-if>`, `{{holes}}`) and can
 `pnpm mockups` renders them to `.design-preview/` and serves them at http://localhost:4174/mockups/
 (`<page>/light/mobile-390.html`, `tablet-834.html`, `desktop-1440.html`, and `<page>/dark/*-dark.html`; pages: `home`, `aktuality`, `archiv`, `detail`, `detail-zrusena`, `porad-bohosluzeb`, `kontakty`, `kalendar`, `petrklic`, `petrklic-archiv`, `fotogalerie`, `financni-podpora`, `financni-podpora-starsi`, `odkazy`, `kronika`, `vyuka-nabozenstvi`,
 `aktivity`, `skupina-schola`, `skupina-chramovy-sbor`, `skupina-spolecenstvi-mladeze`, `skupina-katecheze`, `archiv-hledani` (Archiv aktualit while searching),
-`tabor-o-taboru`, `tabor-vedouci`, `tabor-kontakt`, `tabor-rocniky`, `betlemy`, `betlemy-pred-zahajenim`,
+`tabor-o-taboru`, `tabor-vedouci`, `tabor-kontakt`, `tabor-rocniky`, `tabor-2027` (while it is hidden, build with
+`CAMP_PREVIEW=1`), `betlemy`, `betlemy-pred-zahajenim`,
 `betlemy-po-skonceni` (Betlémy during, before and after the exhibition: give the browser a fixed clock, e.g. 27. 12. 2026 15:00 and 28. 11. 2026, with Playwright's `page.clock.install()`), `menu` (the homepage with the "Více" menu open), `lightbox-foto`, `lightbox-plakat`, `lightbox-tym` and `lightbox-video` (the open lightbox: open the build's
 Fotogalerie at `#album-<id>-foto-3`, a detail page at `#plakat`, Tábor – Vedoucí at `#foto-1` and Betlémy at
 `#video-1`), and

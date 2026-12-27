@@ -8,6 +8,7 @@ import { NextMass } from "@/components/home/NextMass";
 import { PetrklicPanel } from "@/components/home/PetrklicPanel";
 import { WeekCalendar } from "@/components/home/WeekCalendar";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { campPage } from "@/content/loaders/camp";
 import { albums } from "@/content/loaders/gallery";
 import { events } from "@/content/loaders/news";
 import { petrklicIssues, petrklicTexts } from "@/content/loaders/petrklic";
@@ -15,6 +16,7 @@ import { carouselSlides, contacts, parish } from "@/content/loaders/parish";
 import { links, SITE_URL } from "@/content/site";
 import { BUILD_TIME } from "@/lib/shared/build-time";
 import { currentNews } from "@/lib/news/events";
+import { pinnedCamp } from "@/lib/camp/page";
 import { weekRange } from "@/lib/calendar/agenda";
 import { pragueDate } from "@/lib/shared/prague";
 import { jsonLdScript, parishJsonLd } from "@/lib/shared/structured-data";
@@ -58,7 +60,7 @@ export default async function HomePage() {
             linkablePages={linkablePages}
             renderedAt={BUILD_TIME}
           />
-          <NewsSection events={upcomingNews} renderedAt={BUILD_TIME} />
+          <NewsSection events={upcomingNews} camp={campPage && pinnedCamp(campPage)} renderedAt={BUILD_TIME} />
           <GallerySection albums={albums} />
           <div className="grid grid-cols-1 gap-12 pt-10 pb-12 md:grid-cols-2 md:gap-4 md:py-14 lg:grid-fit-440 lg:gap-6 lg:py-20">
             <PetrklicPanel issue={petrklicIssues[0]} description={petrklicTexts.home} />

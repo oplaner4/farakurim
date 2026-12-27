@@ -2,10 +2,8 @@
 
 import { cva, type VariantProps } from "class-variance-authority";
 import { clsx } from "clsx";
-import { useEffect, useState } from "react";
+import { useCopyText } from "@/hooks/use-copy-text";
 import { CheckIcon, CopyIcon } from "./icons/status-icons";
-
-const RESET_MS = 3000;
 
 export const copyButton = cva("flex cursor-pointer items-center justify-center border-2 font-bold", {
   variants: {
@@ -47,25 +45,7 @@ type Props = VariantProps<typeof copyButton> & {
  * The changed label fades in; the live region around it stays mounted so the change is announced.
  */
 export function CopyButton({ text, label = "Zkopírovat", tone, size, width, className }: Props) {
-  const [copied, setCopied] = useState(false);
-  // No fade on the first render, only when the label changes.
-  const [changed, setChanged] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), RESET_MS);
-    return () => clearTimeout(timer);
-  }, [copied]);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setChanged(true);
-    } catch {
-      setCopied(false);
-    }
-  }
+  const { copied, changed, copy } = useCopyText(text);
 
   return (
     // Needs JS: hidden by the page's <noscript> style.

@@ -4,7 +4,8 @@ import type { IsoDate } from "@/content/types/shared";
 import { lastOpeningDay, seasonStart } from "@/lib/nativity/season";
 
 // The fifth main-menu item changes with the season (design/DESIGN.md §4.1a): Betlémy from 1. 11. to the exhibition's
-// last day, Tábor from 1. 3. to the camp's last day, Petrklíč the rest of the year.
+// last day, Tábor from 1. 3. (from the new year once the camp has its page) to the camp's last day, Petrklíč the rest
+// of the year.
 
 export type SeasonalItem = "petrklic" | "nativity" | "camp";
 
@@ -18,7 +19,7 @@ export function seasonalPeriods(seasons: NativitySeason[], camp: NextCamp): Seas
     from: seasonStart(season),
     to: lastOpeningDay(season),
   }));
-  if (camp.end) periods.push({ item: "camp", from: `${camp.year}-03-01`, to: camp.end });
+  if (camp.end) periods.push({ item: "camp", from: `${camp.year}-${camp.href ? "01" : "03"}-01`, to: camp.end });
   return periods;
 }
 

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { ARCHIVE_YEARS } from "@/components/news/ArchivePage";
+import { campPage } from "@/content/loaders/camp";
 import { groupPages } from "@/content/loaders/groups";
 import { events } from "@/content/loaders/news";
 import { links, SITE_URL } from "@/content/site";
@@ -36,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     links.religiousEducation,
     links.activities,
     ...groupPages.map((group) => group.href),
+    ...(campPage ? [campPage.href] : []),
     links.campAbout,
     links.campTeam,
     links.campContact,

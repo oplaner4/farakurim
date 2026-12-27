@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import { cva } from "class-variance-authority";
-import { navGroups } from "@/content/site";
+import { navGroups } from "@/server/nav-groups";
 import { GroupShard } from "./GroupShard";
 import { NavGroupLink } from "./NavGroupLink";
 

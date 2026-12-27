@@ -31,6 +31,9 @@ const names = Object.keys(keys.shape) as (keyof Keys)[];
 export function validateBuildEnv(env: Record<string, string | undefined>): void {
   const values = Object.fromEntries(names.flatMap((name) => (env[name]?.trim() ? [[name, env[name]]] : [])));
   const release = env.RELEASE_BUILD === "1";
+  if (release && env.CAMP_PREVIEW?.trim()) {
+    throw new Error("A release build (RELEASE_BUILD=1) must not set CAMP_PREVIEW: it shows the camp's sample content");
+  }
   const base: z.ZodType<Partial<Keys>> = release ? keys : keys.partial();
   const schema = base.refine(
     (k) => !k.NEXT_PUBLIC_MATOMO_URL === !k.NEXT_PUBLIC_MATOMO_SITE_ID,

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import samplePage from "@/content/camp-page.sample.json";
 import camp from "@/content/camp.json";
 import { problemPaths } from "@/test/content-checks";
 import { campFileSchema, type StoredCamp } from "./schema";
@@ -40,10 +41,43 @@ describe("campFileSchema", () => {
     expect(paths({ ...file, x: 1 })).toEqual(["team.members.0.bio", ""]);
   });
 
-  it("refuses a next camp link that is not https or a site path", () => {
-    const file = copy();
-    file.next.href = "javascript:alert(1)";
-    expect(paths(file)).toEqual(["next.href"]);
+  describe("the year's page", () => {
+    const withPage = (): StoredCamp => ({ ...copy(), next: structuredClone(samplePage) });
+
+    it("accepts the sample the preview shows", () => {
+      expect(paths(withPage())).toEqual([]);
+    });
+
+    it("refuses a page without the camp's dates, or a registration or meeting after the camp starts", () => {
+      const undated = withPage();
+      delete undated.next.start;
+      delete undated.next.end;
+      expect(paths(undated)).toEqual(["next.page"]);
+      const late = withPage();
+      late.next.page!.meeting.date = late.next.start!;
+      expect(paths(late)).toEqual(["next.page"]);
+    });
+
+    it("refuses a form that is not https, a wrong account and more free places than the capacity", () => {
+      const file = withPage();
+      const page = file.next.page!;
+      page.registration.form = "http://forms.gle/x";
+      page.registration.freePlaces = page.capacity + 1;
+      page.payment.account = "123";
+      expect(paths(file).sort()).toEqual([
+        "next.page.payment.account",
+        "next.page.registration.form",
+        "next.page.registration.freePlaces",
+      ]);
+    });
+
+    it("refuses a registration that closes before it opens", () => {
+      const file = withPage();
+      const { registration } = file.next.page!;
+      registration.opens = "2027-05-01";
+      registration.closes = "2027-04-01";
+      expect(paths(file)).toEqual(["next.page.registration.closes"]);
+    });
   });
 
   it("refuses years out of newest-first order, and a year listed twice", () => {

@@ -40,6 +40,11 @@ describe("validateBuildEnv", () => {
     expect(() => validateBuildEnv({ ...all, NEXT_PUBLIC_MATOMO_SITE_ID: "0" })).toThrow(/not a Matomo site ID/);
   });
 
+  it("refuses the camp's sample content in a release", () => {
+    expect(() => validateBuildEnv({ CAMP_PREVIEW: "1" })).not.toThrow();
+    expect(() => validateBuildEnv({ ...all, RELEASE_BUILD: "1", CAMP_PREVIEW: "1" })).toThrow(/CAMP_PREVIEW/);
+  });
+
   it("needs both Matomo keys or neither", () => {
     expect(() => validateBuildEnv({ NEXT_PUBLIC_MATOMO_URL: all.NEXT_PUBLIC_MATOMO_URL })).toThrow(/both Matomo keys/);
     expect(() => validateBuildEnv({ NEXT_PUBLIC_MATOMO_SITE_ID: "1" })).toThrow(/both Matomo keys/);

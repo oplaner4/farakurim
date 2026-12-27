@@ -7,7 +7,7 @@ import { CampQuotes } from "@/components/camp/CampQuotes";
 import { NextCampPanel } from "@/components/camp/NextCampPanel";
 import { PageShell } from "@/components/layout/PageShell";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { campHero, campQuotes, nextCamp } from "@/content/loaders/camp";
+import { campHero, campPage, campQuotes, nextCamp } from "@/content/loaders/camp";
 import { links } from "@/content/site";
 
 const lead = "Týden her, dobrodružství, přátelství a společné modlitby pro děti a mladé z farnosti.";
@@ -26,7 +26,11 @@ export default function CampAboutPage() {
       <CampHero hero={campHero} />
       {/* Mobile and tablet: the panel right under the hero; desktop: beside "Jak to začalo" (1.5fr / 1fr). */}
       <div className="grid items-start gap-5 md:gap-6 lg:grid-cols-5 lg:gap-8">
-        <NextCampPanel camp={nextCamp} className="lg:col-span-2 lg:col-start-4 lg:row-start-1" />
+        <NextCampPanel
+          camp={nextCamp}
+          registration={campPage?.registration}
+          className="lg:col-span-2 lg:col-start-4 lg:row-start-1"
+        />
         <section aria-labelledby="zacatky" className="flex flex-col gap-3.5 lg:col-span-3 lg:row-start-1">
           <SectionHeading id="zacatky" title="Jak to začalo" color="magenta" small />
           <p className="text-16 leading-relaxed md:text-17 lg:leading-loose">

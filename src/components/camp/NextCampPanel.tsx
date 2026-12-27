@@ -1,17 +1,28 @@
 import { clsx } from "clsx";
-import type { NextCamp } from "@/content/types/camp";
+import type { CampRegistration, NextCamp } from "@/content/types/camp";
 import { links } from "@/content/site";
 import { nextCampDates } from "@/lib/camp/years";
+import { BUILD_TIME } from "@/lib/shared/build-time";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TentIcon } from "@/components/ui/icons/camp-icons";
 import { MailIcon } from "@/components/ui/icons/contact-icons";
 import { ArrowRightIcon } from "@/components/ui/icons/navigation-icons";
+import { RegistrationSummary } from "./RegistrationSummary";
 
 /**
  * "Tábor 2027 – připravujeme" on O táboru (design/DESIGN.md §29.2, 2): the magenta panel with the dates ("upřesníme"
- * until known) and the applications. Once the year has its page, the main button leads there instead of Kontakt.
+ * until known) and the applications. Once the year has its page, the panel shows the state of its `registration` and
+ * the main button leads there instead of Kontakt.
  */
-export function NextCampPanel({ camp, className }: { camp: NextCamp; className?: string }) {
+export function NextCampPanel({
+  camp,
+  registration,
+  className,
+}: {
+  camp: NextCamp;
+  registration?: CampRegistration;
+  className?: string;
+}) {
   return (
     <section
       aria-labelledby="pristi-tabor"
@@ -29,7 +40,9 @@ export function NextCampPanel({ camp, className }: { camp: NextCamp; className?:
           <TentIcon size={26} />
         </span>
         <div className="flex flex-col gap-0.5">
-          <span className="text-13 font-bold tracking-caps text-magenta-ink uppercase">Připravujeme</span>
+          <span className="text-13 font-bold tracking-caps text-magenta-ink uppercase">
+            {camp.href ? "Farní tábor" : "Připravujeme"}
+          </span>
           <h2 id="pristi-tabor" className="text-24 leading-heading font-bold md:text-26 lg:text-28">
             Tábor {camp.year}
           </h2>
@@ -38,9 +51,16 @@ export function NextCampPanel({ camp, className }: { camp: NextCamp; className?:
       <dl className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
         {[
           ["Termín", nextCampDates(camp)],
-          ["Přihlášky", camp.applications],
+          [
+            "Přihlášky",
+            registration ? (
+              <RegistrationSummary key="registration" registration={registration} renderedAt={BUILD_TIME} />
+            ) : (
+              camp.applications
+            ),
+          ],
         ].map(([term, value]) => (
-          <div key={term} className="flex flex-col gap-0.5 rounded-14 bg-raised px-3.5 py-3">
+          <div key={String(term)} className="flex flex-col gap-0.5 rounded-14 bg-raised px-3.5 py-3">
             <dt className="text-13 text-muted">{term}</dt>
             <dd className="font-bold text-ink">{value}</dd>
           </div>

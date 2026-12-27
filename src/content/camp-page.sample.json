@@ -1,0 +1,67 @@
+{
+  "year": 2027,
+  "start": "2027-07-04",
+  "end": "2027-07-10",
+  "applications": "zveřejníme zde a v aktualitách",
+  "page": {
+    "theme": "[Téma tábora – upřesníme]",
+    "place": { "name": "[tábořiště / chata, obec]", "position": { "lat": 49.3, "lon": 16.53 } },
+    "price": 2900,
+    "priceIncludes": "[co cena zahrnuje]",
+    "capacity": 40,
+    "transport": { "summary": "[společně autobusem]", "note": "odjezd od fary v Kuřimi" },
+    "confirmationDays": 3,
+    "registration": {
+      "opens": "2026-12-01",
+      "opensAt": "18:00",
+      "closes": "2027-05-31",
+      "form": "https://forms.gle/odkaz-na-formular",
+      "freePlaces": 12
+    },
+    "payment": { "account": "000000000/0000", "due": "2027-06-30" },
+    "documents": [
+      {
+        "title": "Posudek o zdravotní způsobilosti",
+        "note": "potvrdí lékař, platí 2 roky",
+        "file": "/uploads/tabor/2027/posudek.pdf"
+      },
+      {
+        "title": "Prohlášení o bezinfekčnosti",
+        "note": "podepíšete v den odjezdu",
+        "file": "/uploads/tabor/2027/bezinfekcnost.pdf"
+      },
+      { "title": "Táborový řád", "note": "přečtěte si ho s dítětem", "file": "/uploads/tabor/2027/taborovy-rad.pdf" }
+    ],
+    "meeting": {
+      "date": "2027-06-13",
+      "time": "15:00",
+      "note": "Fara Kuřim – seznámení s vedoucími, odevzdání posudků."
+    },
+    "departure": { "time": "9:00", "note": "Od fary v Kuřimi." },
+    "arrival": { "time": "16:00", "note": "K faře v Kuřimi." },
+    "packing": {
+      "electronics": "[Ukázkový seznam – vedoucí ho doplní.] Mobil a elektroniku [nechte doma / odevzdá se vedoucím].",
+      "groups": [
+        {
+          "title": "Oblečení",
+          "items": ["Pevná obuv a holínky", "Pláštěnka", "Teplé oblečení na večer", "Plavky a kšiltovka"]
+        },
+        {
+          "title": "Spaní a hygiena",
+          "items": ["Spacák a karimatka", "Ručník a hygienické potřeby", "Opalovací krém, repelent"]
+        },
+        {
+          "title": "Ostatní",
+          "items": ["Láhev na pití", "Baterka", "Psací potřeby a zápisník", "Kopie kartičky pojišťovny"]
+        }
+      ],
+      "list": "/uploads/tabor/2027/co-s-sebou.pdf"
+    },
+    "faq": [
+      { "question": "Může jet dítě, které na táboře ještě nebylo?", "answer": "[Odpověď doplní vedoucí.]" },
+      { "question": "Jak budeme s dětmi během tábora v kontaktu?", "answer": "[Odpověď doplní vedoucí.]" },
+      { "question": "Co když dítě onemocní a nemůže jet?", "answer": "[Odpověď doplní vedoucí.]" },
+      { "question": "Lze platbu rozdělit nebo požádat o slevu?", "answer": "[Odpověď doplní vedoucí.]" }
+    ]
+  }
+}

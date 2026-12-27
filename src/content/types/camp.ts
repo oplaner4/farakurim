@@ -1,6 +1,7 @@
 import type { ContactPerson } from "./activities";
 import type { AlbumPhoto } from "./gallery";
-import type { IsoDate } from "./shared";
+import type { ClockTime, IsoDate } from "./shared";
+import type { Position } from "./venues";
 
 // Tábor (camp.ts, design/DESIGN.md §29): O táboru, Vedoucí, Kontakt and Ročníky.
 
@@ -12,8 +13,68 @@ export type NextCamp = {
   end?: IsoDate;
   /** "zveřejníme zde a v aktualitách" until the applications open. */
   applications: string;
-  /** The year's own page, once it exists: the panel's main button becomes "Více o táboru <year>". */
+  /** The year's own page, once its content exists (`CampPage`): the panel's main button becomes "Více o táboru <year>". */
   href?: string;
+};
+
+/** The registration of the year's camp (§29.7, 2); its state follows from the dates and the count. */
+export type CampRegistration = {
+  opens: IsoDate;
+  /** The time it opens at; the start of the day when left out. */
+  opensAt?: ClockTime;
+  /** The last day of the registration. */
+  closes: IsoDate;
+  /** The online form (Google Forms). Until it is filled in, the panel says the registration opens soon. */
+  form?: string;
+  /** A form of its own for the waiting list; `form` when left out. */
+  waitingListForm?: string;
+  /** Updated by hand, as Google Forms gives no count; without it the free-places meter is hidden. */
+  freePlaces?: number;
+};
+
+/** The wide photo or poster of a Tábor page; `focusY` (percent) keeps its subject in the box. */
+export type CampPhoto = { src: string; small: string; alt: string; focusY?: number };
+
+/** The page of the year's camp (§29.7), "Tábor 2027". It exists only once its content does. */
+export type CampPage = {
+  year: number;
+  href: string;
+  start: IsoDate;
+  end: IsoDate;
+  /** The theme of the camp game, once it may be told. */
+  theme?: string;
+  /** A photo or the camp's poster; a designed placeholder without it. */
+  photo?: CampPhoto;
+  /** "tábořiště Údolí, Obec", with its pin on the map. */
+  place: { name: string; position?: Position };
+  /** Whole Kč. */
+  price: number;
+  /** What the price includes. */
+  priceIncludes: string;
+  /** How many children the camp takes. */
+  capacity: number;
+  /** "společně autobusem", "odjezd od fary v Kuřimi" */
+  transport: { summary: string; note: string };
+  /** The leaders confirm a registration within this many days. */
+  confirmationDays: number;
+  registration: CampRegistration;
+  payment: { account: string; due: IsoDate };
+  /** The files to download, with what to do with each: "potvrdí lékař, platí 2 roky". */
+  documents: { title: string; note: string; file: string }[];
+  /** "Setkání všech účastníků" before the camp. */
+  meeting: { date: IsoDate; time: ClockTime; note: string };
+  /** On the first day. */
+  departure: { time: ClockTime; note: string };
+  /** On the last day. */
+  arrival: { time: ClockTime; note: string };
+  packing: {
+    /** A sentence about phones and electronics. */
+    electronics: string;
+    groups: { title: string; items: string[] }[];
+    /** The list to print (PDF). */
+    list?: string;
+  };
+  faq: { question: string; answer: string }[];
 };
 
 /** "Co pro nás tábor znamená": a participant's own words (§29.2, 6). */

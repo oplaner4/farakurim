@@ -84,8 +84,8 @@ export const CHANGE_FILES: Readonly<Record<string, ChangeFile>> = {
   "gallery.json": { name: "the gallery", schema: galleryFileSchema, tests: loaderTest("gallery") },
 };
 
-/** The JSON files of src/content/ no change mail may touch. */
-export const LEFT_OUT: readonly string[] = ["service-sheets.json"];
+/** The JSON files of src/content/ no change mail may touch: the service sheets, and the design's sample of the camp's page. */
+export const LEFT_OUT: readonly string[] = ["service-sheets.json", "camp-page.sample.json"];
 
 const PREFIX = "src/content/";
 

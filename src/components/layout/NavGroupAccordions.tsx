@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { navGroups } from "@/content/site";
+import { navGroups } from "@/server/nav-groups";
 import { ChevronDownIcon } from "@/components/ui/icons/navigation-icons";
 import { GroupShard } from "./GroupShard";
 import { NavGroupLink } from "./NavGroupLink";

@@ -1,8 +1,8 @@
 import * as z from "zod";
-import type { CampQuote, NextCamp } from "@/content/types/camp";
+import type { CampPage, CampQuote, NextCamp } from "@/content/types/camp";
 import { contactPersonSchema } from "@/lib/activities/schema";
-import { isAllowedHref } from "@/lib/shared/html";
-import { refuseRepeats, uploadSchema } from "@/lib/shared/schema";
+import { isCzechAccount } from "@/lib/shared/qr-payment";
+import { clockSchema, refuseRepeats, uploadSchema } from "@/lib/shared/schema";
 
 // The rules of the camp pages (Tábor), in one place: src/content/loaders/camp.ts checks src/content/camp.json with
 // them when the site loads it. A team member's photo is stored as its slug and a year's cover as `true`; the loader
@@ -17,19 +17,86 @@ const heroSchema = z.strictObject({
   focusY: z.number().min(0).max(100).optional(),
 });
 
+const formSchema = z.url({ protocol: /^https$/, error: "must be the https:// address of the form" });
+
+const registrationSchema = z.strictObject({
+  opens: z.iso.date(),
+  opensAt: clockSchema.optional(),
+  closes: z.iso.date(),
+  form: formSchema.optional(),
+  waitingListForm: formSchema.optional(),
+  freePlaces: z.int().min(0).optional(),
+});
+
+/** A step of the journey: "9:00", "Od fary v Kuřimi." */
+const stepSchema = z.strictObject({ time: clockSchema, note: text });
+
+/** The year's page (§29.7) as stored; its year and dates are the next camp's. */
+export const campPageSchema = z
+  .strictObject({
+    theme: text.optional(),
+    photo: heroSchema.optional(),
+    place: z.strictObject({
+      name: text,
+      position: z.strictObject({ lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) }).optional(),
+    }),
+    price: z.int().positive(),
+    priceIncludes: text,
+    capacity: z.int().positive(),
+    transport: z.strictObject({ summary: text, note: text }),
+    confirmationDays: z.int().positive(),
+    registration: registrationSchema,
+    payment: z.strictObject({
+      account: z.string().refine(isCzechAccount, "must be a Czech account number (123456789/0800)"),
+      due: z.iso.date(),
+    }),
+    documents: z.array(z.strictObject({ title: text, note: text, file: uploadSchema })).min(1),
+    meeting: stepSchema.extend({ date: z.iso.date() }),
+    departure: stepSchema,
+    arrival: stepSchema,
+    packing: z.strictObject({
+      electronics: text,
+      groups: z.array(z.strictObject({ title: text, items: z.array(text).min(1) })).min(1),
+      list: uploadSchema.optional(),
+    }),
+    faq: z.array(z.strictObject({ question: text, answer: text })),
+  })
+  .superRefine((page, ctx) => {
+    const { opens, closes, freePlaces } = page.registration;
+    if (closes < opens) {
+      ctx.addIssue({ code: "custom", path: ["registration", "closes"], message: "must not be before it opens" });
+    }
+    if (freePlaces !== undefined && freePlaces > page.capacity) {
+      ctx.addIssue({ code: "custom", path: ["registration", "freePlaces"], message: "must not exceed the capacity" });
+    }
+    refuseRepeats(page.faq, (item) => item.question, ["faq"], ctx);
+    refuseRepeats(page.documents, (item) => item.title, ["documents"], ctx);
+  }) satisfies z.ZodType<Omit<CampPage, "year" | "href" | "start" | "end">>;
+
 const nextCampSchema = z
   .strictObject({
     year: z.int(),
     start: z.iso.date().optional(),
     end: z.iso.date().optional(),
     applications: text,
-    href: z.string().refine(isAllowedHref, "must be an https:// address or a site path").optional(),
+    /** The content of the year's page; the page and every link to it exist only with it. */
+    page: campPageSchema.optional(),
   })
   .superRefine((next, ctx) => {
     if (Boolean(next.start) !== Boolean(next.end)) {
       ctx.addIssue({ code: "custom", path: [], message: "must have both dates or neither" });
     }
-  }) satisfies z.ZodType<NextCamp>;
+    if (!next.page) return;
+    if (!next.start) {
+      ctx.addIssue({ code: "custom", path: ["page"], message: "needs the camp's dates (start and end)" });
+    } else if (next.page.registration.closes >= next.start || next.page.meeting.date >= next.start) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["page"],
+        message: "must have the end of the registration and the meeting before the camp starts",
+      });
+    }
+  }) satisfies z.ZodType<Omit<NextCamp, "href">>;
 
 const quoteSchema = z.strictObject({ name: text, text }) satisfies z.ZodType<CampQuote>;
 

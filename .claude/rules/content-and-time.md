@@ -43,8 +43,8 @@ build-time next mass.
 ## Routes
 
 - The site's routes sit in `content/site.ts` (`links` and the "Více" menu / footer groups `navGroups`), and every
-  link of the menu leads to a page of the site. The footer © follows `BUILD_YEAR`; the menu has no "Tábor <year>"
-  link until that year's page is designed (§20.1, §29).
+  link of the menu leads to a page of the site. The footer © follows `BUILD_YEAR`. The menu and the footer read the
+  groups from `server/nav-groups.ts`, which puts "Tábor <year>" first in the Tábor group while that year has its page.
 - Every page of the old site is rebuilt or redirected: `public/.htaccess` leads moved URLs to their new page and the
   pages that stay on the old site (Mimořádné katecheze, the Betlémy contests of 2024 and 2025) to
   stary.farakurim.cz.
@@ -136,7 +136,14 @@ build-time next mass.
 - Tábor (`content/camp.json`, types in `types/camp.ts`, design §29): O táboru, Vedoucí, Kontakt and Ročníky under
   `/farni_tabor/`, with the shared header and sub-navigation (`CampPageHeading`). The texts, the team, the contacts
   and the years come from the old site's pages. `nextCamp` is the "Tábor <year> – připravujeme" panel: add `start`/`end`
-  once the dates are known and `href` once the year has its page. The team (`campTeam`, first names only, many are
+  once the dates are known. The year's page (§29.7, `/farni_tabor/<year>/`) is hidden until `next.page` holds its
+  content (`campPageSchema`): without it the address is the 404 page and nothing links to it; with it the page, the
+  sub-navigation, the menus, the seasonal item, the sitemap, the O táboru panel and the homepage's pinned card (while
+  the registration is open) all appear at the next release. `camp-page.sample.json` is the design's sample to copy the
+  shape from; `CAMP_PREVIEW=1 pnpm build` (or `pnpm dev`) shows the page with it, and a release build refuses the
+  variable. The state of the registration (`registrationState()` in `src/lib/camp/page.ts`) follows the visitor's date,
+  the form and `freePlaces`, which the leaders update by hand (Google Forms gives no count). After the camp, move it to
+  `years`, set `next` to the following year without a `page` and extend the year redirect in `public/.htaccess`. The team (`campTeam`, first names only, many are
   minors) is grouped by `role` (`teamGroups()` in `src/lib/camp/team.ts`); a photo is published only with consent;
   the photos share one lightbox at `#foto-N`, in page order. Each year of `campYears` (newest first) links its
   Zonerama album, with a cover photo the parish chose; a year without an album yet shows a tent on its tint. The file
@@ -168,7 +175,8 @@ build-time next mass.
 
 - Finanční podpora (`content/support.json`, design §22): the projects of the year with budget, grants, gifts and
   the optional work done (whole Kč, valid on `asOf`), the regular gifts (VS 1111) and the Fond PULS years (`null` =
-  not known yet). Progress, the IBAN and the QR Platba string are computed in `src/lib/support/payment.ts`; the QR
+  not known yet). Progress, the IBAN and the QR Platba string are computed in `src/lib/support/payment.ts` and
+  `src/lib/shared/qr-payment.ts`; the QR
   is drawn at build time by `PaymentQr` (a Server Component), so `qrcode` never reaches the browser.
 - Starší projekty (`content/support-archive.json`, design §28): the yearly accounts of the finished projects, newest
   year first, `null` where a value was not recorded ("—"); the totals and the "Dokončeno · 2019–2025" span are
@@ -195,6 +203,8 @@ Most uploaded files are staged by the content scripts. These are placed by hand 
 - `skupiny/<group>/`: the group pages' photos and video thumbnails (WebP, `small` 480 px square, `large` ≤ 1600 px);
 - `tabor/vedouci/`: the Tábor team photos (WebP 4:5, `small` 320 px, `large` 720 px);
 - `tabor/rocniky/<year>.webp`: the Ročníky cover photos (800 px wide);
+- `tabor/<year>/`: the files of that year's camp page: its documents, the packing list and the photo (WebP, 800 and
+  1600 px wide);
 - `betlemy/`: the 2025 exhibition's plan (`orientacni-planek.pdf`), and `betlemy/<year>/` the season's plan (a PDF and,
   from the 2026 plan `orientacni-planek-2026`, its WebP image about 2600 px wide that the plan buttons open in the
   lightbox; a released plan is never replaced, so a new version gets a new name) and photos (WebP, 800 and 1600 px wide:

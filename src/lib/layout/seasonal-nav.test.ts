@@ -27,6 +27,13 @@ describe("seasonal main-menu item", () => {
     expect(seasonalItem(periods, "2027-08-15")).toBe("petrklic");
   });
 
+  it("is Tábor already from the new year once the camp has its page", () => {
+    const camp = { year: 2027, end: "2027-08-14", applications: "", href: "/farni_tabor/2027/" };
+    const withPage = seasonalPeriods([season], camp);
+    expect(seasonalItem(withPage, "2027-01-03")).toBe("nativity");
+    expect(seasonalItem(withPage, "2027-01-04")).toBe("camp");
+  });
+
   it("has no Tábor period until the camp's end date is known", () => {
     const withoutEnd = seasonalPeriods([season], { year: 2027, applications: "" });
     expect(seasonalItem(withoutEnd, "2027-05-01")).toBe("petrklic");

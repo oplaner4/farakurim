@@ -1,22 +1,26 @@
 import { clsx } from "clsx";
+import { campPage } from "@/content/loaders/camp";
 import { links } from "@/content/site";
+import { campPageTitle } from "@/lib/camp/page";
 import { PageHeading } from "@/components/ui/PageHeading";
 
+type CampPageName = "O táboru" | "Vedoucí" | "Kontakt" | "Ročníky" | ReturnType<typeof campPageTitle>;
+
+/** "Tábor 2027" comes first once the year has its page (§29.7). */
 const pages = [
+  ...(campPage ? [{ label: campPageTitle(campPage.year), href: campPage.href }] : []),
   { label: "O táboru", href: links.campAbout },
   { label: "Vedoucí", href: links.campTeam },
   { label: "Kontakt", href: links.campContact },
   { label: "Ročníky", href: links.campYears },
-] as const;
-
-export type CampPage = (typeof pages)[number]["label"];
+];
 
 /**
  * The shared header of the Tábor pages (design/DESIGN.md §29.1): breadcrumb "Úvod › Tábor › <page>", the eyebrow
  * "Farní tábor", the title with the magenta shard, a lead and the sub-navigation: 44 px pills, the current one
  * filled; on mobile one scrolling row bleeding to the screen edges, from tablet up a wrapping row.
  */
-export function CampPageHeading({ page, intro }: { page: CampPage; intro: string }) {
+export function CampPageHeading({ page, intro }: { page: CampPageName; intro: string }) {
   return (
     <PageHeading
       title={page}

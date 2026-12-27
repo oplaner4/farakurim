@@ -1,5 +1,7 @@
-import type { CampContacts, CampQuote, CampTeam, CampYear, NextCamp } from "@/content/types/camp";
+import type { CampContacts, CampPage, CampQuote, CampTeam, CampYear, NextCamp } from "@/content/types/camp";
 import data from "@/content/camp.json";
+import samplePage from "@/content/camp-page.sample.json";
+import { campPageHref } from "@/lib/camp/page";
 import { teamPhoto, yearCover } from "@/lib/camp/photos";
 import { campFileSchema } from "@/lib/camp/schema";
 import { parseOrThrow } from "@/lib/shared/parse";
@@ -12,12 +14,27 @@ import { parseOrThrow } from "@/lib/shared/parse";
  * Checked on import, so a broken file fails the build naming the field.
  */
 
-const parsed = parseOrThrow(campFileSchema, data, "src/content/camp.json");
+/*
+ * CAMP_PREVIEW=1 (never in a release, src/lib/shared/build-env.ts) shows the year's page with the design's sample
+ * content while camp.json has none.
+ */
+const preview = process.env.CAMP_PREVIEW === "1" && !("page" in data.next);
+const parsed = preview
+  ? parseOrThrow(campFileSchema, { ...data, next: samplePage }, "src/content/camp-page.sample.json")
+  : parseOrThrow(campFileSchema, data, "src/content/camp.json");
 
 /** The wide photo of O táboru (§29.2, 1), the old page's photo; `focusY` keeps the group in the wide box. */
 export const campHero = parsed.hero;
 
-export const nextCamp: NextCamp = parsed.next;
+const { page, ...next } = parsed.next;
+
+/** The page of the next camp (§29.7), once camp.json has its content (`next.page`); until then nothing leads to it. */
+export const campPage: CampPage | undefined =
+  page && next.start && next.end
+    ? { ...page, year: next.year, href: campPageHref(next.year), start: next.start, end: next.end }
+    : undefined;
+
+export const nextCamp: NextCamp = { ...next, href: campPage?.href };
 
 export const campQuotes: CampQuote[] = parsed.quotes;
 

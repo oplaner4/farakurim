@@ -9,16 +9,19 @@ type Props = {
   className?: string;
   /** The summary's colour and height: `min-h-11 text-blue-ink`, `min-h-12 text-orange-ink-deep`. */
   summaryClassName: string;
+  /** 16 px instead of 15 (Časté dotazy on the camp's page, §29.7). */
+  large?: boolean;
   children: ReactNode;
 };
 
 /** A collapsed `<details>` with a bold label and a chevron that turns when it opens (DESIGN.md §30.2). */
-export function Disclosure({ summary, className, summaryClassName, children }: Props) {
+export function Disclosure({ summary, className, summaryClassName, large, children }: Props) {
   return (
     <details className={clsx("group", className)}>
       <summary
         className={clsx(
-          "flex cursor-pointer list-none items-center justify-between gap-2 text-15 font-bold",
+          "flex cursor-pointer list-none items-center justify-between gap-2 font-bold",
+          large ? "text-16" : "text-15",
           summaryClassName,
         )}
       >
