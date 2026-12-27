@@ -36,8 +36,10 @@ Every page has a **light and a dark theme**.
 | `mockups/komponenty/tooltip.dc.html` | Tooltip on icon-only buttons (section 5, Tooltips) |
 | `mockups/komponenty/fotogalerie-1-fotka/{light,dark}/` | Homepage Fotogalerie when the newest album has one photo (section 5, Carousel) |
 | `mockups/tabor-o-taboru/`, `mockups/tabor-vedouci/`, `mockups/tabor-kontakt/`, `mockups/tabor-rocniky/`, `mockups/lightbox-tym/` (each `{light,dark}`) | Tábor (section 29), and a leader's photo in the lightbox (29.3) |
+| `mockups/tabor-2027/{light,dark}/`, `mockups/komponenty/tabor-prihlasky.dc.html` (+ `-dark`) | The current year's camp page and the five states of its registration panel (29.7) |
 | `mockups/betlemy/`, `mockups/betlemy-pred-zahajenim/`, `mockups/betlemy-po-skonceni/` (each `{light,dark}`) | Betlémy `/betlemy` during, before and after the exhibition (section 30) |
 | `mockups/komponenty/sezonni-menu.dc.html` (+ `-dark`) | The seasonal main-menu item (4.1a) |
+| `mockups/komponenty/aktuality-malo-akci.dc.html` (+ `-dark`) | Homepage Aktuality with 3, 2, 1 and 0 events (4.4) |
 | `mockups/lightbox-video/{light,dark}/` | The video lightbox with an Instagram reel (section 30, Betlémy ve videu) |
 | `assets/logo-farnost-kurim.svg` | Cleaned logo (also the future favicon) |
 
@@ -213,7 +215,8 @@ considers the calendar essential, so it is the second thing visitors see.
 ### 4.4 Aktuality (magenta)
 - The 3 nearest events on mobile, 4 on tablet/desktop. "Všechny aktuality" link to `/aktuality/`.
 - **Mobile/tablet:** a horizontal card with a date block (64–72 px; magenta fill for the highlighted item, white otherwise) plus title and excerpt. Tablet uses a 2×2 grid.
-- **Desktop:** vertical cards with a poster image (210 px tall, rounded 24) and a date chip overlaid top-left, then title and excerpt. `repeat(auto-fit, minmax(min(250px,100%),1fr))`.
+- **Desktop:** vertical cards with a poster image (210 px tall, rounded 24) and a date chip overlaid top-left, then title and excerpt. Grid **`repeat(4, minmax(0, 1fr))`** – fixed four columns, not `auto-fit`, so with fewer events the cards keep their width and the posters are not stretched and cropped.
+- **Fewer than 4 events** (desktop; mockup `mockups/komponenty/aktuality-malo-akci.dc.html`): the rest of the row is one dashed card (2 px `--line` dashed border, radius 24, height 210, spanning the free columns) with a calendar icon tile, "Další akce připravujeme", "Bohoslužby a pravidelná setkání najdete v kalendáři farnosti." and the link "Kalendář farnosti →" (icon left, text right, padding 24 / 28). With **3 events** the card is only one column wide, so it gets a compact version: everything centred in a column with 20 px padding – a 44 px icon tile, "Další akce připravujeme" (17 px bold) and the link; no description. **No events:** the section stays; instead of the grid a surface panel "Teď žádnou akci neplánujeme" with the buttons "Kalendář farnosti" and "Archiv aktualit". Mobile and tablet need nothing extra (cards stack / the 2 × 2 grid simply has fewer cells); with no events they show the same panel, stacked.
 - A progress pill (11.7, "Průběh akce"): "Právě probíhá" while the event is running, otherwise "Dnes v 18:00" or "Další setkání 25. 10.". Only a running event is highlighted: the card uses the magenta tint background and its date block the magenta fill.
 
 ### 4.5 Fotogalerie (green) – carousel of the newest album
@@ -1301,8 +1304,8 @@ Mockups: `mockups/financni-podpora-starsi/`. Colour: orange.
 Mockups: `mockups/tabor-o-taboru/`, `mockups/tabor-vedouci/`, `mockups/tabor-kontakt/`,
 `mockups/tabor-rocniky/`. Colour: magenta (the footer group's colour), with the
 other brand tints for cards. The menu group is called **"Tábor"** (it was "Farní tábor").
-The old year pages (`/farni_tabor/2019` … `/2026`) are **not** rebuilt; the 2027 page
-will be designed later.
+The old year pages (`/farni_tabor/2019` … `/2026`) are **not** rebuilt; the current
+year's page is designed in 29.7.
 
 ### 29.1 Shared header
 
@@ -1357,6 +1360,34 @@ Each of the four pages keeps its old route and starts with the same header:
 ### 29.6 Dark theme
 
 The usual mapping (section 10). White boxes and chips on tints (Termín/Přihlášky, avatars, the year chip) map to `--raised`.
+
+### 29.7 Tábor 2027 (`/farni_tabor/2027`)
+
+The one place with everything parents need for this year's camp. News posts, the homepage, the calendar and the menu **link here** instead of repeating the details, so a change (free places, a moved meeting) is made once. Mockups: `mockups/tabor-2027/` and the states board `mockups/komponenty/tabor-prihlasky.dc.html`. All bracketed values are placeholders.
+
+1. **Header** as in 29.1: breadcrumb `Úvod › Tábor › Tábor 2027`, H1 "Tábor 2027", lead (theme · dates · place). The sub-navigation gets a fifth pill **"Tábor 2027" in first place** – on this page and on the other four Tábor pages, from the day this page is published.
+2. **Hero + registration panel**. Desktop: grid 1.4fr / 1fr (photo or camp poster left, panel right, same height); tablet/mobile: hero (320 / 220 px), then the panel.
+   - **Panel** (magenta tint, magenta corner shard): status pill, H2, one or two lines, and depending on the state the free-places meter and the button.
+   - **Registration = external form (Google Forms).** The button "Přihlásit dítě ↗" (magenta fill, white text, 52 px) opens the form in a **new window**, with `aria-label` "Přihlásit dítě – online formulář (otevře se v novém okně)". Under it: "Formulář běží na Google Forms. Po odeslání vám přijde potvrzení e-mailem." The form link is stored in the admin, never hard-coded.
+   - **Free places**: "Volná místa 12 z 40" + a 10 px bar (`role="meter"`). The admin updates the count by hand (Google Forms gives us no live count); if it is not filled in, the meter is hidden.
+   - **Five states** (states board): 1 *Před spuštěním* – grey pill "Přihlášky od [date]", no button; 2 *Otevřeno* – green pill, meter, button; 3 *Poslední místa* (fewer than ~5 free) – orange pill and orange bar; 4 *Obsazeno* – blue pill, outline button "Přihlásit náhradníka ↗" (a waiting-list form or the same form with a note); 5 *Po uzávěrce* – grey pill, text pointing to the info below. The state follows the dates and the count set in the admin.
+3. **Základní informace**: tinted tiles (`<dl>`), 2 / 3 / 6 columns – Termín, Místo (+ "Ukázat na mapě"), Pro koho, Cena (+ what it includes), Kapacita, Doprava.
+4. **Jak se přihlásit**: four numbered steps (blue, green, orange, magenta circles), 1 / 2 / 4 columns – fill in the form → wait for the confirmation e-mail with the variable symbol → pay by the due date → bring the documents.
+5. **Platba** (blue tint) and **Dokumenty ke stažení** (surface): side by side on desktop, stacked otherwise.
+   - Platba: rows Číslo účtu, Částka, Variabilní symbol ("z potvrzovacího e-mailu"), Zpráva, Splatnost; 44 px copy buttons (tooltip "Kopírovat") for the account and the message; a QR payment code (generated without the VS, or omitted); note to pay only after the confirmation.
+   - Dokumenty: rows with a file icon, name, "PDF · what to do with it", and a 44 px download button (tooltip "Stáhnout PDF"); a note about the insurance card copy and medicines.
+6. **Důležité termíny**: three tinted cards – setkání všech účastníků, Odjezd, Návrat (date + time + place); 1 / 3 / 3 columns; link "Termíny najdete i v kalendáři farnosti →". The same three dates are events in the parish Google Calendar (16).
+7. **Co s sebou**: three checklist groups (Oblečení, Spaní a hygiena, Ostatní), a line about phones/electronics, and "Seznam k vytištění (PDF)". The items in the mockup are an example for the leaders to replace.
+8. **Časté dotazy**: `<details>` rows (52 px summary, chevron). Answers come from the leaders.
+9. **Máte otázku?** (magenta tint): "Zeptat se vedoucích" (→ Kontakt) and "Tým tábora 2027" (→ Vedoucí). Full-width buttons on mobile.
+
+**Elsewhere while the page exists**
+- **Seasonal menu item** (4.1a): "Tábor" links to `/farni_tabor/2027`; it may switch on from the day the page is published (not only from 1. 3.).
+- **O táboru** (29.2): the "Tábor 2027" panel shows the real dates and the registration state; its main button becomes "Více o táboru 2027 →".
+- **Footer / "Více" menu** (20): "Tábor 2027" is the first link in the Tábor group.
+- **Homepage**: while registration is open (states 2–3), the first card in the Aktuality block (4.4) is a **pinned** item "Tábor 2027 – přihlášky otevřeny" linking here (with "Připnuto" instead of the date). No new homepage block.
+- **Aktuality**: short posts (registration open, last places, photos online) that link here.
+- **After the camp**: the page is retired – its URL redirects to Ročníky (29.5), where 2027 gets its card with the photo album, like the older years.
 
 ## 30. Betlémy (`/betlemy`)
 
