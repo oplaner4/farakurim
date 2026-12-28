@@ -93,7 +93,7 @@ export function PageHeading({
       ) : (
         heading
       )}
-      {intro && <p className="text-15 text-ink-2 md:text-17 lg:text-18">{intro}</p>}
+      {intro && <p className="max-w-190 text-15 text-ink-2 md:text-17 lg:text-18">{intro}</p>}
       {children}
     </div>
   );
