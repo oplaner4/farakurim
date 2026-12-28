@@ -40,22 +40,67 @@
     "departure": { "time": "9:00", "note": "Od fary v Kuřimi." },
     "arrival": { "time": "16:00", "note": "K faře v Kuřimi." },
     "packing": {
-      "electronics": "[Ukázkový seznam – vedoucí ho doplní.] Mobil a elektroniku [nechte doma / odevzdá se vedoucím].",
+      "electronics": "Mobilní telefon nedoporučujeme; pokud ho dítě bude mít, uschováme ho u vedoucího. Zbytečně drahé předměty a větší obnosy peněz nechte doma.",
       "groups": [
         {
-          "title": "Oblečení",
-          "items": ["Pevná obuv a holínky", "Pláštěnka", "Teplé oblečení na večer", "Plavky a kšiltovka"]
+          "title": "Do kufru: vybavení",
+          "items": [
+            "Kufr nebo krosna",
+            "Napínací prostěradlo (spí se na matracích, karimatka není potřeba)",
+            "Spacák",
+            "Kapesní svítilna nebo čelovka a rezervní baterie"
+          ]
         },
         {
-          "title": "Spaní a hygiena",
-          "items": ["Spacák a karimatka", "Ručník a hygienické potřeby", "Opalovací krém, repelent"]
+          "title": "Do kufru: oblečení",
+          "items": [
+            "7 párů tenkých ponožek",
+            "Spodní prádlo",
+            "Trička",
+            "Plavky",
+            "2× kraťasy",
+            "Teplá mikina",
+            "Tepláky",
+            "Oblečení do lesa a na ven, které se může ušpinit",
+            "Oblečení na spaní",
+            "Bunda (větrovka)",
+            "Tenisky (na běhání a chození po vesnici)",
+            "Sandále"
+          ]
         },
         {
-          "title": "Ostatní",
-          "items": ["Láhev na pití", "Baterka", "Psací potřeby a zápisník", "Kopie kartičky pojišťovny"]
+          "title": "Do kufru: osobní hygiena",
+          "items": ["Ručník", "Mýdlo, šampon", "Hřeben", "Kartáček na zuby, pasta", "Krém na opalování", "Repelent"]
+        },
+        {
+          "title": "Nepovinná výbava",
+          "items": [
+            "Fotoaparát",
+            "Hudební nástroj",
+            "Knížka",
+            "Deník",
+            "Zpěvník",
+            "Kreslicí a psací potřeby",
+            "Desková nebo karetní hra",
+            "Dopisní papír, obálky a známky",
+            "Další věci dle vlastního uvážení"
+          ]
+        },
+        {
+          "title": "S sebou na sraz",
+          "items": [
+            "Pláštěnka",
+            "Jídlo na celý den",
+            "Pití, alespoň 1,5 l",
+            "Pevné boty",
+            "Malý batůžek",
+            "Sluneční brýle",
+            "Kšiltovka nebo jiná pokrývka hlavy",
+            "Potvrzení o bezinfekčnosti",
+            "Kopie průkazu zdravotní pojišťovny"
+          ]
         }
-      ],
-      "list": "/uploads/tabor/2027/co-s-sebou.pdf"
+      ]
     },
     "faq": [
       { "question": "Může jet dítě, které na táboře ještě nebylo?", "answer": "[Odpověď doplní vedoucí.]" },
