@@ -59,9 +59,9 @@ export function campLength(start: IsoDate, end: IsoDate): string {
   return `${days} ${plural(days, ["den", "dny", "dní"])}, ${nights} ${plural(nights, ["noc", "noci", "nocí"])}`;
 }
 
-/** The page's lead: "Piráti · 4.–10. 7. 2027 · Staré Hutě", the theme once it is known. */
-export const campLead = ({ theme, start, end, place }: Pick<CampPage, "theme" | "start" | "end" | "place">) =>
-  [theme, campDates(start, end), place.name].filter(Boolean).join(" · ");
+/** The page's lead: "4.–10. 7. 2027 · Staré Hutě". */
+export const campLead = ({ start, end, place }: Pick<CampPage, "start" | "end" | "place">) =>
+  `${campDates(start, end)} · ${place.name}`;
 
 /** What the homepage's pinned card needs (§29.7, "Elsewhere while the page exists"). */
 export type PinnedCamp = Pick<CampPage, "year" | "href" | "photo" | "registration"> & { text: string };
@@ -71,5 +71,5 @@ export const pinnedCamp = (page: CampPage): PinnedCamp => ({
   href: page.href,
   photo: page.photo,
   registration: page.registration,
-  text: `${campDates(page.start, page.end)} · ${page.place.name}. Přihlášky do ${formatShortDate(page.registration.closes)}`,
+  text: `${campLead(page)}. Přihlášky do ${formatShortDate(page.registration.closes)}`,
 });

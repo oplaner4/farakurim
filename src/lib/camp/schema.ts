@@ -31,10 +31,9 @@ const registrationSchema = z.strictObject({
 /** A step of the journey: "9:00", "Od fary v Kuřimi." */
 const stepSchema = z.strictObject({ time: clockSchema, note: text });
 
-/** The year's page (§29.7) as stored; its year and dates are the next camp's. */
+/** The year's page (§29.7) as stored; its year and dates are the next camp's. A theme is refused: it is a secret. */
 export const campPageSchema = z
   .strictObject({
-    theme: text.optional(),
     photo: heroSchema.optional(),
     place: z.strictObject({
       name: text,

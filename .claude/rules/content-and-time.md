@@ -142,8 +142,9 @@ build-time next mass.
   the registration is open) all appear at the next release. `camp-page.sample.json` is the design's sample to copy the
   shape from; `CAMP_PREVIEW=1 pnpm build` (or `pnpm dev`) shows the page with it, and a release build refuses the
   variable. The state of the registration (`registrationState()` in `src/lib/camp/page.ts`) follows the visitor's date,
-  the form and `freePlaces`, which the leaders update by hand (Google Forms gives no count). After the camp, move it to
-  `years`, set `next` to the following year without a `page` and extend the year redirect in `public/.htaccess`. The team (`campTeam`, first names only, many are
+  the form and `freePlaces`, which the leaders update by hand (Google Forms gives no count): left out at first, a number
+  when places stay free, `0` once it is full. The page never names the camp's theme, a secret until the camp.
+  After the camp, move it to `years`, set `next` to the following year without a `page` and extend the year redirect in `public/.htaccess`. The team (`campTeam`, first names only, many are
   minors) is grouped by `role` (`teamGroups()` in `src/lib/camp/team.ts`); a photo is published only with consent;
   the photos share one lightbox at `#foto-N`, in page order. Each year of `campYears` (newest first) links its
   Zonerama album, with a cover photo the parish chose; a year without an album yet shows a tent on its tint. The file

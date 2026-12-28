@@ -53,10 +53,9 @@ describe("the camp's texts", () => {
     expect(campLength("2027-07-04", "2027-07-06")).toBe("3 dny, 2 noci");
   });
 
-  it("leaves an unknown theme out of the lead", () => {
+  it("leads with the dates and the place", () => {
     const camp = { start: "2027-07-04", end: "2027-07-10", place: { name: "Staré Hutě" } };
     expect(campLead(camp)).toBe("4.–10. 7. 2027 · Staré Hutě");
-    expect(campLead({ ...camp, theme: "Piráti" })).toBe("Piráti · 4.–10. 7. 2027 · Staré Hutě");
   });
 
   it("counts how full it is", () => {

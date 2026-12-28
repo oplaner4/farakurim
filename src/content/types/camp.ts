@@ -28,21 +28,25 @@ export type CampRegistration = {
   form?: string;
   /** A form of its own for the waiting list; `form` when left out. */
   waitingListForm?: string;
-  /** Updated by hand, as Google Forms gives no count; without it the free-places meter is hidden. */
+  /**
+   * Left out when the page is first published (no meter); filled in by hand when places stay free, or as 0 once the
+   * camp is full ("Obsazeno", with the waiting list).
+   */
   freePlaces?: number;
 };
 
 /** The wide photo or poster of a Tábor page; `focusY` (percent) keeps its subject in the box. */
 export type CampPhoto = { src: string; small: string; alt: string; focusY?: number };
 
-/** The page of the year's camp (§29.7), "Tábor 2027". It exists only once its content does. */
+/**
+ * The page of the year's camp (§29.7), "Tábor 2027". It exists only once its content does. It has no theme: the camp
+ * game's theme is a secret until the camp, and only a past year (`CampYear`) names it.
+ */
 export type CampPage = {
   year: number;
   href: string;
   start: IsoDate;
   end: IsoDate;
-  /** The theme of the camp game, once it may be told. */
-  theme?: string;
   /** A photo or the camp's poster; a designed placeholder without it. */
   photo?: CampPhoto;
   /** "tábořiště Údolí, Obec", with its pin on the map. */

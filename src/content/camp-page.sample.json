@@ -4,7 +4,6 @@
   "end": "2027-07-10",
   "applications": "zveřejníme zde a v aktualitách",
   "page": {
-    "theme": "[Téma tábora – upřesníme]",
     "place": { "name": "[tábořiště / chata, obec]", "position": { "lat": 49.3, "lon": 16.53 } },
     "price": 2900,
     "priceIncludes": "[co cena zahrnuje]",
@@ -12,11 +11,10 @@
     "transport": { "summary": "[společně autobusem]", "note": "odjezd od fary v Kuřimi" },
     "confirmationDays": 3,
     "registration": {
-      "opens": "2026-12-01",
+      "opens": "2026-12-24",
       "opensAt": "18:00",
       "closes": "2027-05-31",
-      "form": "https://forms.gle/odkaz-na-formular",
-      "freePlaces": 12
+      "form": "https://forms.gle/odkaz-na-formular"
     },
     "payment": { "account": "000000000/0000", "due": "2027-06-30" },
     "documents": [
@@ -29,8 +27,7 @@
         "title": "Prohlášení o bezinfekčnosti",
         "note": "podepíšete v den odjezdu",
         "file": "/uploads/tabor/2027/bezinfekcnost.pdf"
-      },
-      { "title": "Táborový řád", "note": "přečtěte si ho s dítětem", "file": "/uploads/tabor/2027/taborovy-rad.pdf" }
+      }
     ],
     "meeting": {
       "date": "2027-06-13",

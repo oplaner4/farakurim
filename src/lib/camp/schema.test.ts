@@ -71,6 +71,13 @@ describe("campFileSchema", () => {
       ]);
     });
 
+    it("refuses the camp's theme, a secret until the camp", () => {
+      const file = withPage();
+      expect(paths({ ...file, next: { ...file.next, page: { ...file.next.page, theme: "Piráti" } } })).toEqual([
+        "next.page",
+      ]);
+    });
+
     it("refuses a registration that closes before it opens", () => {
       const file = withPage();
       const { registration } = file.next.page!;
