@@ -3,6 +3,7 @@ import * as z from "zod/mini";
 import type { CalendarEntry, CalendarId } from "@/content/types/calendar";
 import type { DateRange } from "./agenda";
 import { inPrague, pragueDate, pragueDateTime } from "@/lib/shared/prague";
+import { shortLocation } from "@/lib/shared/venues";
 import { links as siteLinks, SITE_HOST } from "@/content/site";
 
 // Reads the parish's public Google Calendars with the Calendar API (`events.list`, design/DESIGN.md §16.4).
@@ -187,6 +188,15 @@ export function parseTitle(summary: string | undefined): ParsedTitle {
 }
 
 /**
+ * The place an entry shows (design/DESIGN.md §16.2), without the postal address: "Fara, Kuřim". A service in a church
+ * names only the town ("Kuřim"), as each has one church; a chapel or another building keeps its name.
+ */
+function entryPlace(location: string, calendar: CalendarId): string {
+  const place = shortLocation(location);
+  return calendar === "services" ? place.replace(/^Kostel [^,]+, (?=[^,]+$)/, "") : place;
+}
+
+/**
  * Turns Google events into calendar entries. An Události event links to the first of `linkablePages` (the built
  * event detail pages) its description links to; a page not built yet is left out, so a URL pasted before the
  * release links nothing instead of a missing page.
@@ -208,7 +218,7 @@ export function toEntries(events: GoogleEvent[], calendar: CalendarId, linkableP
         ...(changed && { changed: true as const }),
         ...(moved && { moved: true as const }),
         ...(movedFrom && { movedFrom }),
-        ...(event.location && { place: event.location }),
+        ...(event.location && { place: entryPlace(event.location, calendar) }),
         ...(href && { href }),
         ...days,
       },

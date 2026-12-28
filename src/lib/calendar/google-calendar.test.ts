@@ -159,6 +159,16 @@ describe("toEntries", () => {
     ]);
   });
 
+  it("shows the place without its postal address, and only the town of a service in a church", () => {
+    const place = (location: string, calendar: "services" | "events") =>
+      toEntries([{ id: "a", location, start: { date: "2026-10-04" }, end: {} }], calendar, [])[0].place;
+    const church = "Kostel sv. Maří Magdalény, Pátera Peši, 664 34 Kuřim, Česko";
+    expect(place(church, "services")).toBe("Kuřim");
+    expect(place(church, "events")).toBe("Kostel sv. Maří Magdalény, Kuřim");
+    expect(place("Kaple sv. Jana Nepomuckého, Kuřim, Česko", "services")).toBe("Kaple sv. Jana Nepomuckého, Kuřim");
+    expect(place("Kuřim", "services")).toBe("Kuřim");
+  });
+
   it("handles an event without an end, one past midnight, and drops one without a start", () => {
     const entries = toEntries(
       [
