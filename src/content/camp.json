@@ -177,7 +177,9 @@
       "theme": "Cesta kolem světa za 80 dní",
       "start": "2026-08-08",
       "end": "2026-08-15",
-      "place": "fara v Cizkrajově"
+      "place": "fara v Cizkrajově",
+      "album": "https://eu.zonerama.com/FarnostKurim/Album/17065409",
+      "cover": true
     },
     {
       "year": 2025,
