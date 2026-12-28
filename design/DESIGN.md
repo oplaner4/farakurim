@@ -1309,7 +1309,7 @@ year's page is designed in 29.7.
 
 ### 29.1 Shared header
 
-Each of the four pages keeps its old route and starts with the same header:
+Each of the four main pages keeps its old route and starts with the same header:
 - breadcrumb `Úvod › Tábor › <page>` ("Tábor" links to O táboru);
 - eyebrow **"Farní tábor"** (13 px, uppercase, magenta-ink) above the H1 with the magenta shard; the H1 is the page name (O táboru, Vedoucí, Kontakt, Ročníky); a one-line lead;
 - **sub-navigation** `<nav aria-label="Stránky tábora">`: four 44 px pills O táboru · Vedoucí · Kontakt · Ročníky. Current page: magenta fill, white text, `aria-current="page"`; others `--surface` with a `--line` border. Mobile: one horizontal scrolling row bleeding to the screen edges; tablet/desktop: wrapping row.
@@ -1365,19 +1365,20 @@ The usual mapping (section 10). White boxes and chips on tints (Termín/Přihlá
 
 The one place with everything parents need for this year's camp. News posts, the homepage, the calendar and the menu **link here** instead of repeating the details, so a change (free places, a moved meeting) is made once. Mockups: `mockups/tabor-2027/` and the states board `mockups/komponenty/tabor-prihlasky.dc.html`. All bracketed values are placeholders.
 
-1. **Header** as in 29.1: breadcrumb `Úvod › Tábor › Tábor 2027`, H1 "Tábor 2027", lead (theme · dates · place). The sub-navigation gets a fifth pill **"Tábor 2027" in first place** – on this page and on the other four Tábor pages, from the day this page is published.
+1. **Header** as in 29.1: breadcrumb `Úvod › Tábor › Tábor 2027`, H1 "Tábor 2027", lead (dates · place). **The theme of the camp game is a secret until the camp**, so the page never names it; only the past years' cards (29.5) do. The sub-navigation gets a fifth pill **"Tábor 2027" in first place** – on this page and on the other four Tábor pages, from the day this page is published.
 2. **Hero + registration panel**. Desktop: grid 1.4fr / 1fr (photo or camp poster left, panel right, same height); tablet/mobile: hero (320 / 220 px), then the panel.
    - **Panel** (magenta tint, magenta corner shard): status pill, H2, one or two lines, and depending on the state the free-places meter and the button.
    - **Registration = external form (Google Forms).** The button "Přihlásit dítě ↗" (magenta fill, white text, 52 px) opens the form in a **new window**, with `aria-label` "Přihlásit dítě – online formulář (otevře se v novém okně)". Under it: "Formulář běží na Google Forms. Po odeslání vám přijde potvrzení e-mailem." The form link is stored in the admin, never hard-coded.
-   - **Free places**: "Volná místa 12 z 40" + a 10 px bar (`role="meter"`). The admin updates the count by hand (Google Forms gives us no live count); if it is not filled in, the meter is hidden.
+   - **Free places**: "Volná místa 12 z 40" + a 10 px bar (`role="meter"`). The admin updates the count by hand (Google Forms gives us no live count); if it is not filled in, the meter is hidden. The page is first published without it; it is filled in when places stay free, or set to 0 once the camp is full.
    - **Five states** (states board): 1 *Před spuštěním* – grey pill "Přihlášky od [date]", no button; 2 *Otevřeno* – green pill, meter, button; 3 *Poslední místa* (fewer than ~5 free) – orange pill and orange bar; 4 *Obsazeno* – blue pill, outline button "Přihlásit náhradníka ↗" (a waiting-list form or the same form with a note); 5 *Po uzávěrce* – grey pill, text pointing to the info below. The state follows the dates and the count set in the admin.
+   - **Terms of participation**: the last line of the panel, in all five states: "Součástí přihlášky jsou **podmínky účasti**: storno, mobilní telefony a souhlasy rodičů." (14 px, `--ink-2`), linking to 29.8.
 3. **Základní informace**: tinted tiles (`<dl>`), 2 / 3 / 6 columns – Termín, Místo (+ "Ukázat na mapě"), Pro koho, Cena (+ what it includes), Kapacita, Doprava.
 4. **Jak se přihlásit**: four numbered steps (blue, green, orange, magenta circles), 1 / 2 / 4 columns – fill in the form → wait for the confirmation e-mail with the variable symbol → pay by the due date → bring the documents.
 5. **Platba** (blue tint) and **Dokumenty ke stažení** (surface): side by side on desktop, stacked otherwise.
    - Platba: rows Číslo účtu, Částka, Variabilní symbol ("z potvrzovacího e-mailu"), Zpráva, Splatnost; 44 px copy buttons (tooltip "Kopírovat") for the account and the message; a QR payment code (generated without the VS, or omitted); note to pay only after the confirmation.
-   - Dokumenty: rows with a file icon, name, "PDF · what to do with it", and a 44 px download button (tooltip "Stáhnout PDF"); a note about the insurance card copy and medicines.
-6. **Důležité termíny**: three tinted cards – setkání všech účastníků, Odjezd, Návrat (date + time + place); 1 / 3 / 3 columns; link "Termíny najdete i v kalendáři farnosti →". The same three dates are events in the parish Google Calendar (16).
-7. **Co s sebou**: three checklist groups (Oblečení, Spaní a hygiena, Ostatní), a line about phones/electronics, and "Seznam k vytištění (PDF)". The items in the mockup are an example for the leaders to replace.
+   - Dokumenty: rows with a file icon, name, "PDF · what to do with it", and a 44 px download button (tooltip "Stáhnout PDF"): the medical certificate and the declaration of no infection. The camp rules (táborový řád) are not here; they are handled at the camp. Under the rows a note about the insurance card copy and medicines.
+6. **Důležité termíny**: three tinted cards – setkání všech účastníků, Odjezd, Návrat (date + time + place); 1 / 3 / 3 columns; link "Termíny najdete i v kalendáři farnosti →". The camp and the meeting are also entered as events (Aktuality), which puts them in the parish Google Calendar (16).
+7. **Co s sebou**: a line about phones and valuables (it follows the terms, 29.8), then five checklist groups – Do kufru: vybavení, Do kufru: oblečení, Do kufru: osobní hygiena, Nepovinná výbava, S sebou na sraz; 1 / 3 / 3 columns. The items are the parish's own list, which stays the same every year. "Seznam k vytištění (PDF)" is an optional link under the groups, shown only when there is a file.
 8. **Časté dotazy**: `<details>` rows (52 px summary, chevron). Answers come from the leaders.
 9. **Máte otázku?** (magenta tint): "Zeptat se vedoucích" (→ Kontakt) and "Tým tábora 2027" (→ Vedoucí). Full-width buttons on mobile.
 
@@ -1385,9 +1386,17 @@ The one place with everything parents need for this year's camp. News posts, the
 - **Seasonal menu item** (4.1a): "Tábor" links to `/farni_tabor/2027`; it may switch on from the day the page is published (not only from 1. 3.).
 - **O táboru** (29.2): the "Tábor 2027" panel shows the real dates and the registration state; its main button becomes "Více o táboru 2027 →".
 - **Footer / "Více" menu** (20): "Tábor 2027" is the first link in the Tábor group.
-- **Homepage**: while registration is open (states 2–3), the first card in the Aktuality block (4.4) is a **pinned** item "Tábor 2027 – přihlášky otevřeny" linking here (with "Připnuto" instead of the date). No new homepage block.
-- **Aktuality**: short posts (registration open, last places, photos online) that link here.
+- **Homepage**: no camp card or block of its own. The camp is an ordinary event in Aktuality (4.4), shown when it is among the nearest ones.
+- **Aktuality**: the camp is an event whose detail links here, like the nativity exhibition's event links to Betlémy (30); short posts (registration open, last places, photos online) link here too.
 - **After the camp**: the page is retired – its URL redirects to Ročníky (29.5), where 2027 gets its card with the photo album, like the older years.
+
+### 29.8 Podmínky účasti (`/farni_tabor/podminky`)
+
+What the parents agree to by sending the registration. No mockup: a plain text page built from existing parts. The Google form and the registration panel (29.7) link here; it is not in the sub-navigation, the menu or the footer.
+
+- Header as in 29.1 (breadcrumb `Úvod › Tábor › Podmínky účasti`, no current pill), then "Platné od **1. 1. 2027**".
+- Four sections with an H2 and the magenta shard, text up to 680 px wide: storno podmínky (`#storno`), mobilní telefony (`#mobilni-telefony`), informace o zdravotním stavu (`#zdravotni-stav`), poučení o osobních údajích (`#osobni-udaje`). The ids are link targets, so they do not change.
+- The wording is the parish's document. When it changes, change the "Platné od" date too.
 
 ## 30. Betlémy (`/betlemy`)
 
