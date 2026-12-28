@@ -138,8 +138,9 @@ build-time next mass.
   and the years come from the old site's pages. `nextCamp` is the "Tábor <year> – připravujeme" panel: add `start`/`end`
   once the dates are known. The year's page (§29.7, `/farni_tabor/<year>/`) is hidden until `next.page` holds its
   content (`campPageSchema`): without it the address is the 404 page and nothing links to it; with it the page, the
-  sub-navigation, the menus, the seasonal item, the sitemap, the O táboru panel and the homepage's pinned card (while
-  the registration is open) all appear at the next release. `camp-page.sample.json` is the design's sample to copy the
+  sub-navigation, the menus, the seasonal item, the sitemap and the O táboru panel all appear at the next release.
+  The homepage and the parish calendar know the camp only as an event: add one for the camp, linking to the page, and
+  one for the meeting before it. `camp-page.sample.json` is the design's sample to copy the
   shape from; `CAMP_PREVIEW=1 pnpm build` (or `pnpm dev`) shows the page with it, and a release build refuses the
   variable. The state of the registration (`registrationState()` in `src/lib/camp/page.ts`) follows the visitor's date,
   the form and `freePlaces`, which the leaders update by hand (Google Forms gives no count): left out at first, a number

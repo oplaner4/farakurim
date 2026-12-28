@@ -4,7 +4,6 @@ import { clsx } from "clsx";
 import type { NewsEvent } from "@/content/types/news";
 import { links } from "@/content/site";
 import { formatEventDate, formatTimes } from "@/lib/shared/czech";
-import { isRegistrationOpen, type PinnedCamp, registrationState } from "@/lib/camp/page";
 import { currentNews, eventHref } from "@/lib/news/events";
 import { eventProgress, isCancelled, progressLabel } from "@/lib/news/timing";
 import { useNow, useToday } from "@/hooks/use-now";
@@ -12,15 +11,12 @@ import { CalendarIcon } from "@/components/ui/icons/contact-icons";
 import { POSTER_TINTS } from "@/components/ui/PosterPlaceholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MoreNewsSoon, NoNews } from "./NewsFillers";
-import { PinnedCampCard } from "./PinnedCampCard";
 
 /** Mobile shows the first 3 (the 4th is hidden); tablet and desktop show 4. */
 const LIMIT = 4;
 
 type Props = {
   events: NewsEvent[];
-  /** The year's camp, pinned first while its registration is open (§29.7). */
-  camp?: PinnedCamp;
   renderedAt: number;
 };
 
@@ -28,12 +24,10 @@ type Props = {
  * Aktuality on the homepage (design/DESIGN.md §4.4): the nearest events. On desktop the row always has four columns and
  * a dashed card fills the free ones; without any event a panel leads to the calendar and the archive.
  */
-export function NewsSection({ events, camp, renderedAt }: Props) {
+export function NewsSection({ events, renderedAt }: Props) {
   const today = useToday(renderedAt);
   const now = useNow(renderedAt);
-  const pinned = camp && isRegistrationOpen(registrationState(camp.registration, now)) ? camp : undefined;
-  const visible = currentNews(events, today, LIMIT - (pinned ? 1 : 0));
-  const count = visible.length + (pinned ? 1 : 0);
+  const visible = currentNews(events, today, LIMIT);
 
   return (
     <section
@@ -46,13 +40,11 @@ export function NewsSection({ events, camp, renderedAt }: Props) {
         color="magenta"
         link={{ href: links.news, label: "Všechny aktuality", shortLabel: "Všechny" }}
       />
-      {count === 0 ? (
+      {visible.length === 0 ? (
         <NoNews />
       ) : (
         <ul className="flex flex-col gap-3 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-4 lg:gap-5">
-          {pinned && <PinnedCampCard camp={pinned} now={now} />}
-          {visible.map((item, index) => {
-            const i = index + (pinned ? 1 : 0);
+          {visible.map((item, i) => {
             // A series of meetings is listed by its first date.
             const date = formatEventDate(item.start, item.sessions ? undefined : item.end);
             const time = formatTimes(item);
@@ -155,7 +147,7 @@ export function NewsSection({ events, camp, renderedAt }: Props) {
               </li>
             );
           })}
-          {count < LIMIT && <MoreNewsSoon free={LIMIT - count} />}
+          {visible.length < LIMIT && <MoreNewsSoon free={LIMIT - visible.length} />}
         </ul>
       )}
     </section>

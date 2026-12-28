@@ -1,7 +1,7 @@
 import { differenceInCalendarDays } from "date-fns";
 import type { CampPage, CampRegistration } from "@/content/types/camp";
 import type { IsoDate } from "@/content/types/shared";
-import { formatNumericDate, formatShortDate, formatWeekdayDate, plural } from "@/lib/shared/czech";
+import { formatNumericDate, formatWeekdayDate, plural } from "@/lib/shared/czech";
 import { inPrague, pragueDate, pragueDateTime } from "@/lib/shared/prague";
 import { campDates } from "./years";
 
@@ -26,9 +26,6 @@ export function registrationState(registration: CampRegistration, now: number): 
   if (freePlaces === 0) return "full";
   return freePlaces !== undefined && freePlaces < LAST_PLACES ? "last" : "open";
 }
-
-/** While it is open (also for the last places), the homepage pins the camp first in Aktuality. */
-export const isRegistrationOpen = (state: RegistrationState) => state === "open" || state === "last";
 
 /** "Přihlášky" in the next camp's panel on O táboru (§29.2). */
 export function registrationSummary({ opens, closes }: CampRegistration, state: RegistrationState): string {
@@ -62,14 +59,3 @@ export function campLength(start: IsoDate, end: IsoDate): string {
 /** The page's lead: "4.–10. 7. 2027 · Staré Hutě". */
 export const campLead = ({ start, end, place }: Pick<CampPage, "start" | "end" | "place">) =>
   `${campDates(start, end)} · ${place.name}`;
-
-/** What the homepage's pinned card needs (§29.7, "Elsewhere while the page exists"). */
-export type PinnedCamp = Pick<CampPage, "year" | "href" | "photo" | "registration"> & { text: string };
-
-export const pinnedCamp = (page: CampPage): PinnedCamp => ({
-  year: page.year,
-  href: page.href,
-  photo: page.photo,
-  registration: page.registration,
-  text: `${campLead(page)}. Přihlášky do ${formatShortDate(page.registration.closes)}`,
-});
