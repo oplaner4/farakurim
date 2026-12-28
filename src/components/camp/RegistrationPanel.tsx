@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ExternalLinkIcon } from "@/components/ui/icons/navigation-icons";
 import type { CampRegistration } from "@/content/types/camp";
+import { links } from "@/content/site";
 import { useNow } from "@/hooks/use-now";
 import { occupancy, registrationState, type RegistrationState } from "@/lib/camp/page";
 import { atClockTime, formatNumericDate } from "@/lib/shared/czech";
@@ -132,8 +133,9 @@ function FormButton({ href, label, outline }: { href: string; label: string; out
 type Props = { registration: CampRegistration; capacity: number; renderedAt: number; className?: string };
 
 /**
- * "Přihláška" on the camp's page (design/DESIGN.md §29.7, 2): the state's pill, heading and text, the free places and
- * the button to the online form. The state follows the visitor's date and the count in the content.
+ * "Přihláška" on the camp's page (design/DESIGN.md §29.7, 2): the state's pill, heading and text, the free places,
+ * the button to the online form and, in every state, the link to the terms the parents agree to. The state follows
+ * the visitor's date and the count in the content.
  */
 export function RegistrationPanel({ registration, capacity, renderedAt, className }: Props) {
   const state = registrationState(registration, useNow(renderedAt));
@@ -156,6 +158,13 @@ export function RegistrationPanel({ registration, capacity, renderedAt, classNam
       {state === "full" && waitingListForm && (
         <FormButton href={waitingListForm} label="Přihlásit náhradníka" outline />
       )}
+      <p className="text-14 text-ink-2">
+        Součástí přihlášky jsou{" "}
+        <a href={links.campTerms} className="font-bold">
+          podmínky účasti
+        </a>
+        : storno, mobilní telefony a souhlasy rodičů.
+      </p>
     </section>
   );
 }

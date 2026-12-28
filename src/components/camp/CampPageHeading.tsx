@@ -4,7 +4,8 @@ import { links } from "@/content/site";
 import { campPageTitle } from "@/lib/camp/page";
 import { PageHeading } from "@/components/ui/PageHeading";
 
-type CampPageName = "O táboru" | "Vedoucí" | "Kontakt" | "Ročníky" | ReturnType<typeof campPageTitle>;
+type CampPageName =
+  "O táboru" | "Vedoucí" | "Kontakt" | "Ročníky" | "Podmínky účasti" | ReturnType<typeof campPageTitle>;
 
 /** "Tábor 2027" comes first once the year has its page (§29.7). */
 const pages = [

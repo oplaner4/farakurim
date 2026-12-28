@@ -30,6 +30,8 @@ export const links = {
   campTeam: "/farni_tabor/vedouci/",
   campContact: "/farni_tabor/kontakt/",
   campYears: "/farni_tabor/rocniky/",
+  /** What the parents agree to by registering a child; the registration form links here. */
+  campTerms: "/farni_tabor/podminky/",
   /** Group pages live under Seznam aktivit (`/aktivity/<group id>/`), like their breadcrumb. */
   schola: "/aktivity/schola/",
   choir: "/aktivity/chramovy_sbor/",
