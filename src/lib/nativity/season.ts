@@ -15,6 +15,17 @@ export function currentSeason(seasons: NativitySeason[], today: IsoDate): Nativi
   return seasons.find((season) => seasonStart(season) <= today) ?? seasons[seasons.length - 1];
 }
 
+/** The page's lead: the contest and the walk only in a season that has them. */
+export function pageLead({ contest, walk }: Pick<NativitySeason, "contest" | "walk">): string {
+  const parts = [
+    "Výstava betlémů v kostele sv. Maří Magdalény a na faře",
+    contest && "soutěž školních tříd",
+    "společný kuřimský betlém",
+    walk && "betlémské putování městem",
+  ].filter(Boolean);
+  return `${parts.slice(0, -1).join(", ")} a ${parts.at(-1)}.`;
+}
+
 export type ExhibitionState = "before" | "during" | "after";
 
 /** "Před zahájením" until the first opening day, "Během výstavy" until the last one, then "Po skončení" (§30.1). */

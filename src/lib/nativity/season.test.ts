@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { NativitySeason } from "@/content/types/nativity";
 import { at } from "@/test/fixtures";
-import { currentSeason, exhibitionState, openingStatus, seasonStart, yearsSinceGreccio } from "./season";
+import { currentSeason, exhibitionState, openingStatus, pageLead, seasonStart, yearsSinceGreccio } from "./season";
 
 const season = (year: number, days: [string, string, string][]) =>
   ({ year, openingDays: days.map(([date, from, to]) => ({ date, from, to })) }) as NativitySeason;
@@ -72,5 +72,19 @@ describe("openingStatus", () => {
 describe("yearsSinceGreccio", () => {
   it("counts from the first nativity scene in 1223", () => {
     expect(yearsSinceGreccio(2026)).toBe(803);
+  });
+});
+
+describe("pageLead", () => {
+  const contest = {} as NativitySeason["contest"];
+  const walk = {} as NativitySeason["walk"];
+
+  it("names the contest and the walk only when the season has them", () => {
+    const start = "Výstava betlémů v kostele sv. Maří Magdalény a na faře";
+    expect(pageLead({ contest, walk })).toBe(
+      `${start}, soutěž školních tříd, společný kuřimský betlém a betlémské putování městem.`,
+    );
+    expect(pageLead({ contest })).toBe(`${start}, soutěž školních tříd a společný kuřimský betlém.`);
+    expect(pageLead({})).toBe(`${start} a společný kuřimský betlém.`);
   });
 });

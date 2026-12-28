@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Betlémy v Kuřimi",
   alternates: { canonical: links.nativity },
   description:
-    "Výstava betlémů v kostele sv. Maří Magdalény a na faře v Kuřimi: otevírací doba, soutěž školních tříd o nej betlém, společný kuřimský betlém a betlémské putování městem.",
+    "Výstava betlémů v kostele sv. Maří Magdalény a na faře v Kuřimi: otevírací doba, soutěž školních tříd o nej betlém a společný kuřimský betlém.",
 };
 
 /** Betlémy (design/DESIGN.md §30): before, during and after the exhibition, chosen by the visitor's date. */

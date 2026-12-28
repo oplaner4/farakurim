@@ -9,7 +9,7 @@ import {
   exhibitorPhotoSet,
   withPhoto,
 } from "@/lib/nativity/lightbox";
-import { currentSeason, type ExhibitionState } from "@/lib/nativity/season";
+import { currentSeason, pageLead, type ExhibitionState } from "@/lib/nativity/season";
 import { statusPanel } from "@/lib/nativity/status";
 import { pragueDate } from "@/lib/shared/prague";
 import { useNow } from "@/hooks/use-now";
@@ -122,7 +122,7 @@ export function NativityPage({ seasons, albums, oldSiteResults, renderedAt }: Pr
         crumb="Betlémy"
         eyebrow={`Advent a Vánoce ${season.year} · ${season.edition}. ročník`}
         eyebrowIcon={<NativityStarIcon size={14} />}
-        intro="Výstava betlémů v kostele sv. Maří Magdalény a na faře, soutěž školních tříd, společný kuřimský betlém a betlémské putování městem."
+        intro={pageLead(season)}
       />
       <PageAnchors anchors={anchors} />
       <StatusPanel
