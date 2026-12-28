@@ -49,6 +49,9 @@ export default function CampTermsPage() {
   return (
     <PageShell currentHref={links.campTerms}>
       <CampPageHeading page="Podmínky účasti" intro={lead} />
+      <p className="text-15 text-ink-2">
+        Platné od <strong>1. 1. 2027</strong>
+      </p>
 
       <Section id="storno" title="Souhlas rodičů se storno podmínkami">
         <p>
@@ -99,9 +102,9 @@ export default function CampTermsPage() {
         <Subheading>Účel a rozsah zpracování osobních údajů</Subheading>
         <p>
           Osobní údaje jsou zpracovány v souladu s Nařízením Evropského parlamentu a Rady 2016/679 (tzv. GDPR, dále jen
-          Nařízení) a zákonem č. 101/2000 Sb., o ochraně osobních údajů, ve znění pozdějších předpisů (dále jen Zákon).
-          Farnost osobní údaje zpracovává v rozsahu nezbytném pro pořádání akce v rámci výkonu oprávněné jeho činnosti,
-          a to konkrétně pro následující účel:
+          Nařízení) a zákonem č. 110/2019 Sb., o zpracování osobních údajů, ve znění pozdějších předpisů (dále jen
+          Zákon). Farnost osobní údaje zpracovává v rozsahu nezbytném pro pořádání akce v rámci výkonu oprávněné jeho
+          činnosti, a to konkrétně pro následující účel:
         </p>
         <ol>
           <li>evidence účastníků akcí pořádaných farností,</li>
@@ -128,7 +131,7 @@ export default function CampTermsPage() {
         <p>Farnost zpracovává o účastnících akce na základě souhlasu zákonného zástupce i tyto údaje:</p>
         <Lettered
           items={[
-            "f) další podobizny, obrazové snímky, obrazové a zvukové záznamy (tedy fotografie a videa), sloužící k dokumentaci činnosti a propagaci akce nad rámec vnitřní potřeby spolku;",
+            "f) další podobizny, obrazové snímky, obrazové a zvukové záznamy (tedy fotografie a videa), sloužící k dokumentaci činnosti a propagaci akce nad rámec vnitřní potřeby farnosti;",
             "g) kontaktní údaje pro marketingové a další informační účely (např. zasílání informací o dalších nabídkách a produktech, oznámení a pozvánek nad rámec účasti na akci).",
           ]}
         />
@@ -163,8 +166,8 @@ export default function CampTermsPage() {
           soukromého a osobního života nebo v rozporu s Nařízením, zejména jsou-li osobní údaje nepřesné s ohledem na
           účel jejich zpracování, může: (i) požádat farnost o vysvětlení; (ii) požádat, aby farnost odstranila takto
           vzniklý stav; (iii) obrátit se s podnětem na Úřad pro ochranu osobních údajů; (iv) požadovat opravu osobních
-          údajů v souladu s Nařízením; (v) v případě použití údajů pro marketingové a informační účely má člen, resp.
-          jeho zákonný zástupce právo vznést k farnosti námitku.
+          údajů v souladu s Nařízením; (v) v případě použití údajů pro marketingové a informační účely má účastník,
+          resp. jeho zákonný zástupce právo vznést k farnosti námitku.
         </p>
         <p>
           Účastník resp. zákonný zástupce má právo na přenositelnost těchto údajů a na právo na výmaz těchto údajů v
@@ -219,7 +222,7 @@ export default function CampTermsPage() {
           akce.
         </p>
         <p>
-          Souhlasí také s pořizováním a použitím fotografií a audiovizuálních materiálů zachycujících člena pro účel
+          Souhlasí také s pořizováním a použitím fotografií a audiovizuálních materiálů zachycujících účastníka pro účel
           propagace činnosti a akce také na veřejně dostupných nástěnkách, webových stránkách organizace a obdobných
           místech.
         </p>
