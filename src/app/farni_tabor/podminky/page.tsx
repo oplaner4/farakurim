@@ -115,8 +115,9 @@ export default function CampTermsPage() {
           </li>
           <li>
             poskytnutí údajů požadovaných po farnosti orgány veřejné správy při čerpání finančních prostředků z jejich
-            rozpočtů nebo při plnění povinností vyplývajících z právních předpisů.
+            rozpočtů nebo při plnění povinností vyplývajících z právních předpisů,
           </li>
+          <li>zaslání pozvánky na další farní tábor.</li>
         </ol>
         <p>Farnost zpracovává o každém účastníkovi akce tyto osobní údaje:</p>
         <Lettered
@@ -177,9 +178,18 @@ export default function CampTermsPage() {
         <p>
           Osobní údaje jsou zpracovávány po dobu přípravy a trvání akce. Podáním přihlášky uděluje zákonný zástupce
           účastníka farnosti souhlas se zpracováním vybraných údajů i po skončení akce a uplynutí dalších zákonných
-          důvodů, a to v rozsahu bodů a) až d) a f) výše po dobu, po kterou budou tyto údaje relevantní ve vztahu k níže
+          důvodů, a to v rozsahu bodů a) až d) výše po dobu, po kterou budou tyto údaje relevantní ve vztahu k níže
           vymezeným účelům, nejdéle však do konce srpna roku, ve kterém se akce koná. Správci budou zpracovávat tyto
           osobní údaje za účelem ochrany oprávněných zájmů farnosti.
+        </p>
+        <p>
+          E-mail zákonného zástupce farnost uchovává déle, aby mu mohla poslat pozvánku na další farní tábor, nejdéle
+          však do konce srpna následujícího roku. Zasílání pozvánek je možné odmítnout už v přihlášce nebo kdykoliv
+          později odpovědí na e-mail, farnost pak adresu k tomuto účelu dále nepoužije.
+        </p>
+        <p>
+          Zveřejněné fotografie a videa (bod f) zůstávají zveřejněny i po této době, dokud zákonný zástupce nebo
+          účastník souhlas neodvolá.
         </p>
         <p>
           I v případě, že zákonný zástupce odvolá souhlas se zpracováním osobních údajů po skončení akce, některé údaje
@@ -216,9 +226,10 @@ export default function CampTermsPage() {
           akce.
         </p>
         <p>
-          Souhlasí také s pořizováním a použitím fotografií a audiovizuálních materiálů zachycujících účastníka pro účel
-          propagace činnosti a akce také na veřejně dostupných nástěnkách, webových stránkách organizace a obdobných
-          místech.
+          Pokud to v přihlášce zvolí, souhlasí také s pořizováním a použitím fotografií a audiovizuálních materiálů
+          zachycujících účastníka pro účel propagace činnosti a akce také na veřejně dostupných nástěnkách, webových
+          stránkách organizace a obdobných místech. Tento souhlas je dobrovolný a jeho neudělení není důvodem k neúčasti
+          na akci.
         </p>
       </Section>
     </PageShell>
