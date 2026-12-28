@@ -1,6 +1,8 @@
-# Renders the design-tool mockups (design/mockups/<page>/<light|dark>/*.dc.html) to static HTML for visual comparison.
+# Renders the design-tool mockups (design/mockups/*.dc.html, kept exactly as the design canvas has them) to static HTML
+# for visual comparison.
 # Usage: python3 scripts/render-mockups.py [out-dir]  (default: .design-preview, served by `pnpm mockups`)
-# Output: <out-dir>/mockups/<page>/<light|dark>/<name>.html (a component state: <page> is komponenty/<name>)
+# Output: <out-dir>/mockups/<page>/<light|dark>/<size>.html (a component: <page> is komponenty/<name>), with <page>
+# from PAGES below. A canvas file is named [Dark-]<name>[-<Mobile|Tablet|Desktop>].dc.html.
 #
 # Each mockup's `renderVals()` (its script block) runs in Node with the initial state, then the
 # `{{holes}}`, <sc-for> and <sc-if> are filled from the result. The clock is pinned to Saturday 3. 10. 2026
@@ -17,6 +19,53 @@ src_dir = root / "design" / "mockups"
 out_dir = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else root / ".design-preview"
 (out_dir / "assets").mkdir(parents=True, exist_ok=True)
 shutil.copy(root / "design" / "assets" / "logo-farnost-kurim.svg", out_dir / "assets")
+
+# The canvas's name of a page -> our name of it. A name missing here is rendered under its canvas name; add it.
+PAGES = {
+  "": "home",
+  "Aktivity": "aktivity",
+  "Aktuality": "aktuality",
+  "AktualityMalo": "komponenty/aktuality-malo-akci",
+  "Archiv": "archiv",
+  "ArchivHledani": "archiv-hledani",
+  "Betlemy": "betlemy",
+  "BetlemyPo": "betlemy-po-skonceni",
+  "BetlemyPred": "betlemy-pred-zahajenim",
+  "Bohosluzby": "porad-bohosluzeb",
+  "Detail": "detail",
+  "DetailZruseno": "detail-zrusena",
+  "Fotogalerie": "fotogalerie",
+  "JednaFotka": "komponenty/fotogalerie-1-fotka",
+  "Kalendar": "kalendar",
+  "Katecheze": "skupina-katecheze",
+  "Kontakty": "kontakty",
+  "Kronika": "kronika",
+  "Lightbox-Foto": "lightbox-foto",
+  "Lightbox-Plakat": "lightbox-plakat",
+  "Lightbox-Tym": "lightbox-tym",
+  "Lightbox-Video": "lightbox-video",
+  "Menu": "menu",
+  "Mladez": "skupina-spolecenstvi-mladeze",
+  "Nabozenstvi": "vyuka-nabozenstvi",
+  "Odkazy": "odkazy",
+  "Petrklic": "petrklic",
+  "PetrklicArchiv": "petrklic-archiv",
+  "Podpora": "financni-podpora",
+  "PodporaStarsi": "financni-podpora-starsi",
+  "Sbor": "skupina-chramovy-sbor",
+  "Schola": "skupina-schola",
+  "SezonniMenu": "komponenty/sezonni-menu",
+  "TaborInfo": "tabor-o-taboru",
+  "TaborKontakt": "tabor-kontakt",
+  "TaborPrihlasky": "komponenty/tabor-prihlasky",
+  "TaborRocniky": "tabor-rocniky",
+  "TaborRok": "tabor-2027",
+  "TaborVedouci": "tabor-vedouci",
+  "Tooltip-Ukazka": "komponenty/tooltip",
+}
+SIZES = {"Mobile": "mobile-390", "Tablet": "tablet-834", "Desktop": "desktop-1440"}
+# The canvas points to its own upload of the logo; the render uses design/assets.
+LOGO = "/_blob/3fc0c325fef8064b28506fa73d6ee520"
 
 home_fixed = {
   "m1": {"day": "Zítra", "date": "neděle 4. 10.", "time": "8:00", "place": "Kuřim", "church": "kostel sv. Maří Magdalény"},
@@ -85,9 +134,20 @@ def fill(s, ctx):
   return re.sub(r"\{\{\s*([\w.]+)\s*\}\}", lambda h: "" if (v := lookup(ctx, h.group(1))) is None else str(v), "".join(out))
 
 
-# Pages, and the component states under komponenty/<name>/ (komponenty/fotogalerie-1-fotka).
-for f in sorted([*src_dir.glob("*/*/*.dc.html"), *src_dir.glob("komponenty/*/*/*.dc.html")]):
-  page, theme = f.parent.parent.relative_to(src_dir).as_posix(), f.parent.name
+def parse_name(name):
+  """Dark-TaborRok-Mobile.dc.html -> ("tabor-2027", "dark", "mobile-390-dark"); a component in one size is "all-sizes"."""
+  # The canvas's entry file is always called Main; here it is the light mobile homepage.
+  name = "Mobile" if name == "Main.dc.html" else name.removesuffix(".dc.html")
+  theme = "dark" if name.startswith("Dark-") else "light"
+  m = re.fullmatch(r"(?:(.*)-)?(Mobile|Tablet|Desktop)", name.removeprefix("Dark-"))
+  page, size = (m.group(1) or "", SIZES[m.group(2)]) if m else (name.removeprefix("Dark-"), "all-sizes")
+  if page not in PAGES:
+    print(f"{name}: not in PAGES, rendered as {page}")
+  return PAGES.get(page, page), theme, size + ("-dark" if theme == "dark" else "")
+
+
+for f in sorted(src_dir.glob("*.dc.html")):
+  page, theme, size = parse_name(f.name)
   s = f.read_text()
   script = re.search(r'<script type="text/x-dc".*?>(.*?)</script>', s, flags=re.S).group(1)
   props = {k: v["default"] for k, v in json.loads(re.search(r"data-props='(.*?)'", s).group(1)).items() if "default" in v}
@@ -102,7 +162,8 @@ for f in sorted([*src_dir.glob("*/*/*.dc.html"), *src_dir.glob("komponenty/*/*/*
   s = re.sub(r"</?(x-dc|helmet)>", "", s)
   s = re.sub(r'\s(onClick|aria-current|aria-label)="\{\{[^}]*\}\}"', "", s)
   s = fill(s, ctx)
-  target = out_dir / "mockups" / page / theme / f.name.replace(".dc.html", ".html")
+  target = out_dir / "mockups" / page / theme / f"{size}.html"
+  s = s.replace(LOGO, "../" * len(target.parent.relative_to(out_dir).parts) + "assets/logo-farnost-kurim.svg")
   target.parent.mkdir(parents=True, exist_ok=True)
   target.write_text(s)
-  print(f.relative_to(src_dir), "unresolved:", re.findall(r"\{\{[^}]*\}\}", s))
+  print(f.name, "unresolved:", re.findall(r"\{\{[^}]*\}\}", s), *(f"unknown upload: {u}" for u in set(re.findall(r"/_blob/\w+", s))))

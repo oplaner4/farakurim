@@ -14,33 +14,33 @@ Every page has a **light and a dark theme**.
 | Path | What it is |
 |---|---|
 | `DESIGN.md` | This spec, the source of truth for implementation |
-| `mockups/home/light/` | Homepage: `mobile-390`, `tablet-834`, `desktop-1440` |
-| `mockups/home/dark/` | Homepage in the dark theme (section 10) |
-| `mockups/aktuality/light/` | Aktuality page, same three sizes (section 11) |
-| `mockups/aktuality/dark/` | Aktuality page in the dark theme |
-| `mockups/archiv/{light,dark}/` | Archiv aktualit (section 12) |
-| `mockups/detail/{light,dark}/` | Detail akce, example: the jubilee mass (section 13) |
-| `mockups/detail-zrusena/{light,dark}/` | Detail of a cancelled event (13.7) |
-| `mockups/porad-bohosluzeb/{light,dark}/` | Pořad bohoslužeb (section 14) |
-| `mockups/kontakty/{light,dark}/` | Kontakty (section 15) |
-| `mockups/kalendar/{light,dark}/` | Kalendář (section 16) |
-| `mockups/petrklic/{light,dark}/` | Petrklíč – aktuální číslo (section 17) |
-| `mockups/petrklic-archiv/{light,dark}/` | Archiv Petrklíče (section 18) |
-| `mockups/fotogalerie/{light,dark}/` | Fotogalerie (section 19) |
-| `mockups/lightbox-foto/{light,dark}/`, `mockups/lightbox-plakat/{light,dark}/` | The lightbox, open, for a photo and for a poster (section 21) |
-| `mockups/financni-podpora/{light,dark}/` | Finanční podpora (section 22) |
-| `mockups/odkazy/{light,dark}/` | Odkazy (section 23) |
-| `mockups/vyuka-nabozenstvi/`, `mockups/aktivity/`, `mockups/kronika/`, `mockups/skupina-schola/`, `mockups/financni-podpora-starsi/` (each `{light,dark}`) | Sections 24–28 |
-| `mockups/skupina-chramovy-sbor/`, `mockups/skupina-spolecenstvi-mladeze/`, `mockups/skupina-katecheze/` | More pages from the group template (27.1) |
-| `mockups/menu/{light,dark}/` | Homepage with the "Více" menu open (section 20) |
-| `mockups/komponenty/tooltip.dc.html` | Tooltip on icon-only buttons (section 5, Tooltips) |
-| `mockups/komponenty/fotogalerie-1-fotka/{light,dark}/` | Homepage Fotogalerie when the newest album has one photo (section 5, Carousel) |
-| `mockups/tabor-o-taboru/`, `mockups/tabor-vedouci/`, `mockups/tabor-kontakt/`, `mockups/tabor-rocniky/`, `mockups/lightbox-tym/` (each `{light,dark}`) | Tábor (section 29), and a leader's photo in the lightbox (29.3) |
-| `mockups/tabor-2027/{light,dark}/`, `mockups/komponenty/tabor-prihlasky.dc.html` (+ `-dark`) | The current year's camp page and the five states of its registration panel (29.7) |
-| `mockups/betlemy/`, `mockups/betlemy-pred-zahajenim/`, `mockups/betlemy-po-skonceni/` (each `{light,dark}`) | Betlémy `/betlemy` during, before and after the exhibition (section 30) |
-| `mockups/komponenty/sezonni-menu.dc.html` (+ `-dark`) | The seasonal main-menu item (4.1a) |
-| `mockups/komponenty/aktuality-malo-akci.dc.html` (+ `-dark`) | Homepage Aktuality with 3, 2, 1 and 0 events (4.4) |
-| `mockups/lightbox-video/{light,dark}/` | The video lightbox with an Instagram reel (section 30, Betlémy ve videu) |
+| `mockups/{Main,Tablet,Desktop}.dc.html` | Homepage at 390, 834 and 1440 px (`Main` is the mobile one) |
+| `mockups/Dark-{Mobile,Tablet,Desktop}.dc.html` | Homepage in the dark theme (section 10) |
+| `mockups/Aktuality-*` | Aktuality page, same three sizes (section 11) |
+| `mockups/Dark-Aktuality-*` | Aktuality page in the dark theme |
+| `mockups/{,Dark-}Archiv-*` | Archiv aktualit (section 12) |
+| `mockups/{,Dark-}Detail-*` | Detail akce, example: the jubilee mass (section 13) |
+| `mockups/{,Dark-}DetailZruseno-*` | Detail of a cancelled event (13.7) |
+| `mockups/{,Dark-}Bohosluzby-*` | Pořad bohoslužeb (section 14) |
+| `mockups/{,Dark-}Kontakty-*` | Kontakty (section 15) |
+| `mockups/{,Dark-}Kalendar-*` | Kalendář (section 16) |
+| `mockups/{,Dark-}Petrklic-*` | Petrklíč – aktuální číslo (section 17) |
+| `mockups/{,Dark-}PetrklicArchiv-*` | Archiv Petrklíče (section 18) |
+| `mockups/{,Dark-}Fotogalerie-*` | Fotogalerie (section 19) |
+| `mockups/{,Dark-}Lightbox-Foto-*`, `mockups/{,Dark-}Lightbox-Plakat-*` | The lightbox, open, for a photo and for a poster (section 21) |
+| `mockups/{,Dark-}Podpora-*` | Finanční podpora (section 22) |
+| `mockups/{,Dark-}Odkazy-*` | Odkazy (section 23) |
+| `mockups/Nabozenstvi-*`, `mockups/Aktivity-*`, `mockups/Kronika-*`, `mockups/Schola-*`, `mockups/PodporaStarsi-*` (each also `Dark-`) | Sections 24–28 |
+| `mockups/Sbor-*`, `mockups/Mladez-*`, `mockups/Katecheze-*` | More pages from the group template (27.1) |
+| `mockups/{,Dark-}Menu-*` | Homepage with the "Více" menu open (section 20) |
+| `mockups/Tooltip-Ukazka.dc.html` | Tooltip on icon-only buttons (section 5, Tooltips) |
+| `mockups/{,Dark-}JednaFotka-*` | Homepage Fotogalerie when the newest album has one photo (section 5, Carousel) |
+| `mockups/TaborInfo-*`, `mockups/TaborVedouci-*`, `mockups/TaborKontakt-*`, `mockups/TaborRocniky-*`, `mockups/Lightbox-Tym-*` (each also `Dark-`) | Tábor (section 29), and a leader's photo in the lightbox (29.3) |
+| `mockups/{,Dark-}TaborRok-*`, `mockups/TaborPrihlasky.dc.html` (+ `Dark-`) | The current year's camp page and the five states of its registration panel (29.7) |
+| `mockups/Betlemy-*`, `mockups/BetlemyPred-*`, `mockups/BetlemyPo-*` (each also `Dark-`) | Betlémy `/betlemy` during, before and after the exhibition (section 30) |
+| `mockups/SezonniMenu.dc.html` (+ `Dark-`) | The seasonal main-menu item (4.1a) |
+| `mockups/AktualityMalo.dc.html` (+ `Dark-`) | Homepage Aktuality with 3, 2, 1 and 0 events (4.4) |
+| `mockups/{,Dark-}Lightbox-Video-*` | The video lightbox with an Instagram reel (section 30, Betlémy ve videu) |
 | `assets/logo-farnost-kurim.svg` | Cleaned logo (also the future favicon) |
 
 Desktop mockups are fluid with content max-width 1200 px; mobile and tablet are
@@ -53,9 +53,10 @@ colours, spacing, copy) and for the logic in the script blocks (countdown,
 carousel, Aktuality filters). Do **not** copy their structure: they use inline
 styles everywhere and are separate files per size and theme. Production should be
 **one template per page + one shared stylesheet**, with header and footer as
-shared partials. Internal links in the mockups already use the real routes
+shared partials. The files are kept exactly as the design canvas has them, so internal links in the
+mockups point to other mockups (`Kontakty-Desktop.dc.html`); production uses the real routes
 (`/`, `/aktuality/`, `/aktuality/archiv`, the detail page `/aktuality/<id>`
-(the mockups use `/aktuality/123` as the example), `/porad_bohosluzeb`, `/kontakty`, `/kalendar`, `/petrklic/aktualni`, `/petrklic/archiv`, `/fotogalerie`); the theme toggle's `href="#"` stands for the JS toggle.
+(`Detail-*` is the example `/aktuality/123`), `/porad_bohosluzeb`, `/kontakty`, `/kalendar`, `/petrklic/aktualni`, `/petrklic/archiv`, `/fotogalerie`); the theme toggle's link to the other theme's mockup stands for the JS toggle.
 
 ---
 
@@ -163,7 +164,7 @@ Order is the same at every breakpoint. Differences per breakpoint are noted.
 
 ### 4.1a Seasonal main-menu item (Petrklíč / Betlémy / Tábor)
 
-Mockup: `mockups/komponenty/sezonni-menu.dc.html`. The fifth main-menu item (between Fotogalerie and Kontakty) changes with the season:
+Mockup: `mockups/SezonniMenu.dc.html`. The fifth main-menu item (between Fotogalerie and Kontakty) changes with the season:
 
 | Period | Label | Link | Icon |
 |---|---|---|---|
@@ -216,7 +217,7 @@ considers the calendar essential, so it is the second thing visitors see.
 - The 3 nearest events on mobile, 4 on tablet/desktop. "Všechny aktuality" link to `/aktuality/`.
 - **Mobile/tablet:** a horizontal card with a date block (64–72 px; magenta fill for the highlighted item, white otherwise) plus title and excerpt. Tablet uses a 2×2 grid.
 - **Desktop:** vertical cards with a poster image (210 px tall, rounded 24) and a date chip overlaid top-left, then title and excerpt. Grid **`repeat(4, minmax(0, 1fr))`** – fixed four columns, not `auto-fit`, so with fewer events the cards keep their width and the posters are not stretched and cropped.
-- **Fewer than 4 events** (desktop; mockup `mockups/komponenty/aktuality-malo-akci.dc.html`): the rest of the row is one dashed card (2 px `--line` dashed border, radius 24, height 210, spanning the free columns) with a calendar icon tile, "Další akce připravujeme", "Bohoslužby a pravidelná setkání najdete v kalendáři farnosti." and the link "Kalendář farnosti →" (icon left, text right, padding 24 / 28). With **3 events** the card is only one column wide, so it gets a compact version: everything centred in a column with 20 px padding – a 44 px icon tile, "Další akce připravujeme" (17 px bold) and the link; no description. **No events:** the section stays; instead of the grid a surface panel "Teď žádnou akci neplánujeme" with the buttons "Kalendář farnosti" and "Archiv aktualit". Mobile and tablet need nothing extra (cards stack / the 2 × 2 grid simply has fewer cells); with no events they show the same panel, stacked.
+- **Fewer than 4 events** (desktop; mockup `mockups/AktualityMalo.dc.html`): the rest of the row is one dashed card (2 px `--line` dashed border, radius 24, height 210, spanning the free columns) with a calendar icon tile, "Další akce připravujeme", "Bohoslužby a pravidelná setkání najdete v kalendáři farnosti." and the link "Kalendář farnosti →" (icon left, text right, padding 24 / 28). With **3 events** the card is only one column wide, so it gets a compact version: everything centred in a column with 20 px padding – a 44 px icon tile, "Další akce připravujeme" (17 px bold) and the link; no description. **No events:** the section stays; instead of the grid a surface panel "Teď žádnou akci neplánujeme" with the buttons "Kalendář farnosti" and "Archiv aktualit". Mobile and tablet need nothing extra (cards stack / the 2 × 2 grid simply has fewer cells); with no events they show the same panel, stacked.
 - A progress pill (11.7, "Průběh akce"): "Právě probíhá" while the event is running, otherwise "Dnes v 18:00" or "Další setkání 25. 10.". Only a running event is highlighted: the card uses the magenta tint background and its date block the magenta fill.
 
 ### 4.5 Fotogalerie (green) – carousel of the newest album
@@ -247,7 +248,7 @@ considers the calendar essential, so it is the second thing visitors see.
 - Buttons have `aria-label` ("Předchozí fotografie", "Další fotografie", "Fotografie N"); the active dot has `aria-current="true"`.
 - **Too few photos to scroll → no carousel.** When every photo fits at once (1 photo, or in an album strip no more than the visible count: 1 on mobile, 2 on tablet, 3 on desktop), render plain images: **no arrows, dots, counter, swipe or autoplay**, and drop `aria-roledescription="carousel"` (each image keeps its `alt`). From one photo more than fits, the normal carousel applies (with 2 photos the arrows wrap around).
   - **Hero (4.2):** one photo stays at full size, as a static image. With no photos, show the brand tint with the corner shards, so the next-mass card still has something to overlap.
-  - **Homepage Fotogalerie (4.5):** the single photo fills the stage and is a link to the lightbox; the date, the album title, "Celé album →" and "Další alba" stay. Mockup: `mockups/komponenty/fotogalerie-1-fotka/` (light and dark, three sizes).
+  - **Homepage Fotogalerie (4.5):** the single photo fills the stage and is a link to the lightbox; the date, the album title, "Celé album →" and "Další alba" stay. Mockup: `mockups/JednaFotka-*` (light and dark, three sizes).
   - **Album strip (19):** photos keep their normal tile width and line up from the left (a 2-photo album on desktop shows two tiles and an empty third slot); they are never stretched. The count uses Czech plurals: "1 fotografie", "2–4 fotografie", "5 fotografií". The Fotogalerie mockups include a 2-photo album (Den národnostních menšin) and a 1-photo album (Poutní mše v Jinačovicích).
   - **Lightbox (21):** with one photo, no prev/next buttons, no swipe hint, no thumbnails and no swipe; the top bar ("1 / 1" and the title), the caption, Zavřít and the Zonerama link stay.
 
@@ -263,7 +264,7 @@ considers the calendar essential, so it is the second thing visitors see.
 - **No** lift or shadow on hover, **no** page transitions, **no** whole-page animation on a theme switch.
 
 ### Tooltips
-Mockup: `mockups/komponenty/tooltip.dc.html` (light, dark and lightbox), plus hover/focus in every mockup.
+Mockup: `mockups/Tooltip-Ukazka.dc.html` (light, dark and lightbox), plus hover/focus in every mockup.
 - **Only for buttons that show just an icon:** the theme toggle (all pages), and in the lightbox on tablet/desktop Zavřít, Předchozí / Další and the zoom buttons (Oddálit, velikost, Přiblížit). Buttons with a visible text label get none.
 - **Text = the button's `aria-label`**, phrased as the action: "Přepnout na tmavý režim" / "Přepnout na světlý režim", "Zavřít (Esc)", "Další fotografie", "Přiblížit".
 - **Look:** a pill under the button, aligned to its right edge (left edge for a button at the left side, centred and **above** for the lightbox zoom bar), 10 px gap, a 5 px arrow pointing at the button's centre; padding 7×11, radius 8, 14 px bold, no wrapping, above everything else (`z-index`).
@@ -336,7 +337,7 @@ must come from the exceptions data, not be hard-coded.
 Same layout, components and section colours; only the tokens change. The mood
 stays **friendly, not gloomy**: a deep blue-tinted night ground (never pure black),
 the four brand colours kept as fills, and lighter shades of them for text.
-Mockups: `mockups/home/dark/` and `mockups/aktuality/dark/`.
+Mockups: `mockups/Dark-{Mobile,Tablet,Desktop}.dc.html` and `mockups/Dark-Aktuality-*`.
 
 ### Switching
 
@@ -444,7 +445,7 @@ and `--shadow` to the light token set too, with the light values noted above.
 
 ## 11. Aktuality page (`/aktuality/`)
 
-Mockups: `mockups/aktuality/`. Uses the same tokens, header, footer, stripe and
+Mockups: `mockups/Aktuality-*`. Uses the same tokens, header, footer, stripe and
 shards as the homepage. Section colour: **magenta**.
 
 ### 11.1 Shared header rule (applies to every page)
@@ -575,7 +576,7 @@ Same mapping as section 10. The new pieces map as follows:
 - cards: `--raised`;
 - chips: inactive `--surface` with `--line` border, active magenta with white text.
 
-The mockups in `mockups/aktuality/dark/` show the result.
+The mockups in `mockups/Dark-Aktuality-*` show the result.
 
 ### 11.9 Cancelled and postponed events
 
@@ -620,7 +621,7 @@ is added. The calendar (16) leaves out that meeting's entry or shows it as cance
 
 ## 12. Archiv aktualit (`/aktuality/archiv`)
 
-Mockups: `mockups/archiv/`. A compact, searchable list of finished events. It
+Mockups: `mockups/Archiv-*`. A compact, searchable list of finished events. It
 replaces the old archive with its "Vytvořeno" dropdown and `takeCount` /
 `archived=1` parameters.
 
@@ -673,7 +674,7 @@ though an admin may still hide an event.
 
 ## 13. Detail akce (`/aktuality/<id>`)
 
-Mockups: `mockups/detail/`. The example is "Slavnostní mše k jubileu 800 let".
+Mockups: `mockups/Detail-*`. The example is "Slavnostní mše k jubileu 800 let".
 Section colour: magenta. The header's current item stays "Aktuality".
 
 ### 13.1 Structure
@@ -729,7 +730,7 @@ The same mapping as sections 10 and 11.8. The green highlight tint `#E8F6EE` map
 
 ### 13.7 Cancelled or postponed event
 
-Mockups: `mockups/detail-zrusena/` (example: "Přednáška o Turínském plátně", route `/aktuality/124`).
+Mockups: `mockups/DetailZruseno-*` (example: "Přednáška o Turínském plátně", route `/aktuality/124`).
 The page stays at the same URL.
 
 - **Labels:** only the "Zrušeno" pill (ink fill, white text; dark: `--ink` / `#111923`). "Doporučujeme" and the relative-time label are hidden.
@@ -747,7 +748,7 @@ The page stays at the same URL.
 
 ## 14. Pořad bohoslužeb (`/porad_bohosluzeb`)
 
-Mockups: `mockups/porad-bohosluzeb/`. Section colour: **blue**. The header's
+Mockups: `mockups/Bohosluzby-*`. Section colour: **blue**. The header's
 current item is "Bohoslužby" (blue-tint pill).
 
 ### 14.1 Structure
@@ -845,7 +846,7 @@ calendar should all read from these rows, so a change is entered only once.
 
 ## 15. Kontakty (`/kontakty`)
 
-Mockups: `mockups/kontakty/`. Section colour: **blue**. The header's current item is "Kontakty".
+Mockups: `mockups/Kontakty-*`. Section colour: **blue**. The header's current item is "Kontakty".
 
 ### 15.1 Blocks
 
@@ -888,7 +889,7 @@ copy first.
 
 ## 16. Kalendář (`/kalendar`)
 
-Mockups: `mockups/kalendar/`. Replaces the current page, which only links to two
+Mockups: `mockups/Kalendar-*`. Replaces the current page, which only links to two
 Google Calendars. The new page shows both calendars on the site. It is not a menu
 item (see 4.1); it is reached from the homepage week calendar ("Celý kalendář"),
 the Bohoslužby page and other in-page links. Section colour: **blue**, with
@@ -976,7 +977,7 @@ Build every link from it (feed = `https://calendar.google.com/calendar/ical/` + 
 
 ## 17. Petrklíč – aktuální číslo (`/petrklic/aktualni`)
 
-Mockups: `mockups/petrklic/`. Section colour: **orange**. The header's current item is
+Mockups: `mockups/Petrklic-*`. Section colour: **orange**. The header's current item is
 "Petrklíč" (orange tint `#FFF3E0`, orange ink `#A85800`; dark `#33240F` / `#FFB547`).
 
 ### 17.1 Structure
@@ -995,7 +996,7 @@ On tablet and desktop, blocks 5 and 6 sit side by side.
 
 ## 18. Archiv Petrklíče (`/petrklic/archiv`)
 
-Mockups: `mockups/petrklic-archiv/`. Replaces the old table (Název / Rok / Vydání /
+Mockups: `mockups/PetrklicArchiv-*`. Replaces the old table (Název / Rok / Vydání /
 Ročník / Akce, with 10/20/50/100 paging).
 
 ### 18.1 Structure
@@ -1024,7 +1025,7 @@ The homepage Petrklíč card (4.6) shows the newest issue's cover and links to
 
 ## 19. Fotogalerie (`/fotogalerie`)
 
-Mockups: `mockups/fotogalerie/`. Section colour: **green**. The header's current item is
+Mockups: `mockups/Fotogalerie-*`. Section colour: **green**. The header's current item is
 "Fotogalerie" (green tint `#E8F6EE`, green ink `#17784A`; dark `#163A2A` / `#5FD394`).
 
 ### 19.1 Structure
@@ -1149,7 +1150,7 @@ One shared full-screen viewer, used in three places:
 - **Tábor – Vedoucí** (29.3): a team member's photo opens the team's photos at that person.
 Not used for the homepage carousels.
 
-Mockups: `mockups/lightbox-foto/` and `mockups/lightbox-plakat/` (the open state at 390×844, 834×1112 and 1440×900).
+Mockups: `mockups/Lightbox-Foto-*` and `mockups/Lightbox-Plakat-*` (the open state at 390×844, 834×1112 and 1440×900).
 Production: a native `<dialog>` opened with `showModal()`, over the page.
 
 ### 21.1 Look (the same in the light and dark theme)
@@ -1180,7 +1181,7 @@ Production: a native `<dialog>` opened with `showModal()`, over the page.
 
 ## 22. Finanční podpora (`/financni_podpora/aktualne`)
 
-Mockups: `mockups/financni-podpora/`. Section colour: **orange** (the same as "Podpora farnosti" on Kontakty).
+Mockups: `mockups/Podpora-*`. Section colour: **orange** (the same as "Podpora farnosti" on Kontakty).
 Not in the main menu: reached from the "Více" menu / footer (group Farnost) and from Kontakty ("Projekty a další možnosti podpory →").
 
 ### 22.1 Structure
@@ -1213,7 +1214,7 @@ Copy buttons use the Clipboard API and announce "Zkopírováno" (`aria-live`). E
 
 ## 23. Odkazy (`/odkazy`)
 
-Mockups: `mockups/odkazy/`. Section colour: blue (group Farnost). Reached from the "Více" menu and footer.
+Mockups: `mockups/Odkazy-*`. Section colour: blue (group Farnost). Reached from the "Více" menu and footer.
 
 - Breadcrumb, H1 "Odkazy", lead "Užitečné stránky církve, katolických médií a obcí naší farnosti." and a small note with an external-link icon: "Odkazy vedou na jiné weby a otevírají se v novém okně."
 - Links are regrouped into **four groups**, each an H2 with a shard in the group colour:
@@ -1227,7 +1228,7 @@ Mockups: `mockups/odkazy/`. Section colour: blue (group Farnost). Reached from t
 
 ## 24. Výuka náboženství (`/vyuka_nabozenstvi`)
 
-Mockups: `mockups/vyuka-nabozenstvi/`. Section colour: **green** (group Život ve farnosti).
+Mockups: `mockups/Nabozenstvi-*`. Section colour: **green** (group Život ve farnosti).
 - Breadcrumb, H1, lead "Náboženství pro děti z 1. až 9. třídy …".
 - **"Rozvrh výuky"** with "Školní rok 2026/2027" on the right, and a **school switcher**: pills `ZŠ Tyršova · ZŠ Jungmannova · Moravské Knínice · Fara Kuřim` (`role="tablist"`, active = green fill with dark text). Mobile: one scrolling row.
   - Tablet/desktop: a table (Třída as a green pill, **Den**, **Hodina**, Místo, Vyučující), with a visually hidden `<caption>`.
@@ -1241,7 +1242,7 @@ Mockups: `mockups/vyuka-nabozenstvi/`. Section colour: **green** (group Život v
 
 ## 25. Seznam aktivit (`/aktivity`)
 
-Mockups: `mockups/aktivity/`. Section colour: green.
+Mockups: `mockups/Aktivity-*`. Section colour: green.
 - H1 "Seznam aktivit", lead "Co se ve farnosti děje a na koho se obrátit. MK = Moravské Knínice."
 - **Search** "Hledat aktivitu nebo jméno" (matches name, contact names and frequency) and **filter pills** with counts: `Vše 60 · Pravidelné 24 · Správa a komunikace 8 · Jednorázové a roční 28` (`aria-pressed`). Count line with Czech plurals: "Zobrazena jedna aktivita / Zobrazeny 2 aktivity / Zobrazeno 5 aktivit" ("Nalezen…" while searching).
 - One section per group (H2 with a shard: Pravidelné green, Správa blue, Jednorázové magenta), cards in a grid (1 / 2 / 3 columns), `--surface`, radius 18:
@@ -1253,7 +1254,7 @@ Mockups: `mockups/aktivity/`. Section colour: green.
 
 ## 26. Kronika farnosti (`/kronika_prehled_udalosti`)
 
-Mockups: `mockups/kronika/`. Section colour: blue.
+Mockups: `mockups/Kronika-*`. Section colour: blue.
 - H1 "Kronika farnosti", lead; **era pills** `Vše · 13.–18. století · 19.–20. století · Novější opravy`.
 - Each era: H2 + a **vertical timeline** (`<ol>`): a right-aligned year column (92 / 130 / 150 px), a 2 px line with dots, and the text.
   - **Milestones** (1226 first church, 1286 own parish, 1766–1772 rebuilt, 1893 organ, 2000 new façade): bigger blue-ink year, 16 px blue dot, text in a blue-tint bubble. Others: 10 px grey dot, plain text.
@@ -1263,7 +1264,7 @@ Mockups: `mockups/kronika/`. Section colour: blue.
 
 ## 27. Group page template (example: Schola, `/schola`)
 
-Mockups: `mockups/skupina-schola/`. One template for **Schola, Chrámový sbor, Společenství mládeže, Katecheze pro děti (pravidelné)** and future groups (Ministranti, Farní kavárna …). Colour: green.
+Mockups: `mockups/Schola-*`. One template for **Schola, Chrámový sbor, Společenství mládeže, Katecheze pro děti (pravidelné)** and future groups (Ministranti, Farní kavárna …). Colour: green.
 Every block is optional; a group fills only what it has.
 1. Breadcrumb `Úvod › Seznam aktivit › Schola` (groups live under Seznam aktivit).
 2. **Hero photo** (220 / 320 / 380 px, radius, green corner triangle), H1 and a one-sentence tagline.
@@ -1290,7 +1291,7 @@ All use the same template; the blocks each one uses:
 
 ## 28. Finanční podpora – starší projekty (`/financni_podpora/starsi`)
 
-Mockups: `mockups/financni-podpora-starsi/`. Colour: orange.
+Mockups: `mockups/PodporaStarsi-*`. Colour: orange.
 - Breadcrumb `Úvod › Finanční podpora › Starší projekty`, H1, lead with thanks.
 - One card per project (`--surface`): place chip, green **"Dokončeno · 2019–2025"** pill, H2, one-line summary, and two totals on the right: **Náklady celkem** and **Dotace celkem** (sum of the yearly rows).
 - **"Vyúčtování podle let (7)"** as `<details>` (the first project open by default; opens by height, 200 ms, section 5):
@@ -1301,8 +1302,8 @@ Mockups: `mockups/financni-podpora-starsi/`. Colour: orange.
 
 ## 29. Tábor (`/farni_tabor/…`)
 
-Mockups: `mockups/tabor-o-taboru/`, `mockups/tabor-vedouci/`, `mockups/tabor-kontakt/`,
-`mockups/tabor-rocniky/`. Colour: magenta (the footer group's colour), with the
+Mockups: `mockups/TaborInfo-*`, `mockups/TaborVedouci-*`, `mockups/TaborKontakt-*`,
+`mockups/TaborRocniky-*`. Colour: magenta (the footer group's colour), with the
 other brand tints for cards. The menu group is called **"Tábor"** (it was "Farní tábor").
 The old year pages (`/farni_tabor/2019` … `/2026`) are **not** rebuilt; the current
 year's page is designed in 29.7.
@@ -1334,7 +1335,7 @@ Each of the four main pages keeps its old route and starts with the same header:
 - **Photo size:**
   - **Mobile / tablet:** a round avatar (64 px for the first group on tablet, 52 px otherwise) beside the text; 1 / 2 columns.
   - **Desktop:** a large portrait photo, **4:5**, radius 16. First group: horizontal cards (photo 200×250 left, text right), 2 columns. Vedoucí and Praktikanti: vertical cards (photo on top, text below), **4 columns**.
-- **Lightbox:** a photo is a link (`aria-label="Zobrazit fotku: Honza"`) with a round magnifier badge (24 px on the avatar, 36 px on the desktop photo). It opens the photo lightbox (section 21) at that person, as a portrait (4:5) image: counter "1 / 15" and the name at the top; caption "Honza · Hlavní vedoucí · 22 let" (mobile: the role between the arrows); prev/next and swipe go through **everyone who has a photo**, in page order; thumbnails on desktop; closing returns to Vedoucí. There is no Zonerama button. Mockups: `mockups/lightbox-tym/`.
+- **Lightbox:** a photo is a link (`aria-label="Zobrazit fotku: Honza"`) with a round magnifier badge (24 px on the avatar, 36 px on the desktop photo). It opens the photo lightbox (section 21) at that person, as a portrait (4:5) image: counter "1 / 15" and the name at the top; caption "Honza · Hlavní vedoucí · 22 let" (mobile: the role between the arrows); prev/next and swipe go through **everyone who has a photo**, in page order; thumbnails on desktop; closing returns to Vedoucí. There is no Zonerama button. Mockups: `mockups/Lightbox-Tym-*`.
 - **Without a photo** (Olda and Dominik in the mockup): the first-name initial on the group tint, in the same shape and size, not clickable and not in the lightbox.
 - Many team members are **minors**: show only first names, keep ages and photos optional, and publish a photo only with consent (parents' consent for under-18s).
 - Ends with a magenta-tint link card "Máte dotaz k táboru?" → Kontakt.
@@ -1363,7 +1364,7 @@ The usual mapping (section 10). White boxes and chips on tints (Termín/Přihlá
 
 ### 29.7 Tábor 2027 (`/farni_tabor/2027`)
 
-The one place with everything parents need for this year's camp. News posts, the homepage, the calendar and the menu **link here** instead of repeating the details, so a change (free places, a moved meeting) is made once. Mockups: `mockups/tabor-2027/` and the states board `mockups/komponenty/tabor-prihlasky.dc.html`. All bracketed values are placeholders.
+The one place with everything parents need for this year's camp. News posts, the homepage, the calendar and the menu **link here** instead of repeating the details, so a change (free places, a moved meeting) is made once. Mockups: `mockups/TaborRok-*` and the states board `mockups/TaborPrihlasky.dc.html`. All bracketed values are placeholders.
 
 1. **Header** as in 29.1: breadcrumb `Úvod › Tábor › Tábor 2027`, H1 "Tábor 2027", lead (dates · place). **The theme of the camp game is a secret until the camp**, so the page never names it; only the past years' cards (29.5) do. The sub-navigation gets a fifth pill **"Tábor 2027" in first place** – on this page and on the other four Tábor pages, from the day this page is published.
 2. **Hero + registration panel**. Desktop: grid 1.4fr / 1fr (photo or camp poster left, panel right, same height); tablet/mobile: hero (320 / 220 px), then the panel.
@@ -1400,8 +1401,8 @@ What the parents agree to by sending the registration. No mockup: a plain text p
 
 ## 30. Betlémy (`/betlemy`)
 
-Mockups: `mockups/betlemy/` (during the exhibition), `mockups/betlemy-pred-zahajenim/`,
-`mockups/betlemy-po-skonceni/`. Colour: **orange** (the seasonal menu slot keeps
+Mockups: `mockups/Betlemy-*` (during the exhibition), `mockups/BetlemyPred-*`,
+`mockups/BetlemyPo-*`. Colour: **orange** (the seasonal menu slot keeps
 Petrklíč's colour), with a five-point **star** as the season's motif. One page replaces the old
 "Rozcestník" and "Výstava" (`/betlemy/rozcestnik`, `/betlemy/vystava`; redirect both
 to `/betlemy`). The yearly contest pages and older photo albums stay on the old site
@@ -1439,7 +1440,7 @@ the opening days entered in the admin:
 - **Děkujeme vystavovatelům** (after state only, after Výsledky soutěže): H2, one line of thanks and name pills (name + place as written on the card, e.g. "Bohumil Dušek z Prahy") – the novelty author first, then the exhibitors. The "Poděkování" chip in "Na této stránce" links here.
 - **Betlémy ve videu** (all states; after Co uvidíte, in the after state after Fotografie; chip "Videa" in "Na této stránce"): H2, cards of Instagram reels and a privacy note.
   - **Click-to-load:** nothing from Instagram loads on the page. Each card shows our own poster (9:16, radius 18, an orange play circle, a white "Reel · Instagram" pill) and is a link-button labelled "Přehrát video: {title} (otevře přehrávač Instagramu)".
-  - **Tap → video lightbox** (the section 21 lightbox, mockup `mockups/lightbox-video/`): top bar "Video n / 3" + title and Zavřít; in the middle Instagram's own embed (`instagram.com/reel/{id}/embed`, loaded only now; width about 340–400 px, it brings its own header and footer); Předchozí / Další video (sides on tablet/desktop, bottom bar on mobile, swipe on mobile, ← → and Esc on the keyboard); a white "Otevřít na Instagramu ↗" pill. One video → no prev/next (as in 21).
+  - **Tap → video lightbox** (the section 21 lightbox, mockup `mockups/Lightbox-Video-*`): top bar "Video n / 3" + title and Zavřít; in the middle Instagram's own embed (`instagram.com/reel/{id}/embed`, loaded only now; width about 340–400 px, it brings its own header and footer); Předchozí / Další video (sides on tablet/desktop, bottom bar on mobile, swipe on mobile, ← → and Esc on the keyboard); a white "Otevřít na Instagramu ↗" pill. One video → no prev/next (as in 21).
   - Under each card: the title (H3) and "Otevřít na Instagramu ↗" (new window) as a fallback.
   - Layout: desktop three 280 px columns (left-aligned), tablet 3 columns, mobile a horizontal swipe row of 168 px cards with scroll snap.
   - Note under the list (info icon, muted): "Video se načte z Instagramu až po klepnutí na přehrát. Instagram pak může ukládat cookies."

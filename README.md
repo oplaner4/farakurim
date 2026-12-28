@@ -127,7 +127,7 @@ Before you commit, run the full check and compare the change with the mockups: s
 ## Project layout
 
 ```
-design/              Design handoff: DESIGN.md (the spec) and mockups per page, size and theme
+design/              Design handoff: DESIGN.md (the spec) and mockups/, the design canvas's files as they are
 src/app/             Pages (one folder per route), sitemap and 404
 src/styles/          globals.css (Tailwind theme tokens), utilities.css, lightbox.css
 src/components/      One component per block, by domain group (news/, services/, gallery/, parish/, …), ui/ shared

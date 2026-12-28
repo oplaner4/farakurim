@@ -10,8 +10,11 @@ paths:
 Check every visual change in a browser (Playwright or Claude in Chrome) at **390, 834 and 1440 px**,
 in both themes (emulate `prefers-color-scheme: dark` for the dark mockups).
 
-The mockups are design-tool templates (`<x-dc>`, `<sc-if>`, `{{holes}}`) and cannot be opened directly.
+The mockups are design-tool templates (`<x-dc>`, `<sc-if>`, `{{holes}}`) and cannot be opened directly. They are
+exact copies of the design canvas's files (`design/mockups/TaborRok-Mobile.dc.html`, `Dark-TaborRok-Mobile.dc.html`):
+never edit, rename or format them here, or the next sync (the `implement-design` skill) takes them for changed.
 `pnpm mockups` renders them to `.design-preview/` and serves them at http://localhost:4174/mockups/
+under our page names (`PAGES` in `scripts/render-mockups.py`)
 (`<page>/light/mobile-390.html`, `tablet-834.html`, `desktop-1440.html`, and `<page>/dark/*-dark.html`; pages: `home`, `aktuality`, `archiv`, `detail`, `detail-zrusena`, `porad-bohosluzeb`, `kontakty`, `kalendar`, `petrklic`, `petrklic-archiv`, `fotogalerie`, `financni-podpora`, `financni-podpora-starsi`, `odkazy`, `kronika`, `vyuka-nabozenstvi`,
 `aktivity`, `skupina-schola`, `skupina-chramovy-sbor`, `skupina-spolecenstvi-mladeze`, `skupina-katecheze`, `archiv-hledani` (Archiv aktualit while searching),
 `tabor-o-taboru`, `tabor-vedouci`, `tabor-kontakt`, `tabor-rocniky`, `tabor-2027` (while it is hidden, build with
@@ -20,7 +23,8 @@ The mockups are design-tool templates (`<x-dc>`, `<sc-if>`, `{{holes}}`) and can
 Fotogalerie at `#album-<id>-foto-3`, a detail page at `#plakat`, Tábor – Vedoucí at `#foto-1` and Betlémy at
 `#video-1`), and
 `komponenty/fotogalerie-1-fotka` (the homepage Fotogalerie when the newest album has one photo) and
-`komponenty/sezonni-menu` (the seasonal main-menu item)). Serve the build with `pnpm preview` and compare
+`komponenty/sezonni-menu` (the seasonal main-menu item), `komponenty/aktuality-malo-akci`, `komponenty/tabor-prihlasky`
+and `komponenty/tooltip` (each one file, `light/all-sizes.html` and `dark/all-sizes-dark.html`; the tooltip only light)). Serve the build with `pnpm preview` and compare
 screenshots plus block positions (`getBoundingClientRect()` of each `section[aria-labelledby]`).
 
 - The mockup frames are fixed-width, so give the browser a viewport ~15 px wider for the scrollbar.
