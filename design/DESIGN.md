@@ -1,11 +1,8 @@
 # farakurim.cz – redesign (handoff)
 
 Spec for implementing the new website of **Římskokatolická farnost Kuřim**.
-Pages designed so far: **homepage** (sections 1–10), **Aktuality** (section 11),
-**Archiv aktualit** (section 12), **Detail akce** (section 13), **Pořad bohoslužeb**
-(section 14), **Kontakty** (section 15), **Kalendář** (section 16, plus the
-homepage week calendar in 4.3a), **Petrklíč** (section 17), **Archiv Petrklíče**
-(section 18) **Fotogalerie** (section 19, plus the homepage carousel in 4.5), and the **"Více" menu and sitemap footer** shared by every page (section 20).
+Each designed page has its own section: the **homepage** in sections 1–10, the other pages in sections 11–19 and
+22–30. The **"Více" menu and sitemap footer** (section 20) and the **lightbox** (section 21) are shared by every page.
 More pages will follow. Language of all UI copy: **Czech**. Approach: **mobile-first**.
 Every page has a **light and a dark theme**.
 
@@ -231,7 +228,7 @@ considers the calendar essential, so it is the second thing visitors see.
 ### 4.6 Petrklíč (orange) and Kontakty (blue)
 - Mobile: two stacked blocks. Tablet: side by side (2 columns). Desktop: `auto-fit, minmax(min(440px,100%),1fr)`.
 - **Petrklíč:** orange-tint panel, cover thumbnail (portrait about 1:1.41, white, shadow), eyebrow "Farní zpravodaj", title "Petrklíč 1/2026", one-line description, orange button **"Číst Petrklíč (PDF)"** (dark text), link "Archiv starších čísel".
-- **Kontakty:** blue-tint panel with icon rows: address, phones, email, úřední hodiny. Outline button or link "Všechny kontakty" to `/kontakty`. Desktop shows the rows in a 2-column grid.
+- **Kontakty:** blue-tint panel with icon rows: address, phone, email, úřední hodiny. Outline button or link "Všechny kontakty" to `/kontakty`. Desktop shows the rows in a 2-column grid.
 
 ### 4.7 Footer
 
@@ -311,7 +308,7 @@ must come from the exceptions data, not be hard-coded.
 | Aktuality | existing news records: upcoming or ongoing (end ≥ today), sorted by start date; poster image from `nahrane/aktuality/` |
 | Fotogalerie | Zonerama `FarnostKurim/425053`, cached server-side (about 1 h): albums with title, date, photo count and photo URLs (the newest album's photos feed the carousel) |
 | Petrklíč | newest issue record, `petrklic/pdf?id=…`; cover thumbnail generated from PDF page 1 on upload |
-| Kontakty | Křížkovského 55/5, 664 34 Kuřim · 541 230 183 · 723 661 146 · fara.kurim@seznam.cz · Po 9:00–10:00, Čt 19:00–20:00 (mimo letní prázdniny), jindy dle domluvy |
+| Kontakty | Křížkovského 55/5, 664 34 Kuřim · 723 661 146 · fara.kurim@seznam.cz · Po 9:00–10:00, Čt 19:00–20:00 (mimo letní prázdniny), jindy dle domluvy |
 | Footer | bank account 247704317/0300 · `/virtualni_prohlidka/` |
 
 ## 7. Accessibility
@@ -692,7 +689,7 @@ Section colour: magenta. The header's current item stays "Aktuality".
 
 - Magenta-tint panel with magenta and orange triangles top-right, radius 24 / 28 / 28.
 - Rows with icons (magenta-ink): **Kdy** (label muted, value bold) and **Kde** (place bold + "Zobrazit na mapě" link to Mapy.cz with the place as a query).
-- **"Přidat do kalendáře"**: magenta filled button, 52 px. It downloads an `.ics` file (`/aktuality/<id>/kalendar.ics`) with title, start/end, place and the page URL; for a series of meetings it contains one `VEVENT` per meeting, each at its own time (11.7). This is a new feature.
+- **"Přidat do kalendáře"**: magenta filled button, 52 px. It downloads an `.ics` file (`/aktuality/<id>/kalendar.ics`) with title, start/end, place and the page URL; for a series of meetings it contains one `VEVENT` per meeting, each at its own time (11.7). It is **hidden** for a long-term event without a weekly time (there is no date to add), for a cancelled event (13.7) and once the event is over.
 - **"Sdílet"**: magenta outline button. It uses `navigator.share()` where available, and otherwise copies the URL and shows "Odkaz je zkopírovaný." (`role="status"`).
 
 ### 13.3 Content blocks
@@ -726,7 +723,7 @@ event's last day, show "Proběhlo", hide the calendar button, and keep the page 
 
 ### 13.6 Dark theme
 
-The same mapping as sections 10 and 11.8. The green highlight tint `#E8F6EE` maps to `--green-tint` (`#163A2A`).
+The same mapping as sections 10 and 11.8. The green highlight tint `#DDF2E5` maps to `--green-tint` (`#163A2A`).
 
 ### 13.7 Cancelled or postponed event
 
@@ -852,9 +849,9 @@ Mockups: `mockups/Kontakty-*`. Section colour: **blue**. The header's current it
 
 | Block | Content |
 |---|---|
-| **Fara** (blue tint, blue and green triangles) | eyebrow "Fara", H2 "Římskokatolická farnost Kuřim", `<address>` Křížkovského 55/5, 664 34 Kuřim; buttons **Zavolat** (`tel:+420541230183`, filled) and **Napsat e-mail** (outline); map (placeholder; production: a static map image or Mapy.cz embed, lazy-loaded) with the link "Navigovat na Mapy.cz →" |
+| **Fara** (blue tint, blue and green triangles) | eyebrow "Fara", H2 "Římskokatolická farnost Kuřim", `<address>` Křížkovského 55/5, 664 34 Kuřim; buttons **Zavolat** (`tel:+420723661146`, filled) and **Napsat e-mail** (outline); map (placeholder; production: a static map image or Mapy.cz embed, lazy-loaded) with the link "Navigovat na Mapy.cz →" |
 | **Úřední hodiny** | live **status line** (see 15.2); rows Pondělí 9:00–10:00 · Čtvrtek 19:00–20:00 (note "mimo letní prázdniny") · Jindy dle domluvy; today's row gets the blue tint |
-| **Duchovní správce** | round photo 88 px (placeholder), PhDr. ThLic. Ing. Jaroslav Filka, "duchovní správce farnosti"; `<dl>` Fara 541 230 183 · Mobil 723 661 146 · E-mail fara.kurim@seznam.cz, all as links |
+| **Duchovní správce** | round photo 88 px (placeholder), PhDr. ThLic. Ing. Jaroslav Filka, "duchovní správce farnosti"; `<dl>` Mobil 723 661 146 · E-mail fara.kurim@seznam.cz, all as links |
 | **Kostely a kaple** | 4 rows, one per village of the parish, each a link to Mapy.cz: colour bar (Kuřim blue, Moravské Knínice green, Jinačovice orange, Česká magenta), village bold, building muted, "Mapa →"; then "Pořad bohoslužeb →". Kuřim: kostel sv. Maří Magdaleny; Moravské Knínice: kostel sv. Markéty; Jinačovice: **kaple sv. Máří Magdaleny** (bohoslužby dle domluvy); Česká: **kaple Panny Marie Růžencové**. Under the Kuřim and Moravské Knínice rows, an indented list of their **other chapels** (40 px rows, a small ring in the village colour, the chapel name, and "Katalog ↗" linking to its page in the diocese catalogue katalog.biskupstvi.cz): Kuřim – kaple Panny Marie Bolestné, kaple sv. Jana Nepomuckého; Moravské Knínice – kaple sv. Cyrila a Metoděje, kaple sv. Jana Nepomuckého. |
 | **Podpora farnosti** (orange tint, orange triangle) | "Bankovní účet farnosti", **247704317/0300** at 24 px, button **Zkopírovat** that switches to "Zkopírováno" (Clipboard API, `aria-live`); the button sits on its own line under the number, with a fixed minimum width of about 168 px so the label change never re-wraps it (see 22.2) |
 | **Sledujte nás** | Facebook, Instagram, Linktree buttons (**URLs to fill in**), then "Náměty a chyby na webu: Ondřej Planer, oplaner4@gmail.com" |
@@ -1026,7 +1023,7 @@ The homepage Petrklíč card (4.6) shows the newest issue's cover and links to
 ## 19. Fotogalerie (`/fotogalerie`)
 
 Mockups: `mockups/Fotogalerie-*`. Section colour: **green**. The header's current item is
-"Fotogalerie" (green tint `#E8F6EE`, green ink `#17784A`; dark `#163A2A` / `#5FD394`).
+"Fotogalerie" (green tint `#DDF2E5`, green ink `#17784A`; dark `#163A2A` / `#5FD394`).
 
 ### 19.1 Structure
 
@@ -1069,7 +1066,7 @@ and Historie, Pastorační rada and Společenství mladých each held only 1–2
 | Group (shard colour) | Links |
 |---|---|
 | **Farnost** (blue) | Kalendář `/kalendar` · Finanční podpora `/financni_podpora/aktualne` · Pastorační rada – členové `/pastoracni_rada/clenove` · Zápisy pastorační rady `/pastoracni_rada/zapisy` · Kronika farnosti `/kronika_prehled_udalosti` · Kněží – rodáci `/knezi_rodaci` · Odkazy `/odkazy` |
-| **Život ve farnosti** (green) | Schola `/schola` · Chrámový sbor `/chramovy_sbor` · Katecheze pro děti `/katecheze_pro_deti/pravidelne` · Výuka náboženství `/vyuka_nabozenstvi` · Společenství mladých `/spolecenstvi_mladych/setkavani` · Betlémy `/betlemy` (section 30) · Seznam aktivit `/aktivity` |
+| **Život ve farnosti** (green) | Schola `/aktivity/schola` · Chrámový sbor `/aktivity/chramovy_sbor` · Katecheze pro děti `/aktivity/katecheze_pro_deti` · Výuka náboženství `/vyuka_nabozenstvi` · Společenství mladých `/aktivity/spolecenstvi_mladych` · Betlémy `/betlemy` (section 30) · Seznam aktivit `/aktivity` |
 | **Tábor** (magenta) | O táboru `/farni_tabor/informace` · Vedoucí `/farni_tabor/vedouci` · Kontakt `/farni_tabor/kontakt` · Ročníky `/farni_tabor/rocniky` (section 29). "Tábor 2027" is added as the first link once its page exists; there is no link to past years' pages. |
 | **Petrklíč a archivy** (orange) | Petrklíč – aktuální číslo `/petrklic/aktualni` · Archiv Petrklíče `/petrklic/archiv` · Archiv aktualit `/aktuality/archiv` |
 
@@ -1107,7 +1104,8 @@ text colour, 40 px rows in the menu and 36 px in the footer.
   desktop, brand block left (1.25 fr) + 4 columns (3.75 fr), gap 48;
   tablet, brand block above + 4 columns; mobile, brand block above + the groups as **accordions**
   (same component as the drawer).
-- Bottom line (13 px, muted): "© 2026 Římskokatolická farnost Kuřim" and the link "Kontakty a úřední hodiny".
+- Bottom line (13 px, muted): "© 2026 Římskokatolická farnost Kuřim" and the links "Ochrana osobních údajů" (`/ochrana-osobnich-udaju`)
+  and "Kontakty a úřední hodiny" (gap 20, wrapping).
 
 ### 20.4 Dark theme
 
@@ -1244,7 +1242,7 @@ Mockups: `mockups/Nabozenstvi-*`. Section colour: **green** (group Život ve far
 
 Mockups: `mockups/Aktivity-*`. Section colour: green.
 - H1 "Seznam aktivit", lead "Co se ve farnosti děje a na koho se obrátit. MK = Moravské Knínice."
-- **Search** "Hledat aktivitu nebo jméno" (matches name, contact names and frequency) and **filter pills** with counts: `Vše 60 · Pravidelné 24 · Správa a komunikace 8 · Jednorázové a roční 28` (`aria-pressed`). Count line with Czech plurals: "Zobrazena jedna aktivita / Zobrazeny 2 aktivity / Zobrazeno 5 aktivit" ("Nalezen…" while searching).
+- **Search** "Hledat aktivitu nebo jméno" (matches name, contact names and frequency) and **filter pills** with counts: `Vše 60 · Pravidelné 24 · Správa a komunikace 8 · Jednorázové 28` (`aria-pressed`). Count line with Czech plurals: "Zobrazena jedna aktivita / Zobrazeny 2 aktivity / Zobrazeno 5 aktivit" ("Nalezen…" while searching).
 - One section per group (H2 with a shard: Pravidelné green, Správa blue, Jednorázové magenta), cards in a grid (1 / 2 / 3 columns), `--surface`, radius 18:
   - name (17 px bold); a clock row with the frequency if known ("každou neděli po mši v 10:30"); a person row with contact names;
   - **"hledáme"** (no one responsible yet) is shown in magenta ink – an invitation to help;
@@ -1262,17 +1260,17 @@ Mockups: `mockups/Kronika-*`. Section colour: blue.
 - The mockup texts are **shortened paraphrases** – take the exact wording from the current chronicle.
 - Footer note linking to the 800-year article and Kněží – rodáci.
 
-## 27. Group page template (example: Schola, `/schola`)
+## 27. Group page template (example: Schola, `/aktivity/schola`)
 
 Mockups: `mockups/Schola-*`. One template for **Schola, Chrámový sbor, Společenství mládeže, Katecheze pro děti (pravidelné)** and future groups (Ministranti, Farní kavárna …). Colour: green.
 Every block is optional; a group fills only what it has.
 1. Breadcrumb `Úvod › Seznam aktivit › Schola` (groups live under Seznam aktivit).
 2. **Hero photo** (220 / 320 / 380 px, radius, green corner triangle), H1 and a one-sentence tagline.
-3. **"O nás"** text and the **info box** "Kdy · Kde · Kontakt" (green tint, icon rows with uppercase green labels; contact name + role; buttons Zavolat / E-mail). Desktop: text left (1.6 fr), info box right (1 fr); smaller screens: text, then the box.
+3. **"O nás"** text and the **info box** "Kdy · Kde · Kontakt" (green tint, icon rows with uppercase green labels; contact name + role, and the phone as text when it is known; the buttons Zavolat / E-mail show only for a phone or an e-mail we have, so a contact with neither has no buttons). Desktop: text left (1.6 fr), info box right (1 fr); smaller screens: text, then the box.
 4. **Fotografie**: a square-thumbnail grid (6 on mobile in 3 columns, 4 on tablet, 6 on desktop) + "Zobrazit všech 18 fotografií →"; thumbnails open the **lightbox** (section 21) and zoom to 103 % on hover (motion rules in section 5). Source: a Zonerama album or uploaded photos.
 5. **Video** ("Poslechněte si nás"): YouTube cards (16:9 thumbnail, play button, duration, title; the thumbnail zooms to 103 % on hover, section 5) + link to the channel. Use `youtube-nocookie.com` and load the player only after a click (privacy + speed).
 6. **Další skupiny**: 3 cards linking to other groups + "Všechny aktivity farnosti →".
-7. Optional **Ke stažení** block (e.g. Chrámový sbor: "Noty a nahrávky pro členy sboru" – a link to the shared folder; mark it "jen pro členy").
+7. Optional **Ke stažení** block, before Další skupiny, with its own title: link cards (surface, radius 18, bold label, external-link icon in green ink; 1 / 3 / 3 columns), e.g. Schola "Noty a zpěvníky"; or voice cards marked "Jen pro vnitřní potřebu sboru" (Chrámový sbor, 27.1).
 Data per group: name, slug, tagline, hero photo, text, when (one or more lines), where, contact (name, role, phone, e-mail), photos, videos, downloads.
 
 ### 27.1 The other group pages
@@ -1281,12 +1279,12 @@ All use the same template; the blocks each one uses:
 
 | Page | Route | Blocks | Notes |
 |---|---|---|---|
-| **Schola** | `/schola` | hero, O nás + info box, Fotografie, Video, Další skupiny | the reference example |
-| **Chrámový sbor** | `/chramovy_sbor` | hero, O nás + info box (two contacts: sbormistr Adam Janík, varhaník Jan Čáp), **Noty a nahrávky pro členy**, Další skupiny | the downloads block: 4 voice cards (Soprán, Alt, Tenor, Bas – "noty (PDF) a nahrávky (MP3)") linking to the choir's shared folder, with a magenta lock pill "Jen pro vnitřní potřebu sboru"; access is given by the choirmaster (the folder itself is protected, the page only links to it) |
-| **Společenství mládeže** | `/spolecenstvi_mladych/setkavani` | hero (the group's **poster** can be the hero image), O nás + info box, **Příští setkání**, Další skupiny | "Příští setkání": a blue-tint card with a date tile (NE / 11), "Neděle 11. 10. v 18:30", place and topic, and "Všechna setkání v kalendáři →"; filled automatically from the next event of the youth calendar category; hidden when there is none |
-| **Katecheze pro děti** | `/katecheze_pro_deti/pravidelne` | hero, **Pro rodiče** text + info box, **Jak to probíhá**, Fotografie (9), link card to **Mimořádné katecheze**, Další skupiny | "Jak to probíhá": 4 numbered step cards (Začátek mše → Po evangeliu → Katecheze → Obětování), 1 / 2 / 4 columns; the orange link card leads to the seasonal stories (advent, půst …) |
+| **Schola** | `/aktivity/schola` | hero, O nás + info box, Fotografie, Video, **Noty a zpěvníky**, Další skupiny | the reference example; "Noty a zpěvníky": 3 link cards (songbooks, Regenschori, the schola's own repertoire) |
+| **Chrámový sbor** | `/aktivity/chramovy_sbor` | hero, O nás + info box (two contacts: sbormistr Adam Janík, varhaník Jan Čáp), **Noty a nahrávky pro členy**, Další skupiny | the downloads block: 4 voice cards (Soprán, Alt, Tenor, Bas – "noty (PDF) a nahrávky (MP3)") linking to the choir's shared folder, with a magenta lock pill "Jen pro vnitřní potřebu sboru"; access is given by the choirmaster (the folder itself is protected, the page only links to it) |
+| **Společenství mládeže** | `/aktivity/spolecenstvi_mladych` | hero (the group's **poster** can be the hero image), O nás + info box, **Příští setkání**, Další skupiny | "Příští setkání": a blue-tint card with a date tile (NE / 11), "Neděle 11. 10. v 18:30", place and topic, and "Všechna setkání v kalendáři →"; filled automatically from the next event of the youth calendar category; hidden when there is none |
+| **Katecheze pro děti** | `/aktivity/katecheze_pro_deti` | hero, **Pro rodiče** text + info box, **Jak to probíhá**, Fotografie (9), link card to **Mimořádné katecheze**, Další skupiny | "Jak to probíhá": 4 numbered step cards (Začátek mše → Po evangeliu → Katecheze → Obětování), 1 / 2 / 4 columns; the orange link card leads to the seasonal stories (advent, půst …) |
 
-- The texts in these mockups are **drafts** written from the old pages (some of them now only say "Stránku připravujeme"): times, places and contacts must be confirmed by each group. Contact buttons use placeholder numbers.
+- The texts in these mockups are **drafts** written from the old pages (some of them now only say "Stránku připravujeme"): times, places and contacts must be confirmed by each group. Phones and e-mails in the mockups are placeholders ("[telefon]").
 - "Další skupiny" always lists the other three group pages; Seznam aktivit links each of these activities to its page ("Více o skupině →").
 
 ## 28. Finanční podpora – starší projekty (`/financni_podpora/starsi`)
@@ -1381,7 +1379,7 @@ The one place with everything parents need for this year's camp. News posts, the
 6. **Důležité termíny**: three tinted cards – setkání všech účastníků, Odjezd, Návrat (date + time + place); 1 / 3 / 3 columns; link "Termíny najdete i v kalendáři farnosti →". The camp and the meeting are also entered as events (Aktuality), which puts them in the parish Google Calendar (16).
 7. **Co s sebou**: a line about phones and valuables (it follows the terms, 29.8), then five checklist groups – Do kufru: vybavení, Do kufru: oblečení, Do kufru: osobní hygiena, Nepovinná výbava, S sebou na sraz; 1 / 3 / 3 columns. The items are the parish's own list, which stays the same every year. "Seznam k vytištění (PDF)" is an optional link under the groups, shown only when there is a file.
 8. **Časté dotazy**: `<details>` rows (52 px summary, chevron). Answers come from the leaders.
-9. **Máte otázku?** (magenta tint): "Zeptat se vedoucích" (→ Kontakt) and "Tým tábora 2027" (→ Vedoucí). Full-width buttons on mobile.
+9. **Máte otázku?** (magenta tint): "Zeptat se vedoucích" (→ Kontakt) and "Tým tábora 2026" (→ Vedoucí; the year is that of the team the page shows, 29.3). Full-width buttons on mobile.
 
 **Elsewhere while the page exists**
 - **Seasonal menu item** (4.1a): "Tábor" links to `/farni_tabor/2027`; it may switch on from the day the page is published (not only from 1. 3.).
@@ -1432,23 +1430,25 @@ the opening days entered in the admin:
   - during, on an opening day: green pill "Právě otevřeno" (`role="status"`) while open, H2 "Dnes otevřeno 14:00–17:00", and "Příště …"; on other days "Příště otevřeno v pátek 1. ledna 14:00–17:00". Buttons **"Plánek výstavy (PDF)"** and "Kde co najdete";
   - after: "Výstava 2026 skončila", H2 "Děkujeme za návštěvu!", buttons "Výsledky soutěže" and "Fotografie z výstavy".
 - **Otevírací doba:** a list box (radius 18), one row per opening day: weekday + date, hours (bold, `#8A4B00`), and an optional note (zahájení, vánoční příběh se scholou, poslední den). Today: green tint row with a "dnes" pill; past days at 55 % opacity. Under it the 24. 12. note.
+  - **Pro školy a školky** (optional, under the note): the times reserved for school and nursery classes, kept apart from the public hours. Blue-tint card with a 48 px blue corner shard, H3, "Tyto časy jsou vyhrazené pro předem domluvené návštěvy tříd ze škol a mateřských škol." and a table on a white radius-16 box (Den · Školy · Školky; times bold in blue ink, "—" where none is reserved). Today and past days look as in the list above. These are not opening days, so they never change the page's state (30.1).
 - **Kde výstavu najdete:** two cards with a corner shard: **Kostel sv. Maří Magdaleny** (blue tint: pod kůrem, venku u věže, dvě oratoře v 1. patře s vlastními vchody) and **Fara** (green tint: sál v přízemí, vstup bočním vchodem dřevěnou brankou, white pill "Bezbariérový vstup"). Buttons "Orientační plánek (PDF)" and "Navigovat".
 - **Co uvidíte:**
   - **Novinka roku** – a featured panel (orange tint, corner shard): 4:3 photo of the nativity, pill "Novinka roku · největší betlém výstavy", H3 (e.g. "Malovaný betlém br. Milana Dolečka"), short text, where to find it (`[upřesníme]` in the mockup), and a white "O autorovi" box with a short bio (on mobile a collapsed `<details>` "O autorovi"). Desktop: photo left, text right; tablet/mobile stacked.
   - **Betlemáři, kteří nám zapůjčili betlémy** – H3, one lead line with the total ("…přivezli **kolem 150 betlémů**"), then a card grid (1 / 2 / 3 columns). Desktop/tablet card: 4:3 photo, tag pill (technique, e.g. "mechanické betlémy"), name (H4), place, a 2–3 line teaser in the third person, and a `<details>` "Celý medailonek" (chevron) with the exhibitor's own words (lightly edited). Mobile card: compact – 88 px thumbnail beside name, place and tag; the teaser (bold) and the full text are both inside "Celý medailonek", so the list stays short. A card without a full text has no expander. No per-exhibitor counts.
   - Then three small surface cards: Betlémy dětí z MŠ a ZŠ (with the total, "**Kolem 30 betlémů** vyrobily děti…"), Rodinné betlémy (lent by people from Kuřim and around), Venkovní betlém ZŠ DiviZna.
 - **Děkujeme vystavovatelům** (after state only, after Výsledky soutěže): H2, one line of thanks and name pills (name + place as written on the card, e.g. "Bohumil Dušek z Prahy") – the novelty author first, then the exhibitors. The "Poděkování" chip in "Na této stránce" links here.
-- **Betlémy ve videu** (all states; after Co uvidíte, in the after state after Fotografie; chip "Videa" in "Na této stránce"): H2, cards of Instagram reels and a privacy note.
+- **Betlémy ve videu** (all states; after Co uvidíte, in the after state after Fotografie; chip "Videa" in "Na této stránce"): H2, the TV report, cards of Instagram reels and a privacy note. Without a report and reels the block and its chip are hidden.
+  - **TV report** (optional, above the reels): one 16:9 YouTube card like those of the group pages (27, item 5) – dark play circle, length bottom right, played in place from `youtube-nocookie.com` only after a click – with the title (H3, "Reportáž Kuřimského magazínu") and "Otevřít na YouTube ↗" under it. Width: full on mobile, 2/3 on tablet, 584 px on desktop.
   - **Click-to-load:** nothing from Instagram loads on the page. Each card shows our own poster (9:16, radius 18, an orange play circle, a white "Reel · Instagram" pill) and is a link-button labelled "Přehrát video: {title} (otevře přehrávač Instagramu)".
   - **Tap → video lightbox** (the section 21 lightbox, mockup `mockups/Lightbox-Video-*`): top bar "Video n / 3" + title and Zavřít; in the middle Instagram's own embed (`instagram.com/reel/{id}/embed`, loaded only now; width about 340–400 px, it brings its own header and footer); Předchozí / Další video (sides on tablet/desktop, bottom bar on mobile, swipe on mobile, ← → and Esc on the keyboard); a white "Otevřít na Instagramu ↗" pill. One video → no prev/next (as in 21).
   - Under each card: the title (H3) and "Otevřít na Instagramu ↗" (new window) as a fallback.
   - Layout: desktop three 280 px columns (left-aligned), tablet 3 columns, mobile a horizontal swipe row of 168 px cards with scroll snap.
-  - Note under the list (info icon, muted): "Video se načte z Instagramu až po klepnutí na přehrát. Instagram pak může ukládat cookies."
+  - Note under the list (info icon, muted): "Videa se načtou z YouTube nebo Instagramu až po klepnutí na přehrát. Tyto služby pak mohou ukládat cookies."
   - The account must be public. Store the clean reel URL without tracking parameters (`https://www.instagram.com/reel/DgN60e5uij-/`).
-- **Soutěž o nej betlém** (blue): before/during a blue-tint card (H3 "Hlasujte pro nejhezčí betlém": how many nativities, made by the 3rd classes of which schools, visitors vote at the exhibition by the nativity's number, results after the end), then H3 **"Soutěžní betlémy"** – one card per candidate: 4:3 photo with the number as a blue pill ("č. 1", top left – the same number as on the ballot), class (bold) and school. Desktop and tablet 5 columns, mobile a horizontal swipe row of 168 px cards. After: **results** – a one-line summary (number of nativities, schools, ballots, invalid ballots) and a podium of 3 cards (place in a coloured circle, class, school, photo of the nativity, "Betlém č. n", votes); 1 / 3 / 3 columns. In the mockup the order and votes are placeholders ("?").
+- **Soutěž o nej betlém** (blue): before/during a blue-tint card (H3 "Hlasujte pro nejhezčí betlém": how many nativities, made by the 3rd classes of which schools, visitors vote at the exhibition by the nativity's number, results after the end), then H3 **"Soutěžní betlémy"** – one card per candidate: 4:3 photo with the number as a blue pill ("č. 1", top left – the same number as on the ballot), class (bold) and school. Desktop and tablet 5 columns, mobile a horizontal swipe row of 168 px cards. After: **results** – a one-line summary (number of nativities, schools, ballots, invalid ballots) and a podium of 3 cards (place in a coloured circle, class, school, photo of the nativity, "Betlém č. n", votes); 1 / 3 / 3 columns. In the mockup the order and votes are placeholders ("?"). Until the results are known: "Výsledky soutěže zveřejníme brzy.". A season whose contest is not known yet has neither the block nor its chip.
 - **Společný kuřimský betlém** (green tint): what to bring, three white facts (Výška: nejvýše 20 cm · Kdy: 6.–24. 12. · Kam: do kostela v Kuřimi) and a "Dotazy" box with the phone as a `tel:` link. Shown first in the "before" state, because that's when people need it.
-- **Betlémské putování Kuřimí** (magenta): text with the number of nativities, two cards (Pro děti: collecting letters from the stars; Pro dospělé), the date and start of the route (`[upřesníme]` in the mockup) and the poster with the route (opens in the poster lightbox, section 21).
-- **Místo pro modlitbu:** surface card with a 16:9 photo of the place (candles in sand, the box for intentions; left on desktop/tablet, on top on mobile) and next to it the text – candles under the choir, the box for thanks and intentions, the mass date for these intentions – and the quote from the place as an orange-bordered line: „Zapálená svíce je symbolem dobra, které přejeme sobě i druhým.“ After the exhibition: only the mass date (candle icon, no photo).
+- **Betlémské putování Kuřimí** (magenta): text with the number of nativities, two cards (Pro děti: collecting letters from the stars; Pro dospělé), the date and start of the route (`[upřesníme]` in the mockup) and the poster with the route (opens in the poster lightbox, section 21). A season whose walk is not known (or has none) has neither the block nor its chip.
+- **Místo pro modlitbu:** surface card with a 16:9 photo of the place (candles in sand, the box for intentions; left on desktop/tablet, on top on mobile) and next to it the text – candles under the choir, the box for thanks and intentions, the mass date for these intentions ("upřesníme" until it is known) – and the quote from the place as an orange-bordered line: „Zapálená svíce je symbolem dobra, které přejeme sobě i druhým.“ After the exhibition: only the mass date (candle icon, no photo).
 - **Z minulých ročníků / Fotografie:** during and before, year pills 2025 … 2020 linking to the Zonerama albums (new window), and a line linking the contest results 2025 and 2024 on the old site. After: a thumbnail grid of this year's album (opens the photo lightbox) + "Celé album výstavy 2026 na Zonerama", then the year pills.
 - **Proč stavíme betlémy:** a blue-tint fact card (St Francis of Assisi, Greccio 1223; "letos je to 803 let" is computed).
 
@@ -1458,14 +1458,16 @@ the opening days entered in the admin:
 |---|---|
 | season / year, ročník | "Advent a Vánoce 2026 · 7. ročník" |
 | opening days[] | date, from–to, note; drive the states (30.1), the status panel and the seasonal menu item (4.1a) |
+| school visits[] | optional: date, time for schools, time for nurseries (either may be missing) |
 | places[] | name, address, notes (list), accessibility flag, map query; plan PDF |
 | totals | approx. number of nativities from exhibitors ("kolem 150") and from schools and nurseries ("kolem 30") |
+| report | optional: YouTube video of the TV report (id, title, length, thumbnail) |
 | videos[] | title, Instagram reel URL (clean, public account), poster image (our own still), optional length |
 | novelty | title, text, where, photo, author (name, place, bio) |
 | exhibitors[] | name, place, tag (technique), teaser (3rd person), full text (own words, optional), photo; order as entered. Exhibitors without a text yet are left out. Photos of people only with consent. |
-| contest | text; candidates[] (number, class, school, photo); after the exhibition: ballots, invalid, results[] (place, candidate number, votes) |
+| contest | optional; text; candidates[] (number, class, school, photo); after the exhibition: ballots, invalid, results[] (place, candidate number, votes) |
 | shared nativity | text, max height, from–to, where, phone |
-| walk (putování) | text, number of nativities, date and start, poster image |
+| walk (putování) | optional; text, number of nativities, date and start, poster image |
 | prayer | text, quote, photo, mass date and time |
 | albums[] | year, Zonerama URL; this year's album for the "after" state |
 

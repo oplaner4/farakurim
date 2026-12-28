@@ -42,7 +42,7 @@ class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
     const N = 12, i = st.i != null ? st.i : 2;
-    const tints = ['#E8F6EE', '#DCEBF8', '#FFEBCC', '#FBE0EA'];
+    const tints = ['#DDF2E5', '#DCEBF8', '#FFEBCC', '#FBE0EA'];
     const go = (k) => this.setState({ i: (k + N) % N });
     const from = Math.max(0, Math.min(N - 9, i - 4));
     const thumbs = [];

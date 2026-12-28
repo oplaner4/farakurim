@@ -42,7 +42,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const T = [['Honza', 'Hlavní vedoucí', '22 let'], ['Bára', 'Zdravotnice', '18 let'], ['Michal', 'Vedoucí', '22 let'], ['Tomáš', 'Vedoucí', '22 let'], ['Simča', 'Vedoucí', '19 let'], ['Šimon', 'Vedoucí', '20 let'], ['Kuba D.', 'Vedoucí', '17 let'], ['Anička', 'Praktikantka', '16 let'], ['Kuba C.', 'Praktikant', '17 let'], ['Pája', 'Praktikantka', '16 let'], ['Agi', 'Praktikantka', '16 let'], ['Kuba S.', 'Praktikant', '15 let'], ['Áďa', 'Praktikantka', '16 let'], ['Vanda', 'Praktikantka', '15 let'], ['David', 'Praktikant', '16 let']];
     const N = T.length, i = st.i != null ? st.i : 0;
-    const tints = ['#FDEEF3', '#DCEBF8', '#E8F6EE', '#FFEBCC'];
+    const tints = ['#FDEEF3', '#DCEBF8', '#DDF2E5', '#FFEBCC'];
     const go = (k) => this.setState({ i: (k + N) % N });
     const p = T[i];
     const from = Math.max(0, Math.min(N - 9, i - 4));
