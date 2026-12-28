@@ -28,7 +28,7 @@ function Subheading({ children }: { children: ReactNode }) {
   return <h4 className="pt-1 text-17 font-bold text-ink">{children}</h4>;
 }
 
-/** The points the text refers to by their letter ("bod e", "f) a g)"), so each keeps it in its text. */
+/** The points the text refers to by their letter ("bod e", "bodem f)"), so each keeps it in its text. */
 function Lettered({ items }: { items: string[] }) {
   return (
     <div role="list" className="flex flex-col gap-1 pl-6">
@@ -121,7 +121,7 @@ export default function CampTermsPage() {
         <p>Farnost zpracovává o každém účastníkovi akce tyto osobní údaje:</p>
         <Lettered
           items={[
-            "a) identifikační údaje – jméno, příjmení, datum narození, rodné číslo, údaj o pohlaví, trvalé bydliště, fotografie;",
+            "a) identifikační údaje – jméno, příjmení, datum narození, údaj o pohlaví, trvalé bydliště, fotografie;",
             "b) kontaktní údaje – kontaktní adresa, telefon, e-mail a další obdobné údaje;",
             "c) běžné podobizny, obrazové snímky, obrazové a zvukové záznamy (tedy fotografie a videa), vznikající při dokumentaci činnosti na akci pro vnitřní potřeby farnosti;",
             "d) údaje o zákonných zástupcích – jméno, příjmení, titul, kontaktní adresa, telefon, e-mail, a podobné údaje;",
@@ -131,8 +131,7 @@ export default function CampTermsPage() {
         <p>Farnost zpracovává o účastnících akce na základě souhlasu zákonného zástupce i tyto údaje:</p>
         <Lettered
           items={[
-            "f) další podobizny, obrazové snímky, obrazové a zvukové záznamy (tedy fotografie a videa), sloužící k dokumentaci činnosti a propagaci akce nad rámec vnitřní potřeby farnosti;",
-            "g) kontaktní údaje pro marketingové a další informační účely (např. zasílání informací o dalších nabídkách a produktech, oznámení a pozvánek nad rámec účasti na akci).",
+            "f) další podobizny, obrazové snímky, obrazové a zvukové záznamy (tedy fotografie a videa), sloužící k dokumentaci činnosti a propagaci akce nad rámec vnitřní potřeby farnosti.",
           ]}
         />
         <p>
@@ -153,8 +152,8 @@ export default function CampTermsPage() {
           relevantní údaje o zdravotním stavu a identifikační a kontaktní údaje o alespoň jednom zákonném zástupci.
           Poskytnutí těchto údajů je nezbytné pro činnost farnosti ve vztahu k účastníkovi po dobu přípravy a realizace
           akce. V případě neposkytnutí těchto údajů účastník nemůže být na akci přijat. Poskytnutí ostatních osobních
-          údajů je dobrovolné. Souhlas s bodem f) a g) je možné odvolat pro konkrétní záznam či obecně aniž by to byl
-          důvod k neúčasti na akci.
+          údajů je dobrovolné. Souhlas s bodem f) je možné odvolat pro konkrétní záznam či obecně aniž by to byl důvod k
+          neúčasti na akci.
         </p>
         <p>
           Na základě písemné žádosti je farnost povinna poskytnout účastníkovi (případně za něj jeho zákonnému zástupci)
@@ -166,8 +165,7 @@ export default function CampTermsPage() {
           soukromého a osobního života nebo v rozporu s Nařízením, zejména jsou-li osobní údaje nepřesné s ohledem na
           účel jejich zpracování, může: (i) požádat farnost o vysvětlení; (ii) požádat, aby farnost odstranila takto
           vzniklý stav; (iii) obrátit se s podnětem na Úřad pro ochranu osobních údajů; (iv) požadovat opravu osobních
-          údajů v souladu s Nařízením; (v) v případě použití údajů pro marketingové a informační účely má účastník,
-          resp. jeho zákonný zástupce právo vznést k farnosti námitku.
+          údajů v souladu s Nařízením.
         </p>
         <p>
           Účastník resp. zákonný zástupce má právo na přenositelnost těchto údajů a na právo na výmaz těchto údajů v
@@ -179,14 +177,10 @@ export default function CampTermsPage() {
         <p>
           Osobní údaje jsou zpracovávány po dobu přípravy a trvání akce. Podáním přihlášky uděluje zákonný zástupce
           účastníka farnosti souhlas se zpracováním vybraných údajů i po skončení akce a uplynutí dalších zákonných
-          důvodů, a to v rozsahu bodů a) až d), f) a g) výše po dobu, po kterou budou tyto údaje relevantní ve vztahu k
-          níže vymezeným účelům, nejdéle však po dobu 50 let po skončení akce. Správci budou zpracovávat tyto osobní
-          údaje za účelem:
+          důvodů, a to v rozsahu bodů a) až d) a f) výše po dobu, po kterou budou tyto údaje relevantní ve vztahu k níže
+          vymezeným účelům, nejdéle však do konce srpna roku, ve kterém se akce koná. Správci budou zpracovávat tyto
+          osobní údaje za účelem ochrany oprávněných zájmů farnosti.
         </p>
-        <ol>
-          <li>informování účastníka o akcích a projektech organizovaných farností,</li>
-          <li>ochrany oprávněných zájmů farnosti.</li>
-        </ol>
         <p>
           I v případě, že zákonný zástupce odvolá souhlas se zpracováním osobních údajů po skončení akce, některé údaje
           jsou farností zpracovávány i po skončení akce na základě právních povinností, a to po dobu, která je stanovena
@@ -226,7 +220,6 @@ export default function CampTermsPage() {
           propagace činnosti a akce také na veřejně dostupných nástěnkách, webových stránkách organizace a obdobných
           místech.
         </p>
-        <p>Souhlasí s použitím osobních údajů pro další marketingové a informační účely.</p>
       </Section>
     </PageShell>
   );
