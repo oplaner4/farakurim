@@ -90,6 +90,13 @@
         "photo": "olda"
       },
       {
+        "name": "Alex",
+        "age": 19,
+        "role": "Vedoucí",
+        "bio": "Nový člen (poprvé na Farním táboře). Rád sportuji (posilování, fotbal, …), poslouchám hudbu, píšu básně a hraji šachy.",
+        "photo": "alex"
+      },
+      {
         "name": "Anička",
         "age": 16,
         "role": "Praktikantka",
@@ -157,10 +164,10 @@
   "contacts": {
     "people": [
       {
-        "name": "Tomáš Planer",
+        "name": "Alex Krška",
         "role": "komunikace s rodiči",
-        "phone": "730 931 714",
-        "email": "tomas.planer@gmail.com"
+        "phone": "606 765 379",
+        "email": "farnitabor@protonmail.com"
       },
       {
         "name": "Jan Cejnek",
