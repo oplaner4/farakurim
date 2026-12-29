@@ -32,59 +32,60 @@
     }
   ],
   "team": {
-    "year": 2026,
+    "year": 2027,
     "members": [
       {
         "name": "Honza",
-        "age": 22,
+        "age": 23,
         "role": "Hlavní vedoucí",
         "bio": "Na tábory jezdí od dětství. Baví ho práce s dětmi a příprava programu, hraje na kytaru.",
         "photo": "honza"
       },
       {
         "name": "Bára",
-        "age": 18,
+        "age": 19,
         "role": "Zdravotnice",
         "bio": "Jezdí už několik let, letos poprvé jako zdravotnice. Maturuje na gymnáziu v Tišnově, ráda čte a tvoří.",
         "photo": "bara"
       },
       {
         "name": "Michal",
-        "age": 22,
+        "age": 23,
         "role": "Vedoucí",
         "bio": "Pracuje ve strojírenství. Baví ho hry, filmy, kytara a hudba.",
         "photo": "michal"
       },
       {
         "name": "Tomáš",
-        "age": 22,
+        "age": 23,
         "role": "Vedoucí",
         "bio": "Vedoucím je pošesté. Studuje dějepis a fyziku na Pedagogické fakultě Masarykovy univerzity.",
         "photo": "tomas"
       },
       {
         "name": "Simča",
-        "age": 19,
+        "age": 20,
         "role": "Vedoucí",
         "bio": "Poprvé vedoucí, osmý tábor. Studuje ošetřovatelství, má ráda míčové hry a tanec.",
         "photo": "simca"
       },
       {
         "name": "Šimon",
-        "age": 20,
+        "age": 21,
         "role": "Vedoucí",
         "bio": "Člen SDH Sentice, na táboře popáté.",
         "photo": "simon"
       },
       {
         "name": "Kuba D.",
-        "age": 17,
+        "age": 18,
         "role": "Vedoucí",
         "bio": "Osmý tábor, poprvé jako vedoucí. Má rád hudbu a kamarády.",
         "photo": "kuba-d"
       },
       {
         "name": "Olda",
+        "age": 23,
         "role": "Vedoucí",
         "bio": "Jezdí několik let. Nadšenec do her a sportu.",
         "photo": "olda"
@@ -98,63 +99,63 @@
       },
       {
         "name": "Anička",
-        "age": 16,
+        "age": 17,
         "role": "Praktikantka",
         "bio": "Osmý tábor. Gymnázium Tišnov, hudba a kreslení.",
         "photo": "anicka"
       },
       {
         "name": "Kuba C.",
-        "age": 17,
+        "age": 18,
         "role": "Praktikant",
         "bio": "Třetím rokem praktikant. Únikovky, filmy a hudba.",
         "photo": "kuba-c"
       },
       {
         "name": "Pája",
-        "age": 16,
+        "age": 17,
         "role": "Praktikantka",
         "bio": "Třetím rokem praktikantka. Grafická škola v Brně.",
         "photo": "paja"
       },
       {
         "name": "Agi",
-        "age": 16,
+        "age": 17,
         "role": "Praktikantka",
         "bio": "Podruhé praktikantka. Biologie, basketbal a čtení.",
         "photo": "agi"
       },
       {
         "name": "Kuba S.",
-        "age": 15,
+        "age": 16,
         "role": "Praktikant",
         "bio": "Šestý tábor, poprvé praktikant. Sport a kamarádi.",
         "photo": "kuba-s"
       },
       {
         "name": "Áďa",
-        "age": 16,
+        "age": 17,
         "role": "Praktikantka",
         "bio": "Kytara, klavír, focení a skauting.",
         "photo": "ada"
       },
       {
         "name": "Dominik",
-        "age": 15,
+        "age": 16,
         "role": "Praktikant",
         "bio": "Volejbal, hokej a videohry.",
         "photo": "dominik"
       },
       {
         "name": "Vanda",
-        "age": 15,
+        "age": 16,
         "role": "Praktikantka",
         "bio": "Pátý tábor. Studuje kadeřnictví, hraje florbal.",
         "photo": "vanda"
       },
       {
         "name": "David",
-        "age": 16,
+        "age": 17,
         "role": "Praktikant",
         "bio": "Studuje fotografii. Hudba, tanec a hasičský sport.",
         "photo": "david"
