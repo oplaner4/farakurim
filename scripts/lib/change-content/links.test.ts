@@ -48,7 +48,8 @@ describe("on the real site", () => {
         mkdirSync(join(copy, path, ".."), { recursive: true });
         cpSync(join(ROOT, path), join(copy, path), { recursive: true });
       }
-      symlinkSync(join(ROOT, "node_modules"), join(copy, "node_modules"));
+      // A junction needs no special right on Windows; elsewhere the type is ignored.
+      symlinkSync(join(ROOT, "node_modules"), join(copy, "node_modules"), "junction");
 
       const before = linkedUploadsOf(copy);
       expect(linksProblem(copy, before)).toBeUndefined();

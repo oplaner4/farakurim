@@ -1,5 +1,5 @@
 import { globSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { albums } from "@/content/loaders/gallery";
@@ -117,9 +117,9 @@ function usesUploadsPath(file: string, text: string): boolean {
 
 describe("the site's upload links outside src/content/", () => {
   it("are built only by the files linkedUploads() knows how to see", () => {
-    const files = globSync("src/**/*.{ts,tsx}", { cwd: ROOT }).filter(
-      (file) => !file.startsWith("src/content/") && !/\.test\.tsx?$/.test(file),
-    );
+    const files = globSync("src/**/*.{ts,tsx}", { cwd: ROOT })
+      .map((file) => file.replaceAll(sep, "/"))
+      .filter((file) => !file.startsWith("src/content/") && !/\.test\.tsx?$/.test(file));
     const builders = files.filter((file) => usesUploadsPath(file, readFileSync(join(ROOT, file), "utf8"))).sort();
     // A new file here builds links linkedUploads() does not see: move the links into src/content/, or teach
     // linkedUploads() to list them and add the file to LINK_BUILDERS.

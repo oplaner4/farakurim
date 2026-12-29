@@ -4,7 +4,7 @@
 // is never left out unnoticed.
 
 import { globSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ALBUM_PHOTO, ALBUM_PHOTO_WIDTHS } from "@/lib/gallery/albums";
 import { serviceSheetsFileSchema } from "@/lib/services/schema";
@@ -76,9 +76,13 @@ export function withAlbumWidths(links: Set<string>): Set<string> {
   return all;
 }
 
-/** The content modules of `root`: src/content/**\/*.ts without the tests and the types, relative to src/content/. */
+/**
+ * The content modules of `root`: src/content/**\/*.ts without the tests and the types, relative to src/content/, with
+ * `/` on Windows too, as CONTENT_READERS names them.
+ */
 export const contentModules = (root: string) =>
   globSync("**/*.ts", { cwd: join(root, "src/content") })
+    .map((file) => file.replaceAll(sep, "/"))
     .filter((file) => !file.endsWith(".test.ts") && !file.startsWith("types/"))
     .sort();
 
